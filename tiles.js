@@ -1,5 +1,5 @@
-import {terrainSource} from './terrain.js?v=c960951b4be5';
-import {verified, moduleURL, loadModule} from './source.js?v=c960951b4be5';
+import {terrainSource} from './terrain.js?v=71f31ff74266';
+import {verified, moduleURL, loadModule} from './source.js?v=71f31ff74266';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);

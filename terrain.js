@@ -38,28 +38,60 @@ export function readField(bytes) {
   return {z,fine,centres};
 }
 
-// Compare each prospective coarse face with the decoded 2 m field. Keep smaller
-// squares where the straight triangles would flatten an abrupt change in relief.
-// The same side mask is used in both neighbours. No extra download is needed.
-function reliefMask(z,s){
-  if(s===2)return {mask:null,room:0,step:2};
-  const m=1000/s,k=s/2,step=s===20?4:2;
-  const mask=new Uint8Array(m*m);
-  const tolerance=(s===4?7:s===10?16:32)*k; // 5 cm units multiplied by k
-  let count=0;
-  for(let j=0;j<m;j++)for(let i=0;i<m;i++){
-    const p=k*(j*side+i);
-    const a=z[p],b=z[p+k],c=z[p+k*side+k],d=z[p+k*side];
-    check:for(let v=0;v<=k;v++)for(let u=0;u<=k;u++){
-      if((v===0||v===k)&&(u===0||u===k))continue;
-      const expected=u>=v ? (k-u)*a+(u-v)*b+v*c : (k-v)*a+u*c+(v-u)*d;
-      if(Math.abs(z[p+v*side+u]*k-expected)>tolerance){
-        mask[j*m+i]=1;count++;break check;
-      }
+// Test the coarse diagonals against the 2 m surface. Local subdivisions operate
+// on a shared 2 m index. Along steep banks, refine just the affected 2 m cells.
+function reliefMask({z,fine,centres},s){
+  if(s===2)return {room:0};
+  const steps=new Uint8Array(250000),signal=new Uint8Array(250000);
+  let leaves=0;
+  function mark(x,y){
+    for(let j=Math.max(0,Math.floor((y-.25)/2));j<=Math.min(499,y>>1);j++){
+      for(let i=Math.max(0,Math.floor((x-.25)/2));i<=Math.min(499,x>>1);i++)
+        signal[j*500+i]=1;
     }
   }
-  const room=count*((s/step+1)**2-4)+Math.min(m*m,4*count)+4000/step;
-  return {mask,room,step};
+  // An offset of 0.60 m from the 2 m field also warrants checking pixel centres.
+  for(const [id,h]of fine){
+    const x=id%1001,y=Math.floor(id/1001),p=(y>>1)*side+(x>>1);
+    if(Math.abs(2*h-z[p]-z[p+(x&1)+(y&1)*side])>24)mark(x,y);
+  }
+  for(const [id,h]of centres){
+    const x=id%1000,y=Math.floor(id/1000),p=(y>>1)*side+(x>>1),u=(x&1)*2+1,v=(y&1)*2+1;
+    const base=u>=v?(4-u)*z[p]+(u-v)*z[p+1]+v*z[p+1+side]:(4-v)*z[p]+(v-u)*z[p+side]+u*z[p+1+side];
+    if(Math.abs(.02*h-.0125*base)>.60)signal[(y>>1)*500+(x>>1)]=1;
+  }
+  function refine(i,j,k){
+    const p=j*side+i,a=z[p],b=z[p+k],c=z[p+k*side+k],d=z[p+k*side];
+    const tolerance=(k===2?7:k===5?16:20)*k; // height in units of 0.05 m
+    for(let v=0;v<=k;v++){
+      const row=(j+v)*500+i;
+      for(let u=0;u<=k;u++){
+        if(v<k&&u<k&&signal[row+u])return true;
+        if((v===0||v===k)&&(u===0||u===k))continue;
+        const ideal=u>=v?(k-u)*a+(u-v)*b+v*c:(k-v)*a+u*c+(v-u)*d;
+        if(Math.abs(z[p+v*side+u]*k-ideal)>tolerance)return true;
+      }
+    }
+    return false;
+  }
+  // Break a 20 m cell into 4 m blocks. The 10 and 4 m levels split into 2 m.
+  function plan(i,j,k){
+    const row=j*500+i;
+    if(k===1){
+      steps[row]=signal[row]?1:2;leaves+=signal[row]?4:1;return;
+    }
+    if(!refine(i,j,k)){
+      for(let v=row;v<row+k*500;v+=500)steps.fill(2*k,v,v+k);
+      leaves++;return;
+    }
+    const child=k===10?2:1;
+    for(let y=j;y<j+k;y+=child)for(let x=i;x<i+k;x+=child)plan(x,y,child);
+  }
+  const r=s/2;
+  for(let j=0;j<500;j+=r)for(let i=0;i<500;i+=r)plan(i,j,r);
+  // A corner belongs to at least three interior cells, with at most one fan
+  // centre per leaf and 4,000 distinct positions on the perimeter.
+  return {steps,room:Math.ceil(7*leaves/3)+centres.size};
 }
 
 export function terrainMesh(field,spacing) {
@@ -81,7 +113,7 @@ export function terrainMesh(field,spacing) {
     }
     extra+=centres.size;
   }
-  const relief=reliefMask(z,spacing);
+  const relief=reliefMask(field,spacing);
   const capacity=(m+1)**2 + relief.room + (spacing===2?fine.size:0) + extra + 4050 + 4*m;
   const vertices=new Float32Array(3*capacity);
   const uv=new Float32Array(2*capacity);
@@ -130,26 +162,36 @@ export function terrainMesh(field,spacing) {
     uv[v*2]=(x+.5)*.001;uv[v*2+1]=(y+.5)*.001;
     face(a,b,v);face(b,c,v);face(c,d,v);face(d,a,v);
   }
-  function patch(x,y,size,bottom,right,top,left){
+  function spacingAt(x,y){
+    return x<0||y<0||x>=1000||y>=1000?1:relief.steps[(y>>1)*500+(x>>1)];
+  }
+  function distant(x,y,size){
+    if(spacingAt(x,y)<size){
+      const r=size===20?4:size>2?2:1;
+      for(let j=y;j<y+size;j+=r)for(let i=x;i<x+size;i+=r){
+        if(r===1)metre(i,j);
+        else distant(i,j,r);
+      }
+      return;
+    }
     const a=point(x,y),b=point(x+size,y),c=point(x+size,y+size),d=point(x,y+size);
-    if(bottom===size&&right===size&&top===size&&left===size){
+    if(spacingAt(x,y-1)>=size&&spacingAt(x+size,y)>=size&&
+       spacingAt(x,y+size)>=size&&spacingAt(x-1,y)>=size){
       face(a,b,c);face(a,c,d);return;
     }
+    // Both cells traverse exactly the same ordered subedges, in reverse.
     const mid=point(x+size/2,y+size/2);
-    for(let i=x;i<x+size;i+=bottom)face(mid,point(i,y),point(i+bottom,y));
-    for(let i=y;i<y+size;i+=right)face(mid,point(x+size,i),point(x+size,i+right));
-    for(let i=x;i<x+size;i+=top)face(mid,point(i+top,y+size),point(i,y+size));
-    for(let i=y;i<y+size;i+=left)face(mid,point(x,i+left),point(x,i));
-  }
-  function distant(x,y,s){
-    const n=y/s*m+x/s,r=relief.step,mask=relief.mask;
-    if(mask[n]){
-      for(let j=y;j<y+s;j+=r)for(let i=x;i<x+s;i+=r)
-        patch(i,j,r,j===0?1:r,i+r===edge?1:r,j+r===edge?1:r,i===0?1:r);
-    }else{
-      patch(x,y,s,
-        y===0?1:mask[n-m]?r:s,x+s===edge?1:mask[n+1]?r:s,
-        y+s===edge?1:mask[n+m]?r:s,x===0?1:mask[n-1]?r:s);
+    for(let i=x,next;i<x+size;i=next){
+      next=i+Math.min(size,spacingAt(i,y-1));face(mid,point(i,y),point(next,y));
+    }
+    for(let i=y,next;i<y+size;i=next){
+      next=i+Math.min(size,spacingAt(x+size,i));face(mid,point(x+size,i),point(x+size,next));
+    }
+    for(let i=x,next;i<x+size;i=next){
+      next=i+Math.min(size,spacingAt(i,y+size));face(mid,point(next,y+size),point(i,y+size));
+    }
+    for(let i=y,next;i<y+size;i=next){
+      next=i+Math.min(size,spacingAt(x-1,i));face(mid,point(x,next),point(x,i));
     }
   }
   const s=spacing,width=Math.ceil(m/8),runs=new Uint32Array(width*m+1);

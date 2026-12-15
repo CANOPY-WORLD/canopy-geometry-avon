@@ -42,7 +42,30 @@ assert.deepEqual(stageOne.map(x=>x.split(',')[0]).sort(),allCells.filter(c=>c.in
 assert.deepEqual(changed.map(x=>x.split(',')[0]).sort(),allCells.filter(c=>c.inside!==c.preview).map(c=>c.id).sort());
 assert.equal(stageOne.reduce((s,v)=>s+Number(v.split(',')[5]),0),517886250);
 assert.equal(changed.reduce((s,v)=>s+Number(v.split(',')[2]),0),45226875);
+const checks=readFileSync('docs/checks.csv','utf8').trim().split(/\r?\n/);
+const fields=checks.shift().split(',');
+const reports=new Map(checks.map(row=>{
+  const values=row.split(',');
+  const record=Object.fromEntries(fields.map((k,i)=>[k,values[i]]));
+  return [record.tile,record];
+}));
+assert.equal(reports.size,meta.active);
 for(const c of allCells){
+  assert.equal(!!c.survey,c.terrainDelivered,c.id);
+  if(c.survey){
+    const x=c.survey,a=reports.get(c.id);
+    assert.equal(x.n,+a.survey_samples);
+    if(x.n){
+      assert.equal(x.median,+a.median_abs_m);
+      assert.equal(x.pct,+a.over_2m_pct);
+      assert.equal(x.dateOnly,+a.pairs_by_dates);
+      assert.equal(x.n,x.dateOnly+(+a.pairs_with_project_ids));
+      assert.equal(Boolean(x.review),x.median>1||x.pct>25);
+      assert.equal(Boolean(x.review),a.comparison==='review');
+      assert(Math.abs(x.over2m/x.n*100-x.pct)<.00006);
+      if(x.review)assert(x.wood+x.quarry<=x.over2m&&a.confidence_note);
+    }else assert(a.confidence_note&&a.comparison==='no common independent observation');
+  }
   assert.equal(c.terrainDelivered,Boolean(c.terrain&&c.realm),c.id);
   assert.equal(c.terrainDelivered,c.status!=='reference');
   if(!c.inside)assert(c.preview&&!c.terrainDelivered&&!c.inPhaseOne);

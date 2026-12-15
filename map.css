@@ -194,6 +194,12 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 #probe .reported-site summary{cursor:pointer;font-size:12px;font-weight:600;color:#155d45;padding:4px 0}
 #probe .reported-site details a,#probe details.reported-site a{display:block;margin:4px 0;line-height:1.42}
 #probe .reported-site details[open],#probe details.reported-site[open]{background:#f1f6ef;padding:5px 7px;border-radius:5px}
+#probe .survey-check{margin-top:5px;font-size:12px;line-height:1.45}
+#probe .survey-check summary,#probe .survey-check a{color:#175b4b;cursor:pointer}
+#probe .survey-check a{text-decoration:underline}
+#probe .survey-check[data-result=review] summary{color:#8d370a;background:#fff0d9;padding:4px 6px;border-radius:4px;font-weight:600}
+#probe .survey-check[data-result=unpaired] summary{color:#774216}
+#probe .survey-check small{margin:4px 0}
 
 #region #surveyPanel #layers {position:relative;top:auto;left:auto;align-items:stretch}
 #region #surveyPanel{z-index:5}#region #chooser.expanded{z-index:8}

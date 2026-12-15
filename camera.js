@@ -1,12 +1,12 @@
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=c960951b4be5';
-import {bridgeEvidence} from './evidence.js?v=c960951b4be5';
-import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=c960951b4be5';
-import {verified, loadModule} from './source.js?v=c960951b4be5';
-import {createBlend} from './blend.js?v=c960951b4be5';
-import {createSheets} from './sheets.js?v=c960951b4be5';
-import {overview} from './overview.js?v=c960951b4be5';
-import {visibleCells} from './viewport.js?v=c960951b4be5';
-import {drawPins} from './overview.js?v=c960951b4be5';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=71f31ff74266';
+import {bridgeEvidence} from './evidence.js?v=71f31ff74266';
+import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=71f31ff74266';
+import {verified, loadModule} from './source.js?v=71f31ff74266';
+import {createBlend} from './blend.js?v=71f31ff74266';
+import {createSheets} from './sheets.js?v=71f31ff74266';
+import {overview} from './overview.js?v=71f31ff74266';
+import {visibleCells} from './viewport.js?v=71f31ff74266';
+import {drawPins} from './overview.js?v=71f31ff74266';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -131,7 +131,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=c960951b4be5',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=71f31ff74266',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -224,6 +224,27 @@ export async function openCity(meta, onView, choose) {
       note.textContent='Generalised relief · zoom in for a finer elevation';
       targetBox.append(note);
     }
+    const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
+    const audit=cells.get(tileID)?.survey;
+    if(audit){
+      const item=document.createElement('details'),summary=document.createElement('summary');
+      item.className='survey-check';item.dataset.tile=tileID;
+      item.dataset.result=audit.review?'review':audit.n?'paired':'unpaired';
+      summary.textContent=tileID+' · '+(audit.review?'Survey dates disagree':audit.n?'Two-date terrain check':'No paired terrain sample');
+      item.append(summary);
+      const add=text=>{const line=document.createElement('small');line.textContent=text;item.append(line)};
+      add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      if(audit.n){
+        add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
+        if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
+        if(audit.review){
+          const [hits,context]=audit.quarry?[audit.quarry,'quarry areas']:[audit.wood,'woodland'];
+          add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
+        }
+      }else add('There is no common 25 m sample from two eligible surveys for this square.');
+      const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
+      targetBox.append(item);
+    }
     if(span){
       const note=document.createElement('div');
       note.textContent='Inferred deck · approx. '+deckHeight.toFixed(1)+' m ODN';
@@ -254,7 +275,7 @@ export async function openCity(meta, onView, choose) {
   let city, opening, fitting = false;
   function loadCity() {
     if (city || opening) return;
-    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 3000, meta)
+    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6300, meta)
       .then(group => {
         city = group;
         sheets.useRelief?.(group.userData.relief);

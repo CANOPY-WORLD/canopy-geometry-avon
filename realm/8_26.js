@@ -1,0 +1,20 @@
+// ENU metres. EA AIMS, OS OpenData, Defra (CC BY), © OpenStreetMap contributors (ODbL). See SOURCES.md.
+// The Avon adapter drapes these outlines and paths on the matching EA terrain field.
+export default function build({group,box,extrude}){
+return group("realm_8_26",[
+box("site",1000,1000,0.5,"#dfddc4").at(4500,22500,-0.5),
+group("wood",[
+extrude("wood_os_456c012b5d50478cad682d9b79c3814e_0",[[4438.82,22122.51],[4434.01,22126.17],[4427.1,22134.53],[4424.86,22139.38],[4422.99,22148.95],[4423.46,22156.12],[4425.2,22162.64],[4440.52,22206.07],[4455.11,22195.25],[4446.72,22119.34]],0.01,[],"#75a680"),
+extrude("wood_os_9482c62e5f77457e86f8b37dca5c09ea_0",[[4002.98,22177.32],[4007.56,22169.91],[4000,22155.54],[4000,22180.28]],0.01,[],"#75a680"),
+extrude("wood_os_cc4b928ed2134373be3ad8d89c12a1e3_0",[[4241.19,22006.81],[4249.19,22010.91],[4252.19,22011.31],[4257.09,22010.71],[4271.24,22000],[4224.58,22000]],0.01,[],"#75a680"),
+extrude("wood_os_cc4b928ed2134373be3ad8d89c12a1e3_1",[[4349.39,22011.91],[4357.79,22015.71],[4425.79,22010.71],[4433.29,22009.31],[4456.75,22000],[4335.76,22000]],0.01,[],"#75a680"),
+]),
+])
+}
+export const paths=[];
+export const sites=[];
+export const sources={"os_456c012b5d50478cad682d9b79c3814e":["","Woodland",0.0,0],"os_9482c62e5f77457e86f8b37dca5c09ea":["","Woodland",0.0,0],"os_cc4b928ed2134373be3ad8d89c12a1e3":["","Woodland",0.0,0]};
+export const routes=[];
+export const borders=[];
+export const decks=[];
+export const edgeLight="wMDFwMDCvbrFy8jFwsXFyMjLy8jIyMjFxcjOy8XCxcXCwsXIwsLIxcjIwsXFyMLFxcDCy8O6usPCxcjIxcLFxcLAwsLAwsXCwL29vb3AwMC9wMDCwsLCwL3AwsDAwMK9wMC9vbq9vcvQ0NPT1sjCzq2gtcC9vbe9wMC3vcLAvbe6wMDAxbq4t7q9vb26t7rAwMC6ur29ur29vcC9wMLAwLq3wMK6t8LIwrW3t7rCwsLAwsW6t7q9urq9xcu6qrK1vcDCwsC6vcDCwLq9vbe6wL29vcLCwsLAwL23tb29vcK9t723vcW6usjIws7LwsLAur26vcXAwL29vb29vb29vcDAwMDAvcLAvcDCwsLCwsXFwsDFyMXIxcLCxcLCwsjFxcLCxcXCwsLCwsLCwsLFwsXFwsLCwsDAwsDAxcLFyM7IxcLAvb3CyMLCxcXFwsLCwMLIwsLCxcXAwsLCwsLAwsXFwsDCwsLAwsDAwL3CwsLFwMjIxcPIwsXCwMLFvcXFwsLAwsLCvcLAwMXAwL3CwrrAwsDAvcDCwL3Awr3AwMXCwMDAwsLAwsLCvcDCwr3AwL3AwsLAwMDCwr3CwMDCwMDCwsLCvcDCwMLCvcLAwsDCwMLCwMLCwsLCwsLAwMDCwMLCwsDCwMLCwsDAvcDCwL3CvcDCwsjCwMLCxcjOy8jIxcC9wsvOzsvL09bOuq2tvcXLy8vLyMjIyMvFyM7Iy8vIyMLCxcjLy8vIy8vIyNDLyMvIy87Oy8jI0NPQzs7Lzs7LyMvLy8XIy8jLzsvLyMvLy87Ly8jLzsvLzs7Iy8vIy8vIy8vIy8vIyMvIyM7IxcjIyMjFyMjFxcjIyMjLyMXIyMXFyMvLyMvIzs7Iy8jLy8vLy8jOzsvLzsjOzs7LzsvIyM7Ly8jIy8vOy8jLzs7Ly87Oy87Oy87LyMvIwsXFwsjIyMjIxcjIyMvFyMvIyMvIyMvLyMjLyMvIyMvLyMvIyM7IyMjL0MvIyM7Iy87Ly8vOy8jIzsvIzsvIy87IzsvO0MvOy8vLy8vLzsvOztDOzs7Ozs7Qzs7Izs7Oy87Ozs7Qzs7Ozs7QztDQy87Oy87O09PW1tDQ0M7Q3t7QwtDT09PQy8vOztDO09DO09PW1tPW1tbW1tbY1tbY2NjW1tbW2NPT2NjW1tbT1tPW2NbT1tbT1tbT1tbY1tPY2NbY2NvY29vY3tvY2N7e29vb29vb2NjY29jb2Njb2NjW1tjY2NjY2NjY1tbW09jb1tPW2NbY2NbY2NbW2NPW2NbW1tDT2NbT1tPT09DT1tjY1tbQ09bW2NbT2NjW2NbW1tvW2N7b2NjY3t7bwMXFxcLFyMvIwsXFwsXCwMDCy8vCwMLCwMLCxcLAwsLFxcXCwsLFxcXFxcLIxcXFxcLFwsLCyMXCxcjCwsLCwsXCwLrCxcXFwMLIwMC6wMK9tbrFxcDFyMvFvcXFxcjFwMLFyMLCwsDCwsLFwsDAwsLCwMLFwsXCwMLCxcXCwsXFwsXCwsLFxcLAxcXFxcXIyMXIwsLIy8vLyMjFxcjIyMjLy8vLyMXIy87IyM7Iy87OyMjOzs7OzsvOzs7OztDQ0NDT2dve2+De297e3uPm4+Hm497e3t7Y09PW0M7Ozs7CsrW6r62traqqraiqra2wsrW6vbq9wL3Aw8XFyM3V19LIvbrF0NDNy83Q0tDLy87Q2NLIwMK9wsK4srW9uLi9xcXIy72ztr7Iw8XIy724uL29uLu9u7q9vb26vb29vbq9w8PDw8C9vcDDwMPDyMLCxcjFxcjIyMjIxcjIxcLIyMvIy8vLzsvQyMvQ0M7Oy87Oy87OzsjIzsvIzs7LzsvLy8vLy9PT09bO09DLy87LzsXIy8jIyMXIy8XFy8jFyMjIyMjIyMjFyMjFyMXFyMXFyMjFxcXFy8XFy8jLyMjIyMjLy8jIy8jIyMXFyMjIyMjIy8XFyMXCwsXFwsLCyMLCwMDFwMXFt6q60M7LyMDCxcvFwMLCwsC9wMLAwMK9vcDAwMDAw8XDxcjDxcXFw8XDw8PFw8DFw8jFwsLIwsLIyMXFxcjFzsLCyMLCwsXIw8PFyMjFxcXIyMXDxcPDw8PIxcXAwMPAwMXAxcXAw8DDw8PCwMDAw8DDvcC9vb3AwsLCxcXFyMjIyMjFxcXCxcLFwsLFxcLCxcLFwsLIwsLFwMXFwsXFxcXFwsXFxcXFxcXCxcXCwsLIxcLCwsLFyMDCxcLFxcLFxcLFxcXFwsLIyMLCxcXCwsXFxcLCwsLFwsDCwsLAwsXCwsLAwMLCvcLFwsDCwsXFyMDAvcLFwsLAwsLCwsDFwsLAwsLCwsLCwsDCwMXAvcLCwsLAwsLCwsXCwsLAwsLCwsLAwsDAxcDCwMLCwMDCwMDCwMLAwr3CvcLCwMLAwsDCwsLFwsLIwsXCxcLCwsLFwMDAwMK9vcDAwL3Avb23vb29xcjLy7qrt8DCwsDCwsjOzsvLyMjIxcLFxcjCvcLCvcLIwMDIwr3CyMXCwMLFwr3CxcLAwsjCwsLCwsXFwsLFwsLFxcXCwsLCwsXIyMjIxcXLyMXFxcXFwsXIwsXIxcXFxcXIyMjFxcjFxcjIxcjIyMjIy8jFyMvIy8jLy8vLy8vLy8jLy8vOyMvOztDO0M7O09DQ0NDQ0NbT09PW1tjY1tjb";

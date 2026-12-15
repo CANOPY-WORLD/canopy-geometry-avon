@@ -1,0 +1,22 @@
+// ENU metres. EA AIMS, OS OpenData, Defra (CC BY), © OpenStreetMap contributors (ODbL). See SOURCES.md.
+// The Avon adapter drapes these outlines and paths on the matching EA terrain field.
+export default function build({group,box,extrude}){
+return group("realm_21_0",[
+box("site",1000,1000,0.5,"#dfddc4").at(17500,-3500,-0.5),
+group("wood",[
+extrude("wood_os_c40de47990c044e7b3bc9f5747d39a9f_0",[[17956.08,-3964.8],[17857.18,-3909.8],[17861.79,-3898],[17873.57,-3879.86],[18000,-3952.96],[18000,-3989.9]],0.01,[],"#75a680"),
+extrude("wood_os_d25743c9971746039e1dd660f972b3e4_0",[[17611.94,-3764.02],[17675.98,-3810.9],[17708.48,-3832.5],[17738.4,-3849.78],[17725.2,-3863.41],[17606.18,-3769.2]],0.01,[],"#75a680"),
+]),
+group("pond",[
+extrude("pond_os_0babc8427eb44e80a3f58cb941d6bb6e_0",[[17745.57,-3955.34],[17747.27,-3954.28],[17772.24,-3972.48],[17773.51,-3975.02],[17773.62,-3977.77],[17754.66,-4000],[17723.83,-4000],[17715.2,-3993.01]],0.01,[],"#398cae"),
+extrude("pond_osm_w1185921009_0",[[17623.18,-3969.09],[17626.14,-3967.09],[17629.97,-3966.82],[17633.74,-3967.27],[17646.03,-3975.2],[17649.17,-3978.7],[17648.1,-3982.29],[17635.75,-4000],[17592.02,-4000]],0.01,[],"#398cae"),
+]),
+])
+}
+export const paths=[["stream_os_4de9a99177194207ae5b571acfe18ccb_0",[[18000,-3977.34],[17856.98,-3895.3]]]];
+export const sites=[];
+export const sources={"os_0babc8427eb44e80a3f58cb941d6bb6e":["","SurfaceWater_Area",0.0,0],"osm_w1185921009":["","pond",0.0,1],"os_4de9a99177194207ae5b571acfe18ccb":["","SurfaceWater_Line",1.7,0],"os_c40de47990c044e7b3bc9f5747d39a9f":["","Woodland",0.0,0],"os_d25743c9971746039e1dd660f972b3e4":["","Woodland",0.0,0]};
+export const routes=[];
+export const borders=[[[17000,-3874.8],[17029,-3915],[17064.11,-4000]]];
+export const decks=[];
+export const edgeLight="y8vLzs7Ly87T0MvLyMjLy8jIyMjFy8vOyMLFvcjWyMXIxc7OwsLFxcLIxcLFxcXAxcvCwsDAxcLCwsLAwsjFwsDIxcDCxcXLyMLFwsXIyMjCxcXCwMLIyMXCxcXIwMDCyMXFwsXIxcjFxcLFwsDIwr3CxcDIyMXCxcLCyMjCwsLCwsLAyM7IwsjLyMjIyMvIyMXFwsLCwsXCwMLAvcLIwr29wsjIxcDCyMXFyMLAyMLCxcXFwMLIxcDFy8XAxci9t8LT1tvWxa+Mo9vOvcXLy9DQzsjIwr29vb3AvcDAwsXIyMjCwsK9wNDTwMXVy7q+s6WgsLq3tb3Cy9DIwr26wL2ys7KRbnq6xdPQwL23qq26wMLFxcDCwsjLwLrAxdDQzs7IyPj4+M6Fbm5ubou3yMXCwsXe7e34+Pj3+Pj4pW5uwMjCwsLFyMXFyMjO087O0866bm6JxcvLws7Qy8XFvcLNwKauzNHDvcjMytO+vcvQ0NPT09O9svj43q+ocm5ubpvFyMLCy8vCyMvOy8jFy87LyMXAyM7FxcXFxcXFxcXIyMXFyMvOyMXIyMjIyMvIy8jFxcjIxcXFyMXIxcLCxcXIwsDFyMXFxcXIy8jIyMXFyMjFy8vLy8jIyMXFxcjIyMjIy8jLyMvIy8jIxcXIwsXFyMjLwMDFxcCtqsXN0MvIy8vIxcjFw8K9wMLAure6ur26urq6ure3ur29t7e6vbe3tbq4tbWytbi3tbW1ure1t7q3ure3ure6urW1t7e3t7e6urq3t7e3ure1t7q6t7e1t7q6ure6vb26vcC6ur29vcC6urq9wLq1t7q3t7rAwMC9ubfAxbu4wL26vb29wMDAwMC9wsLCwMLAvcLCxcLAwsDAvcLFyMXCwMDAwMDAwMDAvbq9vcDAwL3CxcDAxcXIwLetssLIxcjCvbrCxcjCxcXFxcLCwsXCwsLCwMC9urq6vbq9ur29wMK9wMW9ur26t729vcC6t7fCyMLFzsvIy87LzsvIyMjCwsDCwLq9urrAvbq9ur29vcC9wMDAwMLAusDIyMLCwr29wMDCwsC9vcDFwsLIwsDDwLrAurq6wMC6vb26vb29vb29vb29vbq6urq9vbq9ur29usDAvb29vcDAwMLCwLq9wL3AvcDAwMLFwLq6wLKbr8O1qqu1wMvLyMjLzdDQyMLFxcLFy9C1lNPu1svIxcXAxcLFyMXFvcXFwMLCxcjIy8vIwsXFxcjIyMLFwsLCwr3FwsLCwr3CwsLFxcDAwL3CxcDAwsjIwsLCvbe6usKlgML49bqttbi6wrSuuMDAu621wL29wsLAusDCur3FwsjAy8jIyMjLy8jIyL29wsvb2M6Abm5ubm5uktb4+Pj4+OHT08W1rb3Iy8jFusLFwsDCwsDCwsDCvbq6wMLCwMDIxcXOy8vIwMLFwrq6vcjLur3Q1si4t8XFxcXFwMDCwMDCxcXIy8vLzc3Oy8XCxbqyurq6wMC9vcDFwsDCwsC6wMDAyL29wsvIt7rW2cvAtbW6wMDFy8K9wsXCwMDCwL29wMDAwL3AwMC9vb3AwL3Awr3AxcLCwMLFwsLCyMLAwMK9wMC9vcLAvb3AvcLCwsLFvbrFyMK1rb3Iur3OzsjFwsXCwsK9wMLAvcDCwr3CwsLIxcDAwsLCwMDAvcDIxb26wMLFyMLCwsLAvcLCxcLAws7It7KooLrLyM7Q08jFwsDFwsDAvb29wsK9wsDAwL3AvcDAvcDAwL3Avb29vcDAwMDAvcDAwMDAwMXIwsDCwsjCxcXFwsXFwsXIwrqvrcDTwMDQyMjLy87CwsjCvb29wMC9ur3AwsDAwsjNy8vLzc3LzcjO08LAuqiy0MW6wLq6urq6t7q3t7e6urq3t7i4vbW1t7e3tbW3tbW1srW3t7W1tbe3t7e9t7e3ur23t7q6vbWyra+vnqPL0MC4vb3Fwr23ure6t7e3srWysrW1r7K4tbKvsrK1sq+yr7W1sq+vsLi9vb3Ay8jAwNDQ0MvFwsXCvcDCwr3CvcC9wrq6vcLCvcLCwMLCwsLAwMDCwsLAwMXCxcLCwsDCxcDAwsLIyMjCxcXIyMLFxcLCwsK9vcLCwsjIyMXCwsLCyMXCwMXCwsXIxcDFxcLCyMK9wsjIyMjIxcLCwr3CyMC9wsLCwsLIwsLIyMXAwL3CwL29wsXCsr3Fzs7IyMjIy8jCyMjAxcLAyMLAxcjFxcC9wsXCyMXFxcLCyMLAwsLAxcLAxcXCxcLAxcXCyMXCwsLAwMLIwsLCxcLCwMLFxb29wMLCvcLCwL3CyMPCwsLCxcW9vcLAwsjFxcDAwsLCwsDCwsDAwMLFxcLCt7XCwsLCyMXFxcLCwMLCvcLCvcLCvcLCvcLCwMLAwsLCwsDAwsLCvcDCwsC9wsLAwMLCvcLAwMDCwsLAwMC9wMDAwsDAvb29vcLCwsLAvb3Cxc7r+MuUdHuexcvLyMvLy9PLxdPe99mjhZCqurW6urq9wMLFxcLAurq9vcLCvcDCurrCxcC9wMC9wMLCwMLIxcC9wMC9vb3AwsDAwMK9wMXCyMvIyMXCwsXFxcLAwsDAwMDAwMDFwsC9wMDAwMLAwMLAwMDCxcK9wsK9vcXIxcjAvcC9wMDCwMDFvcLCvcLCwMC9wsLCwsLLzbixrLq9vb3FxcDA";

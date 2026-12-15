@@ -9,7 +9,7 @@ const hashes = {
   'viewer/engine.js':'7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0',
   'viewer/finishes.js':'d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b',
   'assemble.js':'355015bb3aa473a5ce6dd04cb1461979e8202b112ca6b4f722c667f46b91da75',
-  'status.json':'28f5bc31d4b9a935dde6a223792b5f60f4c2a20b2cdea9b99df46a6d068b11b4',
+  'status.json':'4f386ad514a14b7b40f91c044c1a3b07d378c14302db7889b08199b4bdeeb17d',
   'coverage.json':'4b5f341022b7be9b82b7ab242d5f02ca0388b253159a295df84a877cc4b18df0'
 };
 

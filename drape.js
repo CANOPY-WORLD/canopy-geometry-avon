@@ -242,6 +242,23 @@ export function spanMesh(T,d){
 // A row of eight lattice columns has a contiguous run of triangle indices.
 // Intersect only runs crossed by the local ray. Every candidate uses the actual
 // drawn vertices, including the extra half-metre centres on steep ground.
+// A ray exactly on the edge between two faces can round outside both.
+// Reconstruct the intersection in tile coordinates and allow 10 nm in plan.
+// All relief triangles have positive, non-zero projected area.
+function onTerrainEdge(ray,a,b,c,p){
+  const x1=b.x-a.x,y1=b.y-a.y,z1=b.z-a.z;
+  const x2=c.x-a.x,y2=c.y-a.y,z2=c.z-a.z;
+  const nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2;
+  const d=ray.direction,u=ray.origin,den=nx*d.x+ny*d.y+nz*d.z;
+  if(!nz||Math.abs(den)<1e-12)return false;
+  const t=((a.x-u.x)*nx+(a.y-u.y)*ny+(a.z-u.z)*nz)/den;
+  if(t<0)return false;
+  ray.at(t,p);
+  const x=p.x-a.x,y=p.y-a.y,sign=Math.sign(nz);
+  return sign*(x*y2-y*x2)>=-1e-8*Math.hypot(x2,y2)&&
+    sign*(x1*y-y1*x)>=-1e-8*Math.hypot(x1,y1)&&
+    sign*((x2-x1)*(y-y1)-(y2-y1)*(x-x1))>=-1e-8*Math.hypot(x2-x1,y2-y1);
+}
 export function pickTerrain(T,scan,meshes){
   const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),p=new T.Vector3();
   const inv=new T.Matrix4(),ray=new T.Ray();
@@ -280,7 +297,7 @@ export function pickTerrain(T,scan,meshes){
       const limit=data.runs[row*width+right];
       for(let i=data.runs[row*width+left];i<limit;i+=3){
         a.fromArray(vertices,tri[i]*3);b.fromArray(vertices,tri[i+1]*3);c.fromArray(vertices,tri[i+2]*3);
-        if(!ray.intersectTriangle(a,b,c,false,p))continue;
+        if(!ray.intersectTriangle(a,b,c,false,p)&&!onTerrainEdge(ray,a,b,c,p))continue;
         p.applyMatrix4(obj.matrixWorld);
         const distance=p.distanceTo(scan.ray.origin);
         if(distance<scan.near||distance>scan.far||best&&distance>=best.distance)continue;

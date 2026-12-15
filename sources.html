@@ -45,11 +45,11 @@ if(query){
   const box=document.getElementById('crossings'),caption=document.getElementById('bridgeChoice'),details=document.getElementById('bridgeSamples');
   box.hidden=false;
   try{
-    const res=await fetch('./crossing-checks.json?v=c1994919ca3d22a20a763f9ff0b12f718831c0ac1b51ee987abf1d5fd42282b4');
+    const res=await fetch('./crossing-checks.json?v=3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46');
     if(!res.ok)throw Error();
     const raw=await res.arrayBuffer();
     const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
-    if(sha!=='c1994919ca3d22a20a763f9ff0b12f718831c0ac1b51ee987abf1d5fd42282b4')throw Error();
+    if(sha!=='3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46')throw Error();
     const {records,sources}=JSON.parse(new TextDecoder().decode(raw));
     if(!Object.hasOwn(records,query))throw Error();
     const report=records[query],link=document.createElement('a');
@@ -98,7 +98,7 @@ if(query){
 </script>
 <h2>Reading the map</h2>
 <table>
-<tr><th scope="row">Ground</th><td>The Environment Agency’s 1 m terrain grid supplies the bare earth. Close views use a 2 m mesh with extra 1 m samples. Distance views simplify that surface. Sample spacing and measurement accuracy are distinct.</td></tr>
+<tr><th scope="row">Ground</th><td>The Environment Agency’s 1 m terrain grid supplies the bare earth. Close views use a 2 m mesh with extra 1 m samples. Distance views simplify that surface. Click the terrain for the local survey comparison. Its time-separated samples cover a whole square. Missing observations and disagreements are flagged. <a href="docs/checks.csv" download>Download check results</a>.</td></tr>
 <tr><th scope="row">Open water</th><td>Water polygons follow that same surface. Blue lines show mapped channels. Their widths may be symbolic. LiDAR over water can include interpolated heights. Tides and river levels vary.</td></tr>
 <tr><th scope="row">Flow</th><td>OS Open Rivers supplies the flow network. At Netham Weir, a purple link connects the inland and tidal endpoints using OSM way 1256344484, version 3. Its endpoints were moved 3.03 m and 0.915 m onto the OS nodes. This connection is inferred. Dashed blue links have no nearby mapped water surface or channel in the layers used here. Dashed purple shows reported culverts and covered channels. Each can be selected separately.</td></tr>
 <tr><th scope="row">Crossings</th><td>Bridge footprints are mapped. Raised spans approximate a deck using terrain at the approaches. These estimates do not give a measured clearance or a flood threshold. Other crossings appear as plan symbols.</td></tr>
