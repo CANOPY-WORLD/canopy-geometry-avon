@@ -1,0 +1,22 @@
+// ENU metres. EA AIMS, OS OpenData, Defra (CC BY), © OpenStreetMap contributors (ODbL). See SOURCES.md.
+// The Avon adapter drapes these outlines and paths on the matching EA terrain field.
+export default function build({group,box,extrude}){
+return group("realm_-9_-6",[
+box("site",1000,1000,0.5,"#dfddc4").at(-12500,-9500,-0.5),
+group("wood",[
+extrude("wood_os_32a63189b2224d4591313df77f461df6_0",[[-12412.26,-9091.01],[-12386.77,-9093.79],[-12379.33,-9096.44],[-12377.81,-9099.47],[-12377.31,-9102.37],[-12378,-9108.1],[-12405,-9142.1],[-12419.94,-9114.34],[-12429.22,-9093.09],[-12423.62,-9091.77]],0.01,[],"#75a680"),
+extrude("wood_os_8c90b8c49b57463c858258d298e1cc58_0",[[-12000,-9966.8],[-12000,-10000],[-12059.3,-10000]],0.01,[],"#75a680"),
+extrude("wood_os_e0a78787941f4fa1ba83576b57cf1fc9_0",[[-12049.18,-9814.23],[-12043.68,-9817.84],[-12033.95,-9819.88],[-12009.32,-9821.44],[-12060.31,-9845.7],[-12063.91,-9843.5],[-12066.51,-9839],[-12068.61,-9832.8],[-12070.91,-9821.6],[-12070.61,-9809.9],[-12067.41,-9793.7],[-12063.36,-9788.08]],0.01,[],"#75a680"),
+]),
+group("pond",[
+extrude("pond_os_ce64c31901994423a03a49c853af82cd_0",[[-12998.17,-9014.95],[-12942.29,-9000],[-12935.46,-9000],[-12965.56,-9008.08],[-13000,-9018.42],[-13000,-9015.64]],0.01,[],"#398cae"),
+]),
+])
+}
+export const paths=[["brook_osm_w51731419_0",[[-13000,-9011.44],[-12965.29,-9000]]]];
+export const sites=[];
+export const sources={"osm_w51731419":["Conygre Brook","stream",1.6,12],"os_ce64c31901994423a03a49c853af82cd":["","SurfaceWater_Area",0.0,0],"os_32a63189b2224d4591313df77f461df6":["","Woodland",0.0,0],"os_8c90b8c49b57463c858258d298e1cc58":["","Woodland",0.0,0],"os_e0a78787941f4fa1ba83576b57cf1fc9":["","Woodland",0.0,0]};
+export const routes=[];
+export const borders=[];
+export const decks=[];
+export const edgeLight="rbCwsrKysrW1tbWytbW1urq1uLi6uri1srKvsri1sLi6tbW9xcPAvbi1tbW4tbW6uri6vcC6ur29urq6ur29uri6urq6vcC9vb24vb26usC9wMK6tbq9t7q6t7e9usDCxcXFwMC9urq9usC9t7W6vb29ur21t7q6uL26ur29ur29ur26t7e3t7e3uLq6wLq6vcDAurrCurq9urq9wL23ur29vbq9vbq1sq21xcW9urq6wL26vb29urrAw8O9wMLIy8vAwMXDvcDAvcO9tbW1uL29wMDDyMXFw8PAvr67s66us7W4ta2rsLCpqaGcn5WMnbG1qq6zrqyspKenpKKkoqenqaSpqaepqamkoaGhoZycnJqal5WVlZeVmZmbnpuZmZuXlpaZmZmZlpmbl5SUlJeVl6CtsrWtsrKyrbK1ra2tr62opZ6jpaOora2qsLK4sri4srKytbWysLC1vcDCvbCqt8W6ur29wMXLwsvAuMXLxcXCwsDCwL3AwMDCwsLIyMvIztDQ0NPW09DQzsvOzsvQzs7O0NPOztDT087Ozs7IyMjLzs7O0M7Lzs7LzsvO087Ozs7OztDQyMjLy8vLzsvOzs7IyMjIyMXCvb3CxcjOzs7LyMXFwsjT29i9vdbOyMjIxcvIwsLLy8jIxcvFxcXIy87Otbe3urqysrKyt8DCyMvLzr2io6aturXC1r3D4Ozg2+bo3tjb087IxcvQ0ODb4/D3+Pj48erl4+Dj6ObZzdPb4uLh3Nvj7ff37+Df2Njd3eTp49bQ297g4ODb3t7W297j4+jo7fX3+Pj4+Pjx6vL49+3t5uHj297h497e29nZ1tPT09PT09PT0NPW09PW09PT1tnZ29bT1tPQ0NDW0NPW1tPT09PW09PZ2dDT09DT09PW1tnW2Nnb3t7e3uPj4dve3t7e29vb2Nbb29jW09bW1tPT087Q09PQ0M3Ny83L0Nne29vh4eDj4d7e4eHe3uHe29vZ2dnZ2dbW09PW1tDQ09bQy9jWwMXIyMjFxdDT0M7Q0NDT1tPQ09POzsvIwsXFyLKlqqqoqKqyt73AyMvQ2N7e4OXj3uDj3tDOztPW2NPT1tjY2NvY2NbW1tjY2NvY29ve4+vt7fDy9/j49/j4+Pj4+Pf38u3t6Ojl5ePd3d3g3d3d3dvb1djV0tDNy8vLyM3LzdDS09Xb2+Dl5eXj3ePj4uLi4ufl5+fk5OTk5+fi4+Dg4ODe297b09vW09vg4ODg4N7e29jY0NPQ0NXT2ODe4OXm6Ojo5uPo6/Dy9O3l497b5e/3+Pj49vjz8e7z8e/t7+rl3t7g29vW09PT09DQ0NDQraqqra2qqKWjpaWlo6OeoJ6bnqObmZuenpmZm5ubm5ubnqKioKWlo6ioqqqtsLCysrW1tbi9yMvLyM3N0M3T09PY2NXY3djd4N3g4N3g4OPl4NbT0+j44NPb5ePm6OPm6Ojq6ufq7O/t6Ovy+OXe6Ojr6+vt6+ro6Ojq6uzv5efs6efj4Nve4ODg4Nvb2NPQ1tbQ0NDOzs7Oy8jLy8vOyMjIxcjLyMjFxcLFzsvIy8vFyMLF0M7IwMLCwMLCwMLCxcjCwMXFwsLFxcXCwMjIwsDCxcjIyMXFyMjIyMjIxcjFxcjIyMjCy8vLzsvOzs7Ozs7OyMvOy8jZ6OvQ0NvY09bZ29jY3uDb3uPg3uDe4OPg4OPj6Obg3uDj4+Dj4+Hj5uDg4OPm5ujm5uPj5ubm6+bm5ujo6+jm5ujj5ubm6ODj4Nve29vY2Nvb2NjY2NbW1tDQ087LztDTzsvOy8jLwM7bztDW1tbW2NPT09DT1tPO09bQztDQztDTztDT09POzs7Lzs7O0MvO0NDQy87L0NDT0M7O0NPT087OzsvIyMjb7ure4ODe2N7b3t7b3t3b2Nje4N7g5ePg4+Xj4+Xj4OPl5ePl6ujq6+vt9PLt6u/q5Ofp7+/09/b29vb49vTv6+jj4ODe6+DFzvj4gY7CxcXFxcK1zsvFwsjL0MvFztPQxcDL4+HIusvY087Ly87Oy8jO0M7O087O0NDT09PTztPb2NbW09bW1tbb4NbY2NjY29vY4ODg4ODg3t7b29jY297e29vb2NjWy9bb2Nvo5tje29bT0NDT0NPTzsvIyMjLy8jLy8vIy8vIwLqzrrDAyNDT1tvb297e29nZ4+Pb09bZ2dPW1s7Ozs7I0NPQ0Nnj28jAyMjCwsLIy87FxcvAwsK9xcjAwMXCwsLCxcLFwsLCwMC9vcLCwL29wMDCwsDCxcXCwMXOxcXFyMjIyMLAt6+3yMW1wMDFvcC6urq6urq9ure6vb29vcDAwMLAwsLCwL3Aurq9vbq9ur29vbrAvcDFwsDAusDLy83Iy83LxcjIyMXN8/jk5e/i4uLn8Ozn5+ri4uXg4+fl4OXj493e29vg3tjb3tjY1tbT09PT083Ly8vL0M7Oy87IyMjFyMjIwsXCwsLAvcLCwMLCwsLFwsC9uLq6tbW1tbi4tbrCwLrCxb3AvcDAtbW6uri6vb3AqpKSkJulpaOmpqGfn5qYmpOYmpykpKampqWjqKits7Wwq6ahpqurs7OzuLq4vb26sLrAvb29uLi9uLi4ur3AwMXFxcjFyMvLyMvN09PT09PQ0M3NzdPLzdDTzdPW2NjY2NbT1tPQ09PQ";

@@ -1,7 +1,72 @@
-import {verified} from './source.js';
-import {openCity} from './camera.js?v=tiles1';
+import {revealSourceLayer} from './drape.js?v=c960951b4be5';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=c960951b4be5';
+import {bridgeEvidence} from './evidence.js?v=c960951b4be5';
+import {verified} from './source.js?v=c960951b4be5';
+import {openCity} from './camera.js?v=c960951b4be5';
 const $ = id => document.getElementById(id);
 let selectTile;
+const placesByID=new Map();
+// The catalogue is downloaded only for an identifier query.
+let catalogue, hydroDescriptor;
+function sourceKey(text) {
+  const s=text.trim().toLowerCase().replace(/\s+v\d+$/,'')
+    .replace(/^os openmap local /,'os_').replace(/^os open rivers /,'or_')
+    .replace(/^(?:ea )?aims /,'ea_').replace(/^osm /,'osm_').replaceAll('-','');
+  if(/^(?:defra_)?ukensw_(?:[a-z0-9]+_)?(?:tp|dp)[0-9]+$/.test(s))return 'defra_'+s.replace(/^defra_/,'').toUpperCase();
+  if(/^ea_[0-9]+$/.test(s))return s;
+  if(/^(?:osm_)?[wnr]\d+$/.test(s))return s.startsWith('osm_')?s:'osm_'+s;
+  if(/^(?:(?:o[rs]|fit)_)?[a-f0-9]{32}$/.test(s))return s;
+  return '';
+}
+async function findSource(text,update=true){
+  const key=sourceKey(text);
+  if(!key)return false;
+  const input=$('findPlace');
+  function problem(message){
+    if(panel.classList.contains('expanded'))$('mapStatus').textContent=message;
+    else {input.setCustomValidity(message); input.reportValidity();}
+  }
+  try {
+    if(!catalogue)catalogue=verified(hydroDescriptor,hydroDescriptor.sha).then(JSON.parse);
+    const index=await catalogue;
+    const id=[key,'or_'+key,'os_'+key].find(candidate=>Object.hasOwn(index,candidate));
+    if(!id){
+      if(!update)showWhole();
+      problem('No water record for this ID in the current terrain coverage.');return true;
+    }
+    const [x,y,z,kind,label,style,version,assessment]=index[id];
+    revealSourceLayer(kind);
+    const tile='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
+    input.value='';input.setCustomValidity('');input.blur();
+    const name=label||kind;
+    const spot={id:'record_'+id,name,x,y,z,tile,kind,source:id,place:true,span:kind==='wastewater'?770:310};
+    choose(tile,false,spot);
+    if(update)setRoute('source-'+id);
+    $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name+' · '+kind;
+    const value=document.createElement('small');
+    value.textContent=id+(version?' v'+version:'')+' · '+style;
+    const xy=document.createElement('small');
+    xy.textContent='BNG E '+(380000+x).toFixed(1)+' · N '+(170000+y).toFixed(1)+' m';
+    $('observed').replaceChildren(value,xy);
+    if(id.startsWith('ea_')){
+      const details=document.createElement('small');
+      details.textContent='EA AIMS · '+id.slice(3)+(kind==='eaoutlet'?' · A mapped outfall alone does not identify sewage discharge.':kind==='eaculvert'?' · Ground above a mapped culvert. No pipe depth is inferred.':' · Mapped asset location.');
+      $('observed').append(details);
+    }
+    renderReport($('observed'),id,hydroDescriptor.reported);
+    pondNotice($('observed'),id,hydroDescriptor);
+    traceNotice($('observed'),id,hydroDescriptor);
+    flowNotice($('observed'),id,hydroDescriptor);
+    if(assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
+    $('probe').hidden=false;
+    return true;
+  } catch(error) {
+    catalogue=null;
+    if(!update)showWhole();
+    problem('The water index is unavailable. Please retry.');return true;
+  }
+}
+
 const panel = $('chooser'), grid = $('cityGrid'), viewport = $('scrollMap');
 const cells = new Map();
 let cols, rows, size, selected, cursor;
@@ -51,11 +116,11 @@ function draw({cells: records, rivers, landmarks}) {
     if (!Number.isInteger(c.x) || !Number.isInteger(c.y) || c.id !== idFor(c.x, c.y)) continue;
     const button = document.createElement('button');
     button.className = 'square';
-    button.dataset.id = c.id;
+    button.dataset.id = c.id; button.dataset.inside=String(c.inside);button.dataset.terrain=String(c.terrainDelivered);
     button.style.gridArea = (north - c.y) + ' / ' + (c.x - west + 1);
-    const local = c.status !== 'reference';
-    button.style.setProperty('--tone', local ? '#185846' : '#88bd9e');
-    const label = c.id + ' · ' + (local ? '3D tile' : 'Reference grid');
+    const local = c.terrainDelivered;
+    button.style.setProperty('--tone', local ? '#185846' : c.inside ? '#abcab4' : '#d6d6ca');
+    const label = c.id + ' · ' + (local ? '3D terrain' : c.inside ? 'Reference · pending terrain' : 'EA reference only · outside project');
     button.setAttribute('aria-label', label);
     button.tabIndex = -1;
     button.onfocus = () => describe(button);
@@ -70,7 +135,7 @@ function draw({cells: records, rivers, landmarks}) {
   river.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(ns, 'path');
   path.setAttribute('d', rivers.map(poly => 'M' + poly.map(([e,n]) =>
-    [e + (4-west)*1000, (north-4)*1000 - n].join(' ')).join('L') + 'Z').join(''));
+    [e + (4-west)*1000, (north-4)*1000 - n].join(' ')).join('L') ).join(''));
   river.append(path);
   const footprint = document.createElementNS(ns, 'polygon');
   footprint.id = 'footprint';
@@ -94,7 +159,14 @@ function draw({cells: records, rivers, landmarks}) {
   cursor = cells.get('b_-18_6') || cells.values().next().value;
   cursor.button.tabIndex = 0;
   grid.replaceChildren(nodes);
-  $('total').textContent = cells.size.toLocaleString('en-GB') + ' tiles';
+  const projectCount=records.filter(c=>c.inside).length;
+  const terrainCount=records.filter(c=>c.terrainDelivered&&c.inside).length;
+  const outside=records.filter(c=>!c.inside).length;
+  const total=$('total');
+  total.textContent=terrainCount.toLocaleString('en-GB')+' terrain tiles · '+projectCount.toLocaleString('en-GB')+' in project';
+  total.title=(projectCount-terrainCount).toLocaleString('en-GB')+' pending · '+outside+' reference only · '+records.length.toLocaleString('en-GB')+' indexed';
+  total.dataset.project=projectCount;total.dataset.terrain=terrainCount;total.dataset.reference=outside;
+  $('gridCounts').textContent=total.textContent+' · '+outside+' reference only';
 }
 
 function describe(button) {
@@ -125,9 +197,10 @@ function expand(open) {
 }
 
 function choose(id, update = true, landmark) {
+  if(landmark?.id?.startsWith('report_')&&landmark.source)return findSource(landmark.source,update);
   const cell = cells.get(id);
   if (!cell) {
-    $('mapStatus').textContent = 'Tile unavailable. Try b_8_3.';
+    $('mapStatus').textContent = 'Tile unavailable. Try b_-1_-2.';
     return;
   }
   selected?.classList.remove('selected');
@@ -139,7 +212,7 @@ function choose(id, update = true, landmark) {
   selected.classList.add('selected');
   selected.setAttribute('aria-current', 'location');
   $('tileID').value = id;
-  if (update) setRoute(id);
+  if (update) setRoute(landmark?'place-'+landmark.id:id);
   expand(false);
   describe(cell.button);
   selectTile(id, landmark);
@@ -181,6 +254,7 @@ function setupSearch(meta,loadLandmarks) {
   input.onkeydown = async e => {
     if (e.key !== 'Enter') return;
     const id = input.value.trim().toLowerCase();
+    if(sourceKey(id)){e.preventDefault();await findSource(id);return}
     if (cells.has(id)) {
       input.value = '';
       input.blur();
@@ -194,7 +268,7 @@ function setupSearch(meta,loadLandmarks) {
     const mark = names.get(key) || (key && meta.landmarks.find(m => normalize(m.name).includes(key)));
     if (mark) visit(mark);
     else {
-      input.setCustomValidity('Choose a landmark or enter a tile such as b_-1_-2.');
+      input.setCustomValidity('Choose a place or enter a tile such as b_-1_-2.');
       input.reportValidity();
     }
   };
@@ -239,6 +313,11 @@ function showWhole() {
 function route() {
   const id = location.hash.slice(1);
   if (!id || id === 'whole') return showWhole();
+  if(id.startsWith('source-')&&sourceKey(id.slice(7)))return findSource(id.slice(7),false);
+  if(id.startsWith('place-')){
+    const place=placesByID.get(id.slice(6));
+    if(place)return choose(place.tile,false,place);
+  }
   if (cells.has(id)) choose(id,false);
   else showWhole();
   if (id === 'map') expand(true);
@@ -254,8 +333,25 @@ async function start() {
         [x+(4-west)*1000,(north-4)*1000-y].join(',')).join(' '));
     }, choose);
     selectTile = city.select;
+    hydroDescriptor=meta.hydro;
     draw(meta);
+    for(const mark of meta.landmarks)placesByID.set(mark.id,mark);
     setupSearch(meta,city.loadLandmarks);
+    const extra=$('placeMap');
+    for(const m of meta.landmarks)extra.append(new Option(m.tile,m.name));
+    const mapInput=$('tileID');
+    function findTile(){
+      const term=mapInput.value.trim().toLowerCase();
+      if(sourceKey(term))return findSource(term);
+      const id=term.replace(/^(?!b_)/,'b_');
+      const mark=meta.landmarks.find(m=>m.name.toLowerCase()===term)||
+                 (term&&meta.landmarks.find(m=>m.name.toLowerCase().includes(term)));
+      if(cells.has(id))choose(id);
+      else if(mark)choose(mark.tile,true,mark);
+      else $('mapStatus').textContent='No matching tile or place.';
+    }
+    $('goTile').onclick=findTile;
+    mapInput.onchange=()=>{if(meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
     $('whole').onclick = () => {
       setRoute('whole');
       showWhole();

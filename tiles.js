@@ -1,4 +1,5 @@
-import {verified, moduleURL, loadModule} from './source.js?v=tiles1';
+import {terrainSource} from './terrain.js?v=c960951b4be5';
+import {verified, moduleURL, loadModule} from './source.js?v=c960951b4be5';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -10,10 +11,21 @@ async function init() {
   } finally { URL.revokeObjectURL(url); }
 }
 
-const ready = init();
+let ready;
 async function run({data:job}) {
   try {
-    const {assemble} = await ready;
+    if(job.surface && job.terrain){
+      const [realm,field]=await Promise.all([
+        verified(job.file,job.sha).then(loadModule),
+        verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha)
+      ]);
+      const result=terrainSource(realm,field,job);
+      const arrays=[result.drape.z,result.drape.runs,...Object.values(result.parts[0]).filter(a=>ArrayBuffer.isView(a))];
+      self.postMessage(result,arrays.map(a=>a.buffer));
+      return;
+    }
+    const {assemble} = await (ready??=init());
+    self.onmessage=run;
     const source = await verified(job.file, job.sha);
     const result = assemble((await loadModule(source)).default, job);
     const buffers = new Set();
@@ -24,4 +36,3 @@ async function run({data:job}) {
 }
 // The dependency also exports a standalone worker entry; use only its assembler.
 self.onmessage = run;
-ready.then(() => { self.onmessage = run; }, () => {});
