@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avon catchment · CANOPY Geometry</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./map.css?v=smooth1">
+</head>
+<body id="region">
+<header class="mapBar">
+ <div class="brand"><svg viewBox="0 0 24 24"><path d="M12 1 23 7 12 13 1 7Z" fill="#237257"/><path d="m1 12 11 6 11-6M1 17l11 6 11-6"/></svg>CANOPY / GEOMETRY</div>
+ <h1>Avon catchment</h1>
+ <span id="total"></span>
+ <a id="editor" href="https://github.com/CANOPY-WORLD/canopy-geometry-avon">Project ↗</a>
+</header>
+<main id="atlasFrame" aria-label="Avon catchment in 3D">
+ <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <div id="places">
+  <button id="whole" title="Fit all of Avon catchment">Whole Avon</button>
+  <input type="search" id="findPlace" placeholder="Place or tile" aria-label="Find a place or tile" list="placesList" autocomplete="off">
+  <datalist id="placesList"></datalist>
+  <button data-spot="bristol">Bristol</button>
+  <button data-spot="bath">Bath</button>
+  <button data-spot="cam">Cam Brook</button>
+  <button data-spot="wellow">Wellow Brook</button>
+ </div>
+ <div id="cameraTools">
+  <button id="north" title="North up" aria-label="North up">N ↑</button>
+  <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
+  <button id="wider" title="Zoom out" aria-label="Zoom out">−</button>
+  <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
+ </div>
+ <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Avon catchment…</span> <button id="retry" hidden>Retry</button></div>
+ <div id="pins"></div>
+ <div id="layers"><label><input id="borderLayer" type="checkbox" checked>Subcatchments</label><label><input id="gridLayer" type="checkbox" checked>1 km grid</label></div>
+ <footer>EA reference · 3D assets pending · <a href="https://github.com/CANOPY-WORLD/canopy-geometry-avon#sources">Environment Agency / OS · OGL</a></footer>
+</main>
+<section id="chooser" aria-label="Avon catchment map">
+  <div id="mapTools">
+    <strong id="locationLabel">Avon</strong>
+    <button id="expandMap" aria-label="Expand Avon map" aria-expanded="false">Expand ⤢</button>
+    <button id="foldMap" aria-label="Collapse map" aria-expanded="true">−</button>
+  </div>
+  <div class="mapBar shortcuts">
+   <label>Find a tile <input id="tileID" placeholder="b_-1_-2" autocapitalize="off" spellcheck="false"></label>
+   <button id="goTile">Go</button>
+   <button data-cell="b_-18_6">Bristol</button>
+   <button data-cell="b_-1_-2">Bath</button>
+   <button data-cell="b_-12_-9">Cam Brook</button>
+   <button data-cell="b_-13_-12">Wellow Brook</button>
+  </div>
+  <div id="mapArea">
+   <div id="scrollMap"><div id="cityGrid" aria-label="Avon one kilometre cells"></div></div>
+   <div id="mapZoom"><button aria-label="Zoom in on map" id="mapIn">+</button><button id="mapFit">Fit</button><button aria-label="Zoom out on map" id="mapOut">−</button></div>
+   <div id="mapStatus" role="status">Loading coverage…</div>
+  </div>
+  <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA catchment preview</small></div>
+  <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
+</section>
+<script type="module" src="./map.js?v=tiles1"></script>
+</body></html>
