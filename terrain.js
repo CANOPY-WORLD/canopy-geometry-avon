@@ -40,7 +40,7 @@ export function readField(bytes) {
 
 // Test the coarse diagonals against the 2 m surface. Local subdivisions operate
 // on a shared 2 m index. Along steep banks, refine just the affected 2 m cells.
-function reliefMask({z,fine,centres},s,lands){
+function reliefMask({z,fine,centres},s,lands,waterRelief){
   if(s===2)return {room:0};
   const steps=new Uint8Array(250000),signal=new Uint8Array(250000);
   let leaves=0;
@@ -60,6 +60,20 @@ function reliefMask({z,fine,centres},s,lands){
     const x=id%1000,y=Math.floor(id/1000),p=(y>>1)*side+(x>>1),u=(x&1)*2+1,v=(y&1)*2+1;
     const base=u>=v?(4-u)*z[p]+(u-v)*z[p+1]+v*z[p+1+side]:(4-v)*z[p]+(v-u)*z[p+side]+u*z[p+1+side];
     if(Math.abs(.02*h-.0125*base)>.60)signal[(y>>1)*500+(x>>1)]=1;
+  }
+  // The optional Avon water layer requests the near triangulation
+  // at the affected display levels. Each record advances in the 500 x 500
+  // row-major 2 m lattice. The low bits select 4 m, 10 m or 20 m views.
+  if(waterRelief){
+    let cell=-1;
+    const level=s===4?1:s===10?2:4;
+    for(const step of waterRelief){
+      if(!Number.isSafeInteger(step)||step<9||step>2000007||!(step&7))
+        throw Error('Invalid Avon water refinement');
+      cell+=step>>>3;
+      if(cell>=250000)throw Error('Water refinement outside the tile');
+      if(step&level)signal[cell]=2;
+    }
   }
   function refine(i,j,k){
     const p=j*side+i,a=z[p],b=z[p+k],c=z[p+k*side+k],d=z[p+k*side];
@@ -92,7 +106,7 @@ function reliefMask({z,fine,centres},s,lands){
   for(let j=0;j<500;j+=r)for(let i=0;i<500;i+=r)plan(i,j,r);
   // A corner belongs to at least three interior cells, with at most one fan
   // centre per leaf and 4,000 distinct positions on the perimeter.
-  return {steps,room:Math.ceil(7*leaves/3)+centres.size};
+  return {steps,signal,room:Math.ceil(7*leaves/3)+centres.size};
 }
 
 // A coarse diagonal across a steep bank can lift the ground through a path.
@@ -109,14 +123,14 @@ function bankCells(landings){
   return result;
 }
 
-export function terrainMesh(field,spacing,landings=[]) {
+export function terrainMesh(field,spacing,landings=[],waterRelief=null) {
   const lands=bankCells(landings);
   const {z,fine,centres}=field;
   if (![2,4,10,20].includes(spacing)) throw Error('Unexpected ground LOD');
   const m=1000/spacing;
   // Mark both sides of every subdivided edge. A centre pin stays fully inside
   // its tile. All spacings use the same integer positions along the perimeter.
-  const forced=spacing===2 && (centres.size||lands.size) ? new Uint8Array(1002001) : null;
+  const forced=(spacing===2||waterRelief?.length) && (centres.size||lands.size) ? new Uint8Array(1002001) : null;
   let extra=0;
   if(forced){
     function force(i,j){
@@ -130,8 +144,8 @@ export function terrainMesh(field,spacing,landings=[]) {
     for(const a of lands)force(2*(a%500),2*Math.floor(a/500));
     extra+=centres.size;
   }
-  const relief=reliefMask(field,spacing,lands);
-  const capacity=(m+1)**2 + relief.room + (spacing===2?fine.size:0) + extra + 4050 + 4*m;
+  const relief=reliefMask(field,spacing,lands,waterRelief);
+  const capacity=(m+1)**2 + relief.room + (spacing===2?fine.size+extra:0) + 4050 + 4*m;
   const vertices=new Float32Array(3*capacity);
   const uv=new Float32Array(2*capacity);
   const ids=new Int32Array(1002001);
@@ -182,7 +196,27 @@ export function terrainMesh(field,spacing,landings=[]) {
   function spacingAt(x,y){
     return x<0||y<0||x>=1000||y>=1000?1:relief.steps[(y>>1)*500+(x>>1)];
   }
+  function closeCell(x,y) {
+    return x>=0&&y>=0&&x<edge&&y<edge&&relief.signal[(y>>1)*500+(x>>1)]===2;
+  }
+  // Match the near triangles at protected shore contacts. On the outside
+  // of a patch expose metre edges for the neighbouring coarser triangle fan.
+  function closePanel(x,y) {
+    if(forced?.[(y+1)*1001+x+1]){
+      metre(x,y);metre(x+1,y);metre(x,y+1);metre(x+1,y+1);
+      return;
+    }
+    const a=point(x,y),b=point(x+2,y),c=point(x+2,y+2),d=point(x,y+2);
+    const ac=mid(x+1,y+1);
+    const south=closeCell(x,y-2)?mid(x+1,y):point(x+1,y);
+    const east=closeCell(x+2,y)?mid(x+2,y+1):point(x+2,y+1);
+    const north=closeCell(x,y+2)?mid(x+1,y+2):point(x+1,y+2);
+    const west=closeCell(x-2,y)?mid(x,y+1):point(x,y+1);
+    split(a,b,c,south,east,ac);
+    split(a,c,d,ac,north,west);
+  }
   function distant(x,y,size){
+    if(size===2&&closeCell(x,y)){closePanel(x,y);return}
     if(spacingAt(x,y)<size){
       const r=size===20?4:size>2?2:1;
       for(let j=y;j<y+size;j+=r)for(let i=x;i<x+size;i+=r){
@@ -242,7 +276,7 @@ export function terrainSource(mod,bytes,job) {
   const site=geo.children[0];
   if(geo.id!=='realm_'+x+'_'+y || site.id!=='site' || site.w!==1000 || site.h!==1000 ||
     site.e!==1000*x-3500 || site.n!==1000*y-3500) throw Error('Incorrect Avon tile');
-  const ground=terrainMesh(field,spacing,mod.landings);
+  const ground=terrainMesh(field,spacing,mod.landings,mod.waterRelief);
   const runs=ground.runs;
   delete ground.runs;
   let minimum=Infinity,maximum=-Infinity;

@@ -1,5 +1,5 @@
-import {readRelief} from './relief.js?v=69d4b61c92f6';
-import {verified} from './source.js?v=69d4b61c92f6';
+import {readRelief} from './relief.js?v=ee236d91d99e';
+import {verified} from './source.js?v=ee236d91d99e';
 
 let grid, selection, divisions, field;
 const pins = new Map();
@@ -7,7 +7,7 @@ const pins = new Map();
 export async function overview(T, small, meta) {
   const [chart,texture,raw]=await Promise.all([
     verified('coverage.json'),
-    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=69d4b61c92f6':'./overview.webp?v=69d4b61c92f6'),
+    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=ee236d91d99e':'./overview.webp?v=ee236d91d99e'),
     verified(meta.relief,meta.relief.sha)
   ]);
   field=readRelief(raw,meta);
