@@ -13,6 +13,9 @@ function load(path,bytes,sha){
   return data;
 }
 const cells=new Map(meta.cells.map(c=>[c.id,c]));
+const passageInfo=meta.search.passages;
+const targets=JSON.parse(load(passageInfo.path,passageInfo.bytes,passageInfo.sha));
+const confirmed=new Set();
 const totals={trees:0,fixtures:0,props:0};
 let buildings=0,groups=0,profiles=0,empty=0,connections=0,faces=0,fragments=0,common=0;
 const roads=new Set(),source=new Set(),vertices=new Map(),panels=new Map();
@@ -50,6 +53,20 @@ for(const c of meta.cells){
     assert(t.length%3===0&&t.every(i=>Number.isInteger(i)&&i>=0&&i*3<pts.length));
     assert(['tracks','streets','paths'].includes(record[2]));
     roads.add(k);faces+=t.length/3;fragments++;
+    const [owner,e,n,z,span,layer,name,v,kind,width,basis]=targets[k];
+    if(owner===id){
+      assert(!confirmed.has(k));
+      assert.deepEqual([layer,name,v,kind,width,basis],
+        [record[2],record[7]||'',record[5],record[1],record[6],record[8]]);
+      assert(span>=64&&span<=680);
+      // The anchor must be the interior centroid of a real rendered face.
+      const anchor=[e-(1000*x-3500),n-(1000*y-3500),z];
+      let found=false;
+      for(let j=0;j<t.length&&!found;j+=3){
+        found=anchor.every((d,r)=>Math.abs((pts[3*t[j]+r]+pts[3*t[j+1]+r]+pts[3*t[j+2]+r])/3-d)<1e-7);
+      }
+      assert(found,'Missing passage anchor '+k);confirmed.add(k);
+    }
     for(let i=0;i<pts.length;i+=3){
       const [u,v,z]=pts.slice(i,i+3);assert(Math.max(Math.abs(u),Math.abs(v))<=500);
       if(Math.abs(u)===500||Math.abs(v)===500){
@@ -89,8 +106,11 @@ for(const [shard,record]of Object.entries(meta.search.houses)){
     ids++;if(other)aliases++;
   }
 }
-assert.equal(ids,597404);
-assert.equal(roads.size,2855);assert.equal(faces,23979);assert.equal(common,181);
+assert.equal(ids,597430);assert.equal(aliases,101);
+assert.deepEqual(confirmed,roads);
+assert.deepEqual(new Set(Object.keys(targets)),roads);
+assert.equal(new Set([...roads].map(i=>i.split('_')[1])).size,2778);
+assert.equal(roads.size,2855);assert.equal(faces,23957);assert.equal(common,181);
 const quays=['area_w996162469','area_w996162470','area_w996162471'];
 const unmodified=new Set(source);
 const plans=await import('../realm/-15_6.js');
