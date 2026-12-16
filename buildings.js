@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=1ca3ee9cdf27';
+import {verified,loadModule} from './source.js?v=26e7ff7694b9';
 
-const index={path:'buildings.json',bytes:711196};
-const digest='ee49db72eac1ea7b6d0fc39bafe9d4e8fd49fb26968219bc9c2c9c3b457f5988';
+const index={path:'buildings.json',bytes:711195};
+const digest='3dc1dd385732e6ceda850395b080ddb7661668213d522bfd5c1e7d687a4ebe09';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -79,6 +79,7 @@ export async function inspectHouse(cell,point,panel,title) {
     if(flags.includes('inferred-lodge'))line('Little Wood Park. The outline is mapped. Lodge use, cladding and 4.2 m height are inferred. Both survey dates predate later plot releases.');
     if(flags.includes('partial-fit'))line('Estimated from raised patches on both dates. Parts of this outline have weak or low returns.');
     if(flags.includes('partial-recent'))line('Only part of the roof has recent height support. Older data are missing or show low returns.');
+    if(flags.includes('mapped-levels'))line('Inferred wing. Two surveys support different flat levels. See the fixed outline and separate section checks.');
     if(flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
     if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
     if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
