@@ -6,9 +6,19 @@
 
 All project cells include terrain. Open a 1 km square to inspect the terrain. Click the ground to see the estimated elevation and the identifiers of mapped features. Expand the terrain check in the popup for comparisons between survey dates, including disagreements and gaps. Turn on **OS flow centrelines** in **Layers** to compare the river network with the water surfaces and covered reaches. Search by name, tile or source ID. Try `Pulteney Weir`, `b_-1_-2` or `w48174917`.
 
-The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the project boundary. Edge cells retain their full square for context. Eleven cells from the earlier reference map keep their links and have no project terrain. The tinted EA areas are reference drainage units. The [selection table](docs/selection.csv) separates project coverage, the original preview and cells in this release. A separate comparison with the union of seven EA Cycle 3 water-body catchments in the Cam, Wellow and Midford system and the transformed Bristol square found no uncovered area in either.
+The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the project boundary. Edge cells retain their full square for context. Eleven cells from the earlier reference map keep their links and have no project terrain. The tinted EA areas are reference drainage units. The [selection table](docs/selection.csv) separates project coverage, the original preview and cells in this release. The union of seven EA Cycle 3 water-body catchments in the Cam, Wellow and Midford system is fully covered. The first stage also covers the entire [8 km square around The Centre](docs/bristol-coverage.csv) in British National Grid coordinates.
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
+
+## Checking the landmark models
+
+Compare the [surfaces, controls and ground contacts](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv). The 15 models use 95,552 paired positions. Twelve meet both limits for the whole surface. Ten also meet them for control heights. Nine still qualify when the older footprint is included and missing samples count as failures.
+
+- At [Wills Memorial Building](./#place-wills_memorial_building), look for the curved end of the Great Hall, the library slopes and the lower stair roofs. The 2016 and 2019 surveys constrain their shape. The number of differences above 2 m fell from 1,374 to 1,194 at the same 4,794 locations, including 18 that left the outline.
+- At [Bath Abbey](./#place-bath_abbey), the sixteen flying buttresses follow a shared roof profile. The stone sections are inferred. Narrow pinnacles and aisle shoulders remain difficult to represent on a one-metre grid.
+- Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
+
+The [methods and limitations](SOURCES.md#landmark-rechecks) explain the comparisons. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Water infrastructure
 
@@ -22,8 +32,8 @@ While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terra
 
 | [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 26,230 | 0.312 m | 23.99% |
-| Fixed basin structures | 16,985 | 0.279 m | 1.64% |
+| Full scene | 26,230 | 0.283 m | 23.98% |
+| Fixed basin structures | 16,985 | 0.252 m | 1.61% |
 | Building exteriors | 4,845 | 0.718 m | 41.88% |
 | Western addition alone | 1,284 | 7.199 m | 100% |
 | Other buildings | 3,561 | 0.173 m | 20.92% |
@@ -37,10 +47,10 @@ Where the road surface masked the channel, the detailed view clips only a 54 m b
 
 | [Netham evidence](landmarks/netham_lock/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 1,250 | 0.178 m | 10.32% |
+| Full scene | 1,250 | 0.174 m | 10.32% |
 | Cottage and yard | 89 | 0.129 m | 13.48% |
 | Road bridges | 327 | 0.153 m | 1.83% |
-| Weir and side sluices | 296 | 0.205 m | 6.42% |
+| Weir and side sluices | 296 | 0.192 m | 6.42% |
 | Water below and between roads | 165 | 4.297 m | 74.55% |
 
 The full scene compares the top visible triangle at each paired location. The section rows also test surfaces under other objects and can overlap. Each comparison uses the larger absolute difference across the two dates. At a crossing the first return can be the road, so the lower water surface remains inferred.
@@ -65,14 +75,14 @@ Search for each name below. The landmark switch also shows the original building
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
 | [Bristol Cathedral](./#place-bristol_cathedral) | 3,316 | 0.102 m | 19.45% | 2.145 m |
-| [Wills Memorial Building](./#place-wills_memorial_building) | 4,794 | 0.566 m | 28.66% | 0.529 m |
+| [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.246 m | 24.81% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
 | [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
-The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills exceeds the surface limit. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills meets the limit on the new footprint. It remains under review because 25.09% exceed the tolerance on the union of the two footprints, counting all missing positions as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
 
 ### Temple Gate
 
@@ -96,10 +106,10 @@ Choose a location in search or on the expanded map. The **Landmark models & evid
 
 | Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
 | --- | ---: | ---: | ---: | --- |
-| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.82% | Review the complete surface and fine stonework. |
-| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,602 | 0.543 m | 21.48% | Pool levels and the York Street arch underside are estimates. |
+| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.77% | Review the complete surface and fine stonework. |
+| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,598 | 0.537 m | 21.32% | Pool levels and the York Street arch underside are estimates. |
 | [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
-| [The Circus](./#place-the_circus) | 6,399 | 0.346 m | 15.42% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
+| [The Circus](./#place-the_circus) | 6,397 | 0.346 m | 15.40% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
 
 The figures use the larger absolute error across two EA surface models at each paired location. They include architectural edges. The [reference notes](SOURCES.md#bath-architecture) explain the limits of each comparison. Heights use metres ODN. Windows, railings, carving and finishes include interpretation.
 
@@ -109,20 +119,29 @@ The figures use the larger absolute error across two EA surface models at each p
 
 Search by street, place, 1 km square, water feature or building ID. If different streets have the same name, choose the tile and OSM way number from the results. Zoom to a roof, click it and expand **EA LiDAR evidence**. This shows the retained observations, the method used to set the top and the tile check. Turn off **Buildings** to read terrain beneath the model. In Layers, the two tree controls separate recorded positions from modelled rows and canopy peaks.
 
-- 595,259 building groups, 596,922 profiles and 480 courtyard rings in 2,315 occupied squares. All 2,383 project squares have terrain and public-realm data. [Check coverage and heights by square](docs/building-checks.csv). Of the 68 squares without a building centroid, eight receive plans from a neighbour and 60 have no retained footprint.
+- 595,259 building groups, 596,958 profiles and 485 interior rings in 2,315 occupied squares. All 2,383 project squares have terrain and public-realm data. [Check coverage and heights by square](docs/building-checks.csv). Of the 68 squares without a building centroid, eight receive plans from a neighbour and 60 have no retained footprint.
 - A centroid assigns each group to one file. A plan keeps all its parts even where it crosses a square boundary. The viewer follows incoming references and chooses among 633 district modules, massing, full roof geometry and close facade detail. Full scenes are used where a supported floor or edge needs extra data. The 177 district images and two overview scales also show the building stock.
-- Of the 596,922 profiles, 121,709 have an interior elevation supported by two LiDAR surveys. The top uses that value directly on 12,256 flat roofs. Other tops are estimates, including fitted ridges. The [method notes](SOURCES.md#building-elevations) describe the selection, the adjustments for terrain and cases where a bridge hides a roof.
-- Comparing each top with the in-plan 95th percentile on each date gives a median of **0.317 m** for the larger error across 518,345 qualifying profiles. **12.74%** exceed 2 m. Of 1,985 qualifying squares, 1,387 meet both targets and **598 need review**. Another 330 occupied squares lack a comparable pair. The same surfaces informed the model. These figures describe agreement with the input observations.
-- The [street tables](SOURCES.md#street-and-planting-layers) distinguish mapped points from inferred features. The additional [grade-separated ways](docs/road-profiles.csv) contain 955 deck profiles and 1,900 approaches. Existing water crossings have their own comparison below. Landmark-specific architecture remains a separate stage. Treat the scene as a visual model, with limited evidence for small structures, frontage details, plant, ground contact and bridge clearances.
+- Of the 596,958 profiles, 121,718 have an interior elevation supported by two LiDAR surveys. The top uses that value directly on 12,256 flat roofs. Other tops are estimates, including fitted ridges. The [method notes](SOURCES.md#building-elevations) describe the selection, the adjustments for terrain and cases where a bridge hides a roof.
+- Comparing each top with the in-plan 95th percentile on each date gives a median of **0.317 m** for the larger error across 518,371 qualifying profiles. **12.74%** exceed 2 m. Of 1,985 qualifying squares, 1,387 meet both targets and **598 need review**. Another 330 occupied squares lack a comparable pair. The same surfaces informed the model. These figures describe agreement with the input observations.
+- On hillsides the bottom of a wall extends below ground. A separate level controls where the facade bays begin. The [floor table](docs/floor-by-cell.csv) covers all 2,315 occupied tiles. The [steep-site checks](docs/steep-sites.csv) include 1,008 profiles where the ground still departs by over 2 m from a single fitted plane. See [grades and raised floors](SOURCES.md#facade-grades-and-raised-floors) for the limitations.
+- The [street tables](SOURCES.md#street-and-planting-layers) distinguish mapped points from inferred features. The additional [grade-separated ways](docs/road-profiles.csv) contain 955 deck profiles and 1,900 approaches. Existing water crossings have their own comparison below. Treat the scene as a visual model, with limited evidence for small structures, frontage details, plant, ground contact and bridge clearances.
+
+### Bristol in the Avon grid
+
+The [Bristol coverage table](docs/bristol-coverage.csv) counts the part of each cell inside a 64 km² test square. All 81 intersecting cells have terrain in the first stage. Building counts refer to the whole owner cell. The same source, search and rendering rules apply throughout the catchment.
+
+- [Clifton Cathedral](./#building-osm_w4315318) has three slender uprights above the lantern. [Roof checks](docs/bristol-roofs.csv) distinguish 48 sections with coverage on two surface grids from 14 sections too narrow for that check. All 62 tops are estimates. Three of the 48 differ from at least one surface by more than 2 m.
+- Find a crossing by its OSM way ID, including unnamed paths. Open [the cycle bridge](./#pass_w4862645) or [a riverside approach](./#ramp0_w1307705916) to check a specific section. The same IDs work in both search boxes.
+- At [12 path landings](docs/bristol-approaches.csv), the viewer retains the same one-metre triangles when the surrounding terrain changes resolution. Road levels remain estimates. [Survey and contact checks](SOURCES.md#bristol-sections-and-landings) include the cycle bridge where the archive comparison exceeds the review threshold.
 
 ### Editable source and packed site
 
-The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/a4adecf65d3ade97c90befbb5c4e72efd953096f/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
+The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/8b5d050fbffa23276b6f1f4f9a68bb5dbcfeec27/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
 
 Run the local checks below on a fresh checkout. To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
 
 ```sh
-git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-buildings
+git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-facade-grades
 python3 tools/pack_buildings.py --compare-source
 python3 tools/pack_buildings.py
 ```
@@ -137,23 +156,23 @@ All 520 original terrain files remain byte-identical. In these cells the origina
 
 - British National Grid (EPSG:27700) uses metres. Subtract 380000 from easting and 170000 from northing to obtain local east `e` and north `n`. Add those offsets for the inverse. Vertical values `u` are metres above Ordnance Datum Newlyn (ODN).
 - Grid address `b_i_j` uses `i = floor(e / 1000) + 4` and `j = floor(n / 1000) + 4`. West and south bounds are inclusive. The local centre is `(1000i − 3500, 1000j − 3500)`. A point in scene coordinates `(e, n, u)` appears in Three.js at `(e, u, −n)`.
-- The legacy Bristol scene uses UTM zone 30N (EPSG:32630) centred at The Centre. Add (527987.5380737204, 5700390.317169642) to its local coordinates, transform to EPSG:27700 using OSTN15, then subtract the Avon offsets above. For the inverse add the Avon offsets, transform to UTM, then subtract the UTM origin. The [64-cell crosswalk](docs/bristol64.csv) records 264 positive overlaps with 82 BNG cells. A centre match alone cannot transfer the polygons.
+- The Bristol coverage test uses E 358600.6861, N 172949.3265 with a 4,000 m offset in each direction. Clip the test window against each BNG square and sum positive intersection areas. The entire 64,000,000 m² is covered.
 - The points below check the transformation and tile addresses. Their geographic coordinates are approximate navigation points. They do not establish the survey accuracy of the named structures.
 
-| Point | Longitude | Latitude | BNG E | BNG N | Bristol UTM | Avon BNG |
-|---|---:|---:|---:|---:|---|---|
-| The Centre | -2.5972 | 51.454 | 358600.69 | 172949.33 | b_4_4 | b_-18_6 |
-| Bath Abbey | -2.3587 | 51.3815 | 375132.92 | 164778.26 | b_20_-4 | b_-1_-2 |
-| Clifton Suspension Bridge | -2.6279 | 51.4549 | 356468.47 | 173067.28 | b_1_4 | b_-20_7 |
-| Keynsham | -2.497 | 51.416 | 365534.16 | 168671.24 | b_10_-1 | b_-11_2 |
-| Midford | -2.3455 | 51.345 | 376032.41 | 160714.59 | b_21_-8 | b_0_-6 |
+| Point | Longitude | Latitude | BNG E | BNG N | Avon BNG |
+|---|---:|---:|---:|---:|---|
+| The Centre | -2.5972 | 51.454 | 358600.69 | 172949.33 | b_-18_6 |
+| Bath Abbey | -2.3587 | 51.3815 | 375132.92 | 164778.26 | b_-1_-2 |
+| Clifton Suspension Bridge | -2.6279 | 51.4549 | 356468.47 | 173067.28 | b_-20_7 |
+| Keynsham | -2.497 | 51.416 | 365534.16 | 168671.24 | b_-11_2 |
+| Midford | -2.3455 | 51.345 | 376032.41 | 160714.59 | b_0_-6 |
 
 ## What was checked
 
 [One row per active tile](docs/checks.csv) records missing samples, the elevation range, surface conversion differences and the independent archive comparison. An empty median indicates that the check grid has no common sample. A tile with no mapped water still has terrain.
 
 - The overview and 4 km map sheets use a shared 50 m elevation grid. All 1,050,903 tile samples, including repeated edges, match their near-view counterparts at the same coordinates.
-- Terrain has 0 invalid values across 2,387,768,383 one-metre vertex evaluations including shared edges. All 4,618 shared edges agree at 4,622,618 height pairs. At integer coordinates the largest absolute difference between the decoded height field and the one-metre vertex target is 0.120 m. This measures the representation change only. Across four levels the mesh check matched 2,631,103,807 interior edges with opposite winding and found no exposed interior edge.
+- Terrain has 0 invalid values across 2,387,768,383 one-metre vertex evaluations including shared edges. All 4,618 shared edges agree at 4,622,618 height pairs. At integer coordinates the largest absolute difference between the decoded height field and the one-metre vertex target is 0.120 m. This measures the representation change only. Across four levels the mesh check matched 2,631,121,774 interior edges with opposite winding and found no exposed interior edge.
 - At the closest zoom, the final JavaScript triangles were also sampled at all 2,383,000,000 original EA pixel centres. Against the 2 cm input heights, the median absolute difference is 0.013 m, the 95th percentile is 0.055 m and the maximum is 0.250 m. The mesh retains 3,252,253 original centres on steep or irregular ground. More distant levels deliberately simplify the relief. These figures describe the display, independent of terrain survey accuracy.
 - Native survey comparisons use a 25 m sampling grid and require at least 180 days between flight intervals. The national and archived project IDs must differ wherever both exist. The archive omits a project ID for 17,129 comparisons, which rely on dated products. Restricting the test to known pairs of IDs leaves 2,084 tiles, 2,930,505 positions, a 0.06 m median absolute difference and 0.4459% above 2 m. 2,096 of 2,383 tiles have pairs. Across 2,947,634 valid comparisons, the median absolute difference is 0.06 m and 0.4524% exceed 2 m. 4 tiles exceed 1 m median or 25% above 2 m. These are terrain checks. Older ground states, tides, excavation and older coordinate transformations can affect this comparison.
 - The water index covers 30,779 distinct mapped features. 1,231 flow links have source nodes in [flow.json](flow.json). Clipped source features were reassembled by ID and compared with their prepared source geometry. The test found no lost features, duplicate fragments or new breaks in flow lines. 196 active cells have no hydrographic record in these sources.
@@ -221,3 +240,7 @@ Viewer adapted from CANOPY Geometry London at b0aabd4 with shared runtime module
 Reference polygons are derived from the Environment Agency Catchment Data Explorer [Avon Bristol Rural](https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3045) and [Avon Bristol Urban](https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3046) operational catchments. © Environment Agency copyright and/or database right 2024. Contains OS data © Crown copyright and database right 2024. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 To reproduce the initial reference only, download the two GeoJSON exports as 3045.geojson and 3046.geojson outside the repository. Run python3 tools/coverage.py /path/to/exports with Shapely 2.2 and pyproj 3.8 in a disposable checkout. It projects polygons, rounds display coordinates to metres and writes both JSON files. It replaces any later catalogue edits. Line features are excluded.
+
+### Address reference for shared links
+
+The [address table](docs/bristol64.csv) preserves navigation from 64 Bristol link addresses. To locate one, add (527987.5380737204, 5700390.317169642) to its local east and north in UTM zone 30N (EPSG:32630). Transform through OSTN15 to EPSG:27700 and subtract (380000, 170000). For the inverse, add the Avon offsets, transform to UTM and subtract the UTM origin. This lookup plays no role in model generation or coverage counts.

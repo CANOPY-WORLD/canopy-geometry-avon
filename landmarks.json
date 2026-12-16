@@ -2,16 +2,16 @@
   "note": "Each scene embeds its world pose in east, north, ODN metres and yaw degrees. A narrow margin keeps incomplete or discrepant evidence visible. Hide claims apply only after assembly. Group hashes cover full expressions without trailing commas.",
   "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0.",
   "tiles": {
-    "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
-    "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
-    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
-    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22",
-    "b_-18_6": "2e9cd72556192aa891fa65fbab5b787ee302706433f6427c632657e682244677",
-    "b_-18_7": "feea1c0bf017abdc842942b415fbf5582f1419f38e0ea843bc850c05a69bd030",
-    "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
-    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0",
-    "b_-7_2": "1ad21e28b5ea8077a0ab670ba8818fa8c951988d0abd9645cba1a9d6cd5af936",
-    "b_-15_6": "a4bd57ec7fc06ac3e234154d03f40f5255c6ef10df8150bf91115534a159eed0"
+    "b_-20_6": "fde568d8150fa0f4358b5a811b016462519f58f45b7e4e8efc8ddd6d8bfa3f20",
+    "b_-20_7": "0a4d7fed79c0cac5e0ab30aed456b7ea2a1d9e9616a0255f71b0f5acb9968d01",
+    "b_-1_-2": "7f97c79e9740a4cb8d6b08994ffe6ca4bd691418f94db9e09ac09800d303d87d",
+    "b_-2_-1": "ccb6b67973ef63b5edfc2985bb03f89fbc2a5d0512059891caeedebdb5adb3d8",
+    "b_-18_6": "acb36d4b86a7afa23335881f8c658eae7a8fa1562ef9c1f83b6f0017628c34d2",
+    "b_-18_7": "4eb5917ded503c57c0796b31af56c356fe044ba4d1ab1b097b007785f44366c3",
+    "b_-19_6": "5a31afba478c3ea2c83f6fb954ad7bde35e58b2e24a5dbbd33f563ebeb4a3b93",
+    "b_-17_6": "f94cef777120176b05336e6cb25189e8dba99acd98eca84093f060c8c1f1d430",
+    "b_-7_2": "1a117973f2a52a03cbcd921473ac31a79c0306f1047a70b2f385c1693f366a66",
+    "b_-15_6": "ad4199002dd158234f0cde699c99dc00ebd7e31d462ce322da8beac096ff63fe"
   },
   "existing": [],
   "landmarks": [
@@ -29,8 +29,8 @@
         0,
         31.67201
       ],
-      "sha": "1ee66bf1d1fe65fb96676337e15f28746aa1df59a38b403cd89979d825c22ebd",
-      "bytes": 1480579,
+      "sha": "c2285876d6695c394b4dbb6c0fec07c34419873fd0212026faf5a556bfd72ab2",
+      "bytes": 1481341,
       "hide": [
         {
           "tile": "b_-20_7",
@@ -69,8 +69,8 @@
       ],
       "proof": {
         "path": "landmarks/clifton_suspension_bridge/evidence.json",
-        "bytes": 11192,
-        "sha": "96b598967aa5baaf5e5bf3df3ca4292cfef0ccf90aac3b20ab3e9457d5b6525d"
+        "bytes": 12693,
+        "sha": "1d95d5b39b763015f6936cda0351c496546b85dde83f90e44bad95ec63d1f113"
       },
       "check": {
         "peak": "within",
@@ -86,7 +86,7 @@
         3161.13722,
         106.624
       ],
-      "parts": 12391,
+      "parts": 12399,
       "spanCheck": [
         "review",
         216,
@@ -109,8 +109,8 @@
         0,
         31.02489
       ],
-      "sha": "6b68dae07bbf7fdc0b4e0ff9ee6d36eebd22aa3702f8c883bd8ed009e0aae06f",
-      "bytes": 706207,
+      "sha": "8368e9c0343aedc99dd2d570f07b9c77ad1dc63e8e7fbc87cf75b61c40842498",
+      "bytes": 706496,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -207,8 +207,8 @@
       ],
       "proof": {
         "path": "landmarks/pulteney_bridge/evidence.json",
-        "bytes": 25342,
-        "sha": "ec0ba34953780c8bc6789d197a129dc1f34bedd089559239f58e9ab325058e90"
+        "bytes": 26839,
+        "sha": "e8a1da35a791d6f8dcbd6875dd83879d06151452604ac7e5967221e031ca0063"
       },
       "check": {
         "peak": "within",
@@ -247,13 +247,13 @@
         0,
         7.31
       ],
-      "sha": "bcbdc180e5d773d78e3c7424e870e1662fa916dbae57b374c35391d6c85aff40",
-      "bytes": 2087693,
+      "sha": "aadee11ee39eef06ff40ae9f708e96489fdbcfa6cf5771d6abb63a361c7e145a",
+      "bytes": 2089388,
       "hide": [
         {
           "tile": "b_-1_-2",
           "group": "bld_osm_w39333604",
-          "groupSha": "8e9e7c4c72dd06550472cfff2f7f0bed1513f1b71c7646c19f366abce4bf1bdc"
+          "groupSha": "5ae1bd7f5ace903083310f6e62ef518b0d3237dc0909d2191b6617171fba5913"
         }
       ],
       "margin": "narrow",
@@ -274,8 +274,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 23239,
-        "sha": "ef548fe1e4c647ebacebcd7c1f5e502da7494d6e32fafeb02b80c544883baee8"
+        "bytes": 24987,
+        "sha": "06351d5664f7500ebf2b50e9011c92ef5d68fab3b4b8370900dbadf66baa2a1b"
       },
       "check": {
         "peak": "review",
@@ -291,7 +291,7 @@
         -5208.35805,
         73.688
       ],
-      "parts": 13561
+      "parts": 13583
     },
     {
       "key": "roman_baths",
@@ -306,8 +306,8 @@
         0,
         16.1452
       ],
-      "sha": "ddab9074d4bc6c3ebd7a27cbc64fb57a26cc6a48265f645dd409b5a83e11669d",
-      "bytes": 1299012,
+      "sha": "00916d8ed37165f286444b2b9779672063ea97429913ed735dd4b32eb12870cf",
+      "bytes": 1305919,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -345,8 +345,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/roman_baths/evidence.json",
-        "bytes": 21748,
-        "sha": "b3ecbaa9b13e05ee4536b6aae5bf3f7891ebdb29360b566d7d44b160523b19cd"
+        "bytes": 23233,
+        "sha": "c0cf74bf17a4acb1a2ba54099c4016bef0dec8fecbd636510488dd1205a9dbb0"
       },
       "check": {
         "peak": "within",
@@ -362,7 +362,7 @@
         -5242.87689,
         42.613
       ],
-      "parts": 10143
+      "parts": 10213
     },
     {
       "key": "royal_crescent",
@@ -377,8 +377,8 @@
         0,
         0
       ],
-      "sha": "e4dbad49cb6296ba39a4a06cb42b9d98a625767ba9a48a9bb2f7cf8d224a89a6",
-      "bytes": 2980152,
+      "sha": "1e844ced9eacfd411068424998580a2e95f6b0a0f969fcea204b093bca232d3f",
+      "bytes": 2975543,
       "hide": [
         {
           "tile": "b_-2_-1",
@@ -551,8 +551,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/royal_crescent/evidence.json",
-        "bytes": 59021,
-        "sha": "c74aeca43d39bc7135ca641ea9f02c069312d67af19c73201bbae1445062117e"
+        "bytes": 60523,
+        "sha": "6353d4b1fb603138394b8deba8f8cc719adf161c415581d6bd28170be8d33c68"
       },
       "check": {
         "peak": "within",
@@ -568,7 +568,7 @@
         -4539.346,
         71.94
       ],
-      "parts": 30709
+      "parts": 30655
     },
     {
       "key": "the_circus",
@@ -583,8 +583,8 @@
         0,
         0
       ],
-      "sha": "5406d0a8f5324edfb1199e32cb4db13ada2c8ca0f80834c3b9ccee2458fcad4e",
-      "bytes": 3767796,
+      "sha": "7b60ebe09a0fc4df6c4a4a8f391d1e75b0b14c578266b734268e00eab2b0c8fd",
+      "bytes": 3755062,
       "hide": [
         {
           "tile": "b_-2_-1",
@@ -734,7 +734,7 @@
         {
           "tile": "b_-2_-1",
           "group": "bld_osm_w676607669",
-          "groupSha": "7fbdee6753607ad59af7aa48b1493f35d9448a1daaff7599c2b7ac1af1409136"
+          "groupSha": "95d69cb50d802bc191e8cad610832c686a561eaf48e3e3610bd07064a3241ef2"
         },
         {
           "tile": "b_-2_-1",
@@ -775,8 +775,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/the_circus/evidence.json",
-        "bytes": 65412,
-        "sha": "3be3a19f3e41d285c8669f878ce3b5c198372bd72cb0cff4564d5bd73e0cb715"
+        "bytes": 66912,
+        "sha": "ef0c2df6ed4948c40a4581d530b757f76ec36496bfa556e442293b3d56d23ee4"
       },
       "check": {
         "peak": "within",
@@ -792,7 +792,7 @@
         -4661.08908,
         66.99
       ],
-      "parts": 40642
+      "parts": 40483
     },
     {
       "key": "bristol_cathedral",
@@ -807,8 +807,8 @@
         0,
         4.127
       ],
-      "sha": "4b66b06fe2813eeb16fcc4289890a4f0851ea908c71758af048ae0f10614d7a0",
-      "bytes": 3919578,
+      "sha": "f81210fc2f589691961b2bd13d79099f96e2e78732ee53f0eb4942355d079ebd",
+      "bytes": 3920394,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -841,8 +841,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 37734,
-        "sha": "e25409df6648813484fbb5ba9e5697f2a9ad4465efabbe5c39a87d0d6d57700b"
+        "bytes": 39232,
+        "sha": "c3466e7b46e781d3033e7c5bb2912357a1ebddc7bdbce2ae9d70e8fec5096425"
       },
       "check": {
         "peak": "review",
@@ -858,7 +858,7 @@
         2711.13284,
         59.921
       ],
-      "parts": 21709
+      "parts": 21710
     },
     {
       "key": "wills_memorial_building",
@@ -873,8 +873,8 @@
         0,
         -18.975
       ],
-      "sha": "45ee3defe9241088e9de481c4e6b1abde429f0d00ce0efb667fe0fb082476c95",
-      "bytes": 3214897,
+      "sha": "2e29f2711da9cfd5e8c403e19b98ca3e64060c22358feadd16bd38c95068c6ef",
+      "bytes": 3447441,
       "hide": [
         {
           "tile": "b_-18_7",
@@ -883,7 +883,7 @@
         }
       ],
       "margin": "narrow",
-      "condition": "Roof ridges and tower levels use EA point returns from 2016 and 2019. The full paired surface exceeds the 25% tolerance. The north apron, aisle edges, carved parapet and corner pinnacles are inferred or need review.",
+      "condition": "The two-date test is close to its limit. Both surveys informed the fit. The north apron, aisle edges, carved parapet and corner pinnacles remain uncertain. Raw wall returns and the more conservative union of old and new sample positions need review.",
       "focus": [
         68.741,
         158,
@@ -903,24 +903,24 @@
       "spans": [],
       "proof": {
         "path": "landmarks/wills_memorial_building/evidence.json",
-        "bytes": 31997,
-        "sha": "9e37328d9d46dcada225d7d20c97bb2c6d3c3a681d22f602a3c0a27b941eab3f"
+        "bytes": 41360,
+        "sha": "4f71aee0307666861625281fc8e71b0ddea7239cc4cec1ba04c79ce1eede8328"
       },
       "check": {
         "peak": "within",
         "controls": 16,
         "paired": 15,
-        "surface": "review"
+        "surface": "within"
       },
       "bounds": [
         -21935.94012,
-        3161.97335,
-        41.667,
-        -21811.38488,
-        3268.23034,
+        3161.58797,
+        41.963,
+        -21811.79225,
+        3268.1632,
         109.609
       ],
-      "parts": 19636
+      "parts": 21419
     },
     {
       "key": "cabot_tower",
@@ -935,8 +935,8 @@
         0,
         36.088
       ],
-      "sha": "f46f56f5e72fa9fe842efe972a97868161947f8f3c7c3b36d157d8fba4da017b",
-      "bytes": 875019,
+      "sha": "7e6d102feeb21d2ed362a1b87f6bd286749bebcfbd92cfa2f63f549032cd61aa",
+      "bytes": 875181,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -962,8 +962,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/cabot_tower/evidence.json",
-        "bytes": 17936,
-        "sha": "fc8cac5a55e6aaf147f9ba41d464fb933dcdbb57159515c1fa9663729b2dcd1d"
+        "bytes": 19403,
+        "sha": "90c41ee31892d7f4e3a743217c1d4578b3ac4a596d31d42356d8eba7b64cb641"
       },
       "check": {
         "peak": "review",
@@ -979,7 +979,7 @@
         2962.71919,
         111.565
       ],
-      "parts": 7179
+      "parts": 7181
     },
     {
       "key": "bristol_temple_meads",
@@ -994,8 +994,8 @@
         0,
         0
       ],
-      "sha": "d56536f7fa3eb24e818be55cbdf1613f4134a7e02fc048a0ea92e043375c4ad4",
-      "bytes": 3413660,
+      "sha": "d160744fb12c3df91c3ce39ba90227403a0a6c731578c74af9395a42df20099d",
+      "bytes": 3414054,
       "hide": [
         {
           "tile": "b_-17_6",
@@ -1015,7 +1015,7 @@
         {
           "tile": "b_-17_6",
           "group": "bld_osm_w224700660",
-          "groupSha": "4b8a82584326e03d2a3be8b89073806870fcc7f7bc1838870b67249b1555acd2"
+          "groupSha": "ae7cdebfbabab2cd89a5619d9640de8dec9ea84e2a42aa31a2f742c64b0ae52a"
         },
         {
           "tile": "b_-17_6",
@@ -1053,8 +1053,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_temple_meads/evidence.json",
-        "bytes": 35022,
-        "sha": "6d13eb2d7d66ce09f6b5ed4564b729ec683afbd235b2a627beb2a3a2b304dd80"
+        "bytes": 36531,
+        "sha": "15a9fe08f866e27dd1ca41b59ec6f7505cf0e1f3f3f166d2d1b40d60bcce177a"
       },
       "check": {
         "peak": "within",
@@ -1085,8 +1085,8 @@
         0,
         -26.15
       ],
-      "sha": "2636dd818785eada714c9e242858cea3f717194808c2b4724cc02524e05ed716",
-      "bytes": 1353204,
+      "sha": "21bc522d5fa558da6bdebe0e0f2bc4f433fd9afdf5d92ad759da4d25f5cbedd2",
+      "bytes": 1353129,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -1115,8 +1115,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/ss_great_britain/evidence.json",
-        "bytes": 37322,
-        "sha": "48a9cf0629a3d78782273445bee8d519d6d7a42d90c38c14ea0c1d76099b53f1"
+        "bytes": 38817,
+        "sha": "aee57ccb4c88ff6cc3220b282c2a1d45bf6c57b0ed1c0f05206c4b29a9b00c3d"
       },
       "check": {
         "peak": "review",
@@ -1132,7 +1132,7 @@
         2447.99412,
         45.169
       ],
-      "parts": 11499
+      "parts": 11501
     },
     {
       "key": "saltford_works",
@@ -1147,8 +1147,8 @@
         0,
         0
       ],
-      "sha": "60f83fb3ba02179eb7e5da6934277797544b1a442223f61d9b699447494a8022",
-      "bytes": 894594,
+      "sha": "d958f1072d7d8f29e759f0d0112a4a2dc987b7e990721bf2249708d021485939",
+      "bytes": 894550,
       "hide": [
         {
           "tile": "b_-7_2",
@@ -1292,8 +1292,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/saltford_works/evidence.json",
-        "bytes": 80873,
-        "sha": "1d2b7e9fad2b0042cbadf526c6a24768a33a252eb203435f464896f6a90c9d01"
+        "bytes": 82505,
+        "sha": "ba03c8dd2b689d9652f8438ebeb4d3da5cef09af7778d54b4eabacfa6015242f"
       },
       "check": {
         "peak": "within",
@@ -1324,8 +1324,8 @@
         0,
         0
       ],
-      "sha": "c6bec8e0ffc4968e8e8a879b2c975b001f34c22059d16ec69245eb5b2b6517d7",
-      "bytes": 583381,
+      "sha": "ada45365cb4d4f2334be4de4937f260c96d2d0ebc78cc497e58853fb99739569",
+      "bytes": 583195,
       "hide": [
         {
           "tile": "b_-15_6",
@@ -1364,8 +1364,8 @@
       ],
       "proof": {
         "path": "landmarks/netham_lock/evidence.json",
-        "bytes": 30334,
-        "sha": "01c485546b1439830827c6dc92b62c1667e2aba8647220c4657cf2472d347112"
+        "bytes": 32033,
+        "sha": "ba83b4ffacdc3ff683bedc7f71cc568a7e125f8bd6dea29b19c53a60d7c982dd"
       },
       "check": {
         "peak": "within",
@@ -1404,8 +1404,8 @@
         0,
         33.78
       ],
-      "sha": "5112c279914328ab27811a9699259bd20d1191d9daf9b5b1ef468ee9574500cf",
-      "bytes": 804726,
+      "sha": "54edbbf94b4f75bf8b3ebadb8ed82c04b2f49909a2a3d791f6d8ab2e3a4dff0d",
+      "bytes": 804910,
       "hide": [
         {
           "tile": "b_-17_6",
@@ -1456,8 +1456,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/brunels_old_station/evidence.json",
-        "bytes": 38145,
-        "sha": "848f73faf1a4ab1e7ed3c3cc35c9c0108bb0e0dfccee2b85595945d1f34f7f41"
+        "bytes": 39638,
+        "sha": "6977a1f23e6ea2ba42b1a4125722d7ca423e29fc7e736bc13b2244c36ab8f689"
       },
       "check": {
         "peak": "within",
@@ -1473,7 +1473,7 @@
         2450.25409,
         29.242
       ],
-      "parts": 7268
+      "parts": 7272
     },
     {
       "key": "bristol_city_hall",
@@ -1488,8 +1488,8 @@
         0,
         69.6255
       ],
-      "sha": "a19c23e2e8d429fcb979156f6b65d5c09385070a576120d6afc27014bd2e126e",
-      "bytes": 1364755,
+      "sha": "946ce04803ce08344e8e94cba2953632d3903651fec59fac6da8ed83f7c11506",
+      "bytes": 1365955,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -1519,8 +1519,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_city_hall/evidence.json",
-        "bytes": 47592,
-        "sha": "b6e2b6b44221b067e3acb447e3221559db5ec65fdbe4f06c9a37fdbd176b8708"
+        "bytes": 49077,
+        "sha": "e89e8aef0a82466608f7ff62d0b1ce843ae356d476e1211a7cc33f92196f8f1a"
       },
       "check": {
         "peak": "within",
@@ -1536,7 +1536,7 @@
         2864.89123,
         44.867
       ],
-      "parts": 12612
+      "parts": 12616
     }
   ]
 }

@@ -1,0 +1,63 @@
+tile,osm_way,osm_version,house,part_name,roof,height_basis,model_top_ODN,rise_m,national_pixels,archive_pixels,national_p95_ODN,archive_p95_ODN,larger_peak_error_m,peak_status,larger_surface_median_m,paired_interior_ODN,point_file,returns,point_p95_ODN,point_max_ODN,max_floor_difference_m
+b_-19_8,w105205555,12,p0,piernw,pyramidal,inferred narrow section,87.23100,2.60000,1,0,86.64000,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,15,87.23100,87.35000,0.02159
+b_-19_8,w105205555,12,p1,pierne,pyramidal,inferred narrow section,87.09200,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,7,87.09200,87.26000,0.02308
+b_-19_8,w105205555,12,p2,piersw,pyramidal,inferred narrow section,86.55500,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,6,86.55500,87.26000,0.03716
+b_-19_8,w105205555,12,p3,tower,pyramidal,inferred section,83.56000,1.01900,9,8,83.64800,83.37200,0.18800,within 2 m,0.22089,,,,,,0.05728
+b_-19_8,w105205555,12,p4,crossing,gabled,inferred section,73.37300,4.65200,168,169,73.70000,73.68000,0.32700,within 2 m,0.82661,,,,,,0.22660
+b_-19_8,w105205555,12,p5,chancel,gabled,inferred section,71.39600,6.96800,99,100,71.55600,71.50000,0.16000,within 2 m,1.00479,,,,,,0.24759
+b_-19_8,w105205555,12,p6,nave,saltbox,inferred section,73.97400,6.23000,210,211,73.90000,73.88000,0.09400,within 2 m,0.63916,,,,,,0.14403
+b_-18_5,w128302549,10,p0,piernw,pyramidal,inferred narrow section,47.01000,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,9,47.01000,47.01000,0.08472
+b_-18_5,w128302549,10,p1,pierse,pyramidal,inferred narrow section,45.31800,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,16,45.31750,46.96000,0.10253
+b_-18_5,w128302549,10,p2,tower,pyramidal,inferred section,41.47300,0.88100,13,13,44.12800,41.53200,2.65500,above 2 m,0.33801,,,,,,0.23195
+b_-18_5,w128302549,10,p3,nave,gabled,inferred section,30.62400,7.09400,532,532,30.46900,30.40000,0.22400,within 2 m,0.57857,,,,,,0.58033
+b_-17_6,w128523228,13,p0,bartizan,pyramidal,inferred narrow section,42.14000,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,16,42.14000,43.31000,0.17139
+b_-17_6,w128523228,13,p1,tower,pyramidal,inferred section,36.99900,0.62700,31,31,36.91000,37.02000,0.08900,within 2 m,0.10649,,,,,,0.11602
+b_-17_6,w128523228,13,p2,porch,gabled,inferred section,21.20200,3.75400,33,34,21.12000,21.02800,0.17400,within 2 m,0.45380,,,,,,0.14396
+b_-17_6,w128523228,13,p3,nave,gabled,inferred section,25.55100,2.72900,228,227,25.50000,25.41400,0.13700,within 2 m,0.17436,24.90000,,,,,0.11789
+b_-17_6,w128523228,13,p4,aisles,skillion,inferred section,20.09600,2.41900,84,84,20.13100,19.84000,0.25600,within 2 m,0.27347,,,,,,0.11577
+b_-17_6,w128523228,13,p5,aisles2,skillion,inferred section,19.93700,1.64900,67,69,19.79600,20.90000,0.96300,within 2 m,0.25265,,,,,,0.10438
+b_-17_8,w160234167,7,p0,bartizan,pyramidal,inferred narrow section,46.94400,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,10,46.94450,47.30000,0.10028
+b_-17_8,w160234167,7,p1,tower,pyramidal,inferred section,40.70800,1.39900,23,22,42.06000,40.47300,1.35200,within 2 m,0.25190,,,,,,0.26687
+b_-17_8,w160234167,7,p2,transept,gabled,inferred section,26.28800,9.30600,121,123,26.46000,26.33800,0.17200,within 2 m,0.75352,,,,,,0.25385
+b_-17_8,w160234167,7,p3,nave,gabled,inferred section,27.25100,9.98100,326,325,26.93500,26.91600,0.33500,within 2 m,1.43685,,,,,,0.31681
+b_-17_8,w160234167,7,p4,nave2,gambrel,inferred section,26.59100,9.48400,9,9,26.18400,26.47200,0.40700,within 2 m,0.54832,,,,,,0.17969
+b_-16_8,w275133732,10,p0,tower,pyramidal,inferred section,41.66200,1.59900,18,17,41.70100,41.44000,0.22200,within 2 m,0.38861,,,,,,0.23530
+b_-16_8,w275133732,10,p1,north,hipped,inferred section,25.91000,5.34400,125,124,25.90000,25.76000,0.15000,within 2 m,0.52049,,,,,,0.33832
+b_-16_8,w275133732,10,p2,south,hipped,inferred section,25.90600,5.60300,98,96,25.98300,25.82500,0.08100,within 2 m,0.57117,,,,,,0.29507
+b_-16_8,w275133732,10,p3,hall,hipped,inferred section,27.08300,4.45300,177,176,27.02400,26.83500,0.24800,within 2 m,0.41221,,,,,,0.30487
+b_-18_7,w280997099,9,p0,tower,mansard,inferred section,54.09200,19.23100,22,24,52.71100,53.40500,1.38100,within 2 m,2.80097,,,,,,0.15488
+b_-18_7,w280997099,9,p1,crossing,skillion,inferred section,28.41700,2.15800,142,144,28.67900,28.63400,0.26200,within 2 m,0.76296,,,,,,0.23441
+b_-18_7,w280997099,9,p2,ends,gabled,inferred section,28.49600,3.14400,53,52,28.46400,28.44900,0.04700,within 2 m,0.69520,,,,,,0.22098
+b_-18_7,w280997099,9,p3,ends2,mansard,inferred section,28.92300,4.92900,23,23,28.63600,28.49800,0.42500,within 2 m,0.62714,,,,,,0.17568
+b_-16_8,w284531807,9,p0,tower,pyramidal,inferred section,36.04700,4.71900,21,22,36.36000,45.53100,9.48400,above 2 m,4.31726,,,,,,0.07830
+b_-16_8,w284531807,9,p1,nave,saltbox,inferred section,27.67300,7.73000,232,233,27.76900,27.72800,0.09600,within 2 m,0.60520,,,,,,0.16078
+b_-16_8,w284531807,9,p2,north,saltbox,inferred section,25.64800,6.05900,155,156,25.96000,25.94000,0.31200,within 2 m,0.94643,,,,,,0.13400
+b_-19_7,w4315318,26,p0,uprighthigh,skillion,inferred narrow section,122.16700,2.74200,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,33,122.16400,122.32000,0.05986
+b_-19_7,w4315318,26,p1,uprightleft,skillion,inferred narrow section,116.08000,0.61900,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,35,116.20000,116.38000,0.06665
+b_-19_7,w4315318,26,p2,uprightright,skillion,inferred narrow section,116.46000,1.51200,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,11,116.32500,116.38000,0.07394
+b_-19_7,w4315318,26,p3,lantern,hipped,inferred section,105.95800,6.78800,10,11,105.07200,104.19000,1.76800,within 2 m,1.23971,,,,,,0.09103
+b_-19_7,w4315318,26,p4,drum,pyramidal,inferred section,98.12700,5.59500,70,70,97.97000,97.84400,0.28300,within 2 m,1.54191,,,,,,0.15712
+b_-19_7,w4315318,26,p5,sanctuary,hipped,inferred section,89.01000,8.25500,532,530,89.01800,88.69000,0.32000,within 2 m,0.55839,,,,,,1.11016
+b_-19_7,w4315318,26,p6,gallery,flat,inferred section,81.03700,0.00000,241,243,81.82000,81.97800,0.94100,within 2 m,0.13700,80.98000,,,,,0.14009
+b_-19_7,w4315318,26,p7,gallery2,skillion,inferred section,89.34700,11.62700,20,20,85.46900,89.30400,3.87800,above 2 m,2.47697,,,,,,1.06483
+b_-19_7,w4315318,26,p8,lobby,gabled,inferred section,78.38500,2.92800,223,215,78.60000,78.08000,0.30500,within 2 m,0.70810,77.93000,,,,,0.84662
+b_-19_7,w4315318,26,p9,perimeter,hipped,inferred section,81.92400,7.28400,271,274,82.29000,81.97000,0.36600,within 2 m,1.39804,,,,,,1.14753
+b_-18_6,w463071554,9,p0,piernw,pyramidal,inferred narrow section,52.10400,1.24800,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,12,52.10350,52.12000,0.07161
+b_-18_6,w463071554,9,p1,piersw,pyramidal,inferred narrow section,51.17000,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,16,51.17000,52.13000,0.06971
+b_-18_6,w463071554,9,p2,pierne,pyramidal,inferred narrow section,52.19200,2.60000,0,0,,,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,14,52.19150,52.25000,0.07554
+b_-18_6,w463071554,9,p3,pierse,pyramidal,inferred narrow section,52.19500,2.60000,0,1,,43.58000,,insufficient paired pixels,,,ST5570_P_10631_20190117_20190117.laz,19,52.19500,52.24000,0.11138
+b_-18_6,w463071554,9,p4,tower,pyramidal,inferred section,46.26800,1.79000,19,21,46.74400,46.28000,0.47600,within 2 m,0.31677,,,,,,0.12531
+b_-18_6,w463071554,9,p5,nave,gabled,inferred section,24.04900,2.62900,175,173,23.94000,23.86800,0.18100,within 2 m,0.15242,23.45500,,,,,0.21217
+b_-18_6,w463071554,9,p6,south,skillion,inferred section,17.19700,2.43500,101,102,16.94000,16.92000,0.27700,within 2 m,0.04965,16.38000,,,,,0.36296
+b_-21_4,w522969051,7,p0,tower,pyramidal,inferred section,48.55600,0.56200,28,29,48.72800,48.50400,0.17200,within 2 m,0.08642,,,,,,0.22752
+b_-21_4,w522969051,7,p1,nave,gabled,inferred section,38.73800,4.87500,205,206,38.71200,38.69000,0.04800,within 2 m,0.33009,,,,,,0.23236
+b_-21_4,w522969051,7,p2,sides,skillion,inferred section,35.10800,1.45500,61,60,34.86000,34.80100,0.30700,within 2 m,0.20848,,,,,,0.23236
+b_-21_4,w522969051,7,p3,sides2,flat,inferred section,34.30700,0.00000,58,54,34.58300,34.50000,0.27600,within 2 m,0.08700,,,,,,0.16550
+b_-18_8,w93114302,15,p0,tower,mansard,inferred section,88.38500,3.87000,41,42,88.24000,87.67800,0.70700,within 2 m,0.51154,87.53000,,,,,0.10964
+b_-18_8,w93114302,15,p1,nave,saltbox,inferred section,77.18800,2.23500,191,188,77.11000,77.10600,0.08200,within 2 m,0.14215,76.57500,,,,,0.30412
+b_-18_8,w93114302,15,p2,sides,skillion,inferred section,71.44500,1.78800,92,93,71.10000,71.12800,0.34500,within 2 m,0.09636,70.65000,,,,,0.12962
+b_-18_8,w93114302,15,p3,sides2,skillion,inferred section,72.78100,3.13800,92,92,74.57000,72.58100,1.78900,within 2 m,0.19471,71.02000,,,,,0.66406
+b_-18_6,w94482854,16,p0,tower,mansard,inferred section,42.66800,8.05100,31,30,42.97000,41.44000,1.22800,within 2 m,1.03653,,,,,,0.11509
+b_-18_6,w94482854,16,p1,chancel,saltbox,inferred section,32.76100,6.49500,21,21,32.78000,32.66000,0.10100,within 2 m,0.26665,,,,,,0.43313
+b_-18_6,w94482854,16,p2,nave,saltbox,inferred section,33.21300,6.85600,268,268,32.97300,32.95300,0.26000,within 2 m,0.36024,,,,,,0.32869
+b_-18_6,w94482854,16,p3,south,skillion,inferred section,29.83500,7.39000,51,51,31.69000,29.20000,1.85500,within 2 m,1.25238,,,,,,0.27396
