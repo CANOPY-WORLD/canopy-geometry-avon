@@ -1,20 +1,36 @@
 // Verified data for both of the standard CANOPY search boxes. Keep the street
 // gazetteer and individual building shards out of the initial map load.
-import {verified} from './source.js?v=5945624a6c23';
+import {verified} from './source.js?v=1ca3ee9cdf27';
 const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
 const label=r=>r[0]+' · '+r[2]+' · '+r[1];
 const read=r=>verified(r,r.sha).then(JSON.parse);
 const streetID=s=>s.toLowerCase().trim().match(/^(?:street-|way_)?(w\d+)$| · (w\d+)$/);
+export const isPassage=value=>/^(?:pass|ramp[01])_w[0-9]+$/.test(value);
 export function buildingID(value){
   const key=value.trim().toLowerCase().replace(/^(?:bld_|building-|building )/,'')
       .replace(/^osm /,'osm_').replace(/^os openmap local /,'os_').replaceAll('-','');
-  if(/^(?:(?:osm|tower)_[wr]\d+|(?:os|ov)_[a-f\d]{32})$/.test(key))return key;
+  if(/^(?:osm_[wr]\d+|(?:os|ov)_[a-f\d]{32})$/.test(key))return key;
   if(/^[wr]\d+$/.test(key))return 'osm_'+key;
   if(/^[a-f\d]{32}$/.test(key))return 'os_'+key;
   return '';
 }
 export function gazetteer(meta,visit,problem){
-  let catalogue;
+  let catalogue,passages;
+  async function crossing(key,update){
+    if(!meta.passages)return false;
+    let table;
+    try{table=await (passages??=read(meta.passages))}
+    catch(e){passages=null;problem('Could not verify the crossing index. Please try again.');return true}
+    const choices=isPassage(key)?[key]:['pass_'+key,'ramp0_'+key,'ramp1_'+key];
+    const id=choices.find(k=>Object.hasOwn(table,k));
+    if(!id)return false;
+    const [tile,x,y,z,span,layer,title,version,kind,width,basis]=table[id];
+    const way=id.split('_')[1];
+    const structure=way==='w25683932'?'Disused link':id.startsWith('pass_')?'Crossing':'Approach';
+    const name=(title?title+' · ':'')+structure+' · '+way;
+    visit({id,name,tile,x,y,z,place:true,span,kind:'passage',layer,version,width,basis},update);
+    return true;
+  }
   const archives=new Map();
   const streets=()=>catalogue??=(async()=>{
     try{
@@ -32,7 +48,7 @@ export function gazetteer(meta,visit,problem){
     const clear=()=>list.querySelectorAll('[data-street]').forEach(el=>el.remove());
     input.addEventListener('input',async()=>{
       const term=query=norm(input.value);clear();
-      if(term.length<2||buildingID(input.value)||/^b_-?\d/.test(input.value))return;
+      if(term.length<2||isPassage(input.value.trim().toLowerCase())||buildingID(input.value)||/^b_-?\d/.test(input.value))return;
       try {
         const {rows,keys}=await streets();
         if(query!==term||norm(input.value)!==term)return;
@@ -50,13 +66,15 @@ export function gazetteer(meta,visit,problem){
     });
   }
   async function street(value,update=true,exact=false){
+    const key=value.trim().toLowerCase();
+    if(isPassage(key))return crossing(key,update);
     const m=streetID(value),term=norm(value);
     if(!m&&!term)return false;
     try{
       const {rows,ids,keys}=await streets();
       const id=m&&(m[1]||m[2]);
       let row;
-      if(id)row=ids.get(id);
+      if(id){row=ids.get(id);if(!row)return crossing(id,update)}
       else{
         let i=keys.indexOf(term);
         if(i<0&&!exact)i=keys.findIndex(s=>s.startsWith(term));

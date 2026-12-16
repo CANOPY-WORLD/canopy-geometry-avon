@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = '912911144f23febe40e3dcd379f4eaa43979a428bed021f5b676aced6cbcd6da';
+const catalogueSha = 'd018f12e103c79679f7bca14eff4de8943d0893d8109dc300cce44abf876a8d1';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -48,7 +48,16 @@ export function registerCatalogue(meta, claims, catalogue) {
   return local;
 }
 
+let firstCatalogue;
+export function prepareCatalogue() {
+  const task=readLocal('landmarks.json',catalogueSha);
+  firstCatalogue=task;
+  task.catch(()=>{if(firstCatalogue===task)firstCatalogue=null});
+}
+
 export async function loadCatalogue(meta,claims) {
-  const text = await readLocal('landmarks.json',catalogueSha);
+  const request=firstCatalogue??readLocal('landmarks.json',catalogueSha);
+  firstCatalogue=null;
+  const text=await request;
   return registerCatalogue(meta,claims,JSON.parse(text));
 }

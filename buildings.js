@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=5945624a6c23';
+import {verified,loadModule} from './source.js?v=1ca3ee9cdf27';
 
-const index={path:'buildings.json',bytes:711193};
-const digest='4b5d293accd9a0a3006e5ae97db20b3a00a088ae2d7baa63a29a85c7d6bb0712';
+const index={path:'buildings.json',bytes:711196};
+const digest='ee49db72eac1ea7b6d0fc39bafe9d4e8fd49fb26968219bc9c2c9c3b457f5988';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -36,8 +36,8 @@ async function features(cell){
   if(proof.id!==cell.id||proof.samples.length!==r.profiles||root.id!==cell.id)throw Error('Evidence order');
   return {root,proof};
 }
-const sources={osm:'OpenStreetMap',osm_repaired:'OSM · inferred closure',os:'OS OpenMap Local',ov_ml:'Overture · ML footprint',ov_osm:'Overture · OSM',old_tower:'Bristol tower footprint'};
-const words={beneath:'Estimated below a bridge',nearby:'Estimated from nearby buildings','level-estimate':'Interior level with uncertain peak',
+const sources={osm:'OpenStreetMap',osm_repaired:'OSM · inferred closure',os:'OS OpenMap Local',ov_ml:'Overture · ML footprint',ov_osm:'Overture · OSM'};
+const words={'map-calibrated':'Estimated from mapped height and similar buildings','section-fit':'Roof section fitted to two EA surfaces','points-section':'Narrow feature estimated from EA point returns','recent-section':'Recent observations preferred after a large change',beneath:'Estimated below a bridge',nearby:'Estimated from nearby buildings','level-estimate':'Interior level with uncertain peak',
   'paired-level':'Estimated from both surface medians',adjusted:'Adjusted two-survey estimate',datum:'Two-survey interior datum',fit2:'Two-survey roof fit',mix2:'Combined surface estimate',A:'National survey estimate',B:'Historical survey estimate',prior:'Building-type estimate',levels:'Estimated from storeys',tag:'Mapped height estimate',relief:'Adjusted for terrain', 'tag-fit':'Mapped form and surface fit'};
 export async function inspectHouse(cell,point,panel,title) {
   const key=cell.sha,box=document.createElement('div');
@@ -74,6 +74,14 @@ export async function inspectHouse(cell,point,panel,title) {
     if(observed!=null)line('Two-survey interior '+observed.toFixed(2)+' m ODN. A fitted peak can differ from this level.');
     else line('No interior datum passed the two-survey test.');
     if(level!=='datum')line('Model height is inferred.');
+    if(flags.includes('roof-recheck'))line(flags.includes('ridge-fit')?'Roof shape or direction estimated again using two surveys.':'Roof levels estimated again using two surveys.');
+    if(flags.includes('mapped-plan'))line('Overture outline supported by OS mapping. Height is inferred from comparable buildings. Earlier flights can show open ground here.');
+    if(flags.includes('inferred-lodge'))line('Little Wood Park. The outline is mapped. Lodge use, cladding and 4.2 m height are inferred. Both survey dates predate later plot releases.');
+    if(flags.includes('partial-fit'))line('Estimated from raised patches on both dates. Parts of this outline have weak or low returns.');
+    if(flags.includes('partial-recent'))line('Only part of the roof has recent height support. Older data are missing or show low returns.');
+    if(flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
+    if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
+    if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
     if(flags.includes('bridge-occlusion'))line('The survey surfaces include an overhead span. Its returns cannot establish the roof height.'+(flags.includes('exposed-samples')?' Estimate uses exposed returns on either side of a survey sheet boundary.':' A single storey is assumed with clearance beneath the span.'));
     if(flags.includes('bridge-floor'))line('Shop floor follows the inferred grade on Pulteney Bridge.');
     if(flags.includes('low-return'))line('Many samples in at least one flight are near ground. The building may have changed.');
