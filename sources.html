@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avon catchment · Data and methods</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.55 system-ui,sans-serif;color:#143c36;background:#f5f6ee}
+body{margin:0}main{max-width:915px;margin:auto;padding:30px clamp(20px,6vw,72px) 80px;background:#fffefa}
+h1,h2{font:normal 2.5rem/1.1 Georgia,serif;letter-spacing:-.028em;margin:1em 0 .5em}h2{font-size:1.7rem;margin-top:1.6em}
+a{color:#14675a;text-underline-offset:.15em}p{max-width:74ch}table{font-size:.9rem;border-collapse:collapse;width:100%}th,td{padding:.7em .4em;text-align:left;border-bottom:1px solid #dce6db;vertical-align:top}
+summary{cursor:pointer;font-weight:600}nav,section{border-bottom:1px solid #dde3d7;padding:1em 0}
+code{overflow-wrap:anywhere}#tiles a{display:inline-block;padding:4px 0}#tile{font:inherit;max-width:100%;padding:8px 10px;border:1px solid #819985;border-radius:5px}
+small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15em;margin:.75em 0;background:#f1f5ed;border-left:3px solid #447760}#crossings h3{margin:0;font-size:1.06em}#crossings article p{margin:.35em 0}#tiles{overflow-wrap:anywhere}
+</style></head><body><main>
+<nav><a href="./#whole">← Avon catchment</a> &nbsp; / &nbsp; <a href="./#map">Tile map</a></nav>
+<h1>Terrain and water</h1>
+<p>Elevations are metres above Ordnance Datum Newlyn (ODN). Click a point in a 3D district to read the displayed terrain elevation and the sources beneath it. In the search box, enter a place, a grid ID, an OS identifier or an OpenStreetMap feature such as <a href="./#source-osm_w48174917"><code>w48174917</code></a>.</p>
+<section id="tiles">
+<label for="tile">Check the terrain source for a tile &nbsp;</label><select id="tile"><option>Opening catalogue…</option></select>
+<p id="sheet" aria-live="polite"></p>
+<small>The published <a href="./terrain.json">terrain catalogue</a> includes input URLs and checksums. A publication year can cover several flight dates.</small>
+</section>
+<h2 id="aims">Channels and culverts</h2>
+<p>The EA layers come from the <a href="https://www.data.gov.uk/dataset/b9d1e95e-0e83-4e30-baf7-1942598f9cea/aims-channel">AIMS Channel</a> and <a href="https://www.data.gov.uk/dataset/235b866e-fde8-475a-9ae3-72ae0744457b/aims-structure">AIMS Structure</a> inventories. Try the <a href="./#source-ea_39915">River Frome culvert</a>. Dashed purple lines trace covered reaches. Elevation refers to the ground above them. Multiple sources may identify the same physical asset.</p>
+<p>The optional brown triangles show outfall structures. Their purpose and any connections to wastewater works are unverified. © Environment Agency copyright and/or database right 2026, <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>.</p>
+<h2 id="defra">Treatment works and discharge points</h2>
+<p>The purple squares and red diamonds show two different reporting locations in Defra’s <a href="https://www.data.gov.uk/dataset/d7e2c57b-110a-462b-97a0-9833e7d26cc2/wastewater-treatment-in-england">Wastewater Treatment in England</a>, Article 15, as at 31 December 2022 (Creative Commons Attribution). Their coordinates were transformed to the British National Grid and kept at their reported positions. Some differ from mapped watercourses and facility outlines. They do not establish present-day use or a pollution event.</p>
+<p>Search by a plant code or discharge point code. Try <a href="./#source-defra_UKENSW_WXW_TP000005">Bath works</a> or the <a href="./#source-defra_UKENSW_DP000152">Wellow Brook discharge point</a>. The associated record is linked in the details panel.</p>
+<h2 id="network">Water network</h2>
+<p>Open a reported discharge point to compare nearby OS flow links. The list covers the nearest link and alternatives within 10 m of the shortest distance. A nearby line alone cannot identify the receiving water. The original report stays at its published coordinates.</p>
+<p>On a flow line, use <strong>Connected water links</strong> to inspect its neighbours. Two mapped links must meet at a common node in view. The map follows source direction, even through canals and tidal reaches, and identifies the inferred Netham connection. Actual flow and pollutant transport have not been measured here.</p>
+<h2 id="brook-centres">Inferred brook centres</h2>
+<p>The optional purple lines on Cam, Wellow and Midford Brooks follow a smoothed midpoint of the nearest same-named OS OpenMap Local water strip. We sample normal to the source OS Open Rivers line at 1 m intervals and at each original vertex. Network nodes, crossings and control locations are held fixed. Where there is no suitable mapped strip the estimate returns to the source position. Heights do not guide this fit.</p>
+<p>Switch on OS flow centrelines for comparison. This derived alignment is a map aid, with no effect on routing, directions, ground elevation, water levels or the original water polygons. Different maps can share data. Agreement is not a field survey.</p>
+<h2 id="ponds">Hatched standing water</h2>
+<p>At close range, diagonal lines mark a mapped pond or reservoir where the central 90% of the terrain spans more than 2 m. The overview uses muted blue for these features. The mark compares the mapped outline with 1 m ground pixels at least 2 m inside the mapped shore, with at least 64 pixels in the current release. The result can reflect changes of date, banks, structures or ground classification. The viewer keeps the original terrain. No measured water level or bathymetry is implied. Unmarked outlines can have insufficient interior samples.</p>
+<section id="crossings" hidden>
+<h2>Crossing comparison</h2>
+<p id="bridgeChoice"></p><div id="bridgeSamples"></div>
+<p><small>Each entry compares an inferred deck with the selected surface dataset. At 1 m intervals the raster checks use the median of a cross section up to 4 m wide. For the point cloud we group all non-withheld returns by metre along the axis. Returns can come from traffic, vegetation or the ground below. The same flight can supply both a point cloud and a raster. Each represents that single acquisition.</small></p>
+<p><small>With at least eight valid stations and 80% coverage, an in-range check has a median absolute difference of at most 1 m and at most 25% of differences above 2 m. The sampled surface can include trees, traffic, cables, towers and the ground below the span. These are checks on an inference. They do not establish clearance.</small></p>
+</section>
+<script type="module">
+const query=new URLSearchParams(location.search).get('bridge');
+if(query){
+  const box=document.getElementById('crossings'),caption=document.getElementById('bridgeChoice'),details=document.getElementById('bridgeSamples');
+  box.hidden=false;
+  try{
+    const res=await fetch('./crossing-checks.json?v=3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46');
+    if(!res.ok)throw Error();
+    const raw=await res.arrayBuffer();
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(sha!=='3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46')throw Error();
+    const {records,sources}=JSON.parse(new TextDecoder().decode(raw));
+    if(!Object.hasOwn(records,query))throw Error();
+    const report=records[query],link=document.createElement('a');
+    link.href='./#source-'+encodeURIComponent(query);link.textContent='View '+query;
+    caption.append(link,report.display==='span'?' · inferred deck profile':' · plan only, estimate excluded from 3D');
+    const check=document.createElement('p'),g=report.ground;
+    check.textContent=g.checks+' terrain probes at mapped water · '+g.reason+'. These checks use the original 1 m DTM.';
+    caption.after(check);
+    function row(title,rec){
+      const element=document.createElement('article'),head=document.createElement('h3');
+      head.textContent=title;element.append(head);
+      const summary=document.createElement('p');
+      const sampled=rec.valid>=8&&rec.valid>=rec.n*.8;
+      const compatible=sampled&&rec.median_abs_m<=1&&rec.gt2m_pct<=25;
+      const verdict=!rec.valid?'No return':!sampled?'Limited sampling':compatible?'In range':'Disagreement';
+      summary.textContent=verdict+' · '+rec.valid+' of '+rec.n+' stations'+(rec.valid?' · '+rec.median_abs_m.toFixed(3)+' m median absolute difference · '+rec.gt2m+' above 2 m ('+rec.gt2m_pct.toFixed(2)+'%)':'');
+      element.append(summary);
+      if(rec.points){
+        const p=rec.points;
+        const line=document.createElement('p');
+        line.textContent=p.returns.toLocaleString('en-GB')+' returns within '+p.radius_m+' m on each side. '+p.withheld+' withheld and '+p.unmatched_tail+' outside the station range. No height or class filter.';
+        element.append(line);
+      }
+      const pair=rec.coincident;
+      if(pair){
+        const panel=document.createElement('p');
+        const count=pair.prior.valid;
+        panel.textContent=pair.days+' days between flight windows · '+count+' stations in common · '+pair.comparison+'.';
+        if(count)panel.textContent+=' On those stations, the deck estimate differs by a median of '+pair.prior.median_abs_m.toFixed(3)+' m from the archived surface and '+pair.primary.median_abs_m.toFixed(3)+' m from the national surface (absolute errors). The two surfaces differ by a median absolute '+pair.change.median_abs_m.toFixed(3)+' m.';
+        element.append(panel);
+      }
+      for(const key of rec.records){
+        const s=sources[key],u=new URL(s.url);
+        if(u.origin!=='https://environment.data.gov.uk')throw Error();
+        const a=document.createElement('a'),small=document.createElement('small');
+        a.href=u;a.textContent=s.file;small.append(s.survey+(s.resolution?' · '+s.resolution+' m':'')+' · '+s.start+(s.end!==s.start?' to '+s.end:'')+' · ',a);element.append(small,document.createElement('br'));
+      }
+      details.append(element);
+    }
+    for(const item of [report.primary,...report.other]){
+      row(item.records.length?sources[item.records[0]].method:'National first return DSM',item);
+    }
+    if(location.hash==='#crossings')box.scrollIntoView();
+  }catch{caption.textContent='No comparison available for this crossing.'}
+}
+</script>
+<h2>Reading the map</h2>
+<table>
+<tr><th scope="row">Ground</th><td>The Environment Agency’s 1 m terrain grid supplies the bare earth. Close views use a 2 m mesh with extra 1 m samples. Distance views simplify that surface. Click the terrain for the local survey comparison. Its time-separated samples cover a whole square. Missing observations and disagreements are flagged. <a href="docs/checks.csv" download>Download check results</a>.</td></tr>
+<tr><th scope="row">Open water</th><td>Water polygons follow that same surface. Blue lines show mapped channels. Their widths may be symbolic. LiDAR over water can include interpolated heights. Tides and river levels vary.</td></tr>
+<tr><th scope="row">Flow</th><td>OS Open Rivers supplies the flow network. At Netham Weir, a purple link connects the inland and tidal endpoints using OSM way 1256344484, version 3. Its endpoints were moved 3.03 m and 0.915 m onto the OS nodes. This connection is inferred. Dashed blue links have no nearby mapped water surface or channel in the layers used here. Dashed purple shows reported culverts and covered channels. Each can be selected separately.</td></tr>
+<tr><th scope="row">Crossings</th><td>Bridge footprints are mapped. Raised spans approximate a deck using terrain at the approaches. These estimates do not give a measured clearance or a flood threshold. Other crossings appear as plan symbols.</td></tr>
+<tr><th scope="row">Works</th><td>Facility boundaries and symbols show mapped features only. A site symbol does not establish operation, discharge, capacity or water quality.</td></tr>
+<tr><th scope="row">Context</th><td>Green polygons show woodland extent. Light reference areas come from the original EA operational catchment map and may differ from the project boundary. Search anchors are approximate.</td></tr>
+</table>
+<h2>Elevation data</h2>
+<p>The <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-digital-terrain-model-dtm-1m">EA 1 m composite DTM</a> provides the display surface. The <a href="https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info">National LiDAR Programme</a> and the <a href="https://dsp.environment.data.gov.uk/dataset/dbadf364-0192-4bcf-a223-f3d403f08682">time-stamped archive</a> support separate checks. The archive can include older transformations and different land uses. A composite and its input campaign do not constitute two independent observations.</p>
+<p>© Environment Agency copyright and/or database right 2022. All rights reserved. Available under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+<h2>Rivers, catchments and woodland</h2>
+<p><a href="https://www.ordnancesurvey.co.uk/products/os-open-rivers">OS Open Rivers</a> supplies network links and <a href="https://www.ordnancesurvey.co.uk/products/os-open-map-local">OS OpenMap Local</a> supplies water and woodland. Contains OS data © Crown copyright and database right 2026. <a href="https://www.ordnancesurvey.co.uk/products/open-data">OS OpenData</a> is available under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
+<p>The reference map uses Environment Agency <a href="https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3045">Avon Bristol Rural</a> and <a href="https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3046">Avon Bristol Urban</a>. Subcatchment checks use the <a href="https://environment.data.gov.uk/dataset/a9ced38b-ffd2-467a-b333-b1facebb2ba0">Cycle 3 simplified water-body catchments</a>. © Environment Agency copyright and/or database right 2024. Contains OS data © Crown copyright and database right 2024. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">OGL v3.0</a>.</p>
+<h2>OpenStreetMap</h2>
+<p>Water structures, utility sites, additional channels, water bodies and crossings include data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, extracted via <a href="https://download.geofabrik.de/europe/united-kingdom/england.html">Geofabrik</a> on 15 December 2026. The OSM-derived vector data is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>. Edited geometries and their identifiers are in the <a href="https://github.com/CANOPY-WORLD/canopy-geometry-avon">project repository</a> under <code>realm/</code>. See the README for machine-readable extraction.</p>
+<p><small>This terrain and mapping dataset supports visual inspection. It does not provide a hydraulic simulation or a navigational survey.</small></p>
+<script type="module">
+const list=document.getElementById('tile'),sheet=document.getElementById('sheet');
+try{
+ const res=await fetch('./terrain.json');
+ if(!res.ok)throw Error('Catalogue unavailable');
+ const data=await res.json(),rows=new Map(data.cells.map(r=>[r.tile,r]));
+ list.replaceChildren();
+ for(const key of rows.keys())list.append(new Option(key,key));
+ const chosen=new URLSearchParams(location.search).get('tile');
+ if(rows.has(chosen))list.value=chosen;
+ function update(){
+   sheet.replaceChildren();
+   const row=rows.get(list.value);
+   const inspect=document.createElement('a');inspect.href='./#'+list.value;inspect.textContent='View '+list.value;
+   sheet.append(inspect,document.createElement('br'));
+   for(const id of row.sheets){
+     const [code,num]=id.split(':'),s=data.sources[code];
+     if(!s)throw Error('Unknown source');
+     const text=document.createElement('span'),file=document.createElement('a');
+     const href=new URL(s.url);
+     if(href.origin!=='https://environment.data.gov.uk')throw Error('Unknown publisher');
+     file.href=href;file.textContent=code.split('/')[0]+' · '+s.file;
+     text.textContent=' · '+s.product+(s.start?' · '+s.start.slice(0,10)+' to '+s.end.slice(0,10):'')+(num?' · '+num+' fallback pixels':'');
+     sheet.append(file,text,document.createElement('br'));
+   }
+ }
+ list.onchange=update;
+ update();
+}catch(error){sheet.textContent='The catalogue could not be read. See the data file below.'}
+</script></main></body></html>

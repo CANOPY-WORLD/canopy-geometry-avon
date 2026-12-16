@@ -2,15 +2,95 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
-This initial viewer shows a provisional reference footprint for Bristol–Bath. Its 2,328 kilometre cells include partial intersections. The project boundary is pending confirmation. The two turquoise areas south of Bath highlight Cam and Wellow Brook catchments. Other colours distinguish neighbouring drainage areas. They do not encode observations. The reference surface is flat. Terrain, waterways, woodlands, buildings, infrastructure and surveyed landmark scenes await reviewed submissions.
+## Avon catchment · Bristol to Bath and the wider basin
 
-Drag to pan, orbit with the right mouse button and zoom with the wheel or pinch. Choose a square in the lower-left map or use Expand. Search by place or grid ID. The URL fragment identifies the selection. Chrome and Safari require WebGL2 and network access to the shared engine.
+All project cells include terrain. Open a 1 km square to inspect the terrain. Click the ground to see the estimated elevation and the identifiers of mapped features. Expand the terrain check in the popup for comparisons between survey dates, including disagreements and gaps. Turn on **OS flow centrelines** in **Layers** to compare the river network with the water surfaces and covered reaches. Search by name, tile or source ID. Try `Pulteney Weir`, `b_-1_-2` or `w48174917`.
+
+The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the project boundary. Edge cells retain their full square for context. Eleven cells from the earlier reference map keep their links and have no project terrain. The tinted EA areas are reference drainage units. The [selection table](docs/selection.csv) separates project coverage, the original preview and cells in this release. A separate comparison with the union of seven EA Cycle 3 water-body catchments in the Cam, Wellow and Midford system and the transformed Bristol square found no uncovered area in either.
+
+Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
+
+This stage provides bare ground, mapped water and woodland, crossing estimates and water infrastructure. Place pins locate sites. Building geometry and detailed landmark models are pending.
+
+## Grid and boundary
+
+The project footprint covers 2,221.7175 km². The largest part covers 2,221.7125 km². Two 50 × 50 m squares touch at corners and remain included. Each of the 2,383 project cells has positive intersection area. Of the original 2,328 preview cells, 2,317 intersect the project. The selection adds 66 cells that account for 45.226875 km² inside the boundary. Retaining eleven reference-only addresses brings the full catalogue to 2,394 entries.
+
+The [first stage list](docs/phase1.csv) gives all 520 squares and their grid bounds. Of these, 501 were in the preview and 19 are additions. The [boundary comparison](docs/boundary-diff.csv) lists the 66 added squares and 11 retained addresses. In [status.json](status.json), `inside` tests positive area against the project boundary and `terrainDelivered` records actual terrain and realm availability. The index also retains `preview` and `inPhaseOne` independently of delivery.
+
+All 520 original terrain files remain byte-identical. In these cells the mapped areas, paths, site points and source identifiers are unchanged. The viewer now refines steep slopes locally, including changes between the 2 m samples. Finer relief lets the viewer show 15 further schematic spans there. An additional check across whole triangles moves 44 former spans to plan symbols. All raised decks remain estimates.
+
+- British National Grid (EPSG:27700) uses metres. Subtract 380000 from easting and 170000 from northing to obtain local east `e` and north `n`. Add those offsets for the inverse. Vertical values `u` are metres above Ordnance Datum Newlyn (ODN).
+- Grid address `b_i_j` uses `i = floor(e / 1000) + 4` and `j = floor(n / 1000) + 4`. West and south bounds are inclusive. The local centre is `(1000i − 3500, 1000j − 3500)`. A point in scene coordinates `(e, n, u)` appears in Three.js at `(e, u, −n)`.
+- The legacy Bristol scene uses UTM zone 30N (EPSG:32630) centred at The Centre. Add (527987.5380737204, 5700390.317169642) to its local coordinates, transform to EPSG:27700 using OSTN15, then subtract the Avon offsets above. For the inverse add the Avon offsets, transform to UTM, then subtract the UTM origin. The [64-cell crosswalk](docs/bristol64.csv) records 264 positive overlaps with 82 BNG cells. A centre match alone cannot transfer the polygons.
+- The points below check the transformation and tile addresses. Their geographic coordinates are approximate navigation points. They do not establish the survey accuracy of the named structures.
+
+| Point | Longitude | Latitude | BNG E | BNG N | Bristol UTM | Avon BNG |
+|---|---:|---:|---:|---:|---|---|
+| The Centre | -2.5972 | 51.454 | 358600.69 | 172949.33 | b_4_4 | b_-18_6 |
+| Bath Abbey | -2.3587 | 51.3815 | 375132.92 | 164778.26 | b_20_-4 | b_-1_-2 |
+| Clifton Suspension Bridge | -2.6279 | 51.4549 | 356468.47 | 173067.28 | b_1_4 | b_-20_7 |
+| Keynsham | -2.497 | 51.416 | 365534.16 | 168671.24 | b_10_-1 | b_-11_2 |
+| Midford | -2.3455 | 51.345 | 376032.41 | 160714.59 | b_21_-8 | b_0_-6 |
+
+## What was checked
+
+[One row per active tile](docs/checks.csv) records missing samples, the elevation range, surface conversion differences and the independent archive comparison. An empty median indicates that the check grid has no common sample. A tile with no mapped water still has terrain.
+
+- The overview and 4 km map sheets use a shared 50 m elevation grid. All 1,050,903 tile samples, including repeated edges, match their near-view counterparts at the same coordinates.
+- Terrain has 0 invalid values across 2,387,768,383 one-metre vertex evaluations including shared edges. All 4,618 shared edges agree at 4,622,618 height pairs. At integer coordinates the largest absolute difference between the decoded height field and the one-metre vertex target is 0.120 m. This measures the representation change only. Across four levels the mesh check matched 2,631,103,807 interior edges with opposite winding and found no exposed interior edge.
+- At the closest zoom, the final JavaScript triangles were also sampled at all 2,383,000,000 original EA pixel centres. Against the 2 cm input heights, the median absolute difference is 0.013 m, the 95th percentile is 0.055 m and the maximum is 0.250 m. The mesh retains 3,252,253 original centres on steep or irregular ground. More distant levels deliberately simplify the relief. These figures describe the display, independent of terrain survey accuracy.
+- Native survey comparisons use a 25 m sampling grid and require at least 180 days between flight intervals. The national and archived project IDs must differ wherever both exist. The archive omits a project ID for 17,129 comparisons, which rely on dated products. Restricting the test to known pairs of IDs leaves 2,084 tiles, 2,930,505 positions, a 0.06 m median absolute difference and 0.4459% above 2 m. 2,096 of 2,383 tiles have pairs. Across 2,947,634 valid comparisons, the median absolute difference is 0.06 m and 0.4524% exceed 2 m. 4 tiles exceed 1 m median or 25% above 2 m. These are terrain checks. Older ground states, tides, excavation and older coordinate transformations can affect this comparison.
+- The water index covers 30,779 distinct mapped features. 1,231 flow links have source nodes in [flow.json](flow.json). Clipped source features were reassembled by ID and compared with their prepared source geometry. The test found no lost features, duplicate fragments or new breaks in flow lines. 196 active cells have no hydrographic record in these sources.
+- 1,155 schematic decks use estimated heights at their approaches. 53 span multiple cells. Their clipped triangles were reassembled and checked for shared elevations. A boundary may show a bridge approach when the actual crossing is beyond the loaded area. At each of four resolutions, 58,509 sampled points on displayed spans were checked against the actual terrain triangles. These include 45,021 sampled points within the mapped water area. At those probes, both the deck top and its illustrative edge stayed above the rendered ground. The map has no measured water levels or bridge clearances. The additional [whole-face test](SOURCES.md#crossing-comparisons) checked 742,723 triangle overlaps at four resolutions. No remaining contact above the stated tolerances intersects the selected open-water polygons or channel lines. The ends and shoulders of 454 estimated spans meet or enter surrounding ground away from those features. [Crossings with surface offsets](docs/crossing-offsets.csv) lists 23 crossings more than 10 m from mapped water polygons or stream strokes. All intersect an OS flow link. 13 have a mapped culvert within 5 m. At 10 the flow network is the only evidence within 5 m. No surface was added from the flow line alone.
+- The optional [inferred brook centres](SOURCES.md#optional-inferred-brook-centres) layer contains 18 link estimates. The corresponding OS lines stay independently selectable. These overlays are for comparison and do not change the network or the terrain.
+- The standing-water comparison identifies 91 mapped ponds or reservoirs whose inner 90% terrain range exceeds 2 m. Near views mark them with diagonal hatching. See [methods](SOURCES.md#standing-water-screen).
+
+- Of 1,699 crossing estimates, 544 remain plan symbols because of terrain conflicts or unclear separation. The national DSM flags 450 comparisons outside the height thresholds. At least one time-separated surface pair has sufficient common samples for 1,166 crossings, of which 474 have an out-of-range result. The discrete return check has enough samples at 1,227 estimates and flags 347 of those. It may use the same flight as the national raster. The [comparison records](crossing-checks.json) retain disagreements and limited observations. Selecting a crossing by ID opens its checks.
+- The EA channel inventory has 379 culvert records and 833 open channels. The other EA layers contain 132 controls or fish passes, and 204 outfall structures. Search by asset ID, for example [ea_39915](./#source-ea_39915). Each inventory is separate. An EA outfall structure alone does not identify wastewater.
+- The separate Defra layer has 32 reported works positions and 32 discharge points from 31 December 2022. Try [Bath works](./#source-defra_UKENSW_WXW_TP000005) and [the Wellow Brook record](./#source-defra_UKENSW_DP000152). Expand the nearby OS links on a discharge record to inspect alternative mapped axes. Connected links follow common source nodes visible in the release. The reported coordinates stay independent of the mapped site outlines. No flow, pollutant or present-day condition can be inferred from these positions alone.
+
+### Terrain with a large change between surveys
+
+The viewer preserves the composite terrain. In the four cells below the composite agrees with the national reading at all the samples that differ from the archive by more than 2 m. The location of these differences gives context. It does not establish a cause. Current ground elevations are uncertain in these squares.
+
+| Tile | Pairs | Median absolute difference (m) | Above 2 m | Location of large differences |
+|---|---:|---:|---:|---|
+| [b_-20_-14](./#b_-20_-14) | 215 | 1.44 | 45.58% | 78 of 98 in mapped woodland |
+| [b_-7_-22](./#b_-7_-22) | 1600 | 0.56 | 38.56% | 616 of 617 in mapped quarry |
+| [b_-5_-19](./#b_-5_-19) | 1600 | 0.08 | 34.00% | 542 of 544 in mapped quarry |
+| [b_-2_8](./#b_-2_8) | 457 | 0.32 | 29.98% | 120 of 137 in mapped woodland |
+
+### Display precision by zoom
+
+All values below compare rendered triangles with the corresponding EA ground raster at its original pixel centres. Coarser views can miss sharp changes, particularly at cliffs and steep banks. Use the closest zoom for visual checks and the original survey for analysis.
+
+| Nominal spacing | Median absolute difference (m) | 95th percentile (m) | Maximum (m) | Above 2 m | Share above 2 m |
+|---|---:|---:|---:|---:|---:|
+| 2 m | 0.013 | 0.055 | 0.250 | 0 | 0.000000% |
+| 4 m | 0.018 | 0.098 | 0.907 | 0 | 0.000000% |
+| 10 m | 0.030 | 0.203 | 1.445 | 0 | 0.000000% |
+| 20 m | 0.045 | 0.281 | 1.887 | 0 | 0.000000% |
+
+## Local checks
+
+Run these from the repository root with a recent Node.js that supports ES modules. The last command serves the viewer on loopback.
+
+```sh
+node tools/check.mjs
+node tools/check-terrain.mjs --meshes
+node tools/check-evidence.mjs
+node tools/export-water.mjs --osm > ../avon-osm.ndjson
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+[Sources and processing](SOURCES.md) · [Interactive terrain catalogue](sources.html) · [Terrain and checksums](terrain.json)
 
 ## Submitting Avon geometry
 
 Fork the repository and open a pull request against gh-pages for each stage. Begin with the Bristol–Bath corridor, including [Cam Brook](https://canopy-world.github.io/canopy-geometry-avon/#b_-12_-9) and [Wellow Brook](https://canopy-world.github.io/canopy-geometry-avon/#b_-13_-12). Check the project boundary and the grid against source control points in the first PR. Keep existing shared tile IDs stable or document an explicit mapping before changing them.
 
-- The preview uses British National Grid (EPSG:27700) with viewer zero at E 380000, N 170000 metres. Axes are grid east, grid north, up. Cell b_i_j has lower-left corner E 376000 + 1000i, N 166000 + 1000j. Its centre in the London viewer convention is (1000i − 3500, 1000j − 3500). State the vertical datum separately and retain surveyed elevations. Place pins are approximate navigation aids.
+- The viewer uses British National Grid (EPSG:27700) with viewer zero at E 380000, N 170000 metres. Axes are grid east, grid north, up. Cell b_i_j has lower-left corner E 376000 + 1000i, N 166000 + 1000j. Its centre in the London viewer convention is (1000i − 3500, 1000j − 3500). State the vertical datum separately and retain surveyed elevations. Place pins are approximate navigation aids.
 - Follow the [London viewer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/tree/b0aabd4ae41ad6e38a31070108995a227b3dc651/london) scene format. Keep unprocessed and private files out of Pages. Preserve the editable source revision and attribution. Publish lossless gzip tiles under buildings/b_i_j/scene.js.gz. Include source size, SHA-256, profile and group counts and test one district before scaling up.
 - The worker accepts a file descriptor with path, gzip and bytes, plus a separate sha over the original bytes. Update the cell from reference to base with kind buildings and its scene metadata. Optional realm and details paths need matching realmSha and detailsSha. Empty ground-only cells use empty. No London scene fallback is configured. Only shared engine, finishes and assembly modules use the upstream hash pins. Place records marked place are search anchors only.
 - Update the status.json pin in source.js with each catalogue change. Test the overview, tile selection, cold navigation, search, layer toggles, failed fetch and a return to the overview. Run node tools/check.mjs from the root. Preview with python3 -m http.server 8080 --bind 127.0.0.1 and open http://127.0.0.1:8080/.

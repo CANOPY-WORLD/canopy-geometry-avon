@@ -1,0 +1,20 @@
+// ENU metres. EA AIMS, OS OpenData, Defra (CC BY), © OpenStreetMap contributors (ODbL). See SOURCES.md.
+// The Avon adapter drapes these outlines and paths on the matching EA terrain field.
+export default function build({group,box,extrude}){
+return group("realm_2_8",[
+box("site",1000,1000,0.5,"#dfddc4").at(-1500,4500,-0.5),
+group("wood",[
+extrude("wood_os_975e233467fb4b94b8c15fccff064d08_0",[[-1506.11,4504.11],[-1507.24,4503.24],[-1641.56,4543.4],[-1637.96,4554.08],[-1503.31,4514.19]],0.01,[],"#75a680"),
+]),
+group("waterworks",[
+extrude("waterworks_osm_w931362547_0",[[-1921.19,4111.11],[-1922.72,4098.71],[-1946.98,4101.7],[-1945.45,4114.08]],0.01,[],"#b76c34"),
+]),
+])
+}
+export const paths=[];
+export const sites=[];
+export const sources={"osm_w931362547":["","reservoir_covered",0.0,1],"os_975e233467fb4b94b8c15fccff064d08":["","Woodland",0.0,0]};
+export const routes=[];
+export const borders=[[[-1165.46,4000],[-1135,4011],[-1119,4029],[-1000,4031.36]],[[-1225.27,5000],[-1231,4999],[-1299,4959],[-1415,4851],[-1503,4829],[-1616,4773],[-1923,4817],[-2000,4818.31]]];
+export const decks=[];
+export const edgeLight="wr26wsLCwMDCwsLAwr3AwMC9vcLAwsXAwMXLwsC4urq6vcC9wsXAwLe6w8LAyMjL0NDW6ObOyMvIso2ZuMLAvcDAwMLCwsjIxcXIyMjIy8vOy87Ly9DOzs7Lzs7Q0NDQ0M7LztDQy8vOzs7Q0NDO09PQzs7Q0NDT09DQ0M7QztDTztDT0NDQztDQ0NPO0NPO09DQ0NPTzs7Q087O0NPT0M7Ozs7Ozs7Oy87OztDQztDQ0NPO0M7Ozs7Q0NDQ09bOxcXAyM7OzsjLy8vLyMXFy8vIzs7Oy87Oxc7LxcXFy8jCyNDIyM7Ozs7OyMvLy8vIy8vIxcXIyMjAwMXIyMDFyMXFy8jIyMXIxcjLyMjIy8vFxcXFy8XCyM7QwsXIzsXIy8LAxcjIyMXLyMjOyMXFxcLCwsXLxcjOy8XIy8jFyMvOyMjFy8vLxcXLzsvFyMjFy8XCxcXFxcjIy8jIxcjLyMXIyMvIzsvIzs7LyMjLy87OyMvFyMvIy8jIy8jLy8vIyMjIyMjFwsXIyMjIyMjIxcjLy8jIyMjIxcvIwsjIyMvIy8jFxcjLyMjIyMjCyMjLyMLCyMXCxcjIwsLFyMXFxcjQxcXFwL3FyMjLzsLCwsXLyMC9wMDCyMjLxcLLzs7IwsXIyMjLxcLFxcLFxcLCwsLOy8W9xcjFxcjFyMjIyMLIxcjIy87Iy8vLy8vIy8jIy8jOzs7IyMvLyMjFxcjIyMvFyMXFzsjIyMjIxcjIyMjLyMjIxcjIyMvLy8jLyMvLyMXFy8vIy87Ly87OztPW0MvLwsK9wsvIwL3CwsDFyMLIyL3Iy8jCwsjFwsXFxcXIyMDFyMvIxcXCyMvLy8jFxcjFyMjIyMjIyMjIxcjIy8vO087L2c61xcjLy8XFzsvLy8vLzs7Lzs7O0NDO0NDT09DT1tDQ0NDT0M7T0MvQzs7OztDQ0NDLy87Oy87Ly8vQy8vOy87Ly8jOzs7Oy8jLztDQy8vT2dPQ2dbW1tOeorrIyMXLy8vOzs7Oy87QzsvLzsvLy8jFy8vIy8jLxcvOyMjLy9DOy8vIy8vIzsvLy8vFyM7LyMvLyMjLzs7Lzs7Ly8vOzs7Iy8vLy87OzsvLzsjLy8jLy8vIy8jLyMjLy8jLyMjLy8jIyMXFxcXIxcXFyMvFxcjFyMLFyMLFxcXIxcXFy8jFyMXFyMXFxcLFyMvFxcjIwsXIxcLFyMjCxcjFxcjFxcXIwsLCxcjFxcXIxcjFxcLI28Wzsqior7e9wsjIyMXFwsXIxcXFwsXFwsLIyMLAwsXFwsDFwMLCwMXCxcC9wMLFwsDCxcDAwsLCwr3CyMC9xcK6usK9wsLAvb3AwsDCyMXAvcC3vcXFwr3CzsjOztDOy8jLyMXIxcjLyMjLyMXIyM7IyMvIyMjFyMjLyMLAvb3CwsLAzt3Yy8XIyMXCy8jIxcXFyMjLyMvIxcXFxcLCyMLIyMXCyMXAwsXIyMXIwsDFxcLAwsLCxcjAvb29vcC9t7CwuL3IyMC9wMDAvcDAwLrCwr29vb29vb29vcDCvcDAt7W3vbrAwMLCwMDAwsjOxcXLyMjFzsvIy8vOzsjIy87Ly8jIyMvLxcXCyMXCyMvIyMvIxcXIxcLFyMXFxcXFxcXFxcjFyMjIyMXIxcjIyMjIyMvIxcLCxcjIxcjOyMXIyMXFyMXFwsLIyMXFxcLIyMjIyMXCyMjFwsXCxcXIxcXLy8XIyMjIyMjIyMXIy8jIyMjIxcXLyMjLxcXIxcXCxcW9wMLCvbW6vbq3tbLCy8jLyK+bl6PAzs7W2dDLyMXIyMXCxcDCxcLFxcXFxcLCxcjFwsLCwsjFwsDCwsLFyMXFxcK9wsXCwMLCwsDAwr3CwsDCwsDCwsDCwr3CxcjIxcLFyMXFxcXFxcjIy8jCyMvIyMjIyMXIyMvLyMvOzs7OzsvQzs7Ozs7LyMvLyMvLzs7LyMjIyMjOy8jIy87LyMvIyMjIy8vLyMvIzs7LyMvOy8vIxcjLyMjFvcC9wMDAvcLAwMC9vcDAwLqyusDL08vFxb3AwLrIzc7IxcLAxcvOy8XI0NDIy8jFyMvLyM7OzsjL087Ly8vIy87Oy8vFwsjFyND197Wfk774+Pjj0M7LxcLFyMve6NDI0NPLy8jCwsjLy87QztDQ0NDQ0M7T0NDOzs7QzsvOzsjIyMjIxcjCxcjAwL29wMC9vbq6wsC6vcC9ur26ur26urq9vbq6vb26vbrAwLq9wMDAwMDAwsDCwsDAwsLAwsLFwsXFyMXCwsXIwsXIwMLFxcXCxcXLxcXIwMLIxcXIy8vIxb29wtjWxcDFxcjLurfQ6ODOy87IyMvT0M7Q0NDOzs7Ozs7Q0NDT0NPW1tbT2NbW1tjW09bT1tPT09DLy87LzsXFyMXIxcXAwL29vb29urq6t7W1tbW1srW3srKytbWytbe3tbW6urq3urq9vbq3urq9vb26vcDAwL29wL26vcLCvb29vcK9wL29wMDCwsC9wMDCvcC9vcC9wMC9wMDAwLq9wL3AvcDAvb3CwMDAwMC9wMK9wMLAwL3Avb26wMC6vcC3urrAvb29vb29ur29vcC9wL29vb29wsK9wMC6vb29vb29vb29vcDAvb3AvcDCvb26wMDAwMC9usC9wsK9wLq6vcLAwMK9vcDAwr29wMDCwr29";

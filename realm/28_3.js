@@ -1,0 +1,18 @@
+// ENU metres. EA AIMS, OS OpenData, Defra (CC BY), © OpenStreetMap contributors (ODbL). See SOURCES.md.
+// The Avon adapter drapes these outlines and paths on the matching EA terrain field.
+export default function build({group,box,extrude}){
+return group("realm_28_3",[
+box("site",1000,1000,0.5,"#dfddc4").at(24500,-500,-0.5),
+group("wood",[
+extrude("wood_os_06bbd204d5b7411eaac4c5e95dfe5a87_0",[[24725.71,-74.82],[24689.84,-31.51],[24668.09,0],[24694.58,0],[24750.35,-73.48],[24731.5,-83.05]],0.01,[],"#75a680"),
+extrude("wood_os_5e6215ab097a40fdbb9574d21c61c3e9_0",[[24999.03,-237.52],[24999.21,-233.23],[25000,-231.41],[25000,-241.75]],0.01,[],"#75a680"),
+]),
+])
+}
+export const paths=[];
+export const sites=[];
+export const sources={"os_06bbd204d5b7411eaac4c5e95dfe5a87":["","Woodland",0.0,0],"os_5e6215ab097a40fdbb9574d21c61c3e9":["","Woodland",0.0,0]};
+export const routes=[];
+export const borders=[[[25000,-745],[24969,-683],[24923,-635],[24931,-585],[25000,-530.08]]];
+export const decks=[];
+export const edgeLight="iJmZlIuFh357e3Rzbm5ubm5ybm5uhZCLg4GBeXl1eX6HkJabqKiqrbW4tcDI093g5+fq7Ozq5+fg4PX4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pjj6O/0+Pb3+Pj07/Tx7+rl593g5eDb29PQ09PQyMjAvbi9vbOws7OwrbCtrbOtrbW4ubm5vru7vr21uLWys6qfnJWSm56el56nsKioraOcnJaWjY6XorW6vbusoaGaioWAfoNzbm5ufKOxtq+mn5aVh3+AdnBubm51c25vcnVwbm5ubm5yb25ubm5xcHJzcnBubnByc25ubnN1bm5uobrCwLi4w8PAw8DAw8XLyMjT1t7j2974+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pjm2NjWwrWtrbq9urWopZ6WlpujqK2zwMPLy8vQzcjN083Lzc3NyMXIy83Q0NDQ0NPNyMvL0NPQzcjNzdDQ083Q0NDV0NXTzdPV09DNzdDLy8vN0NDL0M3IyMvNzc3Ly8jGxcDDxcDAvrm5vLe3urq6tbW3usPPzdbY1tvU1NHKzc/R1MrGysjGzc3P09HKyMjKxsjDwb63tbWvr6+ztrG0t7y5tLa6w8XAuL2+trzDt6uvvcPCxdPDyNjVxcXS2dTQ2dnb2dnb29vb29vb29ne4dnW2dve4eHh3qKI0/jrusvTy8XIwMDOy8jIyMjLzsvLy83O0NDQ0NDO09DW2dbZ09nZ29jW3tjW2N7Y2NbW2NbY1tPY1tbT09jW09bT1tjT09bW09PT09DQ2NjT0NPT09DT087T09DQ09PT1s7OztDQ0M7Q09DT1tPZ1tPb1tPT2dbW2dbb2dbZ09bZ09bZ2dne4+Pe2+Hh4eHe3t7b297h29nW2dnZ2dnZ2dPT1tPW1tPW1s7T3tvW09PW1tjW1tjT1tjY1tbY297e3t7g29jb3uPg3t7g3t7g497e4+Dg497e4+Pj5uPm4OPj4ePj4+Hj5uDb1tvj3t7e4eHe3tjb29be29ve2Nvb3t7b29ve297b297b29jb3tje3tvb297b1tvb2dve4d7e3tvb4dvh3tve2+De4ODe3t7h4ePm497e4+Hh3uPm5uPb5ujm4+Pm49nj5uHh5uPj5uPh4+bm3uPm4+Pm4+Pj4+bm4+Hh6Ojj4+He4+be4ebj5ubm4ePj3uPj4N7g4+bh3t7m4+Dg4ODj4+Pe4+Dj4ODj4N7g4+Pj4ODe4+jj3uDj4+bj6+jo6O3o7e3w9fDt7fX18u3y+Pfy8vf4+Pj4+Pf49vj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4iIijwMW4tbW1tbCysrCysrCtraqtr62wsrKtsLKysKioqqilo6CjpaWoqKioraqora2oqq2qqqioqquoqqiqrailqKilpaWmoaGhn56jqKOnmJKUmJianJ6jo6OjfYCMio+Jk5OUlJaSj5OAe42Lfo+z2MN8bm6i0MCEbnqXq7i9wLq1u7iurq6zuLrAwsW9vcDAw8XDw8XDw8PDyMjIyMjIyMjIxcXCwsjIy8vFwsjIyMjIy8jOzsvLy8vQ0M7L0NbTztDQ2NjW2Nje6OXg3uDg4ODl6+jo5uvt5ePl5/Xw9/Xy8vj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Obm+Pj4+Pj4+Pj04/X3+Pj4+Pj4+Pj4+Pj49PL4+Pj46O/4+Pj4+Pj48u/v+Pbx+Pb07/Ty7/Ly8vHy7+/v7+/y7+vt7e3r6O3o6OXj4+Xj4ODj497e3uPl6Ovr6O3t7ero5eXl49vg4N7g4+Pe5ujj3uPg3uDY297b3uDb3uPj4ODe3t7b2Nvb2NjY3t7b3uPj4+Pj4ODg4eHh3tvg4N7b3uPe2+Hh4d7e3uPg3uDg3tve4N7e3t7e3t7e29ve1tjb3t7b2Nvb2NPW2N7Y29nZ2NnZ29nZ29vW09bW29nW2dnW2dnb2dnZ1tnW1tbZ2dbW2NvZ2dnZ29nZ0NXUz8/Ly8vDyMW+xcXIzcW7wMjIxs3DwcrIw7qsqbXQuKGZnrDd+Pj4zZeIjJiirsXs3t3457afqLXCxcjV0+D0+OWelZqn0ObY1tjTztDZ08vT29vb29ve3uHh4eHh4dvb2+Hb29vb3t7bxbjb8PDm0NDQztDT0NDQzsvO0NDQzs7Q0M7Oy9DQy8XF09PQyMXAxcjIxcXIyMvQzsvIwsC9wsXFwsK6usDAvcDAwMDAwLi4usC9vbi6vbq4tbK9uLi6vb23ur24tbq4uLq4tbi9vb23vcDAwMXLzdLPxcC6s6qpq660ub2/v8jW1dXR2c7Aw9PTzdDS09LSzsbI0NDT08vL09PY1tje6/X4+Pj4+PjQ9fj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pf4+Pbi4O/3+Pjt1dXg7/Ht+Pf4+Pj4+Pjo4OLx+Pj48vf4+N/T097w9Pj4+Pj4+Pj4+Pj4+Pj4+Pjx9fj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj49/T0+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+PX1+Pj4+Pj4+PLw8Pj4+Pj4+Pj4+PXy8vf19fLm6Pj4";

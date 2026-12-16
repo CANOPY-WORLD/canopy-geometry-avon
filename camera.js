@@ -1,9 +1,12 @@
-import {verified, loadModule} from './source.js';
-import {createBlend} from './blend.js';
-import {createSheets} from './sheets.js?v=height1';
-import {overview} from './overview.js?v=height1';
-import {visibleCells} from './viewport.js';
-import {drawPins} from './overview.js?v=height1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=71f31ff74266';
+import {bridgeEvidence} from './evidence.js?v=71f31ff74266';
+import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=71f31ff74266';
+import {verified, loadModule} from './source.js?v=71f31ff74266';
+import {createBlend} from './blend.js?v=71f31ff74266';
+import {createSheets} from './sheets.js?v=71f31ff74266';
+import {overview} from './overview.js?v=71f31ff74266';
+import {visibleCells} from './viewport.js?v=71f31ff74266';
+import {drawPins} from './overview.js?v=71f31ff74266';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -68,6 +71,7 @@ export async function openCity(meta, onView, choose) {
     if (!old) return;
     scene.remove(old);
     for (const mesh of old.children) {
+      freeDrape(mesh.material);
       mesh.geometry.dispose();
       if (mesh.isInstancedMesh) mesh.dispose();
     }
@@ -84,7 +88,7 @@ export async function openCity(meta, onView, choose) {
         if (values) geometry.setAttribute(key,new T.BufferAttribute(values,key==='uv'?2:3,values.BYTES_PER_ELEMENT===1));
       }
       if (part.index) geometry.setIndex(new T.BufferAttribute(part.index,1));
-      const material = part.type==='finish' ? finish(part.style) : materials[part.type];
+      const material = payload.drape ? drapedMaterial(T,payload.drape) : part.type==='finish' ? finish(part.style) : materials[part.type];
       let mesh;
       if (part.matrix) {
         mesh = new T.InstancedMesh(geometry,material,part.matrix.length/16);
@@ -96,9 +100,11 @@ export async function openCity(meta, onView, choose) {
       mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
       node.add(mesh);
     }
+    if(payload.drape?.decks.length)node.add(spanMesh(T,payload.drape));
     remove(job.key);
     loaded.set(job.key,node);
     scene.add(node);
+    if(payload.drape) refreshHeight();
   }
   function complete(slot, data) {
     const job = slot.job;
@@ -125,7 +131,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=tiles1',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=71f31ff74266',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -143,6 +149,125 @@ export async function openCity(meta, onView, choose) {
 
   const blend = createBlend(T,renderer);
   const overviewScene = new T.Scene();
+  // Navigation operates in ENU as in London. The render boundary rotates both
+  // world roots and the draw camera by -90° around E: (E,N,U) -> (E,U,-N).
+  const orient = new T.Matrix4().makeRotationX(-Math.PI/2);
+  const displayCamera = camera.clone();
+  scene.rotation.x=overviewScene.rotation.x=-Math.PI/2;
+  updateLayers(meta.hydro);
+  function fieldAt(x,y) {
+    const id='land:b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
+    return loaded.get(id)?.children[0]?.material.userData.drape;
+  }
+  function refreshHeight(){
+    const d=fieldAt(target.x,target.y);
+    if(!d || view?.regional)return;
+    const h=datum(d,target.x,target.y);
+    if(Math.abs(h-target.z)<.01)return;
+    camera.position.z+=h-target.z;target.z=h;
+    camera.updateMatrixWorld();ground.constant=-h;
+  }
+  $('showLayers').onclick=()=>{
+    const p=$('layers');p.hidden=!p.hidden;
+    $('showLayers').setAttribute('aria-expanded',String(!p.hidden));
+    if(!p.hidden)$('probe').hidden=true;
+  };
+  $('layers').onchange=()=>{
+    updateLayers();
+    for(const node of loaded.values())for(const mesh of node.children){
+      repaint(mesh.material);
+      if(mesh.material.userData.span)mesh.visible=$('layers').querySelector('[value="bridge"]').checked;
+    }
+    $('probe').hidden=true;
+    draw();
+  };
+  $('closeProbe').onclick=()=>$('probe').hidden=true;
+  $('topView').onclick=()=>{
+    stopZoom();
+    camera.position.set(0,-.01,1).normalize().multiplyScalar(14000).add(target);
+    controls.update();changed(true);
+  };
+  let click;
+  canvas.addEventListener('pointerdown',e=>{
+    click=!view?.regional&&e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null;
+  });
+  canvas.addEventListener('pointercancel',()=>{click=null});
+  canvas.addEventListener('click',e=>{
+    if(click===null||view?.regional||e.button!==0||(click&&Math.hypot(e.clientX-click[0],e.clientY-click[1])>4))return;
+    click=undefined;
+    const box=canvas.getBoundingClientRect();
+    const nx=2*(e.clientX-box.left)/box.width-1, ny=1-2*(e.clientY-box.top)/box.height;
+    const scan=new T.Raycaster();
+    scan.setFromCamera({x:nx,y:ny},displayCamera);
+    const surfaces=[...loaded.values()].map(g=>g.children[0]).filter(m=>m?.material?.userData.drape);
+    const spans=[...loaded.values()].flatMap(g=>g.children.filter(m=>m.material?.userData?.span&&m.visible));
+    let hit=pickTerrain(T,scan,surfaces);
+    const crossing=scan.intersectObjects(spans,false)[0];
+    if(crossing&&(!hit||crossing.distance<hit.distance))hit=crossing;
+    let span,deckHeight;
+    if(hit?.object.material.userData.span){
+      span=hit.object.userData.ids[hit.faceIndex];
+      deckHeight=hit.point.y;
+      const down=new T.Raycaster(new T.Vector3(hit.point.x,750,hit.point.z),new T.Vector3(0,-1,0));
+      hit=pickTerrain(T,down,surfaces);
+    }
+    if(!hit){$('probe').hidden=true;return}
+    const {x,y:h,z}=hit.point,y=-z,d=hit.object.material.userData.drape;
+    const matches=identify(d,x,y,Math.min(8,Math.max(.6,4/camera.zoom)),span);
+    $('elevation').textContent=h.toFixed(2)+' m ODN · terrain';
+    const targetBox=$('observed');targetBox.replaceChildren();
+    const info=document.createElement('small');
+    info.textContent='BNG E '+(x+380000).toFixed(1)+' · N '+(y+170000).toFixed(1)+' m · '+d.spacing+' m mesh'+(d.spacing===2?' + 1 m inserts':'');
+    targetBox.append(info);
+    if(d.spacing>2){
+      const note=document.createElement('small');
+      note.textContent='Generalised relief · zoom in for a finer elevation';
+      targetBox.append(note);
+    }
+    const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
+    const audit=cells.get(tileID)?.survey;
+    if(audit){
+      const item=document.createElement('details'),summary=document.createElement('summary');
+      item.className='survey-check';item.dataset.tile=tileID;
+      item.dataset.result=audit.review?'review':audit.n?'paired':'unpaired';
+      summary.textContent=tileID+' · '+(audit.review?'Survey dates disagree':audit.n?'Two-date terrain check':'No paired terrain sample');
+      item.append(summary);
+      const add=text=>{const line=document.createElement('small');line.textContent=text;item.append(line)};
+      add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      if(audit.n){
+        add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
+        if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
+        if(audit.review){
+          const [hits,context]=audit.quarry?[audit.quarry,'quarry areas']:[audit.wood,'woodland'];
+          add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
+        }
+      }else add('There is no common 25 m sample from two eligible surveys for this square.');
+      const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
+      targetBox.append(item);
+    }
+    if(span){
+      const note=document.createElement('div');
+      note.textContent='Inferred deck · approx. '+deckHeight.toFixed(1)+' m ODN';
+      targetBox.append(note);
+      const check=d.decks.find(row=>row[0]===span)?.[4];
+      if(check?.length)targetBox.append(bridgeEvidence(check,span));
+    }
+    for(const {title,provider,style,code} of matches){
+      if(code.startsWith('defra_')){
+        renderReport(targetBox,code,meta.hydro.reported);
+        continue;
+      }
+      const block=document.createElement('div'),citation=document.createElement('small');
+      block.textContent=title+(style?' · '+style.replaceAll('_',' '):'');
+      citation.textContent=provider;block.append(citation);targetBox.append(block);
+      pondNotice(block,code,meta.hydro);
+      traceNotice(block,code,meta.hydro);
+      flowNotice(block,code,meta.hydro);
+    }
+    $('probe').hidden=false;
+    if(!$('layers').hidden)$('showLayers').click();
+  });
+
   overviewScene.add(sun.clone(),sky.clone());
   const backdrop = new T.Group();
   scene.add(backdrop);
@@ -150,9 +275,10 @@ export async function openCity(meta, onView, choose) {
   let city, opening, fitting = false;
   function loadCity() {
     if (city || opening) return;
-    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6000)
+    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6300, meta)
       .then(group => {
         city = group;
+        sheets.useRelief?.(group.userData.relief);
         overviewScene.add(city);
         backdrop.add(city.getObjectByName('ground'));
         if (view.regional) for (const id of loaded.keys()) remove(id);
@@ -165,7 +291,23 @@ export async function openCity(meta, onView, choose) {
   function plan() {
     const queue = [];
     const visible = visibleCells(meta.cells,view.corners);
-    sheets.update(view.span < view.far && view.span > view.limit*.48 ? visible : []);
+    if(!view.regional){
+      // Include raised cells just outside the intersection with the navigation plane.
+      const have=new Set(visible.map(c=>c.id));
+      const dx=(camera.position.x-target.x)/(camera.position.z-target.z);
+      const dy=(camera.position.y-target.y)/(camera.position.z-target.z);
+      const xx=view.corners.map(p=>p[0]), yy=view.corners.map(p=>p[1]);
+      const w=Math.min(...xx),e=Math.max(...xx),s=Math.min(...yy),n=Math.max(...yy);
+      for(const c of meta.cells){
+        if(!c.terrain||have.has(c.id))continue;
+        const lo=c.low-target.z,hi=c.high-target.z;
+        const x=c.x*1000-3500,y=c.y*1000-3500;
+        if(x+500>=w+Math.min(lo*dx,hi*dx)&&x-500<=e+Math.max(lo*dx,hi*dx)&&
+           y+500>=s+Math.min(lo*dy,hi*dy)&&y-500<=n+Math.max(lo*dy,hi*dy))visible.push(c);
+      }
+    }
+    canvas.dataset.terrain=visible.filter(c=>c.terrain).length;
+    sheets.update(view.span < view.far && view.span > view.limit*.48 ? visible.filter(c=>c.terrain) : []);
     if (!failed.has('overview')) loadCity();
     if (view.regional) {
       if (city) {
@@ -186,7 +328,9 @@ export async function openCity(meta, onView, choose) {
       const detail = close && d < 860;
       const add = (key,mode,priority,options) =>
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
-      if (c.realm) add('land:'+c.id,'land',d,{surface:true,file:c.realm,sha:c.realmSha});
+      const spacing=view.span<1450&&d<1500?2:view.span<2900&&d<2050?4:view.span<4500?10:20;
+      if (c.realm) add('land:'+c.id,'land'+spacing,d,{surface:true,file:c.realm,sha:c.realmSha,
+        terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing});
       if (c.status !== 'empty') {
         const hide = claims.get(c.id)||[];
         add(c.id,detail?'detail':'base',d+180,{...c,detail,hide});
@@ -237,13 +381,20 @@ export async function openCity(meta, onView, choose) {
       const t = city ? clamp((view.span/view.limit-.78)/.22,0,1) : 0;
       const opacity = t*t*(3-2*t);
       // The same ground fills gaps under district tiles while they stream.
-      blend(scene,overviewScene,camera,opacity,backdrop);
+      displayCamera.copy(camera);
+      displayCamera.applyMatrix4(orient);
+      displayCamera.updateMatrixWorld();
+      // Orthographic depth bias for the backdrop only. Shifting along the
+      // sightline preserves every projected coordinate while keeping the
+      // coarse interpolation behind the loaded near terrain.
+      camera.getWorldDirection(backdrop.position).multiplyScalar(920);
+      blend(scene,overviewScene,displayCamera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
       const ready = !timer && !motion && (view.regional ? !!city && sharp : !!city && complete===wanted.size);
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
-        view.regional ? (city ? (sharp ? canvas.dataset.cells+' tiles · Overview' : 'Refining map…') : 'Opening overview…') :
-        ready ? canvas.dataset.cells+' grid cells in view' : 'Loading '+complete+' / '+wanted.size;
+        view.regional ? (city ? (sharp ? meta.active.toLocaleString('en-GB')+' terrain tiles · Overview' : 'Refining map…') : 'Opening overview…') :
+        ready ? (cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
       $('retry').hidden = !failed.size;
     });
   }
@@ -256,7 +407,11 @@ export async function openCity(meta, onView, choose) {
   function changed(immediate = false) {
     if (!initialized) return;
     canvas.dataset.state = 'loading';
-    const shift = new T.Vector3(clamp(target.x,-31000,33000),clamp(target.y,-35000,31000),0).sub(target);
+    const tx=clamp(target.x,-32000,34000),ty=clamp(target.y,-36000,32000);
+    const surface=fieldAt(tx,ty);
+    const z=surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z;
+    const shift=new T.Vector3(tx,ty,z).sub(target);
+    ground.constant=-z;
     target.add(shift);
     camera.position.add(shift);
     controls.minZoom = Math.min(width/90000,height/88000);
@@ -275,6 +430,9 @@ export async function openCity(meta, onView, choose) {
     const switched = view?.regional !== regional;
     view = {corners,span:Math.max(w,h),regional,limit,far:width < 700 ? 9000 : 13500};
     canvas.dataset.mode = regional ? 'overview' : 'district';
+    $('layerHint').textContent=regional?'Zoom into a 3D tile to change its water layers.':'Click the ground for elevation and source IDs.';
+    for(const input of $('layers').querySelectorAll('input'))input.disabled=regional&&!['grid','border'].includes(input.value);
+    if(regional)$('probe').hidden=true;
     $('whole').setAttribute('aria-pressed',String(fitting));
     onView(corners,w,h);
     $('extent').textContent = (w/1000).toFixed(2)+' × '+(h/1000).toFixed(2)+' km';
@@ -306,15 +464,17 @@ export async function openCity(meta, onView, choose) {
     fitting = false;
     const c = cells.get(id);
     if (!c) return;
+    $('probe').hidden=true;
     focus = id;
     landmark = mark;
-    const delta = new T.Vector3(mark?.x ?? c.x*1000-3500,mark?.y ?? c.y*1000-3500,0).sub(target);
+    const delta = new T.Vector3(mark?.x ?? c.x*1000-3500,mark?.y ?? c.y*1000-3500,mark?.z ?? c.z ?? 0).sub(target);
     target.add(delta);
     const districtZoom = Math.max(Math.min(height/2200,width/2250),
       Math.max(width,height/Math.cos(.55))/(width < 700 ? 4600 : 6300));
     if (reset || mark || !initialized || view?.regional) {
       camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(14000).add(target);
-      if (mark && !mark.place) {
+      if (mark?.span) camera.zoom = Math.max(Math.min(width,height)/mark.span,Math.max(width,height/Math.cos(.55))/(width<700?4300:6000));
+      else if (mark && !mark.place) {
         const b = locations[mark.id]?.bounds;
         const scale = b ? Math.max(b[3]-b[0],b[4]-b[1],b[5]-b[2]) : 260;
         camera.zoom = Math.min(width,height)/Math.max(180,scale*1.9);

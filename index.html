@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avon catchment · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=smooth1">
+<link rel="stylesheet" href="./map.css?v=71f31ff74266">
 </head>
 <body id="region">
 <header class="mapBar">
- <div class="brand"><svg viewBox="0 0 24 24"><path d="M12 1 23 7 12 13 1 7Z" fill="#237257"/><path d="m1 12 11 6 11-6M1 17l11 6 11-6"/></svg>CANOPY / GEOMETRY</div>
+ <div class="brand">AVON / TERRAIN</div>
  <h1>Avon catchment</h1>
  <span id="total"></span>
  <a id="editor" href="https://github.com/CANOPY-WORLD/canopy-geometry-avon">Project ↗</a>
@@ -18,7 +18,7 @@
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
  <div id="places">
   <button id="whole" title="Fit all of Avon catchment">Whole Avon</button>
-  <input type="search" id="findPlace" placeholder="Place or tile" aria-label="Find a place or tile" list="placesList" autocomplete="off">
+  <input type="search" id="findPlace" placeholder="Place, tile or water ID" aria-label="Find a place, tile or water source ID" list="placesList" autocomplete="off">
   <datalist id="placesList"></datalist>
   <button data-spot="bristol">Bristol</button>
   <button data-spot="bath">Bath</button>
@@ -26,6 +26,7 @@
   <button data-spot="wellow">Wellow Brook</button>
  </div>
  <div id="cameraTools">
+  <button id="topView" aria-label="View from above" title="View from above">⊞</button>
   <button id="north" title="North up" aria-label="North up">N ↑</button>
   <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
   <button id="wider" title="Zoom out" aria-label="Zoom out">−</button>
@@ -33,8 +34,44 @@
  </div>
  <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Avon catchment…</span> <button id="retry" hidden>Retry</button></div>
  <div id="pins"></div>
- <div id="layers"><label><input id="borderLayer" type="checkbox" checked>Subcatchments</label><label><input id="gridLayer" type="checkbox" checked>1 km grid</label></div>
- <footer>EA reference · 3D assets pending · <a href="https://github.com/CANOPY-WORLD/canopy-geometry-avon#sources">Environment Agency / OS · OGL</a></footer>
+<div id="surveyPanel">
+ <button type="button" id="showLayers" aria-expanded="false" aria-controls="layers">Layers</button>
+ <section id="layers" hidden aria-label="Terrain and water layers">
+  <strong>Map layers</strong>
+  <small id="gridCounts"></small>
+  <label><input type="checkbox" id="borderLayer" value="border" checked> EA reference subcatchments</label>
+  <label><input type="checkbox" id="gridLayer" value="grid"> 1 km grid</label>
+  <small id="layerHint">Zoom into a district to inspect the ground.</small>
+  <label><input type="checkbox" value="rivers" checked> Rivers, canals &amp; tidal water</label>
+  <label><input type="checkbox" value="streams" checked> Streams &amp; drains</label>
+  <label><input type="checkbox" value="ponds" checked> Lakes &amp; ponds</label>
+  <label><input type="checkbox" value="axis"> OS flow centrelines</label>
+  <label><input type="checkbox" value="trace"><i class="traceLine"></i> Inferred brook centres</label>
+  <label><input type="checkbox" value="route" checked> Flow links without mapped water</label>
+  <label><input type="checkbox" value="culvert" checked> OSM covered reaches</label>
+  <label><input type="checkbox" value="gates" checked> Weirs &amp; locks</label>
+  <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
+  <label><input type="checkbox" value="sewage" checked> Wastewater treatment</label>
+  <label><input type="checkbox" value="supply" checked> Waterworks, wells &amp; springs</label>
+  <label><input type="checkbox" value="facility" checked><i class="sampleSite"></i> Works reports · 2022</label>
+  <label><input type="checkbox" value="outfall" checked><i class="sampleSite out"></i> Discharge points · 2022</label>
+  <label><input type="checkbox" value="pump" checked> Pumps</label>
+  <label><input type="checkbox" value="wood" checked> Woodland</label>
+  <strong>EA channel inventory</strong>
+  <label><input type="checkbox" value="eaculvert" checked> Culverts</label>
+  <label><input type="checkbox" value="eachannel"> Open channel axes</label>
+  <label><input type="checkbox" value="eacontrol"> Weirs, gates &amp; fish passes</label>
+  <label><input type="checkbox" value="eaoutlet"> Outfall structures</label>
+  <small>EA outfalls include drainage structures. Check the separate Defra layer for reported wastewater locations.</small>
+  <div class="terrainKey"><i></i><div><span>0</span><span>100</span><span>200</span><span>300 m ODN</span></div></div>
+  <small>EA ground elevations. Water follows the terrain. Decks use approach heights. Water levels and clearances are unknown.</small>
+ </section>
+</div>
+<section id="probe" aria-live="polite" hidden>
+ <button id="closeProbe" aria-label="Close details">×</button>
+ <strong id="elevation"></strong><div id="observed"></div>
+</section>
+ <footer><a href="./sources.html">EA LiDAR · OS OpenData · OGL v3</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL</footer>
 </main>
 <section id="chooser" aria-label="Avon catchment map">
   <div id="mapTools">
@@ -43,8 +80,8 @@
     <button id="foldMap" aria-label="Collapse map" aria-expanded="true">−</button>
   </div>
   <div class="mapBar shortcuts">
-   <label>Find a tile <input id="tileID" placeholder="b_-1_-2" autocapitalize="off" spellcheck="false"></label>
-   <button id="goTile">Go</button>
+   <label>Find a tile or place <input id="tileID" list="placeMap" placeholder="b_-1_-2" autocapitalize="off" spellcheck="false"></label>
+   <datalist id="placeMap"></datalist><button id="goTile">Go</button>
    <button data-cell="b_-18_6">Bristol</button>
    <button data-cell="b_-1_-2">Bath</button>
    <button data-cell="b_-12_-9">Cam Brook</button>
@@ -55,8 +92,8 @@
    <div id="mapZoom"><button aria-label="Zoom in on map" id="mapIn">+</button><button id="mapFit">Fit</button><button aria-label="Zoom out on map" id="mapOut">−</button></div>
    <div id="mapStatus" role="status">Loading coverage…</div>
   </div>
-  <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA catchment preview</small></div>
+  <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA reference and project grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=tiles1"></script>
+<script type="module" src="./map.js?v=71f31ff74266"></script>
 </body></html>

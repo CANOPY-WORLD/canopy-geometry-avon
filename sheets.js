@@ -4,28 +4,32 @@ export function sheetKeys(cells) {
 }
 
 export function createSheets(T, scene, draw) {
-  const plane = new T.PlaneGeometry(4000,4000);
+  let field;
   const loader = new T.TextureLoader();
   const cache = new Map();
   let needed = new Set();
   let pending = 0;
 
   function pump() {
+    if(!field)return;
     for (const key of needed) {
       if (pending >= 4) break;
       if (cache.has(key)) continue;
       pending++;
       cache.set(key,null);
-      loader.load('./districts/'+key+'.webp?v=height1', map => {
+      loader.load('./districts/'+key+'.webp?v=71f31ff74266', map => {
         pending--;
         if (needed.has(key)) {
           map.colorSpace = T.SRGBColorSpace;
           map.anisotropy = 4;
-          const mesh = new T.Mesh(plane,new T.MeshBasicMaterial({
+          const mesh = new T.Mesh(field.geometry(T,key,false),new T.MeshBasicMaterial({
             map,transparent:true,depthWrite:false,opacity:0
           }));
-          const [x,y] = key.split('_').map(Number);
-          mesh.position.set(x*4000-2000,y*4000-2000,-.5);
+          mesh.renderOrder=1;
+          mesh.material.side=T.DoubleSide;
+          mesh.material.polygonOffset=true;
+          mesh.material.polygonOffsetFactor=-1;
+          mesh.material.polygonOffsetUnits=-1;
           mesh.userData.started = performance.now();
           scene.add(mesh);
           cache.set(key,mesh);
@@ -46,12 +50,14 @@ export function createSheets(T, scene, draw) {
   }
 
   return {
+    useRelief(loaded){field=loaded;pump()},
     update(cells) {
       needed = sheetKeys(cells);
       for (const [key,mesh] of cache) {
         if (needed.has(key) || mesh === null) continue;
         if (mesh) {
           scene.remove(mesh);
+          mesh.geometry.dispose();
           mesh.material.map.dispose();
           mesh.material.dispose();
         }

@@ -9,7 +9,7 @@ const hashes = {
   'viewer/engine.js':'7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0',
   'viewer/finishes.js':'d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b',
   'assemble.js':'355015bb3aa473a5ce6dd04cb1461979e8202b112ca6b4f722c667f46b91da75',
-  'status.json':'a07020ffff30dfa9c9c67cf930aecd6cd3ee95ef35f2c14353901cf37caac44f',
+  'status.json':'4f386ad514a14b7b40f91c044c1a3b07d378c14302db7889b08199b4bdeeb17d',
   'coverage.json':'4b5f341022b7be9b82b7ab242d5f02ca0388b253159a295df84a877cc4b18df0'
 };
 
@@ -32,7 +32,7 @@ async function unpack(bytes, size) {
     output.set(chunk, used);
     used += chunk.length;
   }
-  if (used !== size) throw Error('Incomplete building tile');
+  if (used !== size) throw Error('Incomplete tile');
   return output.buffer;
 }
 
@@ -45,7 +45,15 @@ export async function verified(path, expected = hashes[path]) {
   let reason;
   for (const host of local ? [new URL('./',import.meta.url).href] : hosts) {
     try {
-      const response = await fetch(host + name, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
+      const request=()=>fetch(host + name, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
+      let response;
+      try { response=await request(); }
+      catch(err) {
+        // Retry one interrupted static request. Never bypass a checksum or HTTP error.
+        if(!local || err.name!=='TypeError')throw err;
+        await new Promise(resolve=>setTimeout(resolve,180));
+        response=await request();
+      }
       if (!response.ok) throw Error(name + ' HTTP ' + response.status);
       let bytes = await response.arrayBuffer();
       if (local && path.gzip) bytes = await unpack(bytes, path.bytes);
@@ -53,7 +61,7 @@ export async function verified(path, expected = hashes[path]) {
       const digest = await crypto.subtle.digest('SHA-256', bytes);
       const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
       if (hex !== expected) throw Error('Checksum mismatch for ' + name);
-      return new TextDecoder().decode(bytes);
+      return path.binary ? bytes : new TextDecoder().decode(bytes);
     } catch (error) { reason = error; }
   }
   throw reason;
