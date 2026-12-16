@@ -1,8 +1,8 @@
-import {revealSourceLayer} from './drape.js?v=71f31ff74266';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=71f31ff74266';
-import {bridgeEvidence} from './evidence.js?v=71f31ff74266';
-import {verified} from './source.js?v=71f31ff74266';
-import {openCity} from './camera.js?v=71f31ff74266';
+import {revealSourceLayer} from './drape.js?v=be45d66a5cae';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=be45d66a5cae';
+import {bridgeEvidence} from './evidence.js?v=be45d66a5cae';
+import {verified} from './source.js?v=be45d66a5cae';
+import {openCity} from './camera.js?v=be45d66a5cae';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -38,11 +38,12 @@ async function findSource(text,update=true){
     revealSourceLayer(kind);
     const tile='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
     input.value='';input.setCustomValidity('');input.blur();
-    const name=label||kind;
+    const sharedSpan=['osm_w673437079','osm_w912985733','osm_w85523488','osm_w85525221'].includes(id);
+    const name=sharedSpan||id==='osm_w85523487'?'Avonmouth Bridge · M5':label||kind;
     const spot={id:'record_'+id,name,x,y,z,tile,kind,source:id,place:true,span:kind==='wastewater'?770:310};
     choose(tile,false,spot);
     if(update)setRoute('source-'+id);
-    $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name+' · '+kind;
+    $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;
     const value=document.createElement('small');
     value.textContent=id+(version?' v'+version:'')+' · '+style;
     const xy=document.createElement('small');
@@ -58,6 +59,11 @@ async function findSource(text,update=true){
     traceNotice($('observed'),id,hydroDescriptor);
     flowNotice($('observed'),id,hydroDescriptor);
     if(assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
+    else if(sharedSpan){
+      const note=document.createElement('small');
+      note.textContent='Shared span · osm_w85523487';
+      $('observed').append(note,bridgeEvidence(index.osm_w85523487[7],'osm_w85523487'));
+    }
     $('probe').hidden=false;
     return true;
   } catch(error) {

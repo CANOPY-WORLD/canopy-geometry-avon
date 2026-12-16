@@ -1,12 +1,12 @@
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=71f31ff74266';
-import {bridgeEvidence} from './evidence.js?v=71f31ff74266';
-import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=71f31ff74266';
-import {verified, loadModule} from './source.js?v=71f31ff74266';
-import {createBlend} from './blend.js?v=71f31ff74266';
-import {createSheets} from './sheets.js?v=71f31ff74266';
-import {overview} from './overview.js?v=71f31ff74266';
-import {visibleCells} from './viewport.js?v=71f31ff74266';
-import {drawPins} from './overview.js?v=71f31ff74266';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=be45d66a5cae';
+import {bridgeEvidence} from './evidence.js?v=be45d66a5cae';
+import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=be45d66a5cae';
+import {verified, loadModule} from './source.js?v=be45d66a5cae';
+import {createBlend} from './blend.js?v=be45d66a5cae';
+import {createSheets} from './sheets.js?v=be45d66a5cae';
+import {overview} from './overview.js?v=be45d66a5cae';
+import {visibleCells} from './viewport.js?v=be45d66a5cae';
+import {drawPins} from './overview.js?v=be45d66a5cae';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -131,7 +131,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=71f31ff74266',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=be45d66a5cae',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {

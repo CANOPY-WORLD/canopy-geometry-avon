@@ -10,6 +10,15 @@ a{color:#14675a;text-underline-offset:.15em}p{max-width:74ch}table{font-size:.9r
 summary{cursor:pointer;font-weight:600}nav,section{border-bottom:1px solid #dde3d7;padding:1em 0}
 code{overflow-wrap:anywhere}#tiles a{display:inline-block;padding:4px 0}#tile{font:inherit;max-width:100%;padding:8px 10px;border:1px solid #819985;border-radius:5px}
 small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15em;margin:.75em 0;background:#f1f5ed;border-left:3px solid #447760}#crossings h3{margin:0;font-size:1.06em}#crossings article p{margin:.35em 0}#tiles{overflow-wrap:anywhere}
+
+#profile{padding:1rem 1.2rem;margin:1em 0 1.5em;background:#f9faf6;border:1px solid #d3dfd4;border-radius:10px}
+#profile h3{color:#144c3c;font:600 1.4em Georgia,serif}
+#profile p{margin:.4em 0 .65em}
+#profile svg{display:block;width:100%;cursor:crosshair}
+#profile input{width:100%;accent-color:#175e49;margin:.72rem 0 .9rem}
+#profile output{display:block;font:600 14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#173f35}
+.gradeKey{display:flex;flex-wrap:wrap;gap:5px 15px;margin:.1em 0 .9em;font-size:13px}
+.gradeKey span{border-left:9px solid;padding-left:5px}
 </style></head><body><main>
 <nav><a href="./#whole">← Avon catchment</a> &nbsp; / &nbsp; <a href="./#map">Tile map</a></nav>
 <h1>Terrain and water</h1>
@@ -45,11 +54,11 @@ if(query){
   const box=document.getElementById('crossings'),caption=document.getElementById('bridgeChoice'),details=document.getElementById('bridgeSamples');
   box.hidden=false;
   try{
-    const res=await fetch('./crossing-checks.json?v=3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46');
+    const res=await fetch('./crossing-checks.json?v=e1bfbd563a2b2f08c8fea517d2a380e8e036a48d4fcc4ae5ed0a6bb30c2fa724');
     if(!res.ok)throw Error();
     const raw=await res.arrayBuffer();
     const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
-    if(sha!=='3be23d412d6e08e6dfb0b240cae592b47276cece478160ae5aafd6d48ea2ab46')throw Error();
+    if(sha!=='e1bfbd563a2b2f08c8fea517d2a380e8e036a48d4fcc4ae5ed0a6bb30c2fa724')throw Error();
     const {records,sources}=JSON.parse(new TextDecoder().decode(raw));
     if(!Object.hasOwn(records,query))throw Error();
     const report=records[query],link=document.createElement('a');
@@ -58,6 +67,66 @@ if(query){
     const check=document.createElement('p'),g=report.ground;
     check.textContent=g.checks+' terrain probes at mapped water · '+g.reason+'. These checks use the original 1 m DTM.';
     caption.after(check);
+    if(report.longitudinal){
+      const {station:s,z,plot:p,used,check:n,median}=report.longitudinal;
+      const el=document.createElement('section');el.id='profile';
+      const text=(name,phrase)=>{const node=document.createElement(name);node.textContent=phrase;el.append(node);return node};
+      const head=text('h3','Avonmouth Bridge · M5');
+      head.id='profileTitle';
+      text('p','The 2018 surface guides this inferred deck. The 2021 surface and a short 2019 section screen the fit. The surface can include vehicles. No water level or clearance is inferred.');
+      const ns='http://www.w3.org/2000/svg';
+      function element(tag,attrs,title,parent){
+        const m=document.createElementNS(ns,tag);
+        for(const k in attrs)m.setAttribute(k,attrs[k]);
+        if(title)m.textContent=title;
+        parent.append(m);return m;
+      }
+      const svg=element('svg',{viewBox:'0 0 730 252',role:'img','aria-label':'Elevation in metres ODN. The bridge rises above the earlier straight estimate, with a crest close to 41 m.'},null,el);
+      const domain=s.at(-1),x=d=>52+d/domain*654,y=h=>14+(46-h)*3.6;
+      element('rect',{x:52,y:14,width:654,height:202,fill:'#f3f5ee'},null,svg);
+      const label=(px,py,word,anchor='start')=>element('text',{x:px,y:py,'text-anchor':anchor,fill:'#43584e','font-size':13},word,svg);
+      for(let h=0;h<=40;h+=10){
+        element('path',{d:'M52 '+y(h)+'H706',stroke:'#cdd9cf'},null,svg);
+        label(41,y(h)+4,String(h),'end');
+      }
+      label(8,16,'ODN m');
+      for(let d=0;d<domain;d+=200)label(x(d),235,d===0?'0 m':String(d),'middle');
+      const line=(hues,vals,ticks=s,stroke=2,dash='')=>element('polyline',{
+        fill:'none',points:ticks.map((t,i)=>x(t)+','+y(vals[i])).join(' '),
+        stroke:hues,'stroke-width':stroke,'stroke-dasharray':dash,'stroke-linejoin':'round'
+      },null,svg);
+      line('#8d8267',p.terrain,s,1.75);line('#ab5436',p.prior,[0,domain],1.9,'7 5');
+      line('#125b47',z,s,3.0);
+      for(let i=0;i<s.length;i++){
+        if(p.national[i]!==null)element('circle',{cx:x(s[i]),cy:y(p.national[i]),r:2.8,stroke:'#fff','stroke-width':.8,fill:'#126e9a'},null,svg);
+        if(p.archive[i]!==null)element('path',{d:'M'+(x(s[i])-2.9)+' '+y(p.archive[i])+'h5.8',stroke:'#743473','stroke-width':1.7},null,svg);
+      }
+      const guide=element('line',{y1:14,y2:216,stroke:'#334a41','stroke-width':1.2},null,svg);
+      const marker=element('circle',{r:5.1,stroke:'#fff','stroke-width':1.8,fill:'#0e5544'},null,svg);
+      const key=text('div','');key.className='gradeKey';
+      for(const [tone,word]of [['#125b47','Fitted deck'],['#126e9a','2018 surface'],['#743473','2021 surface'],['#ab5436','Earlier estimate'],['#796745','Bare ground']]){
+        const item=document.createElement('span');item.textContent=word;item.style.borderColor=tone;key.append(item);
+      }
+      const output=text('output','');output.id='stationReadout';output.setAttribute('for','station');
+      const slide=document.createElement('input');
+      slide.type='range';slide.min=0;slide.max=s.length-1;slide.step=1;slide.id='station';
+      slide.setAttribute('aria-label','Distance along the bridge profile from its south-west approach');
+      el.append(slide);
+      const fmt=v=>v===null?'no sample':v.toFixed(2)+' m';
+      function at(i){
+        slide.value=i;const t=s[i]/domain;
+        const previous=p.prior[0]*(1-t)+p.prior[1]*t;
+        guide.setAttribute('x1',x(s[i]));guide.setAttribute('x2',x(s[i]));
+        marker.setAttribute('cx',x(s[i]));marker.setAttribute('cy',y(z[i]));
+        output.value=Math.round(s[i])+' m along · Deck '+fmt(z[i])+' · 2018 '+fmt(p.national[i])+' · 2021 '+fmt(p.archive[i])+' · Earlier '+fmt(previous)+' · Ground '+fmt(p.terrain[i]);
+        slide.setAttribute('aria-valuetext',output.value);
+      }
+      slide.oninput=()=>at(+slide.value);
+      svg.onclick=e=>at(Math.max(0,Math.min(s.length-1,Math.round(((e.clientX-svg.getBoundingClientRect().x)*730/svg.getBoundingClientRect().width-52)/654*(s.length-1)))));
+      at(z.indexOf(Math.max(...z)));
+      text('small','Move the slider from south-west to north-east. Points summarise the nearest cross sections in approximately 28 m bands. The deck fit uses '+used+' alternating sections. Across '+n+' interleaved sections selected for agreement, the median of the larger absolute difference to either flight is '+median.toFixed(2)+' m. These comparisons use the same surveys as the fit. The full one-metre checks below retain surface outliers.');
+      check.after(el);
+    }
     function row(title,rec){
       const element=document.createElement('article'),head=document.createElement('h3');
       head.textContent=title;element.append(head);
@@ -101,7 +170,7 @@ if(query){
 <tr><th scope="row">Ground</th><td>The Environment Agency’s 1 m terrain grid supplies the bare earth. Close views use a 2 m mesh with extra 1 m samples. Distance views simplify that surface. Click the terrain for the local survey comparison. Its time-separated samples cover a whole square. Missing observations and disagreements are flagged. <a href="docs/checks.csv" download>Download check results</a>.</td></tr>
 <tr><th scope="row">Open water</th><td>Water polygons follow that same surface. Blue lines show mapped channels. Their widths may be symbolic. LiDAR over water can include interpolated heights. Tides and river levels vary.</td></tr>
 <tr><th scope="row">Flow</th><td>OS Open Rivers supplies the flow network. At Netham Weir, a purple link connects the inland and tidal endpoints using OSM way 1256344484, version 3. Its endpoints were moved 3.03 m and 0.915 m onto the OS nodes. This connection is inferred. Dashed blue links have no nearby mapped water surface or channel in the layers used here. Dashed purple shows reported culverts and covered channels. Each can be selected separately.</td></tr>
-<tr><th scope="row">Crossings</th><td>Bridge footprints are mapped. Raised spans approximate a deck using terrain at the approaches. These estimates do not give a measured clearance or a flood threshold. Other crossings appear as plan symbols.</td></tr>
+<tr><th scope="row">Crossings</th><td>Bridge footprints are mapped. Most spans use terrain at their approaches. The Avonmouth Bridge profile uses a longitudinal fit to the EA surface. These estimates do not give a measured clearance or a flood threshold. Other crossings appear as plan symbols.</td></tr>
 <tr><th scope="row">Works</th><td>Facility boundaries and symbols show mapped features only. A site symbol does not establish operation, discharge, capacity or water quality.</td></tr>
 <tr><th scope="row">Context</th><td>Green polygons show woodland extent. Light reference areas come from the original EA operational catchment map and may differ from the project boundary. Search anchors are approximate.</td></tr>
 </table>
