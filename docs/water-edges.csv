@@ -1,0 +1,5 @@
+tile,span,ea_channel,shape,previous_edge_m,new_edge_m,slab_min_to_line_m,rim_top_min_to_line_m,lowest_rim_gap_before_m,height,edge,lowest_rim_gap_after_m,easting,northing
+b_16_-12,osm_w1272211515,ea_370109,decks,0.12,0.04,0.080651,0.118702,-0.001297,inferred,illustrative,0.078703,392682.65,154795.486
+b_17_20,osm_w172154152,ea_369821,decks,0.026,0.002,0.004795,0.011994,-0.014,inferred,illustrative,0.009995,393206.752,186987.078
+b_-5_8,ramp0_w39358436,ea_369449,passages,0.28,0.028,0.057181,0.55899,0.278991,inferred,illustrative,0.53099,371784.697,174282.775
+b_23_4,ramp1_w35462891,ea_368881,passages,0.14,0.003,0.006097,0.006986,-0.133013,inferred,illustrative,0.003987,399556.997,170819.027
