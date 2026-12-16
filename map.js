@@ -1,8 +1,10 @@
-import {revealSourceLayer} from './drape.js?v=be45d66a5cae';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=be45d66a5cae';
-import {bridgeEvidence} from './evidence.js?v=be45d66a5cae';
-import {verified} from './source.js?v=be45d66a5cae';
-import {openCity} from './camera.js?v=be45d66a5cae';
+import {gazetteer,buildingID} from './locate.js?v=11fde4b4f262';
+let searchAvon;
+import {revealSourceLayer} from './drape.js?v=11fde4b4f262';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=11fde4b4f262';
+import {bridgeEvidence} from './evidence.js?v=11fde4b4f262';
+import {verified} from './source.js?v=11fde4b4f262';
+import {openCity} from './camera.js?v=11fde4b4f262';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -31,8 +33,10 @@ async function findSource(text,update=true){
     const index=await catalogue;
     const id=[key,'or_'+key,'os_'+key].find(candidate=>Object.hasOwn(index,candidate));
     if(!id){
+      if(await searchAvon.building(key,update))return true;
+      if(key.startsWith('osm_w')&&await searchAvon.street(key.slice(4),update,true))return true;
       if(!update)showWhole();
-      problem('No water record for this ID in the current terrain coverage.');return true;
+      problem('No indexed water record, street anchor or building for this ID.');return true;
     }
     const [x,y,z,kind,label,style,version,assessment]=index[id];
     revealSourceLayer(kind);
@@ -69,6 +73,7 @@ async function findSource(text,update=true){
   } catch(error) {
     catalogue=null;
     if(!update)showWhole();
+    if(await searchAvon.building(key,update))return true;
     problem('The water index is unavailable. Please retry.');return true;
   }
 }
@@ -126,7 +131,7 @@ function draw({cells: records, rivers, landmarks}) {
     button.style.gridArea = (north - c.y) + ' / ' + (c.x - west + 1);
     const local = c.terrainDelivered;
     button.style.setProperty('--tone', local ? '#185846' : c.inside ? '#abcab4' : '#d6d6ca');
-    const label = c.id + ' · ' + (local ? '3D terrain' : c.inside ? 'Reference · pending terrain' : 'EA reference only · outside project');
+    const label = c.id + ' · ' + (local ? '3D terrain'+(c.groups?' · '+c.groups+' buildings':'') : c.inside ? 'Reference · pending terrain' : 'EA reference only · outside project');
     button.setAttribute('aria-label', label);
     button.tabIndex = -1;
     button.onfocus = () => describe(button);
@@ -244,6 +249,25 @@ function setupSearch(meta,loadLandmarks) {
     return expanded;
   }
   input.onfocus = expandSearch;
+  const issue=message=>{
+    if(panel.classList.contains('expanded'))$('mapStatus').textContent=message;
+    else{input.setCustomValidity(message);input.reportValidity()}
+  };
+  searchAvon=gazetteer(meta.search,(mark,update)=>{
+    input.value='';input.setCustomValidity('');input.blur();
+    const layer=mark.kind==='building'?$('housesLayer'):null;
+    if(layer&&!layer.checked){layer.checked=true;layer.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(mark.kind==='street'){revealSourceLayer('road');revealSourceLayer('walk')}
+    choose(mark.tile,false,mark);
+    if(update)setRoute(mark.id);
+    $('elevation').textContent=mark.name;
+    const line=document.createElement('small');
+    line.textContent=mark.tile+' · '+(mark.match?'Earlier ID mapped by overlap to '+mark.match:mark.kind==='street'?'OSM '+mark.id.slice(7)+' · street anchor':'Select a roof for its survey record.');
+    $('observed').replaceChildren(line);
+    $('probe').hidden=false;
+  },issue);
+  searchAvon.suggest(input,$('placesList'));
+  searchAvon.suggest($('tileID'),$('placeMap'));
   function visit(mark) {
     if (!mark) return;
     input.value = '';
@@ -255,11 +279,15 @@ function setupSearch(meta,loadLandmarks) {
   input.oninput = () => input.setCustomValidity('');
   input.onchange = async () => {
     await expandSearch();
+    if(/ · w[0-9]+$/.test(input.value)){await searchAvon.street(input.value);return}
     visit(names.get(normalize(input.value)));
   };
   input.onkeydown = async e => {
     if (e.key !== 'Enter') return;
     const id = input.value.trim().toLowerCase();
+    if(/^(?:bld_|building[ -]|ov_|tower_)/.test(id)&&buildingID(id)){
+      e.preventDefault();if(!await searchAvon.building(id))issue('No building with this ID.');return;
+    }
     if(sourceKey(id)){e.preventDefault();await findSource(id);return}
     if (cells.has(id)) {
       input.value = '';
@@ -271,10 +299,13 @@ function setupSearch(meta,loadLandmarks) {
     await expandSearch();
     if (id !== input.value.trim().toLowerCase()) return;
     const key = normalize(id);
-    const mark = names.get(key) || (key && meta.landmarks.find(m => normalize(m.name).includes(key)));
+    if(names.has(key)){visit(names.get(key));return}
+    if(await searchAvon.street(id,true,true))return;
+    const mark = key && meta.landmarks.find(m => normalize(m.name).includes(key));
     if (mark) visit(mark);
     else {
-      input.setCustomValidity('Choose a place or enter a tile such as b_-1_-2.');
+      if(await searchAvon.street(id))return;
+      input.setCustomValidity('Choose a place, a street, a building ID or a tile such as b_-1_-2.');
       input.reportValidity();
     }
   };
@@ -320,6 +351,10 @@ function route() {
   const id = location.hash.slice(1);
   if (!id || id === 'whole') return showWhole();
   if(id.startsWith('source-')&&sourceKey(id.slice(7)))return findSource(id.slice(7),false);
+  if(id.startsWith('street-')||id.startsWith('building-')){
+    const lookup=id.startsWith('street-')?searchAvon.street:searchAvon.building;
+    return lookup(id,false).then(ok=>{if(!ok)showWhole()});
+  }
   if(id.startsWith('place-')){
     const place=placesByID.get(id.slice(6));
     if(place)return choose(place.tile,false,place);
@@ -346,18 +381,20 @@ async function start() {
     const extra=$('placeMap');
     for(const m of meta.landmarks)extra.append(new Option(m.tile,m.name));
     const mapInput=$('tileID');
-    function findTile(){
+    async function findTile(){
       const term=mapInput.value.trim().toLowerCase();
       if(sourceKey(term))return findSource(term);
+      if(buildingID(term)&&await searchAvon.building(term))return;
       const id=term.replace(/^(?!b_)/,'b_');
+      if(!cells.has(id)&&!meta.landmarks.some(m=>m.name.toLowerCase()===term)&&await searchAvon.street(term,true,true))return;
       const mark=meta.landmarks.find(m=>m.name.toLowerCase()===term)||
                  (term&&meta.landmarks.find(m=>m.name.toLowerCase().includes(term)));
       if(cells.has(id))choose(id);
       else if(mark)choose(mark.tile,true,mark);
-      else $('mapStatus').textContent='No matching tile or place.';
+      else if(!await searchAvon.street(term))$('mapStatus').textContent='No matching tile, place, building or street.';
     }
     $('goTile').onclick=findTile;
-    mapInput.onchange=()=>{if(meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
+    mapInput.onchange=()=>{if(/ · w[0-9]+$/.test(mapInput.value)||meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
     $('whole').onclick = () => {
       setRoute('whole');
       showWhole();

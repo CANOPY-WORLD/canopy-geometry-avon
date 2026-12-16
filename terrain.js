@@ -233,6 +233,6 @@ export function terrainSource(mod,bytes,job) {
     minimum=Math.min(minimum,ground.position[j]);maximum=Math.max(maximum,ground.position[j]);
   }
   return {offset:[site.e,site.n,0],parts:[ground],
-    drape:{z:field.z,runs,minimum,maximum,edgeLight:mod.edgeLight,borders:mod.borders||[],decks:mod.decks||[],shapes,paths:mod.paths.concat(mod.routes||[]),sites:mod.sites,sources:mod.sources,spacing,
+    drape:{z:field.z,runs,minimum,maximum,edgeLight:mod.edgeLight,borders:mod.borders||[],decks:mod.decks||[],passages:mod.passages||[],lifted:mod.lifted||[],shapes,paths:mod.paths.concat(mod.routes||[]),sites:mod.sites,sources:{...mod.sources,...mod.parcels},spacing,
       e:site.e-500,n:site.n-500}};
 }

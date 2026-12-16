@@ -203,3 +203,6 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 
 #region #surveyPanel #layers {position:relative;top:auto;left:auto;align-items:stretch}
 #region #surveyPanel{z-index:5}#region #chooser.expanded{z-index:8}
+
+#probe #observed b {display:block;font-size:13px;color:#173b31}
+#probe #observed div{overflow-wrap:anywhere}

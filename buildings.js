@@ -1,0 +1,107 @@
+import {verified,loadModule} from './source.js?v=11fde4b4f262';
+
+const index={path:'buildings.json',bytes:711193};
+const digest='4b5d293accd9a0a3006e5ae97db20b3a00a088ae2d7baa63a29a85c7d6bb0712';
+let catalogue,last;
+export async function record(original) {
+  if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
+  const row=(await catalogue)[original.id];
+  if(!row||row.sha!==original.sha||row.profiles!==original.profiles||row.groups!==original.groups||
+      original.file.path!=='buildings/'+original.id+'/scene.js.gz'||row.bytes!==original.file.bytes||
+      !original.file.gzip)throw Error('Mismatched Avon reference for '+original.id);
+  return row;
+}
+export async function buildingJob(original){
+  const {supports,apron}=await record(original);
+  return {...original,supports,apron};
+}
+function contains(ring,x,y){
+  let inside=false,dist=Infinity;
+  for(let i=0;i<ring.length;i++){
+    const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length],dx=c-a,dy=d-b;
+    if((b>y)!==(d>y)&&x<a+(y-b)*dx/dy)inside=!inside;
+    const u=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy)));
+    dist=Math.min(dist,Math.hypot(x-a-dx*u,y-b-dy*u));
+  }
+  return {inside,dist};
+}
+async function features(cell){
+  const r=await record(cell);
+  const [source,proof]=await Promise.all([
+    verified(cell.file,cell.sha).then(loadModule),
+    verified({path:'building-evidence/'+cell.id+'.json.gz',bytes:r.evidence.bytes,gzip:true},r.evidence.sha).then(JSON.parse)
+  ]);
+  const group=(id,children)=>({id,children,at(){return this}});
+  const root=source.default({group,house:(id,rings,opt)=>({id,rings,opt})});
+  if(proof.id!==cell.id||proof.samples.length!==r.profiles||root.id!==cell.id)throw Error('Evidence order');
+  return {root,proof};
+}
+const sources={osm:'OpenStreetMap',osm_repaired:'OSM · inferred closure',os:'OS OpenMap Local',ov_ml:'Overture · ML footprint',ov_osm:'Overture · OSM',old_tower:'Bristol tower footprint'};
+const words={beneath:'Estimated below a bridge',nearby:'Estimated from nearby buildings','level-estimate':'Interior level with uncertain peak',
+  'paired-level':'Estimated from both surface medians',adjusted:'Adjusted two-survey estimate',datum:'Two-survey interior datum',fit2:'Two-survey roof fit',mix2:'Combined surface estimate',A:'National survey estimate',B:'Historical survey estimate',prior:'Building-type estimate',levels:'Estimated from storeys',tag:'Mapped height estimate',relief:'Adjusted for terrain', 'tag-fit':'Mapped form and surface fit'};
+export async function inspectHouse(cell,point,panel,title) {
+  const key=cell.sha,box=document.createElement('div');
+  panel.replaceChildren(box);
+  title.textContent='Reading building record…';
+  const line=(s,tag='small',parent=box)=>{const node=document.createElement(tag);node.textContent=s;parent.append(node);return node};
+  try{
+    if(last?.key!==key)last={key,read:features(cell)};
+    const {root,proof}=await last.read;
+    if(!box.isConnected)return;
+    const x=point.x-cell.x*1000+3500,y=-point.z-cell.y*1000+3500;
+    let best=Infinity,selection,i=0,ties=0;
+    for(const g of root.children)for(const h of g.children){
+      const row=i++;
+      if(h.opt.top+4.5<point.y||h.opt.base>point.y+.2)continue;
+      const [outer,...holes]=h.rings.map(ring=>contains(ring,x,y));
+      const outside=!outer.inside||holes.some(q=>q.inside);
+      const dist=Math.min(outer.dist,...holes.map(q=>q.dist));
+      const score=(outside?dist:0)+Math.max(0,point.y-h.opt.top)*.001;
+      if(score>.85)continue;
+      if(Math.abs(score-best)<.0001)ties++;
+      else if(score<best)ties=0;
+      if(score<best){best=score;selection={g,h,row}}
+    }
+    if(!selection)throw Error('No close footprint');
+    const {g,h,row}=selection,o=h.opt;
+    const [uid,version,origin,level,observed,method,fixture,A,B,common,within,registered,zone,flags]=proof.samples[row];
+    title.textContent=o.top.toFixed(2)+' m ODN · '+o.roof+' roof';
+    line(words[level]||level,'b');
+    if(best>.004||ties)line('Nearest plan at a shared wall or projecting roof. Check the ID.');
+    line(sources[origin]+' · '+(uid||g.id.slice(4))+(version?' · v'+version:''));
+    line(cell.id+' · '+g.id+' / '+h.id);
+    line('Concealed base '+o.base.toFixed(2)+' m ODN · model rise '+o.rise.toFixed(2)+' m');
+    if(observed!=null)line('Two-survey interior '+observed.toFixed(2)+' m ODN. A fitted peak can differ from this level.');
+    else line('No interior datum passed the two-survey test.');
+    if(level!=='datum')line('Model height is inferred.');
+    if(flags.includes('bridge-occlusion'))line('The survey surfaces include an overhead span. Its returns cannot establish the roof height.'+(flags.includes('exposed-samples')?' Estimate uses exposed returns on either side of a survey sheet boundary.':' A single storey is assumed with clearance beneath the span.'));
+    if(flags.includes('bridge-floor'))line('Shop floor follows the inferred grade on Pulteney Bridge.');
+    if(flags.includes('low-return'))line('Many samples in at least one flight are near ground. The building may have changed.');
+    if(flags.includes('steep'))line('Local relief differs from the fitted floor by more than 2 m.');
+    if(flags.includes('sparse'))line('Too few paired roof pixels for the district check.');
+    if(flags.includes('change'))line('The two fitted surfaces differ by over 2 m.');
+    if(flags.includes('relief'))line('This top was raised for the modelled ground.');
+    const record=document.createElement('details');
+    record.className='survey-check';line('EA LiDAR evidence','summary',record);
+    for(const measurement of [A,B]){
+      if(!measurement){line('No valid roof sample in this survey.','small',record);continue}
+      const [flight,n,inset,z,h,mad,q,peak,loss,calibration,share]=measurement;
+      const [tile,kind,project,day,end,spacing]=proof.flights[flight];
+      line(day+(day===end?'':' to '+end)+' · '+tile+' · '+spacing+' m · '+project,'small',record);
+      line(n+' samples, '+inset+' in the 2 m interior · '+(z==null?'no interior elevation':z.toFixed(2)+' m ODN inside')+(peak==null?'':' · '+peak.toFixed(2)+' m fitted peak'),'small',record);
+      if(share<1)line('Multiple surveys contribute. Dominant flight shown.','small',record);
+    }
+    line(common+' paired interior samples · '+within+' within 1 m · '+registered+' with accepted alignment and spacing','small',record);
+    if(cell.roofCheck){
+      const [count,mid,over,review,direct]=cell.roofCheck;
+      if(count)line('Tile check · '+count+' profiles, median '+mid.toFixed(2)+' m, '+over.toFixed(1)+'% over 2 m. '+(review?'Review this tile. ':'')+'Direct tops in this set · '+direct+'.','small',record);
+      else line('No profile in this tile has enough comparable returns.','small',record);
+      const link=document.createElement('a');link.href='./sources.html#city';link.textContent='Methods and tile results';link.target='_blank';link.rel='noopener';record.append(link);
+    }
+    box.append(record);
+    line('Roof form, materials, bays and equipment are modelled.'+(fixture==='paired-return'?' Two flights suggest a raised feature. Its function is inferred.':''));
+  }catch(e){
+    if(last?.key===key)last=null;
+    if(box.isConnected){title.textContent='Building details unavailable';line('Select the roof again to retry.')}
+  }
+}

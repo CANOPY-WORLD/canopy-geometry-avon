@@ -1,6 +1,9 @@
+import {setup,clear,update} from './focus.js?v=11fde4b4f262';
+import {approachMasks,cutApproach} from './passages.js?v=11fde4b4f262';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
+  field:['Field','#d3ce97'],grass:['Grass','#a6bf89'],pasture:['Pasture','#b4c68e'],bush:['Scrub','#92ab74'],orchard:['Orchard','#a2b17b'],neighbourhood:['Residential land','#d6d1bd'],industrial:['Industrial','#c5c1b9'],retail:['Retail','#d3c7bb'],yard:['Yard','#cfc2ab'],campus:['Campus','#cfcab5'],park:['Park','#96b983'],allotment:['Allotment','#b3ba85'],sports:['Sports','#8eb47c'],garden:['Garden','#b4bd91'],sand:['Sand','#e1d4ad'],rock:['Rock','#b6aba1'],wetland:['Wetland','#92b6a0'],quarry:['Quarry','#c7b69f'],burial:['Burial ground','#b0bd9a'],court:['Sports or play surface','#a2ad86'],parking:['Parking','#b3ada4'],paving:['Paved area','#c5baab'],runway:['Runway','#98938a'],platform:['Platform','#bbafa2'],trail:['Trail','#baaa8d'],walk:['Pedestrian route','#c4b8a7'],cycle:['Cycleway','#a29f8a'],steps:['Steps','#a59580'],sidestreet:['Other road','#b3aa9c'],access:['Access road','#b3aaa0'],road:['Road','#918e89'],artery:['Main road','#827f7a'],motorway:['Motorway','#797775'],railbed:['Rail track bed','#817c76'],rail:['Railway','#514c4a'],
   trace:['Estimated brook centre','#803365'],
   eachannel:['EA open channel','#003566'],eaculvert:['EA culvert','#7749a1'],
   eabarrier:['EA control structure','#ac480b'],eagate:['EA control gate','#bd5b24'],
@@ -14,7 +17,9 @@ const categories={
   bridge:['Crossing','#bc8659'],well:['Spring or well','#156b9b'],waterworks:['Water infrastructure','#a46836'],
   pump:['Pump','#ac5139'],wastewater:['Wastewater works','#9f5039'],treatment:['Treatment basin','#926542']
 };
-const family={trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
+const family={
+  field:'parcels',grass:'parcels',pasture:'parcels',bush:'parcels',orchard:'parcels',neighbourhood:'parcels',industrial:'parcels',retail:'parcels',yard:'parcels',campus:'parcels',park:'parcels',allotment:'parcels',sports:'parcels',garden:'parcels',sand:'parcels',rock:'parcels',wetland:'parcels',quarry:'parcels',burial:'parcels',court:'parcels',parking:'streets',paving:'paths',runway:'streets',platform:'tracks',trail:'paths',walk:'paths',cycle:'paths',steps:'paths',sidestreet:'streets',access:'streets',road:'streets',artery:'streets',motorway:'streets',railbed:'tracks',rail:'tracks',
+  trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
   river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
   well:'supply',waterworks:'supply',pump:'pump',wastewater:'sewage',treatment:'sewage'};
 const levels=[[-8,169,203,192],[8,186,210,183],[27,198,214,174],[56,212,218,175],[90,222,219,176],[130,226,211,171],[175,224,201,165],[240,226,210,194],[330,239,230,215]];
@@ -60,15 +65,18 @@ function pixels(d){
   ctx.putImageData(im,0,0);
   return cn;
 }
-function render(canvas,d){
+function render(canvas,d,window){
   const g=canvas.getContext('2d',{alpha:false}),size=canvas.width;
   g.setTransform(1,0,0,1,0,0);
   const ramp=pixels(d);
-  g.drawImage(ramp,.5,.5,500,500,0,0,size,size);
+  const s=window?.density||size/1000;
+  const left=window?.west??d.e,top=window?.north??(d.n+1000);
+  g.drawImage(ramp,.5,.5,500,500,(d.e-left)*s,(top-d.n-1000)*s,1000*s,1000*s);
   ramp.width=ramp.height=0;
-  const s=size/1000;
-  const above=new Set(d.decks.flatMap(([id,, ,other])=>[id,...other]));
-  g.setTransform(s,0,0,-s,-d.e*s,(d.n+1000)*s);
+
+  const above=new Set([...d.decks.flatMap(([id,, ,other])=>[id,...other]),...(d.lifted||[])]);
+  const lifted=approachMasks(d);
+  g.setTransform(s,0,0,-s,-left*s,top*s);
   g.lineCap='round';g.lineJoin='round';
   function trace(ring,close){
     for(let i=0;i<ring.length;i++){
@@ -78,7 +86,10 @@ function render(canvas,d){
   }
   function drawShape([id,ring,holes,col]){
     const k=kind(id);
-    if(!visible(k)||above.has(ref(id)))return;
+    const key=ref(id),layer=family[k];
+    if(!visible(k)||above.has(key)||key.startsWith('way_')&&above.has('osm_'+key.slice(4)))return;
+    const mask=lifted.get(key);
+    if(mask)cutApproach(g,d,mask);
     g.beginPath();trace(ring,true);for(const hole of holes)trace(hole,true);
     g.fillStyle=col;
     if(k==='pond'&&Object.hasOwn(pondChecks,ref(id))){
@@ -92,14 +103,44 @@ function render(canvas,d){
         g.moveTo(d.e-1,q-d.e+1);g.lineTo(d.e+1001,q-d.e-1001);
       }
       g.stroke();g.restore();
+    }else if(layer==='parcels'){
+      g.globalAlpha=.68;g.fill('evenodd');g.globalAlpha=1;
+    }else if(layer==='streets'||layer==='paths'||layer==='tracks'){
+      g.globalAlpha=layer==='paths'?.86:.93;g.fill('evenodd');g.globalAlpha=1;
     }else if(k==='wood'){
       g.globalAlpha=.55;g.fill('evenodd');g.globalAlpha=1;
     }else if(['wastewater','waterworks','pump'].includes(k)) {
       g.globalAlpha=.48;g.fill('evenodd');g.globalAlpha=1;
       g.strokeStyle=col;g.lineWidth=Math.max(1.2,1.25/s);g.stroke();
     }else g.fill('evenodd');
+    if(mask)g.restore();
   }
-  for(const entry of d.shapes)if(kind(entry[0])!=='bridge')drawShape(entry);
+  const travel=[],other=[];
+  for(const entry of d.shapes){
+    const k=kind(entry[0]),layer=family[k];
+    if(layer==='parcels')drawShape(entry);
+    else if(layer==='streets'||layer==='paths'||layer==='tracks')travel.push(entry);
+    else if(k!=='bridge')other.push(entry);
+  }
+  for(const entry of other)if(kind(entry[0])==='wood')drawShape(entry);
+  // Clip polygons can end precisely on a tile edge. Stroke only genuine sides.
+  if(visible('road')&&visible('walk')&&s>=1.02){
+    g.strokeStyle='#d4c6b2';g.lineWidth=2.75;
+    for(const [id,ring,holes]of travel){
+      const key=ref(id);
+      if(!d.sources[key]?.[4]||above.has(key)||above.has('osm_'+key.slice(4)))continue;
+      const hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
+      g.beginPath();
+      for(const loop of [ring,...holes])for(let i=0;i<loop.length;i++){
+        const [x,y]=loop[i],[X,Y]=loop[(i+1)%loop.length];
+        if((x===X&&(x===d.e||x===d.e+1000))||(y===Y&&(y===d.n||y===d.n+1000)))continue;
+        g.moveTo(x,y);g.lineTo(X,Y);
+      }
+      g.stroke();if(hidden)g.restore();
+    }
+  }
+  for(const entry of travel)drawShape(entry);
+  for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
   function line([id,points]){
     const k=kind(id);
     if(!visible(k)||above.has(ref(id)))return;
@@ -152,16 +193,23 @@ export function drapedMaterial(T,d){
   render(el,d);
   const map=new T.CanvasTexture(el);
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-  const m=new T.MeshBasicMaterial({map,side:T.DoubleSide});
+  // Common neutral normal preserves the field hillshade across LOD edges and
+  // lets displaced roofs, trees and structures cast onto the same terrain.
+  const m=new T.MeshLambertMaterial({map,color:0xeceff2,side:T.DoubleSide});
   m.userData.drape=d;
+  if(d.spacing===2)setup(T,m);
   return m;
 }
+export function updateFocus(T,m,x,y,span){update(T,m,x,y,span,render)}
 export function repaint(m){
+  const focus=m?.userData?.focus;
+  if(focus?.view){render(focus.close.value.image,m.userData.drape,focus.view);focus.close.value.needsUpdate=true}
   if(m?.userData?.drape){render(m.map.image,m.userData.drape);m.map.needsUpdate=true;}
 }
 export function freeDrape(m){
   if(m?.userData?.span){m.dispose();return}
   if(!m?.userData?.drape)return;
+  clear(m);
   const image=m.map.image;m.map.dispose();image.width=image.height=0;
   delete m.userData.drape;m.dispose();
 }
@@ -197,7 +245,7 @@ export function identify(d,x,y,tolerance,span){
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');
     const title=(name?name+' · ':'')+categories[k][0];
-    const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):source==='osm'?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+    const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
     return {title,provider,style,code};
   });
 }
@@ -210,12 +258,13 @@ export function spanMesh(T,d){
     positions.push(...a,...b,...c);ids.push(id);
     for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b);
   }
-  for(const [id,xyz,tri,,,edgeDepth] of d.decks){
+  for(const [id,xyz,tri,,,edgeDepth,road] of d.decks){
+    const paint=road?new T.Color(road[3]):top,fascia=road?paint.clone().multiplyScalar(.55):edge;
     const pt=i=>xyz.slice(3*i,3*i+3);
     const sides=new Map();
     for(let f=0;f<tri.length;f+=3){
       const a=tri[f],b=tri[f+1],c=tri[f+2];
-      face(pt(a),pt(b),pt(c),top,id);
+      face(pt(a),pt(b),pt(c),paint,id);
       for(const [v,w] of [[a,b],[b,c],[c,a]]){
         const key=Math.min(v,w)+'_'+Math.max(v,w);
         if(!sides.delete(key))sides.set(key,[v,w]);
@@ -226,7 +275,7 @@ export function spanMesh(T,d){
       if([0,1].some(k=>Math.abs(a[k])===500&&a[k]===b[k]))continue;
       if(!(edgeDepth>0&&edgeDepth<=.45))throw Error('Invalid illustrative edge');
       c[2]-=edgeDepth;q[2]-=edgeDepth;
-      face(a,b,c,edge,id);face(a,c,q,edge,id);
+      face(a,b,c,fascia,id);face(a,c,q,fascia,id);
     }
   }
   const g=new T.BufferGeometry();
