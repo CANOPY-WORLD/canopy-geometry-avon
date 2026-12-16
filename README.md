@@ -10,9 +10,22 @@ The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the p
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
 
+## Bridges in detail
+
+Select [Clifton Suspension Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_suspension_bridge) or [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-pulteney_bridge) from search or the expanded map. Click a model for EA survey dates, results at individual locations and a link to the earlier crossing profile. Switch **Landmark models & evidence** off to inspect the original buildings and spans. **Weirs & locks** independently controls the three mapped bands at Pulteney.
+
+The [landmark catalogue](landmarks.json) locates each editable assembly in the same grid as the ordinary buildings. Its pose is embedded in the scene. A tile version mismatch cancels the claims for the entire landmark. The viewer keeps the ordinary buildings and crossing geometry visible until the replacement loads, and restores them on exit or failure.
+
+| Bridge | Evidence and limitations |
+| --- | --- |
+| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The full bridge surface fails the height check. Returns under the deck and between thin elements are included. |
+| [Pulteney](landmarks/pulteney_bridge/evidence.json) | Of 1,160 paired surface locations, 11.12% differ by more than 2 m. The eastern terrace and narrow adjoining roof require review. |
+
+See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
+
 ## Buildings, roads and planting
 
-[Explore Clifton](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_village) · [The Circus](https://canopy-world.github.io/canopy-geometry-avon/#street-w49549786) · [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#street-w4279571) · [One Bristol building by its earlier ID](https://canopy-world.github.io/canopy-geometry-avon/#building-osm_w336738641)
+[Explore Clifton](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_village) · [The Circus](https://canopy-world.github.io/canopy-geometry-avon/#street-w49549786) · [Pulteney street](https://canopy-world.github.io/canopy-geometry-avon/#street-w4279571) · [One Bristol building by its earlier ID](https://canopy-world.github.io/canopy-geometry-avon/#building-osm_w336738641)
 
 Search by street, place, 1 km square, water feature or building ID. If different streets have the same name, choose the tile and OSM way number from the results. Zoom to a roof, click it and expand **EA LiDAR evidence**. This shows the retained observations, the method used to set the top and the tile check. Turn off **Buildings** to read terrain beneath the model. In Layers, the two tree controls separate recorded positions from modelled rows and canopy peaks.
 
@@ -103,6 +116,7 @@ node tools/check.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-evidence.mjs
 node tools/check-urban.mjs
+node tools/check-landmarks.mjs
 python3 tools/check_buildings.py
 python3 tools/pack_buildings.py --check
 node tools/export-water.mjs --osm > ../avon-osm.ndjson

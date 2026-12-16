@@ -1,6 +1,6 @@
 // Verified data for both of the standard CANOPY search boxes. Keep the street
 // gazetteer and individual building shards out of the initial map load.
-import {verified} from './source.js?v=5e734a3b6f5b';
+import {verified} from './source.js?v=60cb86825bc1';
 const norm=s=>s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
 const label=r=>r[0]+' · '+r[2]+' · '+r[1];
 const read=r=>verified(r,r.sha).then(JSON.parse);

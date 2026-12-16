@@ -1,14 +1,16 @@
-import {passageNote} from './passages.js?v=5e734a3b6f5b';
-import {inspectHouse} from './buildings.js?v=5e734a3b6f5b';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5e734a3b6f5b';
-import {bridgeEvidence} from './evidence.js?v=5e734a3b6f5b';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=5e734a3b6f5b';
-import {verified, loadModule} from './source.js?v=5e734a3b6f5b';
-import {createBlend} from './blend.js?v=5e734a3b6f5b';
-import {createSheets} from './sheets.js?v=5e734a3b6f5b';
-import {overview} from './overview.js?v=5e734a3b6f5b';
-import {visibleCells} from './viewport.js?v=5e734a3b6f5b';
-import {drawPins} from './overview.js?v=5e734a3b6f5b';
+import {loadCatalogue} from './landmarks.js?v=60cb86825bc1';
+import {markEvidence} from './proof.js?v=60cb86825bc1';
+import {passageNote} from './passages.js?v=60cb86825bc1';
+import {inspectHouse} from './buildings.js?v=60cb86825bc1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=60cb86825bc1';
+import {bridgeEvidence} from './evidence.js?v=60cb86825bc1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=60cb86825bc1';
+import {verified, loadModule} from './source.js?v=60cb86825bc1';
+import {createBlend} from './blend.js?v=60cb86825bc1';
+import {createSheets} from './sheets.js?v=60cb86825bc1';
+import {overview} from './overview.js?v=60cb86825bc1';
+import {visibleCells} from './viewport.js?v=60cb86825bc1';
+import {drawPins} from './overview.js?v=60cb86825bc1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -62,8 +64,37 @@ export async function openCity(meta, onView, choose) {
     }
   }
 
-  const localIDs = new Set(meta.landmarks.filter(m=>!m.place).map(m=>m.id));
-  async function loadLandmarks() { return localIDs; }
+  const deckClaims=new Map();
+  let current;
+  async function loadLandmarks(){
+    if(!current)current=loadCatalogue(meta,claims).then(ids=>{
+      for(const m of meta.landmarks)if(ids.has(m.id))for(const key of m.spans)deckClaims.set(key,m.id);
+      return ids;
+    }).catch(err=>{current=null;console.warn('Using ordinary buildings and crossings',err);return new Set()});
+    return current;
+  }
+  await loadLandmarks();
+  function focusedHeight(x,y){
+    if(landmark?.local&&Math.hypot(x-landmark.x,y-landmark.y)<Math.min(125,landmark.span*.51))return landmark.z;
+  }
+  function addSpans(node,rows,family){
+    const parts=new Map();
+    for(const row of rows){
+      const owner=deckClaims.get(row[0]);
+      if(!parts.has(owner))parts.set(owner,[]);
+      parts.get(owner).push(row);
+    }
+    for(const [owner,batch]of parts){
+      const deck=spanMesh(T,{decks:batch});
+      if(family){
+        deck.userData.layer=family;
+        deck.userData.rows=batch;
+        deck.visible=deck.visible&&$('layers').querySelector('[value="'+family+'"]').checked;
+      }
+      if(owner)deck.userData.replacement=owner;
+      node.add(deck);
+    }
+  }
 
   let wanted = new Map();
   const loaded = new Map(), pending = new Set(), failed = new Set();
@@ -83,6 +114,10 @@ export async function openCity(meta, onView, choose) {
     const node = new T.Group();
     node.position.fromArray(payload.offset);
     node.userData.mode = job.mode;
+    if(job.local&&job.icon){
+      if(!payload.instances||!payload.parts.length)throw Error('Empty landmark '+job.key);
+      node.userData.mark=job;
+    }
     node.userData.street=payload.street;
     if(payload.profiles){
       node.userData.profiles=payload.profiles;
@@ -110,6 +145,7 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
       mesh.userData.replacement = part.replacement;
+      if(node.userData.mark)mesh.userData.mark=node.userData.mark;
       if(payload.profiles&&!part.apron)mesh.userData.building=job.id;
       mesh.receiveShadow = true;
       mesh.castShadow = part.street ? part.type==='foliage'||job.fineStreet : !job.surface;
@@ -119,16 +155,12 @@ export async function openCity(meta, onView, choose) {
       }
       node.add(mesh);
     }
-    if(payload.drape?.decks.length)node.add(spanMesh(T,payload.drape));
+    if(payload.drape?.decks.length)addSpans(node,payload.drape.decks);
     if(payload.drape?.passages.length){
       for(const family of ['streets','paths','tracks']){
         const rows=payload.drape.passages.filter(row=>row[6][2]===family);
         if(!rows.length)continue;
-        const lanes=spanMesh(T,{decks:rows});
-        lanes.userData.layer=family;
-        lanes.userData.rows=rows;
-        lanes.visible=lanes.visible&&$('layers').querySelector('[value="'+family+'"]').checked;
-        node.add(lanes);
+        addSpans(node,rows,family);
       }
     }
     remove(job.key);
@@ -164,7 +196,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=5e734a3b6f5b',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=60cb86825bc1',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -195,7 +227,7 @@ export async function openCity(meta, onView, choose) {
   function refreshHeight(){
     const d=fieldAt(target.x,target.y);
     if(!d || view?.regional)return;
-    const h=datum(d,target.x,target.y);
+    const h=focusedHeight(target.x,target.y)??datum(d,target.x,target.y);
     if(Math.abs(h-target.z)<.01)return;
     camera.position.z+=h-target.z;target.z=h;
     camera.updateMatrixWorld();ground.constant=-h;
@@ -245,6 +277,11 @@ export async function openCity(meta, onView, choose) {
     const stock=[...loaded.values()].filter(g=>g.visible&&g.userData.cell)
       .flatMap(g=>g.children.filter(m=>m.visible&&m.userData.building));
     const building=scan.intersectObjects(stock,false)[0];
+    const detail=[...loaded.values()].filter(g=>g.userData.mark).flatMap(g=>g.children.filter(m=>m.visible));
+    const part=scan.intersectObjects(detail,false)[0];
+    if(part&&(!building||part.distance<building.distance)&&(!hit||part.distance<=hit.distance+.01)){
+      markEvidence(part.object.userData.mark,part);return;
+    }
     if(building&&(!hit||building.distance<hit.distance-.001)){
       if(!$('layers').hidden)$('showLayers').click();
       $('probe').hidden=false;
@@ -430,7 +467,10 @@ export async function openCity(meta, onView, choose) {
       queue.push({...c,key:id,mode,priority:d+180,detail,atlas,localFocus,reach,trim,hide:claims.get(id)||[]});
     }
     for (const mark of meta.landmarks) {
-      if (mark.place) continue;
+      if (mark.place||!$('marksLayer').checked) continue;
+      if(mark.category==='bridge'){
+        if(!$('layers').querySelector('[value="bridge"]').checked)continue;
+      }else if(!$('housesLayer').checked)continue;
       const d = distance(mark.x,mark.y);
       const b = locations[mark.id]?.bounds;
       const intersects = mark.core ? ids.has(mark.tile) : mark.geometryTiles.some(t => ids.has(t));
@@ -455,7 +495,16 @@ export async function openCity(meta, onView, choose) {
     drawID = requestAnimationFrame(() => {
       drawID = 0;
       for (const node of loaded.values())
-        for (const m of node.children) if (m.userData.replacement) m.visible = !loaded.has(m.userData.replacement);
+        for (const m of node.children) if (m.userData.replacement){
+          const layer=m.userData.layer;
+          const on=!m.material.userData.span||($('layers').querySelector('[value="bridge"]').checked&&
+            (!layer||$('layers').querySelector('[value="'+layer+'"]').checked));
+          m.visible=on&&!loaded.has(m.userData.replacement);
+        }
+      canvas.dataset.landmarks=[...loaded.values()].filter(n=>n.userData.mark).map(n=>n.userData.mark.id).sort().join(',');
+      canvas.dataset.fallbacks=[...new Set([...loaded.values()].flatMap(g=>g.children.filter(m=>m.userData.replacement&&m.visible).map(m=>m.userData.replacement)))].sort().join(',');
+      canvas.dataset.unsettled=[...wanted.values()].filter(j=>loaded.get(j.key)?.userData.mode!==j.mode&&!failed.has(j.key)).length;
+      canvas.dataset.replaced=[...loaded.values()].reduce((count,g)=>count+g.children.filter(o=>o.userData.replacement&&!o.visible&&loaded.has(o.userData.replacement)).length,0);
       const stock=[...loaded.values()].filter(g=>g.userData.cell);
       let trees=0,items=0;
       for(const g of loaded.values())if(g.userData.street){
@@ -518,7 +567,7 @@ export async function openCity(meta, onView, choose) {
     canvas.dataset.state = 'loading';
     const tx=clamp(target.x,-32000,34000),ty=clamp(target.y,-36000,32000);
     const surface=fieldAt(tx,ty);
-    const z=surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z;
+    const z=(!fitting?focusedHeight(tx,ty):undefined)??(surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z);
     const shift=new T.Vector3(tx,ty,z).sub(target);
     ground.constant=-z;
     target.add(shift);
@@ -581,7 +630,9 @@ export async function openCity(meta, onView, choose) {
     const districtZoom = Math.max(Math.min(height/2200,width/2250),
       Math.max(width,height/Math.cos(.55))/(width < 700 ? 4600 : 6300));
     if (reset || mark || !initialized || view?.regional) {
-      camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(14000).add(target);
+      const elevation=mark?.inclination??(mark?.local?(mark.category==='bridge'?1.03:.88):.55);
+      const theta=mark?.bearing??0;
+      camera.position.set(Math.sin(elevation)*Math.sin(theta),-Math.sin(elevation)*Math.cos(theta),Math.cos(elevation)).multiplyScalar(14000).add(target);
       if (mark?.span) camera.zoom = Math.max(Math.min(width,height)/mark.span,Math.max(width,height/Math.cos(.55))/(width<700?4300:6000));
       else if (mark && !mark.place) {
         const b = locations[mark.id]?.bounds;

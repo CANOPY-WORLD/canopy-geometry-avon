@@ -1,10 +1,12 @@
-import {gazetteer,buildingID} from './locate.js?v=5e734a3b6f5b';
+import {mapDots} from './map-dots.js?v=60cb86825bc1';
+let renderDots;
+import {gazetteer,buildingID} from './locate.js?v=60cb86825bc1';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=5e734a3b6f5b';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5e734a3b6f5b';
-import {bridgeEvidence} from './evidence.js?v=5e734a3b6f5b';
-import {verified} from './source.js?v=5e734a3b6f5b';
-import {openCity} from './camera.js?v=5e734a3b6f5b';
+import {revealSourceLayer} from './drape.js?v=60cb86825bc1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=60cb86825bc1';
+import {bridgeEvidence} from './evidence.js?v=60cb86825bc1';
+import {verified} from './source.js?v=60cb86825bc1';
+import {openCity} from './camera.js?v=60cb86825bc1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -113,6 +115,7 @@ function resize(next = 0) {
   grid.style.width = cols * size + 'px';
   grid.style.height = rows * size + 'px';
   viewport.scrollTo(x * size - viewport.clientWidth / 2, y * size - viewport.clientHeight / 2);
+  renderDots?.(size);
 }
 
 function draw({cells: records, rivers, landmarks}) {
@@ -208,6 +211,12 @@ function expand(open) {
 }
 
 function choose(id, update = true, landmark) {
+  if(landmark?.local){
+    for(const id of ['marksLayer',landmark.category==='bridge'?null:'housesLayer']){
+      if(id&&!$(id).checked){$(id).checked=true;$(id).dispatchEvent(new Event('change',{bubbles:true}))}
+    }
+    if(landmark.category==='bridge')revealSourceLayer('bridge');
+  }
   if(landmark?.id?.startsWith('report_')&&landmark.source)return findSource(landmark.source,update);
   const cell = cells.get(id);
   if (!cell) {
@@ -234,6 +243,7 @@ function setupSearch(meta,loadLandmarks) {
   const marks = new Map(meta.landmarks.map(m => [m.id,m]));
   const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g,'');
   const names = new Map(meta.landmarks.map(m => [normalize(m.name),m]));
+  for(const mark of meta.landmarks.filter(m=>m.local))for(const label of mark.alias||[])names.set(normalize(label),mark);
 
   for (const mark of meta.landmarks) $('placesList').append(new Option(mark.tile, mark.name));
   let expanded;
@@ -376,6 +386,12 @@ async function start() {
     selectTile = city.select;
     hydroDescriptor=meta.hydro;
     draw(meta);
+    const local=meta.landmarks.filter(m=>m.local);
+    if(local.length){
+      const visit=m=>choose(m.tile,true,m);
+      renderDots=mapDots(grid,viewport,local,{west,north,cols,rows},visit,choose);
+      if(size)renderDots(size);
+    }
     for(const mark of meta.landmarks)placesByID.set(mark.id,mark);
     setupSearch(meta,city.loadLandmarks);
     const extra=$('placeMap');
@@ -387,7 +403,7 @@ async function start() {
       if(buildingID(term)&&await searchAvon.building(term))return;
       const id=term.replace(/^(?!b_)/,'b_');
       if(!cells.has(id)&&!meta.landmarks.some(m=>m.name.toLowerCase()===term)&&await searchAvon.street(term,true,true))return;
-      const mark=meta.landmarks.find(m=>m.name.toLowerCase()===term)||
+      const mark=meta.landmarks.find(m=>m.local&&m.name.toLowerCase()===term)||meta.landmarks.find(m=>m.name.toLowerCase()===term)||
                  (term&&meta.landmarks.find(m=>m.name.toLowerCase().includes(term)));
       if(cells.has(id))choose(id);
       else if(mark)choose(mark.tile,true,mark);

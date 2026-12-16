@@ -206,3 +206,31 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 
 #probe #observed b {display:block;font-size:13px;color:#173b31}
 #probe #observed div{overflow-wrap:anywhere}
+
+.mapDots{position:absolute;inset:0;pointer-events:none;z-index:4}
+#region .landmarkDot{position:absolute;transform:translate(-50%,-50%);width:6px;height:6px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto}
+#region .expanded .landmarkDot{width:10px;height:10px}
+#region .landmarkDot:before,.mapKey .dotKey:before{content:"";display:block;background:#080b0a;border-radius:50%;width:4px;height:4px;box-shadow:0 0 0 .6px #fff}
+#region .expanded .landmarkDot:before,.mapKey .dotKey:before{width:6px;height:6px}
+.mapKey .dotKey:before{display:inline-block}
+#region .landmarkDot:is(:hover,:focus-visible,[aria-expanded]){background:none;z-index:1}
+#region .landmarkDot:is(:hover,:focus-visible,[aria-expanded]):before{box-shadow:0 0 0 1.5px white,0 0 0 3px #db671b}
+#dotPopup{position:fixed;z-index:10;max-width:min(275px,calc(100vw - 12px));border-radius:8px;font-size:13px;box-shadow:0 3px 14px #142e2540;overflow-wrap:anywhere}
+.dotHint{pointer-events:none;background:#102920;color:white;padding:6px 9px}
+.dotList{width:260px;max-height:min(34vh,260px);overflow:auto;overscroll-behavior:contain;background:#fffffa;padding:5px}
+.dotList strong{display:block;font-size:11px;color:#587567;padding:5px 9px}
+#region .dotList button{display:block;text-align:left;width:100%;white-space:normal;border:0;padding:9px}
+#region .dotList button:focus-visible{background:#e4efe9;outline:1px solid #105b47}
+@media(pointer:coarse){#region #chooser.expanded .landmarkDot{width:15px;height:15px}}
+
+.dotList{display:flex;flex-direction:column;overflow:hidden}
+.dotList>div{display:flex;align-items:center;justify-content:space-between}
+#region .dotList>div button{width:auto;font-size:12px;text-decoration:underline}
+.dotList input{margin:2px 5px 5px;min-width:0;padding:7px;border:1px solid var(--line);border-radius:6px;color:inherit;font-size:14px}
+.dotList section{min-height:0;overflow:auto;overscroll-behavior:contain}
+@media(pointer:coarse){.dotList input{font-size:16px}}
+#probe .markEvidence b{display:block;margin-top:7px;color:#154534}
+#probe .markEvidence small,#probe .markEvidence a{display:block;line-height:1.38;padding:2px 0}
+#probe .markEvidence details{padding:4px 0}
+#probe .markEvidence summary{font-weight:650;color:#11634e;cursor:pointer}
+#probe .markEvidence a{color:#165a4a}

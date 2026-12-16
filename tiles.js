@@ -1,9 +1,9 @@
-import {seat} from './seating.js?v=5e734a3b6f5b';
-import {district} from './blocks.js?v=5e734a3b6f5b';
-import {buildingJob} from './buildings.js?v=5e734a3b6f5b';
-import {houses} from './houses.js?v=5e734a3b6f5b';
-import {terrainSource} from './terrain.js?v=5e734a3b6f5b';
-import {verified, moduleURL, loadModule} from './source.js?v=5e734a3b6f5b';
+import {seat} from './seating.js?v=60cb86825bc1';
+import {district} from './blocks.js?v=60cb86825bc1';
+import {buildingJob} from './buildings.js?v=60cb86825bc1';
+import {houses} from './houses.js?v=60cb86825bc1';
+import {terrainSource} from './terrain.js?v=60cb86825bc1';
+import {verified, moduleURL, loadModule} from './source.js?v=60cb86825bc1';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);

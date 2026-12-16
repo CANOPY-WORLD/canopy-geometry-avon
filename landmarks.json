@@ -1,0 +1,231 @@
+{
+  "note": "Each scene embeds its world pose in east, north, ODN metres and yaw degrees. A narrow margin keeps incomplete or discrepant evidence visible. Hide claims apply only after assembly. Group hashes cover full expressions without trailing commas.",
+  "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0.",
+  "tiles": {
+    "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
+    "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
+    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985"
+  },
+  "existing": [],
+  "landmarks": [
+    {
+      "key": "clifton_suspension_bridge",
+      "name": "Clifton Suspension Bridge",
+      "tile": "b_-20_7",
+      "geometryTiles": [
+        "b_-20_6",
+        "b_-20_7"
+      ],
+      "worldPose": [
+        -23529.82694,
+        3072.17308,
+        0,
+        31.67201
+      ],
+      "sha": "1ee66bf1d1fe65fb96676337e15f28746aa1df59a38b403cd89979d825c22ebd",
+      "bytes": 1480579,
+      "hide": [
+        {
+          "tile": "b_-20_7",
+          "group": "bld_osm_w379999560",
+          "groupSha": "90efaf43dd338cd9f51a726e152a53f83f5f0ad5384575180d38eae7ed13839a"
+        },
+        {
+          "tile": "b_-20_7",
+          "group": "bld_osm_w379999559",
+          "groupSha": "5fce6debd78ffb2f8eed55526393f4bc3b7defef18f456786b79403faa4a4c7e"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The deck, towers and visible chains are fitted estimates. Thin metalwork, stone courses and the bridge ends are interpretive. Underground anchorages and internal chambers are omitted.",
+      "focus": [
+        83.47,
+        235
+      ],
+      "priority": 1,
+      "category": "bridge",
+      "alias": [
+        "Leigh Woods tower",
+        "Brunel bridge",
+        "Clifton tower"
+      ],
+      "spans": [
+        "osm_w3578235",
+        "ramp1_w377184275",
+        "ramp0_w377184274",
+        "ramp0_w377184335",
+        "ramp1_w865979002",
+        "ramp0_w865979000",
+        "ramp1_w377184327",
+        "ramp1_w377184334",
+        "ramp1_w377184273"
+      ],
+      "proof": {
+        "path": "landmarks/clifton_suspension_bridge/evidence.json",
+        "bytes": 11192,
+        "sha": "96b598967aa5baaf5e5bf3df3ca4292cfef0ccf90aac3b20ab3e9457d5b6525d"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 2,
+        "paired": 2,
+        "surface": "review"
+      },
+      "bounds": [
+        -23671.00853,
+        2983.10393,
+        43.4,
+        -23388.81556,
+        3161.13722,
+        106.624
+      ],
+      "parts": 12391,
+      "spanCheck": [
+        "review",
+        216,
+        216,
+        6.662,
+        119,
+        true
+      ]
+    },
+    {
+      "key": "pulteney_bridge",
+      "name": "Pulteney Bridge",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4811.345,
+        -5051.75,
+        0,
+        31.02489
+      ],
+      "sha": "6b68dae07bbf7fdc0b4e0ff9ee6d36eebd22aa3702f8c883bd8ed009e0aae06f",
+      "bytes": 706207,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w1486711459",
+          "groupSha": "9763eb8cc0e567bd6f5d02d04b7aa46442cf5fe0878e83aeca4c0ed2ee137238"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843887",
+          "groupSha": "28d29497d20259fcdb29378608e16389c72703f9a62822a15c7ffe17731f6593"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843889",
+          "groupSha": "2e37b8669811f822582deaff782b17a35dfa237e4c06c227f99f9e7492166a6f"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843904",
+          "groupSha": "bd372763edb808640e6ca9e2b8cf8190d966bd5034eb69011e3b375d348f10a5"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843912",
+          "groupSha": "304a9bbc01c5875d0edd59567a68c7052f1c38c895d6bacffd30543074f67c2a"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843913",
+          "groupSha": "e4c75319c769e4aea2f356873e9eb192fa0d8f26c6e8ad500fa2bf046bbba234"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843918",
+          "groupSha": "b98b32aa7521dc16107449704847e6e6e833faf178bcb9fa7588c1dada69a351"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843920",
+          "groupSha": "7e30fd44932470c5a3972d8e84b0ecd6ed7d676225634dddc8a454c66a739f5a"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843930",
+          "groupSha": "dce9b61c12ae21598ce818ccfd5fb923ccedd86b9fdebaeb521e910936a432b9"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843934",
+          "groupSha": "f98ce3d30a9b26d874d021b64fd210ec8998b95b05312b864bd83cf4d04b10e2"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843938",
+          "groupSha": "7e4b0d8ce39545dc09302203dd4bdf93d806d819f52c147a71c3c0448a2b81fe"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w50600953",
+          "groupSha": "1f6969418a84256da3c68608848fe6371a74540c7ff3c9db35787e32fc5f7769"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w50600955",
+          "groupSha": "0322d133273c224d922582b2ae63ace660e6a75234a24773ee8e24bdc11feb6e"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w594182155",
+          "groupSha": "7d8c56251fd81106988c065b2a113ff4f984545607003242ef41f86650df86f4"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The shop ranges and deck fit EA returns. The terrace uses an inferred level. Mixed edge returns exceed the two-metre screen. Arch intrados, cutwaters, glazing, roof trim and the narrow eastern link are reconstructed. Water follows terrain. This is not a clearance, flood or structural survey.",
+      "focus": [
+        24.7,
+        72,
+        1.219,
+        0.536
+      ],
+      "priority": 2,
+      "category": "bridge",
+      "alias": [
+        "Pulteney Bridge shops",
+        "Bath weir crossing",
+        "Arch bridge over the Avon"
+      ],
+      "spans": [
+        "osm_w4279571",
+        "ramp1_w3024962",
+        "ramp0_w1523504809",
+        "ramp1_w1523504808",
+        "ramp0_w1523504796"
+      ],
+      "proof": {
+        "path": "landmarks/pulteney_bridge/evidence.json",
+        "bytes": 25342,
+        "sha": "ec0ba34953780c8bc6789d197a129dc1f34bedd089559239f58e9ab325058e90"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 25,
+        "paired": 25,
+        "surface": "within"
+      },
+      "bounds": [
+        -4840.05435,
+        -5071.29261,
+        15.38,
+        -4779.71604,
+        -5030.99524,
+        40.97
+      ],
+      "parts": 6270,
+      "spanCheck": [
+        "compatible",
+        40,
+        40,
+        0.052,
+        0,
+        true
+      ]
+    }
+  ]
+}
