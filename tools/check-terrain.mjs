@@ -139,7 +139,7 @@ for(const c of meta.cells){
   assert((await import('../'+cluster)).default[c.x+'_'+c.y],c.id);
   if(!mesh)continue;
   for(const spacing of [2,4,10,20]){
-    const {position:v,index:t}=terrainMesh(field,spacing);
+    const {position:v,index:t}=terrainMesh(field,spacing,mod.landings);
     assert.equal(t.length/3,2*v.length/3-4002);
     let area=0;
     for(let i=0;i<t.length;i+=3){
