@@ -1390,6 +1390,153 @@
         0,
         true
       ]
+    },
+    {
+      "key": "brunels_old_station",
+      "name": "Brunel’s Old Station",
+      "tile": "b_-17_6",
+      "geometryTiles": [
+        "b_-17_6"
+      ],
+      "worldPose": [
+        -20429.72072,
+        2400.33967,
+        0,
+        33.78
+      ],
+      "sha": "5112c279914328ab27811a9699259bd20d1191d9daf9b5b1ef468ee9574500cf",
+      "bytes": 804726,
+      "hide": [
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w402764781",
+          "groupSha": "10ab6d30b30a88efc94a031df29afa00e0fbb04060b1a2d88af6efc04a978d68"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359890582",
+          "groupSha": "d0d2cba71a96ee296d24b1c9f4752c21975043cc6b8da009aea7860495b19964"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359890579",
+          "groupSha": "037cd98d62435091ffa254577087f62dcc1eb104912b5d3febf72eff68f8a9f2"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w15711473",
+          "groupSha": "b3dc8110f3930c80adedf88c6db85cb188a035cba914e215968e8e046b3f9fb7"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359235052",
+          "groupSha": "f0830ecfb6062a17d7493608933d32a27b58b0390b5c402f8fc7b1a7ff7b484f"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The separate 1840 terminus adjoins the later through station. The form follows the 2019 roof survey. Details of the vaults, masonry, ventilation, fittings and timber frames are estimates. No access, engineering clearance or interior survey is implied.",
+      "focus": [
+        17.741,
+        143,
+        1.041,
+        -1.461
+      ],
+      "priority": 14,
+      "category": "architecture",
+      "alias": [
+        "Bristol Old Station",
+        "Brunel’s original terminus",
+        "Brunels Old Station",
+        "Brunel's Old Station",
+        "Temple Gate",
+        "Engine Shed",
+        "Passenger Shed",
+        "1840 terminus"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/brunels_old_station/evidence.json",
+        "bytes": 38145,
+        "sha": "848f73faf1a4ab1e7ed3c3cc35c9c0108bb0e0dfccee2b85595945d1f34f7f41"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 29,
+        "paired": 21,
+        "surface": "within"
+      },
+      "bounds": [
+        -20498.12686,
+        2354.24352,
+        8.36,
+        -20368.54959,
+        2450.25409,
+        29.242
+      ],
+      "parts": 7268
+    },
+    {
+      "key": "bristol_city_hall",
+      "name": "Bristol City Hall",
+      "tile": "b_-18_6",
+      "geometryTiles": [
+        "b_-18_6"
+      ],
+      "worldPose": [
+        -21723.21312,
+        2789.43205,
+        0,
+        69.6255
+      ],
+      "sha": "a19c23e2e8d429fcb979156f6b65d5c09385070a576120d6afc27014bd2e126e",
+      "bytes": 1364755,
+      "hide": [
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w4309554",
+          "groupSha": "601b1bd1beb826dd3952e023f501540e59726fe46a53f4dbc1e04a3e2af5b1d7"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The concave front, steep lead roof and three entrances follow published plans and height returns. Narrow raised parts, including finials and the balustrades, may have too few samples on either survey date. Openings, finishes and internal clearances are inferred.",
+      "focus": [
+        25.138,
+        175,
+        0.998,
+        1.164
+      ],
+      "priority": 15,
+      "category": "architecture",
+      "alias": [
+        "City Hall",
+        "College Green",
+        "Bristol Council House",
+        "The Council House",
+        "Council House",
+        "Council House Bristol",
+        "College Green fountain"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_city_hall/evidence.json",
+        "bytes": 47592,
+        "sha": "b6e2b6b44221b067e3acb447e3221559db5ec65fdbe4f06c9a37fdbd176b8708"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 34,
+        "paired": 30,
+        "surface": "within"
+      },
+      "bounds": [
+        -21763.53834,
+        2712.53814,
+        11.977,
+        -21667.62335,
+        2864.89123,
+        44.867
+      ],
+      "parts": 12612
     }
   ]
 }

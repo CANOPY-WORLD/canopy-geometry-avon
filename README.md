@@ -69,8 +69,24 @@ Search for each name below. The landmark switch also shows the original building
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
 | [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
+| [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
+| [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
 The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills exceeds the surface limit. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+
+### Temple Gate
+
+Choose **Brunel’s Old Station** to see the original terminus on the west end of Temple Meads. Five mapped building groups give way to a separate assembly only after it loads. The roof height changes where the railway sheds meet. The shared plan boundary has 839 paired samples and no gaps in the upper surface.
+
+The comparison uses 2005 and 2019 data. Of 29 control areas, 21 have at least five cells on both dates. One of these, the small side gate, differs by more than 2 m. Three open archways are modelled. The vaults, timber framing and doors are inferred. The [station record](landmarks/brunels_old_station/evidence.json) includes the small controls as well.
+
+### College Green
+
+In **Bristol City Hall**, the entrance dome sits between two taller end arches. The curved ramp and two low fountain bases face the pond. Turn off **Lakes, ponds & baths** to see the same terrain without mapped water. The fountains do not simulate flow.
+
+The 2016 and 2019 surveys gave separate ridge radii of 118.30 m and 118.42 m. Of 5,096 positions paired with 2019, 5,090 use the January 2016 survey and six use a March 2003 survey sampled at 2 m. The 2016 subset alone has a median difference of 0.160 m with 17.17% above 2 m. Of 34 control areas, 30 have sufficient data and four differ by more than 2 m. The [City Hall record](landmarks/bristol_city_hall/evidence.json) retains these differences. Narrow balconies, the entrance screens and part of the ramp include mixed returns.
+
+A mixed 1 m cell has a missing surface or more than 2 m of relief among 25 samples. At Temple Gate and City Hall respectively, 59.35% and 59.50% of mixed cells differ by more than 2 m on at least one survey. For the remaining cells the figures are 6.66% and 6.33%. The table includes both groups. These checks use the surveys that informed the models.
 
 ## Bath architecture
 

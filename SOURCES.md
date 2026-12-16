@@ -210,3 +210,19 @@ The accompanying evidence records keep the original IDs, acquisition windows and
 The [listed lock and bridge remains](https://historicengland.org.uk/listing/the-list/list-entry/1025059), [lock keeper’s cottage](https://historicengland.org.uk/listing/the-list/list-entry/1282061) and [Bristol’s River Avon Heritage Assessment](https://www.bristol.gov.uk/files/ask-bristol/9528-02-river-avon-heritage-assessment/file#page=95) inform the masonry, gables and entrances. For the exterior references see [the cottage](https://www.geograph.org.uk/photo/3386337), [the pair of road crossings](https://www.geograph.org.uk/photo/4486085), [the gates](https://www.geograph.org.uk/photo/3386334) and [the weir](https://commons.wikimedia.org/wiki/File:Nethamweir.JPG). The [lock](https://www.openstreetmap.org/way/1538991940), [weir](https://www.openstreetmap.org/way/42682110) and quays 996162469, 996162470 and 996162471 use OpenStreetMap under ODbL. The two-date comparison uses Environment Agency national and archive surfaces from 2019 and 2005 or 2003 under OGL v3.0.
 
 The terrain cut is limited to the Netham display. The original terrain bytes and archived measurements are unchanged. No live state or pipe connectivity is encoded.
+
+## Temple Gate and College Green
+
+The two assemblies use the same public scene functions and projected grid as the rest of Avon. The source IDs, acquisition dates, reference links, control areas with small sample counts and paired comparisons are available in each evidence file. Frontage proportions, joinery, finishes, doors, fittings and the underside of roof and entrance structures are interpretations. No photographic textures, lettering, badges or sculpture are supplied.
+
+### Brunel’s Old Station
+
+The [listed building record](https://historicengland.org.uk/listing/the-list/list-entry/1209622) and [Network Rail history](https://www.networkrail.co.uk/who-we-are/our-history/iconic-infrastructure/the-history-of-bristol-temple-meads-station/) identify the terminus and adjoining station. The 2019 returns distinguish the three roof sections. The earlier surface is from 2005. The carriage openings are geometric approximations. No pedestrian access or operating envelope is established.
+
+### Bristol City Hall
+
+The [Council House listing](https://historicengland.org.uk/listing/the-list/list-entry/1282341) informed the 38-bay front, central dome, end portals and rear colonnades. The [mapped plan](https://www.openstreetmap.org/way/4309554) is compared with the fitted exterior. Stepped rear terraces are supported by both surveys. The survey does not resolve individual sash frames, small railings or stone profiles.
+
+The national surface is P_10631 from 17 January 2019. At City Hall, 5,090 of the paired cells use P_10390 from 12 January 2016. Six use P_2241 from 2 March 2003, a 2 m survey sampled on the comparison grid. These six have a 0.220 m median absolute difference and none exceeds 2 m. Ten additional cells have only archive data and are excluded from paired results. The 3,867 pairs at Temple Gate all use the 2005 P_3362 survey and P_10631.
+
+The existing OS water polygon `os_42aa44f2461145238ee0edec881ae4d2` covers 1,210.57 m². It overlaps 1,066.69 m² of the 1,184.16 m² [OpenStreetMap outline](https://www.openstreetmap.org/way/209042615). Only the OS outline supplies the water surface. The pool curb, dry fountain fittings and graded approach follow the local geometry. Levels are not a water gauge.
