@@ -40,7 +40,7 @@ export function readField(bytes) {
 
 // Test the coarse diagonals against the 2 m surface. Local subdivisions operate
 // on a shared 2 m index. Along steep banks, refine just the affected 2 m cells.
-function reliefMask({z,fine,centres},s){
+function reliefMask({z,fine,centres},s,lands){
   if(s===2)return {room:0};
   const steps=new Uint8Array(250000),signal=new Uint8Array(250000);
   let leaves=0;
@@ -50,6 +50,7 @@ function reliefMask({z,fine,centres},s){
         signal[j*500+i]=1;
     }
   }
+  for(const cell of lands) signal[cell]=1;
   // An offset of 0.60 m from the 2 m field also warrants checking pixel centres.
   for(const [id,h]of fine){
     const x=id%1001,y=Math.floor(id/1001),p=(y>>1)*side+(x>>1);
@@ -94,26 +95,42 @@ function reliefMask({z,fine,centres},s){
   return {steps,room:Math.ceil(7*leaves/3)+centres.size};
 }
 
-export function terrainMesh(field,spacing) {
+// A coarse diagonal across a steep bank can lift the ground through a path.
+// Keep the same 1 m tessellation at a mapped landing at every viewing distance.
+// The heights still come from the unmodified elevation file.
+function bankCells(landings){
+  const result=new Set();
+  for(const [east,north] of landings){
+    const x=Math.floor((east+500)/2),y=Math.floor((north+500)/2);
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>499||y<0||y>499)throw Error('Invalid landing');
+    for(let j=Math.max(0,y-2);j<=Math.min(499,y+2);j++)
+      for(let i=Math.max(0,x-2);i<=Math.min(499,x+2);i++)result.add(j*500+i);
+  }
+  return result;
+}
+
+export function terrainMesh(field,spacing,landings=[]) {
+  const lands=bankCells(landings);
   const {z,fine,centres}=field;
   if (![2,4,10,20].includes(spacing)) throw Error('Unexpected ground LOD');
   const m=1000/spacing;
   // Mark both sides of every subdivided edge. A centre pin stays fully inside
   // its tile. All spacings use the same integer positions along the perimeter.
-  const forced=spacing===2 && centres.size ? new Uint8Array(1002001) : null;
+  const forced=spacing===2 && (centres.size||lands.size) ? new Uint8Array(1002001) : null;
   let extra=0;
   if(forced){
-    for(const address of centres.keys()){
-      const i=(address%1000)&~1, j=Math.floor(address/1000)&~1;
+    function force(i,j){
       const centre=(j+1)*1001+i+1;
-      if(forced[centre])continue;
+      if(forced[centre])return;
       forced[centre]=forced[centre-1]=forced[centre+1]=1;
       forced[centre-1001]=forced[centre+1001]=1;
       extra+=5;
     }
+    for(const a of centres.keys())force((a%1000)&~1,Math.floor(a/1000)&~1);
+    for(const a of lands)force(2*(a%500),2*Math.floor(a/500));
     extra+=centres.size;
   }
-  const relief=reliefMask(field,spacing);
+  const relief=reliefMask(field,spacing,lands);
   const capacity=(m+1)**2 + relief.room + (spacing===2?fine.size:0) + extra + 4050 + 4*m;
   const vertices=new Float32Array(3*capacity);
   const uv=new Float32Array(2*capacity);
@@ -225,7 +242,7 @@ export function terrainSource(mod,bytes,job) {
   const site=geo.children[0];
   if(geo.id!=='realm_'+x+'_'+y || site.id!=='site' || site.w!==1000 || site.h!==1000 ||
     site.e!==1000*x-3500 || site.n!==1000*y-3500) throw Error('Incorrect Avon tile');
-  const ground=terrainMesh(field,spacing);
+  const ground=terrainMesh(field,spacing,mod.landings);
   const runs=ground.runs;
   delete ground.runs;
   let minimum=Infinity,maximum=-Infinity;
