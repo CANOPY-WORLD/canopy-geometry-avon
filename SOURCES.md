@@ -159,6 +159,20 @@ The [catalogue](landmarks.json) pins each scene and evidence record by SHA-256. 
 
 The scene uses metre offsets from a BNG tile centre. A second transform places and rotates the building or bridge. Heights are absolute metres ODN. The first surface comparison projects the uppermost compiled triangle onto each 1 m cell centre. We take the larger absolute difference across two EA DSM dates. The separate peak comparison uses a declared control area and the 95th percentile of valid returns on each date. Fewer than five observations on either date leave that control outside the paired peak statistic. Missing observations are recorded. The screen flags a median above 1 m or more than 25% over 2 m. A narrow margin identifies a model with limited or discrepant evidence. Fitting and checking can use the same returns. No estimate becomes a measurement by passing this screen.
 
+### Landmark rechecks
+
+The [surface table](docs/landmark-surfaces.csv) compares each assembly with its previous version. The national and dated EA surfaces contribute one pair per covered metre cell. We take the larger absolute error at each position. The limits are a median of 1 m and at most 25% over 2 m. A control compares the specified feature height with each survey’s 95th percentile in the same area. Each date needs at least five surface cells for that comparison. See each model’s evidence file for the sample counts. Only two locations qualify as control areas at Clifton.
+
+Across 95,559 original paired positions, 247 moved inside tolerance and 62 moved outside. This comparison counts the 26 positions that left the outlines as failures. The union also includes 19 new positions. The current footprints contain 7,508 positions where the two survey values themselves differ by more than 4 m. We retain those positions in all applicable statistics. At Cabot Tower 21 of 39 pairs fall in this category, and at Clifton the count is 1,314 of 3,486.
+
+The [point return table](docs/landmark-returns.csv) uses available EA point clouds and the same compiled exterior surfaces. The full rows include wall, ground and lower returns. First returns are a subset. Both versions must cover a return for the matched statistics. The left and entered columns count changes in coverage. The periods refer to the survey metadata. Local archive coverage varies across the region. The measurements also informed modelling, so the comparison cannot establish independent accuracy.
+
+At Wills Memorial Building, the revised footprint alone gives 1,189 differences over 2 m out of 4,793. The union gives 1,207 out of 4,811. The tower and lower roofs have different uncertainties. At Bath Abbey, the repeated buttress profile uses 460 first returns in a 2.8 m wide strip around each axis, pooled over both aisles. A fitted horizontal spread and the proportion of elevated returns give an estimated coping width of 0.696 m. The simulated soffits, joints and mouldings are interpretations.
+
+The contact check operates on the public viewer’s solid triangles. Triangle intersection and enclosure tests group touching parts at 1.5 mm tolerance. At each terrain spacing we test both ends of each projected vertex column against the local mesh. Each connected group reaches the ground and extends above it at the sampled vertices. The check cannot exclude gaps along long edges, occlusion of individual features or unsupported interiors. Separate walls, tracks and basins keep their own groups.
+
+The existing bank refinement retains local one-metre triangulation across 4,020 m² at Netham and 38,192 m² at Saltford. Original EA heights are preserved. The 619 stones and 566 water marks at the weir are interpretations. The 38 circular basins have 353,759 interior and 21,204 rim samples. Their normal terrain spacings are 2 and 4 m. Additional tests at 10 and 20 m check sensitivity to the choice of surrounding mesh. The modelled fill heights include a visual allowance of up to 0.488 m to keep the terrain below the visible surface.
+
 ### Clifton Suspension Bridge
 
 - The [Clifton Suspension Bridge Trust](https://cliftonbridge.org.uk/useful-bridge-facts-and-figures/) and [Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1205734/) inform the dimensions, tower openings, abutments and arrangement of chains and hangers. The [OSM road](https://www.openstreetmap.org/way/3578235) and tower plans provide the horizontal reference. Underlying crossing checks still refer to the earlier road approximation.
@@ -209,7 +223,7 @@ A surface cell uses the uppermost model intersection at its centre. An opening, 
 
 ### Wills Memorial Building
 
-[The listing](https://historicengland.org.uk/listing/the-list/list-entry/1218203) and [the university](https://www.bristol.ac.uk/university/visit/tower-tours/) inform the tower, entrance steps, flying arches and adjoining wings. January 2016 and January 2019 [surface checks](landmarks/wills_memorial_building/evidence.json) differ by more than 4 m between dates at 641 paired locations. The 15 paired controls include two over 2 m. The tower top is much better constrained than the complete outline.
+[The listing](https://historicengland.org.uk/listing/the-list/list-entry/1218203) and [the university](https://www.bristol.ac.uk/university/visit/tower-tours/) inform the tower, entrance steps, flying arches and adjoining wings. January 2016 and January 2019 [surface checks](landmarks/wills_memorial_building/evidence.json) differ by more than 4 m between dates at 639 paired locations. The 15 paired controls include two over 2 m. The tower top is much better constrained than the complete outline.
 
 ### Cabot Tower
 

@@ -10,6 +10,16 @@ The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the p
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
 
+## Checking the landmark models
+
+Compare the [surfaces, controls and ground contacts](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv). The 15 models use 95,552 paired positions. Twelve meet both limits for the whole surface. Ten also meet them for control heights. Nine still qualify when the older footprint is included and missing samples count as failures.
+
+- At [Wills Memorial Building](./#place-wills_memorial_building), look for the curved end of the Great Hall, the library slopes and the lower stair roofs. The 2016 and 2019 surveys constrain their shape. The number of differences above 2 m fell from 1,374 to 1,194 at the same 4,794 locations, including 18 that left the outline.
+- At [Bath Abbey](./#place-bath_abbey), the sixteen flying buttresses follow a shared roof profile. The stone sections are inferred. Narrow pinnacles and aisle shoulders remain difficult to represent on a one-metre grid.
+- Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
+
+The [methods and limitations](SOURCES.md#landmark-rechecks) explain the comparisons. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+
 ## Water infrastructure
 
 Open [Saltford Water Recycling Centre](./#place-saltford_works) or [Netham Lock and Weir](./#place-netham_lock), then select a structure for its source and height checks. Use **Layers** to compare the river, wastewater, lock, bridge and waterworks groups. Clear **Landmarks** to see the original terrain with the ordinary buildings. Loading errors leave those originals in place.
@@ -22,8 +32,8 @@ While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terra
 
 | [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 26,230 | 0.312 m | 23.99% |
-| Fixed basin structures | 16,985 | 0.279 m | 1.64% |
+| Full scene | 26,230 | 0.283 m | 23.98% |
+| Fixed basin structures | 16,985 | 0.252 m | 1.61% |
 | Building exteriors | 4,845 | 0.718 m | 41.88% |
 | Western addition alone | 1,284 | 7.199 m | 100% |
 | Other buildings | 3,561 | 0.173 m | 20.92% |
@@ -37,10 +47,10 @@ Where the road surface masked the channel, the detailed view clips only a 54 m b
 
 | [Netham evidence](landmarks/netham_lock/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 1,250 | 0.178 m | 10.32% |
+| Full scene | 1,250 | 0.174 m | 10.32% |
 | Cottage and yard | 89 | 0.129 m | 13.48% |
 | Road bridges | 327 | 0.153 m | 1.83% |
-| Weir and side sluices | 296 | 0.205 m | 6.42% |
+| Weir and side sluices | 296 | 0.192 m | 6.42% |
 | Water below and between roads | 165 | 4.297 m | 74.55% |
 
 The full scene compares the top visible triangle at each paired location. The section rows also test surfaces under other objects and can overlap. Each comparison uses the larger absolute difference across the two dates. At a crossing the first return can be the road, so the lower water surface remains inferred.
@@ -65,14 +75,14 @@ Search for each name below. The landmark switch also shows the original building
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
 | [Bristol Cathedral](./#place-bristol_cathedral) | 3,316 | 0.102 m | 19.45% | 2.145 m |
-| [Wills Memorial Building](./#place-wills_memorial_building) | 4,794 | 0.566 m | 28.66% | 0.529 m |
+| [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.246 m | 24.81% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
 | [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
-The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills exceeds the surface limit. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills meets the limit on the new footprint. It remains under review because 25.09% exceed the tolerance on the union of the two footprints, counting all missing positions as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
 
 ### Temple Gate
 
@@ -96,10 +106,10 @@ Choose a location in search or on the expanded map. The **Landmark models & evid
 
 | Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
 | --- | ---: | ---: | ---: | --- |
-| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.82% | Review the complete surface and fine stonework. |
-| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,602 | 0.543 m | 21.48% | Pool levels and the York Street arch underside are estimates. |
+| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.77% | Review the complete surface and fine stonework. |
+| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,598 | 0.537 m | 21.32% | Pool levels and the York Street arch underside are estimates. |
 | [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
-| [The Circus](./#place-the_circus) | 6,399 | 0.346 m | 15.42% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
+| [The Circus](./#place-the_circus) | 6,397 | 0.346 m | 15.40% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
 
 The figures use the larger absolute error across two EA surface models at each paired location. They include architectural edges. The [reference notes](SOURCES.md#bath-architecture) explain the limits of each comparison. Heights use metres ODN. Windows, railings, carving and finishes include interpretation.
 
