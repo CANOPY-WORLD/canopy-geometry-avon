@@ -1,22 +1,30 @@
-import {seat} from './seating.js?v=11fde4b4f262';
-import {district} from './blocks.js?v=11fde4b4f262';
-import {buildingJob} from './buildings.js?v=11fde4b4f262';
-import {houses} from './houses.js?v=11fde4b4f262';
-import {terrainSource} from './terrain.js?v=11fde4b4f262';
-import {verified, moduleURL, loadModule} from './source.js?v=11fde4b4f262';
+import {seat} from './seating.js?v=5e734a3b6f5b';
+import {district} from './blocks.js?v=5e734a3b6f5b';
+import {buildingJob} from './buildings.js?v=5e734a3b6f5b';
+import {houses} from './houses.js?v=5e734a3b6f5b';
+import {terrainSource} from './terrain.js?v=5e734a3b6f5b';
+import {verified, moduleURL, loadModule} from './source.js?v=5e734a3b6f5b';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
   const url = moduleURL(engine);
   try {
     // Resolve the assembler's one relative import from its verified blob.
-    const {assemble} = await loadModule(assembly.replace("'./viewer/engine.js'", JSON.stringify(url)));
+    // Import only the verified library. A delayed module must never install
+    // the standalone handler over this worker after an interrupted tile.
+    const cut=assembly.indexOf("\nif(typeof self!=='undefined')self.onmessage=");
+    if(cut<0)throw Error('Unrecognised assembly entry');
+    const {assemble} = await loadModule(assembly.slice(0,cut).replace("'./viewer/engine.js'", JSON.stringify(url)));
     const {massing,commands}=await import(url);
     return {assemble,commands,massing};
   } finally { URL.revokeObjectURL(url); }
 }
 
 let ready;
+function library(){
+  if(!ready)ready=init().catch(error=>{ready=null;throw error});
+  return ready;
+}
 async function run({data:job}) {
   try {
     if(job.surface && job.terrain){
@@ -24,16 +32,15 @@ async function run({data:job}) {
         verified(job.file,job.sha).then(loadModule),
         verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha),
         job.details?verified(job.details,job.details.sha).then(loadModule):null,
-        job.details?(ready??=init()):null
+        job.details?(library()):null
       ]);
       const result=terrainSource(realm,field,job);
-      if(street){self.onmessage=run;seat(street,result,job,api)}
+      if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);
       return;
     }
-    const runtime=await (ready??=init());
-    self.onmessage=run;
+    const runtime=await (library());
     const stock=job.kind==='buildings'&&job.status==='base';
     if(stock&&job.atlas&&!job.hide?.length){
       try{

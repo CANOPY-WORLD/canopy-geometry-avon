@@ -1,6 +1,6 @@
 // A 2 x 2 district is a fast, height-coloured substitute for far buildings.
 // Keep ordinates tile-relative, just as with individually assembled houses.
-import {verified,loadModule} from './source.js?v=11fde4b4f262';
+import {verified,loadModule} from './source.js?v=5e734a3b6f5b';
 const sheets=new Map();
 export async function district(job,runtime){
   const meta=job.atlas;

@@ -1,7 +1,7 @@
 // The public Atlas cell assembler subtracts the lowest base of each group.
 // Avon house heights are absolute ODN. Assemble by datum, add it back once,
 // then coalesce batches by finish. Distant massing accepts ODN directly.
-import {joinery, detailing} from './joinery.js?v=11fde4b4f262';
+import {joinery, detailing} from './joinery.js?v=5e734a3b6f5b';
 const colours={london_stock:0,red_brick:5,stucco:2,portland_stone:4,modern_clad:11,metal_clad:7,glazing:7,glass:7,ragstone:8,timber:9,concrete:6};
 // A roof-plane intersection can produce coincident vertices at a shared ridge.
 // Discard only triangles without projected area after the final Float32 cast.

@@ -1,4 +1,4 @@
-import {verified,loadModule} from './source.js?v=11fde4b4f262';
+import {verified,loadModule} from './source.js?v=5e734a3b6f5b';
 
 const index={path:'buildings.json',bytes:711193};
 const digest='4b5d293accd9a0a3006e5ae97db20b3a00a088ae2d7baa63a29a85c7d6bb0712';

@@ -1,14 +1,14 @@
-import {passageNote} from './passages.js?v=11fde4b4f262';
-import {inspectHouse} from './buildings.js?v=11fde4b4f262';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=11fde4b4f262';
-import {bridgeEvidence} from './evidence.js?v=11fde4b4f262';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=11fde4b4f262';
-import {verified, loadModule} from './source.js?v=11fde4b4f262';
-import {createBlend} from './blend.js?v=11fde4b4f262';
-import {createSheets} from './sheets.js?v=11fde4b4f262';
-import {overview} from './overview.js?v=11fde4b4f262';
-import {visibleCells} from './viewport.js?v=11fde4b4f262';
-import {drawPins} from './overview.js?v=11fde4b4f262';
+import {passageNote} from './passages.js?v=5e734a3b6f5b';
+import {inspectHouse} from './buildings.js?v=5e734a3b6f5b';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5e734a3b6f5b';
+import {bridgeEvidence} from './evidence.js?v=5e734a3b6f5b';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=5e734a3b6f5b';
+import {verified, loadModule} from './source.js?v=5e734a3b6f5b';
+import {createBlend} from './blend.js?v=5e734a3b6f5b';
+import {createSheets} from './sheets.js?v=5e734a3b6f5b';
+import {overview} from './overview.js?v=5e734a3b6f5b';
+import {visibleCells} from './viewport.js?v=5e734a3b6f5b';
+import {drawPins} from './overview.js?v=5e734a3b6f5b';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -164,7 +164,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=11fde4b4f262',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=5e734a3b6f5b',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
