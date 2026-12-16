@@ -1,16 +1,16 @@
-import {loadCatalogue} from './landmarks.js?v=ab631f29aa24';
-import {markEvidence} from './proof.js?v=ab631f29aa24';
-import {passageNote} from './passages.js?v=ab631f29aa24';
-import {inspectHouse} from './buildings.js?v=ab631f29aa24';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=ab631f29aa24';
-import {bridgeEvidence} from './evidence.js?v=ab631f29aa24';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=ab631f29aa24';
-import {verified, loadModule} from './source.js?v=ab631f29aa24';
-import {createBlend} from './blend.js?v=ab631f29aa24';
-import {createSheets} from './sheets.js?v=ab631f29aa24';
-import {overview} from './overview.js?v=ab631f29aa24';
-import {visibleCells} from './viewport.js?v=ab631f29aa24';
-import {drawPins} from './overview.js?v=ab631f29aa24';
+import {loadCatalogue} from './landmarks.js?v=0d98f2c44637';
+import {markEvidence} from './proof.js?v=0d98f2c44637';
+import {passageNote} from './passages.js?v=0d98f2c44637';
+import {inspectHouse} from './buildings.js?v=0d98f2c44637';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=0d98f2c44637';
+import {bridgeEvidence} from './evidence.js?v=0d98f2c44637';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=0d98f2c44637';
+import {verified, loadModule} from './source.js?v=0d98f2c44637';
+import {createBlend} from './blend.js?v=0d98f2c44637';
+import {createSheets} from './sheets.js?v=0d98f2c44637';
+import {overview} from './overview.js?v=0d98f2c44637';
+import {visibleCells} from './viewport.js?v=0d98f2c44637';
+import {drawPins} from './overview.js?v=0d98f2c44637';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -201,7 +201,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=ab631f29aa24',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=0d98f2c44637',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -449,7 +449,9 @@ export async function openCity(meta, onView, choose) {
 
       const add = (key,mode,priority,options) =>
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
-      const spacing=view.span<1450&&d<1500?2:view.span<2900&&d<2050?4:view.span<4500?10:20;
+      // The stern is partially screened by the coarsest two terrain meshes.
+      const dock=c.id==='b_-19_6'&&$('marksLayer').checked&&view.span<=4200&&distance(-22181.06902,2417.67413)<=851;
+      const spacing=view.span<1450&&d<1500?2:dock||view.span<2900&&d<2050?4:view.span<4500?10:20;
       const nearby=c.details&&view.span<=1800&&d<1750;
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;

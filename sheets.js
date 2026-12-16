@@ -17,7 +17,7 @@ export function createSheets(T, scene, draw) {
       if (cache.has(key)) continue;
       pending++;
       cache.set(key,null);
-      loader.load('./districts/'+key+'.webp?v=ab631f29aa24', map => {
+      loader.load('./districts/'+key+'.webp?v=0d98f2c44637', map => {
         pending--;
         if (needed.has(key)) {
           map.colorSpace = T.SRGBColorSpace;

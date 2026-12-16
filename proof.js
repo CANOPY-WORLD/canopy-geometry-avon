@@ -1,5 +1,5 @@
-import {verified} from './source.js?v=ab631f29aa24';
-import {bridgeEvidence} from './evidence.js?v=ab631f29aa24';
+import {verified} from './source.js?v=0d98f2c44637';
+import {bridgeEvidence} from './evidence.js?v=0d98f2c44637';
 const $=id=>document.getElementById(id);
 const fixed=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const add=(host,tag,text)=>{const n=document.createElement(tag);n.textContent=text;host.append(n);return n};
@@ -43,6 +43,14 @@ export async function markEvidence(mark,hit){
     if(a.returns?.full?.n){
       add(b,'b','Top surface at national return positions');
       add(b,'small',summary(a.returns.full));
+    }
+    if(a.proximity && a.proximityMethod){
+      add(b,'b','Supplementary 3D distance');
+      for(const [year,record] of Object.entries(a.proximity)){
+        const t=record.allReturnsOverModel;
+        if(t?.n)add(b,'small',year+' · '+t.n.toLocaleString('en-GB')+' returns · median '+fixed(t.median)+' m · 95th percentile '+fixed(t.p95)+' m');
+      }
+      add(b,'small',a.proximityMethod);
     }
     if(a.greatBath&&a.spring){
       for(const [key,name,layer]of [['greatBath','Great Bath','Lakes, ponds & baths'],['spring','King’s Spring','Waterworks, wells & springs']]){

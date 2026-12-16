@@ -5,7 +5,11 @@
     "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
     "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
     "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
-    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22"
+    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22",
+    "b_-18_6": "2e9cd72556192aa891fa65fbab5b787ee302706433f6427c632657e682244677",
+    "b_-18_7": "feea1c0bf017abdc842942b415fbf5582f1419f38e0ea843bc850c05a69bd030",
+    "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
+    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0"
   },
   "existing": [],
   "landmarks": [
@@ -787,6 +791,346 @@
         66.99
       ],
       "parts": 40642
+    },
+    {
+      "key": "bristol_cathedral",
+      "name": "Bristol Cathedral",
+      "tile": "b_-18_6",
+      "geometryTiles": [
+        "b_-18_6"
+      ],
+      "worldPose": [
+        -21644.08569,
+        2684.30986,
+        0,
+        4.127
+      ],
+      "sha": "4b66b06fe2813eeb16fcc4289890a4f0851ea908c71758af048ae0f10614d7a0",
+      "bytes": 3919578,
+      "hide": [
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w48937931",
+          "groupSha": "d3e8e0f8d145388071c34b5bfb0c73170b87ad0cd8c367b979a1ef303a927706"
+        },
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w929874980",
+          "groupSha": "531cfac24f1dcac6cf4d6c2124fa71013dc1cd64e5e08778f079933193356d65"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Tower and roof levels are fitted to 2016 and 2019 LiDAR. The peak comparison needs review. The stair turrets have varying or sparse returns. The north cloister and sacristy are inferred under mixed returns. Tracery, statues, doors, clocks, colours and interior divisions are interpreted.",
+      "focus": [
+        32.11,
+        121,
+        1.038,
+        -2.449
+      ],
+      "priority": 7,
+      "category": "church",
+      "alias": [
+        "Cathedral of the Holy and Undivided Trinity",
+        "St Augustine’s Abbey",
+        "Bristol Cathedral Chapter House",
+        "Bristol Cathedral Cloisters",
+        "College Green Cathedral"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_cathedral/evidence.json",
+        "bytes": 37734,
+        "sha": "e25409df6648813484fbb5ba9e5697f2a9ad4465efabbe5c39a87d0d6d57700b"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 22,
+        "paired": 19,
+        "surface": "within"
+      },
+      "bounds": [
+        -21690.94273,
+        2645.07881,
+        13.051,
+        -21592.54004,
+        2711.13284,
+        59.921
+      ],
+      "parts": 21709
+    },
+    {
+      "key": "wills_memorial_building",
+      "name": "Wills Memorial Building",
+      "tile": "b_-18_7",
+      "geometryTiles": [
+        "b_-18_7"
+      ],
+      "worldPose": [
+        -21899.69622,
+        3200.33836,
+        0,
+        -18.975
+      ],
+      "sha": "45ee3defe9241088e9de481c4e6b1abde429f0d00ce0efb667fe0fb082476c95",
+      "bytes": 3214897,
+      "hide": [
+        {
+          "tile": "b_-18_7",
+          "group": "bld_osm_w175488942",
+          "groupSha": "d37216c9ab11831a633a876d656cb58221fc888dd3ada23dee9d5005582d4b50"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Roof ridges and tower levels use EA point returns from 2016 and 2019. The full paired surface exceeds the 25% tolerance. The north apron, aisle edges, carved parapet and corner pinnacles are inferred or need review.",
+      "focus": [
+        68.741,
+        158,
+        1.189,
+        -0.756
+      ],
+      "priority": 8,
+      "category": "architecture",
+      "alias": [
+        "Wills Tower",
+        "Wills Memorial Tower",
+        "Wills Memorial Building Great Hall",
+        "Great George",
+        "Bristol University Tower",
+        "Wills Memorial Library"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/wills_memorial_building/evidence.json",
+        "bytes": 31997,
+        "sha": "9e37328d9d46dcada225d7d20c97bb2c6d3c3a681d22f602a3c0a27b941eab3f"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 15,
+        "surface": "review"
+      },
+      "bounds": [
+        -21935.94012,
+        3161.97335,
+        41.667,
+        -21811.38488,
+        3268.23034,
+        109.609
+      ],
+      "parts": 19636
+    },
+    {
+      "key": "cabot_tower",
+      "name": "Cabot Tower",
+      "tile": "b_-19_6",
+      "geometryTiles": [
+        "b_-19_6"
+      ],
+      "worldPose": [
+        -22067.34833,
+        2958.17926,
+        0,
+        36.088
+      ],
+      "sha": "f46f56f5e72fa9fe842efe972a97868161947f8f3c7c3b36d157d8fba4da017b",
+      "bytes": 875019,
+      "hide": [
+        {
+          "tile": "b_-19_6",
+          "group": "bld_osm_w22751075",
+          "groupSha": "3b494a2669c20ac1219fb361f490f189800930b9e9918a3ec638a3e8db3860eb"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The narrow finial, four balconies and the open deck require review. Their full 1 m surface is mixed with wall and ground returns. The two highest point returns are close to the modelled tip.",
+      "focus": [
+        95.431,
+        47,
+        1.338,
+        -2.86
+      ],
+      "priority": 9,
+      "category": "architecture",
+      "alias": [
+        "Brandon Hill",
+        "Brandon Hill Tower",
+        "Cabot Tower Bristol"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/cabot_tower/evidence.json",
+        "bytes": 17936,
+        "sha": "fc8cac5a55e6aaf147f9ba41d464fb933dcdbb57159515c1fa9663729b2dcd1d"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 8,
+        "paired": 3,
+        "surface": "review"
+      },
+      "bounds": [
+        -22071.88826,
+        2953.63933,
+        78.448,
+        -22062.8084,
+        2962.71919,
+        111.565
+      ],
+      "parts": 7179
+    },
+    {
+      "key": "bristol_temple_meads",
+      "name": "Bristol Temple Meads",
+      "tile": "b_-17_6",
+      "geometryTiles": [
+        "b_-17_6"
+      ],
+      "worldPose": [
+        -20250,
+        2400,
+        0,
+        0
+      ],
+      "sha": "d56536f7fa3eb24e818be55cbdf1613f4134a7e02fc048a0ea92e043375c4ad4",
+      "bytes": 3413660,
+      "hide": [
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w224700657",
+          "groupSha": "4055af4da5ca926006a13b3b8b61329fed9710e2e215485766d35c0ba50f037f"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130409499",
+          "groupSha": "e007898a0fd937e9de9f25227ad941761e7fc82d2732501cb9d3353ff7bfce9e"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130409500",
+          "groupSha": "98c251509a1caced0a105b2695973537130e7e3c66d72f6b7aafb1dc0965faa3"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w224700660",
+          "groupSha": "4b8a82584326e03d2a3be8b89073806870fcc7f7bc1838870b67249b1555acd2"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130408967",
+          "groupSha": "8c9177c8db6c380c83aac65c7b8c721c18ac3aa38229eb80a9c9359a03a20d27"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w516219928",
+          "groupSha": "cc86740afaaeb69c52bf5fe4e2903afe3231c86c3449fb101da7bbe83c8ddf12"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w516219929",
+          "groupSha": "3a503be32ca0143d8b221f3fd09e22b6daeb40020bcbb020601b9f417cfae989"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The paired survey compares two different dates with a railway in use. Trains, temporary work, open platforms and glazed roof edges affect returns. The track and platform geometry is illustrative.",
+      "focus": [
+        22.181,
+        254,
+        1.013,
+        -1.762
+      ],
+      "priority": 10,
+      "category": "architecture",
+      "alias": [
+        "Temple Meads",
+        "Bristol Temple Meads Station",
+        "Joint Station",
+        "Station Approach",
+        "Temple Meads train shed"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_temple_meads/evidence.json",
+        "bytes": 35022,
+        "sha": "6d13eb2d7d66ce09f6b5ed4564b729ec683afbd235b2a627beb2a3a2b304dd80"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 25,
+        "paired": 23,
+        "surface": "within"
+      },
+      "bounds": [
+        -20386.98972,
+        2234.256,
+        7.50399,
+        -20154.53525,
+        2549.67,
+        40.016
+      ],
+      "parts": 29361
+    },
+    {
+      "key": "ss_great_britain",
+      "name": "SS Great Britain",
+      "tile": "b_-19_6",
+      "geometryTiles": [
+        "b_-19_6"
+      ],
+      "worldPose": [
+        -22181.06902,
+        2417.67413,
+        0,
+        -26.15
+      ],
+      "sha": "2636dd818785eada714c9e242858cea3f717194808c2b4724cc02524e05ed716",
+      "bytes": 1353204,
+      "hide": [
+        {
+          "tile": "b_-19_6",
+          "group": "bld_osm_w48859354",
+          "groupSha": "ad912b21ce18b209de30c6b027311940dd8703bf129da0d7d88c0e98b84c2772"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Only the 2019 surface and 2016 archive raster are paired. Slender spars, moving ropes, the water-covered glass and objects beside the ship need separate scrutiny. Six of the fourteen sufficiently sampled control patches exceed 2 m on at least one date. The mast tips are inferred.",
+      "focus": [
+        18.193,
+        102.6,
+        1.042,
+        -1.187
+      ],
+      "priority": 11,
+      "category": "architecture",
+      "alias": [
+        "ss Great Britain",
+        "Great Britain steamship",
+        "Great Western Dry Dock",
+        "Great Western Dockyard",
+        "Brunel ship",
+        "SSGB"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/ss_great_britain/evidence.json",
+        "bytes": 37322,
+        "sha": "48a9cf0629a3d78782273445bee8d519d6d7a42d90c38c14ea0c1d76099b53f1"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 21,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -22233.8937,
+        2392.23043,
+        5.73,
+        -22136.16485,
+        2447.99412,
+        45.169
+      ],
+      "parts": 11499
     }
   ]
 }

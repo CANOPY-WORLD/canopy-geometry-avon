@@ -170,3 +170,29 @@ The [listed sequence](https://historicengland.org.uk/listing/the-list/list-entry
 The [main terrace record](https://historicengland.org.uk/listing/the-list/list-entry/1394142), [1 Brock Street](https://historicengland.org.uk/listing/the-list/list-entry/1395029) and [36 Brock Street](https://historicengland.org.uk/listing/the-list/list-entry/1395037) guide the three arcs. The [individual checks](landmarks/the_circus/evidence.json) cover 33 properties. Each frontage uses 35 bays with paired columns in three orders. The reliefs are schematic. The 2019 survey is paired with 2014 or 2005 depending on coverage. The two point sets used to fit the circle have unequal coverage. The radii differ by 0.098 m. The inferred street returns, entrance crossings and garden additions have lower confidence. Of 4,258 original elevated cells, 103 lie outside the revised assembly, mainly at the basement courts and the garden edges.
 
 The [city account](https://www.bathnes.gov.uk/circus) and [garden description](https://www.parksandgardens.org/places/circus-the-bath) inform the treatment of the [central lawn](https://www.openstreetmap.org/way/120948853). Five mapped trees remain. One extra canopy peak was omitted to avoid double counting a crown. Paving follows the [western](https://www.openstreetmap.org/way/49549785) and [eastern](https://www.openstreetmap.org/way/49549786) parts of the road. Its width, kerbs and the stone wall openings are estimated.
+
+## Bristol architecture and harbour
+
+The five assemblies use OpenStreetMap outlines, Environment Agency terrain, surface heights and point returns. Station, tower and harbour views interpret the sites during the surveys. Window divisions, masonry, decorative trim, glass, railings, paint, visible rigging and other small parts are reconstructions. Each linked evidence file records the footprint identifiers, references, altitude checks and unresolved differences. The web tree contains the new geometry and summaries. The underlying point clouds and reference images stay outside it.
+
+A surface cell uses the uppermost model intersection at its centre. An opening, a different sampling position, a moving object or a return from a lower surface can change that height. The additional nearest-face diagnostic uses the unsigned distance to any model triangle, including inner faces. It cannot establish coverage, an external envelope or a vertical error. All reported full-cell results include mixed edges. Measurements used to fit the model are also used to check it.
+
+### Bristol Cathedral
+
+[Historic England](https://historicengland.org.uk/listing/the-list/list-entry/1202129) and [the cathedral](https://bristol-cathedral.co.uk/history/) inform the west portals, north elevation, crossing, cloisters and chapter house. The [height record](landmarks/bristol_cathedral/evidence.json) compares January 2019 with January 2016 for 3,315 paired cells and with spring 2005 for one additional pair. Tower projections and the low cloister edges remain uncertain. Ten of 19 paired peak controls exceed 2 m. Three other controls lack paired evidence.
+
+### Wills Memorial Building
+
+[The listing](https://historicengland.org.uk/listing/the-list/list-entry/1218203) and [the university](https://www.bristol.ac.uk/university/visit/tower-tours/) inform the tower, entrance steps, flying arches and adjoining wings. January 2016 and January 2019 [surface checks](landmarks/wills_memorial_building/evidence.json) differ by more than 4 m between dates at 641 paired locations. The 15 paired controls include two over 2 m. The tower top is much better constrained than the complete outline.
+
+### Cabot Tower
+
+[The listed tower](https://historicengland.org.uk/listing/the-list/list-entry/1202009) stands on [Brandon Hill](https://www.bristol.gov.uk/residents/museums-parks-sports-and-culture/parks-and-open-spaces/parks-and-estates/brandon-hill). Every one of its 39 paired cells mixes heights or edges. Twenty-one differ by more than 4 m between dates. Only three of eight control areas have paired evidence and all three require review. [The observations](landmarks/cabot_tower/evidence.json) include a single high return close to the finial on each date, 111.51 and 111.62 m ODN in January 2016 and January 2019. Neither constrains the open balconies or the full lantern.
+
+### Bristol Temple Meads
+
+The [station listing](https://historicengland.org.uk/listing/the-list/list-entry/1282106), [Old Station record](https://historicengland.org.uk/listing/the-list/list-entry/1209622) and [Network Rail history](https://www.networkrail.co.uk/stories/the-architecture-the-railways-built-bristol-temple-meads/) distinguish the curved roof and later frontage from the separate Old Station. The [paired surveys](landmarks/bristol_temple_meads/evidence.json) span March and April 2005 and January 2019. The roof predates subsequent [renewal works](https://www.networkrail.co.uk/our-work/our-routes/western/bristol-rail-regeneration/). Platform edges, arches, open track corridors and clock ornaments are interpreted from outside. No operational railway dimensions are certified.
+
+### SS Great Britain
+
+[National Historic Ships UK](https://www.nationalhistoricships.org.uk/register/76/ss-great-britain), [Bristol Dockyards](https://www.bristoldockyards.org/collection-stories/brunels-ss-great-britain-1843) and [the listed dry dock](https://historicengland.org.uk/listing/the-list/list-entry/1372307) inform the hull, deck and setting. The [ship record](landmarks/ss_great_britain/evidence.json) pairs January 2016 and January 2019. The 2021 and 2024 point returns add local checks only. Six of 14 paired peak areas exceed 2 m. Seven lack paired measurements. The tips of the six masts, thin yards, gangways and shallow film over the glass have limited support. The dock remains separate from the vessel. The hull stops at the display surface.

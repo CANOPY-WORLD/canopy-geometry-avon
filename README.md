@@ -23,6 +23,20 @@ The [landmark catalogue](landmarks.json) locates each editable assembly in the s
 
 See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
 
+## Bristol architecture and harbour
+
+Search for each name below. The landmark switch also shows the original building layer. The ship has a separate water film under **Rivers**. With the ship visible, its local ground uses a grid spacing of at most 4 m to keep the edge of the dry dock clear.
+
+| Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
+| --- | ---: | ---: | ---: | ---: |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,316 | 0.102 m | 19.45% | 2.145 m |
+| [Wills Memorial Building](./#place-wills_memorial_building) | 4,794 | 0.566 m | 28.66% | 0.529 m |
+| [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
+| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
+| [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
+
+The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills exceeds the surface limit. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+
 ## Bath architecture
 
 Search for **The Circus** to open the landmark. Choose the street entry in the suggestions or enter `w49549786` or `w49549785` to inspect each part of the ring road. Connected streets retain a single name suggestion. You can also search by a constituent OSM way ID.

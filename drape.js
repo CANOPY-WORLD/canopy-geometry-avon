@@ -1,5 +1,5 @@
-import {setup,clear,update} from './focus.js?v=ab631f29aa24';
-import {approachMasks,cutApproach} from './passages.js?v=ab631f29aa24';
+import {setup,clear,update} from './focus.js?v=0d98f2c44637';
+import {approachMasks,cutApproach} from './passages.js?v=0d98f2c44637';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
@@ -92,7 +92,7 @@ function render(canvas,d,window){
     if(mask)cutApproach(g,d,mask);
     g.beginPath();trace(ring,true);for(const hole of holes)trace(hole,true);
     g.fillStyle=col;
-    if(k==='weir'&&key==='osm_w48174917'){
+    if(k==='canal'&&key==='osm_w177011614'){g.fillStyle='#749998';g.fill('evenodd');}else if(k==='weir'&&key==='osm_w48174917'){
       // Three interpreted lips clipped to the mapped Pulteney footprint.
       // The gate switch and the full source polygon remain the pick target.
       g.save();g.clip('evenodd');
@@ -257,7 +257,7 @@ export function identify(d,x,y,tolerance,span){
   return [...matches].map(id=>{
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');
-    const title=(name?name+' · ':'')+categories[k][0];
+    const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
     const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
     return {title,provider,style,code};
   });
