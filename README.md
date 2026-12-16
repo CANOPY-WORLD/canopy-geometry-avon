@@ -23,6 +23,21 @@ The [landmark catalogue](landmarks.json) locates each editable assembly in the s
 
 See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
 
+## Bath architecture
+
+Search for **The Circus** to open the landmark. Choose the street entry in the suggestions or enter `w49549786` or `w49549785` to inspect each part of the ring road. Connected streets retain a single name suggestion. You can also search by a constituent OSM way ID.
+
+Choose a location in search or on the expanded map. The **Landmark models & evidence** switch restores the ordinary footprints. Select a detailed building for the survey dates and local height comparisons. In the Roman Baths, **Lakes, ponds & baths** and **Waterworks, wells & springs** control the two water surfaces separately.
+
+| Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
+| --- | ---: | ---: | ---: | --- |
+| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.82% | Review the complete surface and fine stonework. |
+| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,602 | 0.543 m | 21.48% | Pool levels and the York Street arch underside are estimates. |
+| [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
+| [The Circus](./#place-the_circus) | 6,399 | 0.346 m | 15.42% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
+
+The figures use the larger absolute error across two EA surface models at each paired location. They include architectural edges. The [reference notes](SOURCES.md#bath-architecture) explain the limits of each comparison. Heights use metres ODN. Windows, railings, carving and finishes include interpretation.
+
 ## Buildings, roads and planting
 
 [Explore Clifton](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_village) · [The Circus](https://canopy-world.github.io/canopy-geometry-avon/#street-w49549786) · [Pulteney street](https://canopy-world.github.io/canopy-geometry-avon/#street-w4279571) · [One Bristol building by its earlier ID](https://canopy-world.github.io/canopy-geometry-avon/#building-osm_w336738641)

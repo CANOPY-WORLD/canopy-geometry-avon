@@ -4,7 +4,8 @@
   "tiles": {
     "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
     "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
-    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985"
+    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
+    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22"
   },
   "existing": [],
   "landmarks": [
@@ -226,6 +227,566 @@
         0,
         true
       ]
+    },
+    {
+      "key": "bath_abbey",
+      "name": "Bath Abbey",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4877.36,
+        -5230.77,
+        0,
+        7.31
+      ],
+      "sha": "bcbdc180e5d773d78e3c7424e870e1662fa916dbae57b374c35391d6c85aff40",
+      "bytes": 2087693,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w39333604",
+          "groupSha": "8e9e7c4c72dd06550472cfff2f7f0bed1513f1b71c7646c19f366abce4bf1bdc"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The full two-date surface needs review. The nave, aisle roofs, crossing and pinnacles are separate fits. Slender stonework has sparse returns. Window tracery, clock hands, stone reliefs and door panels are interpretations. No internal chambers are modelled.",
+      "focus": [
+        43.25,
+        99,
+        1.086,
+        -0.757
+      ],
+      "priority": 3,
+      "category": "church",
+      "alias": [
+        "Abbey Church of St Peter and St Paul",
+        "Abbey Churchyard",
+        "Bath Abbey church"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bath_abbey/evidence.json",
+        "bytes": 23239,
+        "sha": "ef548fe1e4c647ebacebcd7c1f5e502da7494d6e32fafeb02b80c544883baee8"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 18,
+        "paired": 18,
+        "surface": "review"
+      },
+      "bounds": [
+        -4911.72407,
+        -5252.34595,
+        20.411,
+        -4841.61127,
+        -5208.35805,
+        73.688
+      ],
+      "parts": 13561
+    },
+    {
+      "key": "roman_baths",
+      "name": "Roman Baths and Grand Pump Room",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4935.02519,
+        -5274.26422,
+        0,
+        16.1452
+      ],
+      "sha": "ddab9074d4bc6c3ebd7a27cbc64fb57a26cc6a48265f645dd409b5a83e11669d",
+      "bytes": 1299012,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_r2617911",
+          "groupSha": "1c877d426f6d042d899d9a613e69f353dadadcc6894cfafd8d7a81dac5e52a46"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w500279536",
+          "groupSha": "92f1a6653b60250148beaefeee89893cf9c87386ddc5d7c32eb9838c3e453bb8"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Modelled fabric. The pool levels, intricate sculpture, basement outlines and the underside of the street arch are inferred. Water and roofs with sparse or conflicting returns require review.",
+      "focus": [
+        29.6,
+        99,
+        0.737,
+        0.795
+      ],
+      "priority": 4,
+      "category": "architecture",
+      "alias": [
+        "Roman Baths",
+        "The Roman Baths",
+        "Great Bath",
+        "Grand Pump Room",
+        "Pump Room",
+        "Kings Spring",
+        "King’s Spring",
+        "York Street Arch",
+        "Queens Bath",
+        "Concert Room"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/roman_baths/evidence.json",
+        "bytes": 21748,
+        "sha": "b3ecbaa9b13e05ee4536b6aae5bf3f7891ebdb29360b566d7d44b160523b19cd"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -4973.28125,
+        -5303.78236,
+        18.103,
+        -4901.07216,
+        -5242.87689,
+        42.613
+      ],
+      "parts": 10143
+    },
+    {
+      "key": "royal_crescent",
+      "name": "Royal Crescent",
+      "tile": "b_-2_-1",
+      "geometryTiles": [
+        "b_-2_-1"
+      ],
+      "worldPose": [
+        -5535.853,
+        -4596.27,
+        0,
+        0
+      ],
+      "sha": "e4dbad49cb6296ba39a4a06cb42b9d98a625767ba9a48a9bb2f7cf8d224a89a6",
+      "bytes": 2980152,
+      "hide": [
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w121115396",
+          "groupSha": "4ff0615d523086e9af82399d903210402ec831799db0c4ddeb384d82f8873786"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102950",
+          "groupSha": "3d9a3a53257a0c0b8a9d0423de5ed6a175590dee515a1e39d7358c0fafc3d371"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102949",
+          "groupSha": "7fe3d2a2d3592726f490fb2f3876862fbf4c05b1b9c472c8debdde37e105d2cd"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102940",
+          "groupSha": "081336d7774170f7ccec35dddff4f5e8834189ccefa89a1697ce60d336575d88"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102939",
+          "groupSha": "4716b0a544695b93ea2a309f0c3fecf22d008753694f306f506de3051cd7d5d8"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102948",
+          "groupSha": "f4e9063ccf8922c7c62f45d3afe5bac441463f1e40bad0a3f805e7385c7f459a"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102947",
+          "groupSha": "4bb8689a998b6f51dc9764b5e72985ad722bfce3136418c9fe724c50fb29c230"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102946",
+          "groupSha": "76cddf8de437bb18f070d9f323f235600a0f3dc4f315a9ec52857cdaaa4dae46"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102945",
+          "groupSha": "03eb3b591956daddde77fd0a69a6849a02e3c8be87ccb9f5dc3b59926c5f2d49"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102944",
+          "groupSha": "b3d6137f5e1ee0d58d0c13d1dd81c648b4eb43e99a39eea189d554de04109d19"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102943",
+          "groupSha": "d8fea4ccdba3e5151ade392ef4e95ff356b7ea2adf02fc87b2c88d1360206182"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102942",
+          "groupSha": "eb03db9ed966ce9bb34787998cfcc85c763e3a05922f282b15a473b216c194b4"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102941",
+          "groupSha": "5034af910c7c69a4319beb0b2fad9bcb1444f6c25af38d35a9876422ffbc7124"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w1561075025",
+          "groupSha": "a689a8e96dde74b6e6a6fcf7b322aaaa175c84257960d1dad6d53383615070d8"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w121115400",
+          "groupSha": "72eeb506624ae92ae013b80c4e4663e6f4019249095e9b2400785fc402e2372c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w1561075024",
+          "groupSha": "3c719d97d4249245cb333e8874feb8efbad1bb1899f578f20aed2fb113086649"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102926",
+          "groupSha": "710910633dfc21638cc953d5fb8f7a2f8a087973ac1de195f466b3fefcf28634"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102927",
+          "groupSha": "177ecff0090ce3071d1c139f900a5da7a15842ed8dcd7c6cc97a68432ac8625e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102928",
+          "groupSha": "4e8c4bd1a6b81a297de04ef7961a0db8df7bd2f18dcb0a23082dad504670035e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102929",
+          "groupSha": "2a7e14a34bb50b9047ea3bdd0a8b638956cf8963a03b5e65a70524a01207bae1"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102930",
+          "groupSha": "513f337db021215afbc1ff0caa4846c8ec1cbd808d67c58dcd38216631223ac7"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102931",
+          "groupSha": "ee2a19de60868fb468a7e4fcdcd934bb19af6b068996babe02750decf16bda20"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102932",
+          "groupSha": "95123cd073037cdb3c3b4342467e67e08bc33e02a5a431e95908b93fbee55731"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102933",
+          "groupSha": "84c0db1cd12fdfe7d6c635f1c6459cd91a0a5bd8cbba323774c3d657809e1227"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102934",
+          "groupSha": "841df7129f6a7cd5a16f32c4b789dbec8048487f58cf3c524e8ee1b85fedfe13"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102935",
+          "groupSha": "497709ea6f37cdef37ad50bbff33461cdcdc6ea8ccd820ca0a500976b42ca60d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102936",
+          "groupSha": "7726e1558186ee1b7aea6bab6231be001f0d1215479151f80ac492326fc96ade"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102937",
+          "groupSha": "6a87ac767e689b3dc28ddaeb47e4c33794f5e0764441aac2a6051b701eaa229d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102938",
+          "groupSha": "806610482fc813843ae0539c636563442ed59b75b485b5b83a0fe2f3d0ac5f33"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w845486774",
+          "groupSha": "3a5fe5c6903a3282ac4a0db70077c288f7bf2c98d3b9a67849b0c024c4b8dde2"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Thirty houses plus No. 1A. The two hotel houses share one original group. Separate roof fits use dated LiDAR. Sash divisions, doors, retaining walls, parapet details and chimney pots include interpretations.",
+      "focus": [
+        57.58,
+        198,
+        1.021,
+        -0.261
+      ],
+      "priority": 5,
+      "category": "architecture",
+      "alias": [
+        "The Royal Crescent",
+        "Royal Crescent Hotel",
+        "No. 1 Royal Crescent",
+        "No. 1A Royal Crescent",
+        "Royal Crescent Bath"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/royal_crescent/evidence.json",
+        "bytes": 59021,
+        "sha": "c74aeca43d39bc7135ca641ea9f02c069312d67af19c73201bbae1445062117e"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 31,
+        "paired": 31,
+        "surface": "within"
+      },
+      "bounds": [
+        -5636.19204,
+        -4662.9221,
+        47.236,
+        -5426.721,
+        -4539.346,
+        71.94
+      ],
+      "parts": 30709
+    },
+    {
+      "key": "the_circus",
+      "name": "The Circus",
+      "tile": "b_-2_-1",
+      "geometryTiles": [
+        "b_-2_-1"
+      ],
+      "worldPose": [
+        -5237.1543,
+        -4725.0108,
+        0,
+        0
+      ],
+      "sha": "5406d0a8f5324edfb1199e32cb4db13ada2c8ca0f80834c3b9ccee2458fcad4e",
+      "bytes": 3767796,
+      "hide": [
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607716",
+          "groupSha": "00cc8c7b2ccc84f98c4290f61a8fa0c8639170753758dc1339ded6611d281503"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w845760964",
+          "groupSha": "e2b4f64936b814e15c8f58b62279761de1c617121e209a808df14a09d0bcbd83"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607715",
+          "groupSha": "fd5d8d8267316c06fd411c1c866e01ba9717230e1413ee72d59fb5b11f25a719"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607714",
+          "groupSha": "fccb25498d60d1b9159d970696f9784c0ce2876c5c8461432fb749e8596070a3"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607713",
+          "groupSha": "4392d39b1fefb3f101b1539d26e102a539d1f3b6c12ade1da2b90edafcdc5791"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607712",
+          "groupSha": "0466d30019476e5e8770948f8a15b031956d39d1dde755a1399d82dc4638b2d5"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607711",
+          "groupSha": "463ae74ea6b13c8604a61aeca9bf22a1545a0f54e565916c65fa03c5b859a284"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607710",
+          "groupSha": "ea07fbb9e95f5781fb3d5b730bd2d41640a60dff392c2f6ca0e38aca41ac576c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607709",
+          "groupSha": "38f86e1ba65a156c8cb5f1489d18880cb8112a6c20851997604b3bd90e7ee396"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607708",
+          "groupSha": "ac6183b9cf317d21b9d72a759bad1d1f63d03c22892111bdea6e00bc37c54a32"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607707",
+          "groupSha": "2132ab099a424da03e3985378fa71d4988b0d48726e20567e9a66dd2f337d741"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607688",
+          "groupSha": "6becea57116fd503380a78057cec9608987a77742927d8f8dae65adfa852049c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607687",
+          "groupSha": "ae8f89f48690c12c1718adb59decb62f1cbd138ff07f3d586a9c3eb2ab557115"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607686",
+          "groupSha": "eba4b2a2e7fac3e8fc96c08d678ecda3c9b4c95acde86c5e47e11ce50492fd4e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607685",
+          "groupSha": "4d6e30048f5a7fe9d2c5df8dc0f519bf1ef903818610630ef3345cc936bdb3b3"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607684",
+          "groupSha": "949615b7143fab99e9e74709bf437002d68ebbe73f5db620cd75f6b4441de7bb"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607683",
+          "groupSha": "7934c8b8e7f4a889654e8be97b13116edf847b382952f5cb93bb26e8cb4e4be1"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607682",
+          "groupSha": "260cf9d596ae5922cfa311cda677d53df9c7def3c1b8172119372a5d5f73b068"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607681",
+          "groupSha": "c33307302247862ead1867e1f623de30cba0bfef720336c099fdb52616915737"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607680",
+          "groupSha": "38c0cb2d51a969e5bf4c4c8b8985d794d5da88caf1701a66cfeef2a8c8c0ad93"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607679",
+          "groupSha": "0da552969e7e3d52e87a0f0f7fd36db777d7b72253190b876d00b77651f3a7b4"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607677",
+          "groupSha": "7e12eee2078d63cca9ed8eb27ab72b7c8ad30a9f0aea0df0c3a944ddddfe0e7a"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607676",
+          "groupSha": "1fee37f6bd6c925d1038260e9fb4a0d669623409d683dcfc67b39e66be8dbc16"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607675",
+          "groupSha": "ec9645cd4728dc6fff47cb0059ab3c29a70d881f7557cba0259d8705c2233855"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607674",
+          "groupSha": "1ce0607bdb2046d7e9e76384cef2fd39da81397e0a02a54a926f9e7a98013280"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607673",
+          "groupSha": "2aca9c67294645b9882f93a1ad2b360c0d7c8dacf0d0585e4083ff8f3bb38987"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607672",
+          "groupSha": "3aab4298827214370fbfe006c235411d33572d62ff7440ba5b838e7da97ab612"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607671",
+          "groupSha": "b0a40392698544a1d125327448fc756509ff9f626f53a51c95cf71ff21f6f64d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607670",
+          "groupSha": "94b8f6468ce6211cf34b406e4f5c3ebc1b0505571c590e44613f8638b28e25e6"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607669",
+          "groupSha": "7fbdee6753607ad59af7aa48b1493f35d9448a1daaff7599c2b7ac1af1409136"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607668",
+          "groupSha": "383a526378457c3d43aba8686480f029e5e18ca29d52b1fa9c0abe77ca30307e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607667",
+          "groupSha": "b661b86eb3ac271320dd9f0c9b407638052c3d442b688162c144a1adcfc6eb4f"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607666",
+          "groupSha": "9931c4bfa8850f3d9098b05aa2a9d46bd265da5c00c676bd473c50dd59918cbb"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Thirty numbered houses and three corner properties. Three open street axes. LiDAR supports the circle and separate roof fits. Carving, ironwork, window divisions and garden elevations are interpretations.",
+      "focus": [
+        54.68,
+        179,
+        0.695,
+        -0.222
+      ],
+      "priority": 6,
+      "category": "architecture",
+      "alias": [
+        "The Circus Bath",
+        "Circus House",
+        "Brock Street",
+        "Gay Street",
+        "Bennett Street",
+        "1 Brock Street",
+        "36 Brock Street",
+        "King’s Circus"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/the_circus/evidence.json",
+        "bytes": 65412,
+        "sha": "3be3a19f3e41d285c8669f878ce3b5c198372bd72cb0cff4564d5bd73e0cb715"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 33,
+        "paired": 33,
+        "surface": "within"
+      },
+      "bounds": [
+        -5300.5115,
+        -4788.12073,
+        41.46,
+        -5171.33797,
+        -4661.08908,
+        66.99
+      ],
+      "parts": 40642
     }
   ]
 }

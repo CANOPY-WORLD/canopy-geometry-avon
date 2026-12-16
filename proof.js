@@ -1,5 +1,5 @@
-import {verified} from './source.js?v=60cb86825bc1';
-import {bridgeEvidence} from './evidence.js?v=60cb86825bc1';
+import {verified} from './source.js?v=ab631f29aa24';
+import {bridgeEvidence} from './evidence.js?v=ab631f29aa24';
 const $=id=>document.getElementById(id);
 const fixed=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const add=(host,tag,text)=>{const n=document.createElement(tag);n.textContent=text;host.append(n);return n};
@@ -11,6 +11,8 @@ export async function markEvidence(mark,hit){
   panel.className='markEvidence';panel.dataset.mark=mark.id;
   $('observed').replaceChildren(panel);
   add(panel,'small',mark.tile+' · '+fixed(hit.point.y)+' m ODN here · Modelled');
+  const section=hit.object.userData.section;
+  if(section)add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
   const status=add(panel,'div','Opening survey evidence…');
   let d;
   try{
@@ -31,6 +33,29 @@ export async function markEvidence(mark,hit){
   add(panel,'b','EA LiDAR · '+(all.status==='review'?'surface needs review':all.status==='within'?'paired comparison':'limited coverage'));
   add(panel,'div',summary(all));
   add(panel,'small','Top visible geometry at 1 m centres, taking the larger error across two dates. Estimates use some of the same data.');
+  if(d.additional?.type==='architecture'){
+    const a=d.additional, b=document.createElement('details');
+    add(b,'summary',a.title);
+    add(b,'b','Interior cells');
+    add(b,'small',summary(a.comparison.interior.worse));
+    add(b,'b','Mixed cells and edges');
+    add(b,'small',summary(a.comparison.edge.worse));
+    if(a.returns?.full?.n){
+      add(b,'b','Top surface at national return positions');
+      add(b,'small',summary(a.returns.full));
+    }
+    if(a.greatBath&&a.spring){
+      for(const [key,name,layer]of [['greatBath','Great Bath','Lakes, ponds & baths'],['spring','King’s Spring','Waterworks, wells & springs']]){
+        const q=a[key];
+        add(b,'b',name+' · inferred '+fixed(q.level)+' m ODN');
+        add(b,'small',layer+' · '+q.samples.toLocaleString('en-GB')+' samples · '+q.groundVisible+' above the waterline');
+      }
+    }
+    const f=a.foundation;
+    if(f)add(b,'small',f.supported+' of '+f.points+' perimeter samples meet terrain across four resolutions.');
+    add(b,'small',a.selection);
+    panel.append(b);
+  }
   if(d.additional?.type==='bridge'&&d.additional.surveys){
     const b=document.createElement('details');
     add(b,'summary','Deck, chains and mixed returns');

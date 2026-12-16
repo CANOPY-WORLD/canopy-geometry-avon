@@ -1,16 +1,16 @@
-import {loadCatalogue} from './landmarks.js?v=60cb86825bc1';
-import {markEvidence} from './proof.js?v=60cb86825bc1';
-import {passageNote} from './passages.js?v=60cb86825bc1';
-import {inspectHouse} from './buildings.js?v=60cb86825bc1';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=60cb86825bc1';
-import {bridgeEvidence} from './evidence.js?v=60cb86825bc1';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=60cb86825bc1';
-import {verified, loadModule} from './source.js?v=60cb86825bc1';
-import {createBlend} from './blend.js?v=60cb86825bc1';
-import {createSheets} from './sheets.js?v=60cb86825bc1';
-import {overview} from './overview.js?v=60cb86825bc1';
-import {visibleCells} from './viewport.js?v=60cb86825bc1';
-import {drawPins} from './overview.js?v=60cb86825bc1';
+import {loadCatalogue} from './landmarks.js?v=ab631f29aa24';
+import {markEvidence} from './proof.js?v=ab631f29aa24';
+import {passageNote} from './passages.js?v=ab631f29aa24';
+import {inspectHouse} from './buildings.js?v=ab631f29aa24';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=ab631f29aa24';
+import {bridgeEvidence} from './evidence.js?v=ab631f29aa24';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=ab631f29aa24';
+import {verified, loadModule} from './source.js?v=ab631f29aa24';
+import {createBlend} from './blend.js?v=ab631f29aa24';
+import {createSheets} from './sheets.js?v=ab631f29aa24';
+import {overview} from './overview.js?v=ab631f29aa24';
+import {visibleCells} from './viewport.js?v=ab631f29aa24';
+import {drawPins} from './overview.js?v=ab631f29aa24';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -146,6 +146,11 @@ export async function openCity(meta, onView, choose) {
       } else mesh = new T.Mesh(geometry,material);
       mesh.userData.replacement = part.replacement;
       if(node.userData.mark)mesh.userData.mark=node.userData.mark;
+      if(part.markLayer){
+        mesh.userData.section=part.section;
+        mesh.userData.markLayer=part.markLayer;
+        mesh.visible=$('layers').querySelector('[value="'+part.markLayer+'"]').checked;
+      }
       if(payload.profiles&&!part.apron)mesh.userData.building=job.id;
       mesh.receiveShadow = true;
       mesh.castShadow = part.street ? part.type==='foliage'||job.fineStreet : !job.surface;
@@ -196,7 +201,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=60cb86825bc1',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=ab631f29aa24',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -241,6 +246,7 @@ export async function openCity(meta, onView, choose) {
     updateLayers();
     plan();
     for(const node of loaded.values())for(const mesh of node.children){
+      if(mesh.userData.markLayer)mesh.visible=$('layers').querySelector('[value="'+mesh.userData.markLayer+'"]').checked;
       if(mesh.userData.street)mesh.visible=$('layers').querySelector('[value="'+mesh.userData.street+'"]').checked;
       repaint(mesh.material);
       if(mesh.material.userData.span){

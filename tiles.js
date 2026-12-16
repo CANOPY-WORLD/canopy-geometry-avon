@@ -1,9 +1,38 @@
-import {seat} from './seating.js?v=60cb86825bc1';
-import {district} from './blocks.js?v=60cb86825bc1';
-import {buildingJob} from './buildings.js?v=60cb86825bc1';
-import {houses} from './houses.js?v=60cb86825bc1';
-import {terrainSource} from './terrain.js?v=60cb86825bc1';
-import {verified, moduleURL, loadModule} from './source.js?v=60cb86825bc1';
+// A named child of the landmark's main assembly can follow an existing regional water layer.
+// Both parts use the pinned public assembler. Installation happens only after the whole job succeeds.
+export function landmarkSections(build,job,runtime){
+  if(!job.icon)return runtime.assemble(build,job);
+  const root=build(runtime.commands);
+  const group=root.children[0],normal=[],overlay=[];
+  for(const child of group.children||[]){
+    if(child.id?.startsWith('Layer.'))overlay.push(child);
+    else normal.push(child);
+  }
+  if(!overlay.length)return runtime.assemble(()=>root,job);
+  if(root.children.length!==1||!normal.length)throw Error('Invalid landmark layer structure');
+  const part=children=>runtime.assemble(()=>({...root,children:[{...group,children}]}),job);
+  const result=part(normal);
+  for(const child of overlay){
+    const [,layer,name]=child.id.split('.');
+    if(!['ponds','gates','rivers','sewage','supply'].includes(layer)||!name)throw Error('Unknown landmark layer');
+    const s=part([child]);
+    if(!s.instances||!s.parts.length||s.offset.some((v,i)=>v!==result.offset[i]))throw Error('Incomplete landmark layer');
+    for(const mesh of s.parts)result.parts.push({...mesh,markLayer:layer,section:name});
+    result.instances+=s.instances;
+    for(let i=0;i<3;i++){
+      result.bounds[i]=Math.min(result.bounds[i],s.bounds[i]);
+      result.bounds[i+3]=Math.max(result.bounds[i+3],s.bounds[i+3]);
+    }
+  }
+  return result;
+}
+
+import {seat} from './seating.js?v=ab631f29aa24';
+import {district} from './blocks.js?v=ab631f29aa24';
+import {buildingJob} from './buildings.js?v=ab631f29aa24';
+import {houses} from './houses.js?v=ab631f29aa24';
+import {terrainSource} from './terrain.js?v=ab631f29aa24';
+import {verified, moduleURL, loadModule} from './source.js?v=ab631f29aa24';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -54,7 +83,7 @@ async function run({data:job}) {
       verified(job.file,job.sha).then(loadModule),
       job.apron?verified(job.apron,job.apron.sha).then(JSON.parse):null
     ]);
-    const result=stock?houses(source.default,job,runtime,apron):runtime.assemble(source.default,job);
+    const result=stock?houses(source.default,job,runtime,apron):landmarkSections(source.default,job,runtime);
     const buffers = new Set();
     for (const part of result.parts)
       for (const value of Object.values(part)) if (ArrayBuffer.isView(value)) buffers.add(value.buffer);
