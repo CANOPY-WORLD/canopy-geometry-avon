@@ -234,3 +234,5 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 #probe .markEvidence details{padding:4px 0}
 #probe .markEvidence summary{font-weight:650;color:#11634e;cursor:pointer}
 #probe .markEvidence a{color:#165a4a}
+
+#saltfordChoice{padding-left:14px;color:#594d29}#saltfordChoice:has(input:disabled){opacity:.6}

@@ -1,5 +1,5 @@
-import {verified} from './source.js?v=0d98f2c44637';
-import {bridgeEvidence} from './evidence.js?v=0d98f2c44637';
+import {verified} from './source.js?v=158256f7c6ff';
+import {bridgeEvidence} from './evidence.js?v=158256f7c6ff';
 const $=id=>document.getElementById(id);
 const fixed=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const add=(host,tag,text)=>{const n=document.createElement(tag);n.textContent=text;host.append(n);return n};
@@ -12,7 +12,19 @@ export async function markEvidence(mark,hit){
   $('observed').replaceChildren(panel);
   add(panel,'small',mark.tile+' · '+fixed(hit.point.y)+' m ODN here · Modelled');
   const section=hit.object.userData.section;
-  if(section)add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
+  if(mark.id==='netham_lock'){
+    const names={LockGates:'Lock gates',LockWalls:'Chamber walls and approaches',NethamBridges:'Netham road crossings',FeederWater:'Feeder Canal · inferred surface',WeirWater:'Weir surface · inferred',NethamWeir:'Weir and side sluices',PumpHouse:'Pump house exterior'};
+    const ids={LockGates:'1538991938, 1538991939',LockWalls:'1538991940',NethamBridges:'661118258, 661118257',FeederWater:'42682103',WeirWater:'1527526517',NethamWeir:'42682110, 1527526518, 1527526519',PumpHouse:'515367660'};
+    add(panel,'b',names[section]||'Lock keeper’s cottage');
+    add(panel,'small','OpenStreetMap ways · '+(ids[section]||'125759269'));
+  }else if(mark.id==='saltford_works'){
+    if(section==='SaltfordBridge'){
+      add(panel,'b','Saltford bridge and footwalk');
+      add(panel,'small','Built after both flights · height inferred. The single span follows the mapped road and footway. Use Bridges to hide it.');
+    }else add(panel,'b',section==='Saltford2014'?'Earlier basin surface · 2014':section?'Treatment structures':'Building exterior');
+    add(panel,'small','Defra 2022 · BATH STW · UKENSW_WXW_TP000005');
+    add(panel,'small','Layers → Saltford 2014 compares two basin surfaces. Clear it to see the January 2019 terrain. Other structures keep their modelled positions.');
+  }else if(section)add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
   const status=add(panel,'div','Opening survey evidence…');
   let d;
   try{
@@ -51,6 +63,38 @@ export async function markEvidence(mark,hit){
         if(t?.n)add(b,'small',year+' · '+t.n.toLocaleString('en-GB')+' returns · median '+fixed(t.median)+' m · 95th percentile '+fixed(t.p95)+' m');
       }
       add(b,'small',a.proximityMethod);
+    }
+    if(a.netham){
+      const r=a.netham,f=a.fit.cottage;
+      add(b,'b','Inferred water opening');
+      add(b,'small',r.wetRays.toLocaleString('en-GB')+' samples per terrain level · '+r.waterMisses+' missed by the surface · '+r.bridgeTouchesWater+' bridge intersections in the central strip.');
+      add(b,'small','Original terrain rises up to '+fixed(r.steps[0].originalExcessMax)+' m above the interpreted surface under the road. Turn off Landmarks to restore the original grid.');
+      const samples=r.waterReference;
+      add(b,'small','West and east terrain medians of '+fixed(samples[0].dtmMedian)+' m and '+fixed(samples[2].dtmMedian)+' m guide the drawing. The central strips there have no national DSM values.');
+      add(b,'small',r.yardNote);
+      add(b,'b','Cottage ridge fit · January 2019');
+      add(b,'small',fixed(f.fittedCentralRidge)+' m ODN · '+f.inSample.n+' returns used. The brick stack has only '+f.chimneyReturns.length+' high returns.');
+      add(b,'b','Separate surfaces · two dates');
+      for(const [key,label] of [['Cottage','Cottage'],['PumpHouse','Pump house'],['NethamBridges','Road bridges'],['LockWalls','Lock walls'],['LockGates','Gate leaves'],['NethamWeir','Weir and sluices'],['FeederWater','Water below road surfaces'],['WeirWater','Weir water']]){
+        const q=a.sectorChecks[key].worse;
+        add(b,'small',label+' · '+summary(q)+(q.status==='review'?' · review':''));
+      }
+      add(b,'small','First returns at a crossing may be from the bridge. A comparison to the water surface beneath it cannot confirm the water level.');
+    }
+    if(a.datedSurfaces){
+      add(b,'b','Basin interiors · first returns');
+      for(const v of a.datedSurfaces){
+        add(b,'small',v.name+' · '+fixed(v.earlier.median)+' m in Dec 2014 · '+fixed(v.later.median)+' m in Jan 2019 · '+v.source);
+      }
+      add(b,'small','The dates show different reflective surfaces. The change alone cannot establish a water level or a process state.');
+      add(b,'b','Paired checks by component');
+      for(const [key,label] of [['Buildings','All building exteriors'],['WesternFootprint','Later addition'],['OtherBuildings','Other buildings'],['TreatmentBasins','Fixed basin structures'],['SaltfordBridge','Later crossing and approaches']]){
+        const q=a.bySector[key].worse;
+        add(b,'small',label+' · '+summary(q)+(q.status==='review'?' · review':''));
+      }
+      add(b,'small','The two higher 2014 surfaces remain in the full result. The alternative below uses the 2019 terrain over the same sample positions.');
+      add(b,'small','With earlier fill off · '+summary(a.terrainSubstitution.worse));
+      add(b,'small','2019 point returns with earlier fill off · '+summary(a.terrainReturn2019));
     }
     if(a.greatBath&&a.spring){
       for(const [key,name,layer]of [['greatBath','Great Bath','Lakes, ponds & baths'],['spring','King’s Spring','Waterworks, wells & springs']]){

@@ -1,5 +1,5 @@
-import {setup,clear,update} from './focus.js?v=0d98f2c44637';
-import {approachMasks,cutApproach} from './passages.js?v=0d98f2c44637';
+import {setup,clear,update} from './focus.js?v=158256f7c6ff';
+import {approachMasks,cutApproach} from './passages.js?v=158256f7c6ff';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
@@ -75,6 +75,9 @@ function render(canvas,d,window){
   ramp.width=ramp.height=0;
 
   const above=new Set([...d.decks.flatMap(([id,, ,other])=>[id,...other]),...(d.lifted||[])]);
+  if(d.saltfordRaised){above.add('osm_w1286925466');above.add('osm_w1347093553')}
+  if(d.nethamRaised){above.add('osm_w73895987');above.add('osm_w661118257')}
+  if(d.nethamGates)for(const key of ['42682103','1538991938','1538991939','42682110','1527526518','1527526519'])above.add('osm_w'+key);
   const lifted=approachMasks(d);
   g.setTransform(s,0,0,-s,-left*s,top*s);
   g.lineCap='round';g.lineJoin='round';

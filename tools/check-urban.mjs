@@ -91,5 +91,19 @@ for(const [shard,record]of Object.entries(meta.search.houses)){
 }
 assert.equal(ids,597404);
 assert.equal(roads.size,2855);assert.equal(faces,23979);assert.equal(common,181);
-assert.equal(source.size,211965);
+const quays=['area_w996162469','area_w996162470','area_w996162471'];
+const unmodified=new Set(source);
+const plans=await import('../realm/-15_6.js');
+const rings=new Set();
+plans.default({group:id=>id,box:()=>({at:()=>0}),extrude:(id,ring)=>{
+  for(const q of quays)if(id==='paving_'+q+'_0'){
+    assert(!rings.has(q)&&ring.length>=4&&ring.every(([e,n])=>e>=-19000&&e<=-18000&&n>=2000&&n<=3000));
+    assert.equal(plans.parcels[q][0],'Feeder Canal quay');assert.equal(plans.parcels[q][3],2);
+    rings.add(q);
+  }
+}});
+for(const id of quays)assert(rings.has(id)&&unmodified.delete(id));
+assert.equal(unmodified.size,211965);
+assert.equal(source.size,211968);
+assert.equal(totals.trees,1693223);
 console.log({buildings,groups,profiles,empty,connections,panels:panels.size,parcelsAndWays:source.size,roads:roads.size,fragments,faces,common,totals,ids,aliases});

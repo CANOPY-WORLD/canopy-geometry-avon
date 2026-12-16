@@ -10,6 +10,41 @@ The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the p
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
 
+## Water infrastructure
+
+Open [Saltford Water Recycling Centre](./#place-saltford_works) or [Netham Lock and Weir](./#place-netham_lock), then select a structure for its source and height checks. Use **Layers** to compare the river, wastewater, lock, bridge and waterworks groups. Clear **Landmarks** to see the original terrain with the ordinary buildings. Loading errors leave those originals in place.
+
+### Saltford
+
+The model includes 38 circular structures, 24 building groups and the mapped bridge with its footway. The site contains the Defra facility point recorded as **BATH STW**. The bridge and a western building postdate the two main survey surfaces. Their heights and architectural details are inferred. One inferred tree intersected the new bridge and five inferred crowns occupied two basin interiors. These six symbols have been omitted.
+
+While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terrain in two basins. The December 2014 and January 2019 median returns are 20.55 m and 12.97 m ODN in the west, 20.50 m and 12.39 m in the east. The difference alone cannot establish water levels, a process state or present conditions. The earlier patches remain in the full-scene result.
+
+| [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
+| --- | ---: | ---: | ---: |
+| Full scene | 26,230 | 0.312 m | 23.99% |
+| Fixed basin structures | 16,985 | 0.279 m | 1.64% |
+| Building exteriors | 4,845 | 0.718 m | 41.88% |
+| Western addition alone | 1,284 | 7.199 m | 100% |
+| Other buildings | 3,561 | 0.173 m | 20.92% |
+| Later bridge and approaches | 1,397 | 2.978 m | 76.02% |
+
+### Netham
+
+The two road crossings retain separate plans and profiles. The lower and upper levels at the lock keeper’s cottage follow the canal and the road. The cottage roof fit used 62 first returns. Both the brick stack and the western gates have limited evidence. The two gate positions are a static interpretation. The two weir arms follow the mapped line over the terrain. The adjacent pump building follows **Waterworks**.
+
+Where the road surface masked the channel, the detailed view clips only a 54 m by 5.554 m strip between the walls. It interpolates the visible water from nearby terrain medians of 6.28 m and 6.16 m ODN, with a small display offset. The national DSM has no valid values in the two outer reference strips. A second cut over the small cottage apron keeps interpolated road heights below the lower windows. The original terrain arrays return when the landmark is disabled. The heights give no navigable clearance, bed depth, discharge or tidal predictions.
+
+| [Netham evidence](landmarks/netham_lock/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
+| --- | ---: | ---: | ---: |
+| Full scene | 1,250 | 0.178 m | 10.32% |
+| Cottage and yard | 89 | 0.129 m | 13.48% |
+| Road bridges | 327 | 0.153 m | 1.83% |
+| Weir and side sluices | 296 | 0.205 m | 6.42% |
+| Water below and between roads | 165 | 4.297 m | 74.55% |
+
+The full scene compares the top visible triangle at each paired location. The section rows also test surfaces under other objects and can overlap. Each comparison uses the larger absolute difference across the two dates. At a crossing the first return can be the road, so the lower water surface remains inferred.
+
 ## Bridges in detail
 
 Select [Clifton Suspension Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_suspension_bridge) or [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-pulteney_bridge) from search or the expanded map. Click a model for EA survey dates, results at individual locations and a link to the earlier crossing profile. Switch **Landmark models & evidence** off to inspect the original buildings and spans. **Weirs & locks** independently controls the three mapped bands at Pulteney.

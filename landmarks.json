@@ -9,7 +9,9 @@
     "b_-18_6": "2e9cd72556192aa891fa65fbab5b787ee302706433f6427c632657e682244677",
     "b_-18_7": "feea1c0bf017abdc842942b415fbf5582f1419f38e0ea843bc850c05a69bd030",
     "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
-    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0"
+    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0",
+    "b_-7_2": "1ad21e28b5ea8077a0ab670ba8818fa8c951988d0abd9645cba1a9d6cd5af936",
+    "b_-15_6": "a4bd57ec7fc06ac3e234154d03f40f5255c6ef10df8150bf91115534a159eed0"
   },
   "existing": [],
   "landmarks": [
@@ -1131,6 +1133,263 @@
         45.169
       ],
       "parts": 11499
+    },
+    {
+      "key": "saltford_works",
+      "name": "Saltford Water Recycling Centre",
+      "tile": "b_-7_2",
+      "geometryTiles": [
+        "b_-7_2"
+      ],
+      "worldPose": [
+        -10865,
+        -1645,
+        0,
+        0
+      ],
+      "sha": "60f83fb3ba02179eb7e5da6934277797544b1a442223f61d9b699447494a8022",
+      "bytes": 894594,
+      "hide": [
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_0da41e58497e4bcca3d9236aff25c6ec",
+          "groupSha": "3f110487ddf136fa1e95ff37ffbbe446f1690a4e3aac3272786da8cbf0905c1c"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_15194af7ccd14e1aa3debb3ed40d18d6",
+          "groupSha": "a848b338ff6f529cd42f8301a32b2f25a3a4c79c133330ecdda2044c86d07acb"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_1a95388db04b4c47b31c903ed4179ca6",
+          "groupSha": "0d98720cb12eff7fa0d38607089e3fa8ec99c5c373c7a7f6e9b8c25e2b8a3ce5"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_313c3f3cdb6345dcb271e4d513d5d9ab",
+          "groupSha": "2d5153b3de0955b97a5ee043a36b7fbffc5d7da4e05914120d476dcc2c694cae"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_a85747cf698c4709a18e814bc86b2f14",
+          "groupSha": "95217b33c4eab620aa9888fa43e008be5cbad87e5bb2eb9b26e8aca37bb18209"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_b47eacdbca844d14bebff1caddfc1e3d",
+          "groupSha": "bda18698227a0d81dc4ba4d76abb36824383375d5159940273c361e07a8f6300"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_ec3e08efb6e34428b33cb7a4ed3daa9f",
+          "groupSha": "3e05052eec67066605f0feee09f2a7b5f9304dc2ab061998313176dfb472a554"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471802",
+          "groupSha": "280bf78e3b250ef19f17bb8d46a278f5ea1de9783146bec7a9a4e7b6f01ab27a"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471803",
+          "groupSha": "109f2d79ff93147c1573c8245c8157bb9ecb97050083adfd8ea4656a6c1b3ce2"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471806",
+          "groupSha": "271e5b09cded6d5c683871072bda20732f510bed81ebee1a03124d0dc05b8579"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471807",
+          "groupSha": "2ec9de4871d551c75d73454d3ad438fc636cbe2ffa436547feb6caca9d150d23"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471808",
+          "groupSha": "5ccb332fdf38c36b0ac616f6a9cbfc46cd822e6fa00f2c7caedc5cda4f8973fc"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471809",
+          "groupSha": "31ffb4866f926d331e65bfc3929229d00194102702dc6ffbcf51b2328a3d80c6"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471810",
+          "groupSha": "3099b257c8603f21b8abf730d4cd9159deb97098da7ec7b6d6157984fc66b022"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471811",
+          "groupSha": "22e77b824a1ea3ca403ce56bd4ef0eda3dd7ce5aee98e0906d6acb4ca86f402e"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471812",
+          "groupSha": "a98627acb17812862959a533ceccdde3012fe8a700e6b9659639fddb03672f83"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471813",
+          "groupSha": "23b375b7cca4a1206846d06e37ee13864925f2faac9a3daee448059c110902d2"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471815",
+          "groupSha": "e399ecf83549b17d461a76d2d8585505168a3284f04121c56f51512fe78cba10"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471816",
+          "groupSha": "3926fdaf6184b6ae223fdd622d8762165d8e2c2d77591c25967c95d5bfac462a"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w127724694",
+          "groupSha": "8712167bb9e9ee2c0e12516a5e5e24e5483bda3787b24b2063add62f91b5f22e"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1529156749",
+          "groupSha": "6b17f46820f11ef8677ca0ba0f33fa54c1ef37457ccc579328d0ec7613a38fa1"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1529156759",
+          "groupSha": "8aa7ac397dfcea6d1de5e2062d6e51dce6f43585e55498f68e66c814e4e6a1b5"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w860506551",
+          "groupSha": "a9f01749ee2207348d50d1825345aa7aee05269c27d2895fd7b9da0bb1088145"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_ov_65ef79251cca4f3f87fd7e1bdf318461",
+          "groupSha": "8af36c6846c9296bd4ad718326222d278bee23f2fa20908c88e4beffc947e892"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Estimated exterior. The two large circles show the higher December 2014 returns. Clear Saltford 2014 in Layers to see the lower January 2019 terrain. The surfaces differ by about 8 m. Their cause and present heights are unknown. The later western addition and bridge have inferred heights. Both the building group and bridge exceed the full-surface tolerance separately.",
+      "focus": [
+        16.52,
+        592,
+        0.86,
+        0.536
+      ],
+      "priority": 12,
+      "category": "architecture",
+      "alias": [
+        "Saltford Works",
+        "Saltford WRC",
+        "Bath sewage treatment works",
+        "Saltford sewage works",
+        "Bath STW buildings",
+        "Saltford water recycling works"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/saltford_works/evidence.json",
+        "bytes": 80873,
+        "sha": "1d2b7e9fad2b0042cbadf526c6a24768a33a252eb203435f464896f6a90c9d01"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 67,
+        "paired": 65,
+        "surface": "within"
+      },
+      "bounds": [
+        -10983.96154,
+        -1883.11266,
+        9.91525,
+        -10540.81262,
+        -1273.76047,
+        31.96
+      ],
+      "parts": 6015
+    },
+    {
+      "key": "netham_lock",
+      "name": "Netham Lock and Weir",
+      "tile": "b_-15_6",
+      "geometryTiles": [
+        "b_-15_6"
+      ],
+      "worldPose": [
+        -18388,
+        2648,
+        0,
+        0
+      ],
+      "sha": "c6bec8e0ffc4968e8e8a879b2c975b001f34c22059d16ec69245eb5b2b6517d7",
+      "bytes": 583381,
+      "hide": [
+        {
+          "tile": "b_-15_6",
+          "group": "bld_osm_w125759269",
+          "groupSha": "78d3c645c7d96b3ad2669420b3a04066bfccd0bd21bbc147fec3fe67c5d2d1c0"
+        },
+        {
+          "tile": "b_-15_6",
+          "group": "bld_osm_w515367660",
+          "groupSha": "7efaa970abbe29f5fb0a5aedf81835786af47207b61a21dad1b4a3d694d5c35e"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Exterior interpretation. Turning off Landmarks restores the original terrain through the chamber and below the cottage forecourt. The channel beneath the two road crossings and the low paved yard are inferred from the DTM and nearby survey points. The visible gates are a static interpretation of survey returns and mapped outlines. The model gives no current water, tidal or operating information.",
+      "focus": [
+        9.21,
+        315,
+        0.875,
+        0.435
+      ],
+      "priority": 13,
+      "category": "architecture",
+      "alias": [
+        "Netham Lock",
+        "Netham Locks",
+        "Netham Weir",
+        "Netham Bridge",
+        "Netham Bridges",
+        "Netham Lock Keeper’s Cottage",
+        "Lock Keeper’s House",
+        "Feeder Canal lock",
+        "Netham Lock keepers Cottage"
+      ],
+      "spans": [
+        "osm_w42682105"
+      ],
+      "proof": {
+        "path": "landmarks/netham_lock/evidence.json",
+        "bytes": 30334,
+        "sha": "01c485546b1439830827c6dc92b62c1667e2aba8647220c4657cf2472d347112"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -18484.43304,
+        2513.63274,
+        3.10554,
+        -18370.22783,
+        2722.57183,
+        16.289
+      ],
+      "parts": 5051,
+      "spanCheck": [
+        "compatible",
+        15,
+        15,
+        0.055,
+        0,
+        true
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ export function landmarkSections(build,job,runtime){
   const result=part(normal);
   for(const child of overlay){
     const [,layer,name]=child.id.split('.');
-    if(!['ponds','gates','rivers','sewage','supply'].includes(layer)||!name)throw Error('Unknown landmark layer');
+    if(!['ponds','gates','rivers','sewage','supply','bridge'].includes(layer)||!name)throw Error('Unknown landmark layer');
     const s=part([child]);
     if(!s.instances||!s.parts.length||s.offset.some((v,i)=>v!==result.offset[i]))throw Error('Incomplete landmark layer');
     for(const mesh of s.parts)result.parts.push({...mesh,markLayer:layer,section:name});
@@ -27,12 +27,12 @@ export function landmarkSections(build,job,runtime){
   return result;
 }
 
-import {seat} from './seating.js?v=0d98f2c44637';
-import {district} from './blocks.js?v=0d98f2c44637';
-import {buildingJob} from './buildings.js?v=0d98f2c44637';
-import {houses} from './houses.js?v=0d98f2c44637';
-import {terrainSource} from './terrain.js?v=0d98f2c44637';
-import {verified, moduleURL, loadModule} from './source.js?v=0d98f2c44637';
+import {seat} from './seating.js?v=158256f7c6ff';
+import {district} from './blocks.js?v=158256f7c6ff';
+import {buildingJob} from './buildings.js?v=158256f7c6ff';
+import {houses} from './houses.js?v=158256f7c6ff';
+import {terrainSource} from './terrain.js?v=158256f7c6ff';
+import {verified, moduleURL, loadModule} from './source.js?v=158256f7c6ff';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
