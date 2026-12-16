@@ -1,12 +1,16 @@
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=71f31ff74266';
-import {bridgeEvidence} from './evidence.js?v=71f31ff74266';
-import {drapedMaterial,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=71f31ff74266';
-import {verified, loadModule} from './source.js?v=71f31ff74266';
-import {createBlend} from './blend.js?v=71f31ff74266';
-import {createSheets} from './sheets.js?v=71f31ff74266';
-import {overview} from './overview.js?v=71f31ff74266';
-import {visibleCells} from './viewport.js?v=71f31ff74266';
-import {drawPins} from './overview.js?v=71f31ff74266';
+import {loadCatalogue} from './landmarks.js?v=5945624a6c23';
+import {markEvidence} from './proof.js?v=5945624a6c23';
+import {passageNote} from './passages.js?v=5945624a6c23';
+import {inspectHouse} from './buildings.js?v=5945624a6c23';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5945624a6c23';
+import {bridgeEvidence} from './evidence.js?v=5945624a6c23';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=5945624a6c23';
+import {verified, loadModule} from './source.js?v=5945624a6c23';
+import {createBlend} from './blend.js?v=5945624a6c23';
+import {createSheets} from './sheets.js?v=5945624a6c23';
+import {overview} from './overview.js?v=5945624a6c23';
+import {visibleCells} from './viewport.js?v=5945624a6c23';
+import {drawPins} from './overview.js?v=5945624a6c23';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -60,8 +64,37 @@ export async function openCity(meta, onView, choose) {
     }
   }
 
-  const localIDs = new Set(meta.landmarks.filter(m=>!m.place).map(m=>m.id));
-  async function loadLandmarks() { return localIDs; }
+  const deckClaims=new Map();
+  let current;
+  async function loadLandmarks(){
+    if(!current)current=loadCatalogue(meta,claims).then(ids=>{
+      for(const m of meta.landmarks)if(ids.has(m.id))for(const key of m.spans)deckClaims.set(key,m.id);
+      return ids;
+    }).catch(err=>{current=null;console.warn('Using ordinary buildings and crossings',err);return new Set()});
+    return current;
+  }
+  await loadLandmarks();
+  function focusedHeight(x,y){
+    if(landmark?.local&&Math.hypot(x-landmark.x,y-landmark.y)<Math.min(125,landmark.span*.51))return landmark.z;
+  }
+  function addSpans(node,rows,family){
+    const parts=new Map();
+    for(const row of rows){
+      const owner=deckClaims.get(row[0]);
+      if(!parts.has(owner))parts.set(owner,[]);
+      parts.get(owner).push(row);
+    }
+    for(const [owner,batch]of parts){
+      const deck=spanMesh(T,{decks:batch});
+      if(family){
+        deck.userData.layer=family;
+        deck.userData.rows=batch;
+        deck.visible=deck.visible&&$('layers').querySelector('[value="'+family+'"]').checked;
+      }
+      if(owner)deck.userData.replacement=owner;
+      node.add(deck);
+    }
+  }
 
   let wanted = new Map();
   const loaded = new Map(), pending = new Set(), failed = new Set();
@@ -77,10 +110,25 @@ export async function openCity(meta, onView, choose) {
     }
     loaded.delete(id);
   }
+  function sectionShown(part) {
+    const visible=$('layers').querySelector('[value="'+part.markLayer+'"]').checked;
+    return visible&&(part.section!=='Saltford2014'||$('saltfordEarlier').checked);
+  }
   function install(job, payload) {
     const node = new T.Group();
     node.position.fromArray(payload.offset);
     node.userData.mode = job.mode;
+    if(job.local&&job.icon){
+      if(!payload.instances||!payload.parts.length)throw Error('Empty landmark '+job.key);
+      node.userData.mark=job;
+    }
+    node.userData.street=payload.street;
+    if(payload.profiles){
+      node.userData.profiles=payload.profiles;
+      node.userData.precise=payload.precise;
+      node.userData.windows=payload.windows;
+      node.userData.cell=job.id;node.userData.atlas=Boolean(payload.atlas);
+    }
     for (const part of payload.parts) {
       const geometry = new T.BufferGeometry();
       for (const key of ['position','normal','color','uv']) {
@@ -88,7 +136,12 @@ export async function openCity(meta, onView, choose) {
         if (values) geometry.setAttribute(key,new T.BufferAttribute(values,key==='uv'?2:3,values.BYTES_PER_ELEMENT===1));
       }
       if (part.index) geometry.setIndex(new T.BufferAttribute(part.index,1));
-      const material = payload.drape ? drapedMaterial(T,payload.drape) : part.type==='finish' ? finish(part.style) : materials[part.type];
+      if(payload.drape&&!part.street){
+        const up=new Int8Array(part.position.length);
+        for(let n=2;n<up.length;n+=3)up[n]=127;
+        geometry.setAttribute('normal',new T.BufferAttribute(up,3,true));
+      }
+      const material = payload.drape&&!part.street ? drapedMaterial(T,payload.drape) : part.type==='finish' ? finish(part.style) : materials[part.type];
       let mesh;
       if (part.matrix) {
         mesh = new T.InstancedMesh(geometry,material,part.matrix.length/16);
@@ -96,15 +149,36 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
       mesh.userData.replacement = part.replacement;
+      if(node.userData.mark)mesh.userData.mark=node.userData.mark;
+      if(part.markLayer){
+        mesh.userData.section=part.section;
+        mesh.userData.markLayer=part.markLayer;
+        mesh.visible=sectionShown(part);
+      }
+      if(payload.profiles&&!part.apron)mesh.userData.building=job.id;
       mesh.receiveShadow = true;
-      mesh.castShadow = !job.surface && (!job.street || part.type==='foliage');
+      mesh.castShadow = part.street ? part.type==='foliage'||job.fineStreet : !job.surface;
+      if(part.street){
+        mesh.userData.street=part.street;
+        mesh.visible=$('layers').querySelector('[value="'+part.street+'"]').checked;
+      }
       node.add(mesh);
     }
-    if(payload.drape?.decks.length)node.add(spanMesh(T,payload.drape));
+    if(payload.drape?.decks.length)addSpans(node,payload.drape.decks);
+    if(payload.drape?.passages.length){
+      for(const family of ['streets','paths','tracks']){
+        const rows=payload.drape.passages.filter(row=>row[6][2]===family);
+        if(!rows.length)continue;
+        addSpans(node,rows,family);
+      }
+    }
     remove(job.key);
     loaded.set(job.key,node);
     scene.add(node);
-    if(payload.drape) refreshHeight();
+    if(payload.drape){
+      updateFocus(T,node.children[0].material,target.x,target.y,view.span);
+      refreshHeight();
+    }
   }
   function complete(slot, data) {
     const job = slot.job;
@@ -131,7 +205,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=71f31ff74266',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=5945624a6c23',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -162,7 +236,7 @@ export async function openCity(meta, onView, choose) {
   function refreshHeight(){
     const d=fieldAt(target.x,target.y);
     if(!d || view?.regional)return;
-    const h=datum(d,target.x,target.y);
+    const h=focusedHeight(target.x,target.y)??datum(d,target.x,target.y);
     if(Math.abs(h-target.z)<.01)return;
     camera.position.z+=h-target.z;target.z=h;
     camera.updateMatrixWorld();ground.constant=-h;
@@ -174,9 +248,15 @@ export async function openCity(meta, onView, choose) {
   };
   $('layers').onchange=()=>{
     updateLayers();
+    plan();
     for(const node of loaded.values())for(const mesh of node.children){
+      if(mesh.userData.markLayer)mesh.visible=sectionShown(mesh.userData);
+      if(mesh.userData.street)mesh.visible=$('layers').querySelector('[value="'+mesh.userData.street+'"]').checked;
       repaint(mesh.material);
-      if(mesh.material.userData.span)mesh.visible=$('layers').querySelector('[value="bridge"]').checked;
+      if(mesh.material.userData.span){
+        const layer=mesh.userData.layer;
+        mesh.visible=$('layers').querySelector('[value="bridge"]').checked&&(!layer||$('layers').querySelector('[value="'+layer+'"]').checked);
+      }
     }
     $('probe').hidden=true;
     draw();
@@ -204,17 +284,53 @@ export async function openCity(meta, onView, choose) {
     let hit=pickTerrain(T,scan,surfaces);
     const crossing=scan.intersectObjects(spans,false)[0];
     if(crossing&&(!hit||crossing.distance<hit.distance))hit=crossing;
-    let span,deckHeight;
+    const stock=[...loaded.values()].filter(g=>g.visible&&g.userData.cell)
+      .flatMap(g=>g.children.filter(m=>m.visible&&m.userData.building));
+    const building=scan.intersectObjects(stock,false)[0];
+    const detail=[...loaded.values()].filter(g=>g.userData.mark).flatMap(g=>g.children.filter(m=>m.visible));
+    const part=scan.intersectObjects(detail,false)[0];
+    if(part&&(!building||part.distance<building.distance)&&(!hit||part.distance<=hit.distance+.01)){
+      markEvidence(part.object.userData.mark,part);return;
+    }
+    if(building&&(!hit||building.distance<hit.distance-.001)){
+      if(!$('layers').hidden)$('showLayers').click();
+      $('probe').hidden=false;
+      inspectHouse(cells.get(building.object.userData.building),building.point,$('observed'),$('elevation'));
+      return;
+    }
+    let span,deckHeight,road;
     if(hit?.object.material.userData.span){
       span=hit.object.userData.ids[hit.faceIndex];
       deckHeight=hit.point.y;
+      road=hit.object.userData.rows?.find(r=>r[0]===span);
       const down=new T.Raycaster(new T.Vector3(hit.point.x,750,hit.point.z),new T.Vector3(0,-1,0));
       hit=pickTerrain(T,down,surfaces);
     }
     if(!hit){$('probe').hidden=true;return}
     const {x,y:h,z}=hit.point,y=-z,d=hit.object.material.userData.drape;
-    const matches=identify(d,x,y,Math.min(8,Math.max(.6,4/camera.zoom)),span);
-    $('elevation').textContent=h.toFixed(2)+' m ODN · terrain';
+    const matches=identify(d,x,y,Math.min(8,Math.max(.6,4/camera.zoom)),road?null:span);
+    if(!span&&$('treeLayer').checked&&d.catalogue?.length){
+      const [,coords,ids]=d.catalogue[0];
+      const a=x-d.e-500,b=y-d.n-500;
+      let best=Infinity,idx=-1;
+      for(let i=0;i<coords.length;i++){
+        const [u,v,,r]=coords[i],dist=Math.hypot(a-u,b-v);
+        if(dist<Math.max(1.15,r)&&dist<best){idx=i;best=dist}
+      }
+      if(idx!==-1){
+        const [id,how,width,count]=ids[idx],h=coords[idx][2];
+        const meaning={m:'Inventory height',c:'Estimated from canopy',p:'Estimated by type'}[how];
+        matches.unshift({code:id,title:'Tree position · '+h+' m',
+          style:meaning+(width?' · width guided by inventory':' · modelled spread')+(count>1?' · group position for '+count+' trees':''),
+          provider:(id.startsWith('bcc_')?'Bristol City Council ':'OSM ')+id.replace(/^bcc_/,'').replace('+',' · nearby OSM ')+
+          ' · '+best.toFixed(1)+' m from trunk'});
+      }
+    }
+    const ex=x+18423.50927,lockN=y-2708.14036;
+    const along=ex*.9970637841-lockN*.0765755434,across=ex*.0765755434+lockN*.9970637841;
+    const inChannel=d.netham&&along>=-7.7851&&along<=46.2151&&Math.abs(across)<=2.7771;
+    const inYard=d.netham&&along>=4.0059&&along<=11.7321&&across>=6.7529&&across<=9.6491;
+    $('elevation').textContent=h.toFixed(2)+' m ODN · '+(inChannel||inYard?(inYard?'inferred yard':'inferred channel')+' · turn off Landmarks for original terrain':'terrain');
     const targetBox=$('observed');targetBox.replaceChildren();
     const info=document.createElement('small');
     info.textContent='BNG E '+(x+380000).toFixed(1)+' · N '+(y+170000).toFixed(1)+' m · '+d.spacing+' m mesh'+(d.spacing===2?' + 1 m inserts':'');
@@ -251,6 +367,11 @@ export async function openCity(meta, onView, choose) {
       targetBox.append(note);
       const check=d.decks.find(row=>row[0]===span)?.[4];
       if(check?.length)targetBox.append(bridgeEvidence(check,span));
+      if(road)passageNote(targetBox,road);
+      if(span==='osm_w220673853'){
+        const state=document.createElement('small');
+        state.textContent='Disused crossing. Access is unconfirmed.';targetBox.append(state);
+      }
     }
     for(const {title,provider,style,code} of matches){
       if(code.startsWith('defra_')){
@@ -300,7 +421,7 @@ export async function openCity(meta, onView, choose) {
       const w=Math.min(...xx),e=Math.max(...xx),s=Math.min(...yy),n=Math.max(...yy);
       for(const c of meta.cells){
         if(!c.terrain||have.has(c.id))continue;
-        const lo=c.low-target.z,hi=c.high-target.z;
+        const lo=c.low-target.z,hi=Math.max(c.high,c.roofMax??c.high)-target.z;
         const x=c.x*1000-3500,y=c.y*1000-3500;
         if(x+500>=w+Math.min(lo*dx,hi*dx)&&x-500<=e+Math.max(lo*dx,hi*dx)&&
            y+500>=s+Math.min(lo*dy,hi*dy)&&y-500<=n+Math.max(lo*dy,hi*dy))visible.push(c);
@@ -320,27 +441,53 @@ export async function openCity(meta, onView, choose) {
       return;
     }
     const ids = new Set(visible.map(c => c.id));
+    // A roof crossing the frustum boundary belongs to its centroid tile.
+    const owners=new Set();
+    if($('housesLayer').checked){
+      for(const c of visible){
+        if(c.kind==='buildings')owners.add(c.id);
+        for(const id of c.incoming||[])owners.add(id);
+      }
+    }
     const distance = (x,y) => Math.hypot(target.x-x,target.y-y);
     const close = view.span < 1750;
     for (const c of visible) {
       if (c.status === "reference") continue;
       const d = distance(c.x*1000-3500,c.y*1000-3500);
-      const detail = close && d < 860;
+
       const add = (key,mode,priority,options) =>
         queue.push({key,mode,priority,x:c.x,y:c.y,...options});
-      const spacing=view.span<1450&&d<1500?2:view.span<2900&&d<2050?4:view.span<4500?10:20;
-      if (c.realm) add('land:'+c.id,'land'+spacing,d,{surface:true,file:c.realm,sha:c.realmSha,
-        terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing});
-      if (c.status !== 'empty') {
-        const hide = claims.get(c.id)||[];
-        add(c.id,detail?'detail':'base',d+180,{...c,detail,hide});
-      }
-      if (c.details && (close || (view.span < 4200 && d < 1200))) {
-        add('street:'+c.id,'street',d+550,{street:true,file:c.details,sha:c.detailsSha});
-      }
+      // The stern is partially screened by the coarsest two terrain meshes.
+      const dock=c.id==='b_-19_6'&&$('marksLayer').checked&&view.span<=4200&&distance(-22181.06902,2417.67413)<=851;
+      const works=c.id==='b_-7_2'&&$('marksLayer').checked&&$('housesLayer').checked&&view.span<=4200&&distance(-10865,-1645)<=851;
+      const spacing=view.span<1450&&d<1500?2:dock||works||view.span<2900&&d<2050?4:view.span<4500?10:20;
+      const nearby=c.details&&view.span<=1800&&d<1750;
+      const fineStreet=nearby&&view.span<=970;
+      const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':''),d,{
+        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,
+        terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
+      });
+
+
+    }
+    for(const id of owners){
+      const c=cells.get(id),x=c.x*1000-3500,y=c.y*1000-3500;
+      const d=distance(x,y);
+      const detail=view.span<1530&&d<1470;
+      const trim=view.span<205?Math.min(308,Math.ceil(view.span/40)*40+80):0;
+      const reach=view.span<510?Math.ceil(view.span/120)*120+165:1900;
+      const fx=Math.round(target.x/120)*120,fy=Math.round(target.y/120)*120;
+      const localFocus=reach<1900?[fx-x,fy-y]:null;
+      const atlas=!detail&&view.span>=3000&&c.atlas&&!claims.get(id)?.length?c.atlas:null;
+      const mode=atlas?'atlas':detail?(localFocus?'near'+[fx,fy,reach,trim].join('_'):'detail'):'base';
+      queue.push({...c,key:id,mode,priority:d+180,detail,atlas,localFocus,reach,trim,hide:claims.get(id)||[]});
     }
     for (const mark of meta.landmarks) {
-      if (mark.place) continue;
+      if (mark.place||!$('marksLayer').checked) continue;
+      if(mark.category==='bridge'){
+        if(!$('layers').querySelector('[value="bridge"]').checked)continue;
+      }else if(!$('housesLayer').checked)continue;
       const d = distance(mark.x,mark.y);
       const b = locations[mark.id]?.bounds;
       const intersects = mark.core ? ids.has(mark.tile) : mark.geometryTiles.some(t => ids.has(t));
@@ -353,6 +500,7 @@ export async function openCity(meta, onView, choose) {
     }
     wanted = new Map(queue.sort((a,b)=>a.priority-b.priority).map(j=>[j.key,j]));
     for (const id of loaded.keys()) if (!wanted.has(id)) remove(id);
+    for(const [id,node]of loaded)if(id.startsWith('land:'))updateFocus(T,node.children[0].material,target.x,target.y,view.span);
     for (const id of failed) if (!wanted.has(id)) failed.delete(id);
     canvas.dataset.cells = visible.length;
     dispatch();
@@ -364,7 +512,52 @@ export async function openCity(meta, onView, choose) {
     drawID = requestAnimationFrame(() => {
       drawID = 0;
       for (const node of loaded.values())
-        for (const m of node.children) if (m.userData.replacement) m.visible = !loaded.has(m.userData.replacement);
+        for (const m of node.children) if (m.userData.replacement){
+          const layer=m.userData.layer;
+          const on=!m.material.userData.span||($('layers').querySelector('[value="bridge"]').checked&&
+            (!layer||$('layers').querySelector('[value="'+layer+'"]').checked));
+          m.visible=on&&!loaded.has(m.userData.replacement);
+        }
+      canvas.dataset.landmarks=[...loaded.values()].filter(n=>n.userData.mark).map(n=>n.userData.mark.id).sort().join(',');
+      const chamber=canvas.dataset.landmarks.split(',').includes('netham_lock');
+      const waterway=loaded.get('land:b_-15_6')?.children[0];
+      const raisedRoads=$('layers').querySelector('[value="bridge"]').checked;
+      const gates=$('layers').querySelector('[value="gates"]').checked;
+      nethamDisplay(T,waterway,chamber,raisedRoads,gates,repaint);
+      const opening=waterway?.material?.userData?.drape?.netham;
+      if(opening)canvas.dataset.nethamCut=String(opening.changed);
+      else delete canvas.dataset.nethamCut;
+      const saltford=canvas.dataset.landmarks.split(',').includes('saltford_works');
+      const waste=$('layers').querySelector('[value="sewage"]').checked;
+      const land=loaded.get('land:b_-7_2')?.children[0]?.material;
+      const d=land?.userData?.drape;
+      const raised=saltford&&$('layers').querySelector('[value="bridge"]').checked;
+      if(d&&Boolean(d.saltfordRaised)!==raised){d.saltfordRaised=raised;repaint(land)}
+      $('saltfordChoice').style.display=saltford?'':'none';
+      $('saltfordEarlier').disabled=!waste;
+      if(saltford)canvas.dataset.saltford=waste?($('saltfordEarlier').checked?'2014':'terrain'):'off';
+      else delete canvas.dataset.saltford;
+      canvas.dataset.fallbacks=[...new Set([...loaded.values()].flatMap(g=>g.children.filter(m=>m.userData.replacement&&m.visible).map(m=>m.userData.replacement)))].sort().join(',');
+      canvas.dataset.unsettled=[...wanted.values()].filter(j=>loaded.get(j.key)?.userData.mode!==j.mode&&!failed.has(j.key)).length;
+      canvas.dataset.replaced=[...loaded.values()].reduce((count,g)=>count+g.children.filter(o=>o.userData.replacement&&!o.visible&&loaded.has(o.userData.replacement)).length,0);
+      const stock=[...loaded.values()].filter(g=>g.userData.cell);
+      let trees=0,items=0;
+      for(const g of loaded.values())if(g.userData.street){
+        const n=g.userData.street;
+        if($('treeLayer').checked)trees+=n.trees-n.inferred;
+        if($('canopyLayer').checked)trees+=n.inferred;
+        if(g.userData.mode.endsWith('street')){
+          if($('propLayer').checked)items+=n.props;
+          if($('hedgeLayer').checked)items+=n.fixtures;
+        }
+      }
+      canvas.dataset.pavement=[...loaded.values()].reduce((p,o)=>Math.max(p,o.children[0]?.material?.userData.focus?.view?.density||0),0);
+      canvas.dataset.street=items;canvas.dataset.trees=trees;
+      canvas.dataset.crossings=[...loaded.values()].reduce((n,g)=>n+g.children.filter(m=>m.visible&&m.userData.rows).reduce((a,m)=>a+m.userData.rows.length,0),0);
+      canvas.dataset.atlas=stock.filter(g=>g.userData.atlas).length;
+      canvas.dataset.profiles=stock.reduce((a,g)=>a+g.userData.profiles,0);
+      canvas.dataset.detailed=stock.reduce((a,g)=>a+g.userData.precise,0);
+      canvas.dataset.windows=stock.reduce((a,g)=>a+g.userData.windows,0);
       const shadows = view.span < 3800;
       sun.castShadow = shadows;
       if (shadows) {
@@ -409,7 +602,7 @@ export async function openCity(meta, onView, choose) {
     canvas.dataset.state = 'loading';
     const tx=clamp(target.x,-32000,34000),ty=clamp(target.y,-36000,32000);
     const surface=fieldAt(tx,ty);
-    const z=surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z;
+    const z=(!fitting?focusedHeight(tx,ty):undefined)??(surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z);
     const shift=new T.Vector3(tx,ty,z).sub(target);
     ground.constant=-z;
     target.add(shift);
@@ -430,7 +623,7 @@ export async function openCity(meta, onView, choose) {
     const switched = view?.regional !== regional;
     view = {corners,span:Math.max(w,h),regional,limit,far:width < 700 ? 9000 : 13500};
     canvas.dataset.mode = regional ? 'overview' : 'district';
-    $('layerHint').textContent=regional?'Zoom into a 3D tile to change its water layers.':'Click the ground for elevation and source IDs.';
+    $('layerHint').textContent=regional?'Zoom into a 3D tile for buildings and water layers.':'Click a roof for its height evidence or the ground for source IDs.';
     for(const input of $('layers').querySelectorAll('input'))input.disabled=regional&&!['grid','border'].includes(input.value);
     if(regional)$('probe').hidden=true;
     $('whole').setAttribute('aria-pressed',String(fitting));
@@ -472,7 +665,9 @@ export async function openCity(meta, onView, choose) {
     const districtZoom = Math.max(Math.min(height/2200,width/2250),
       Math.max(width,height/Math.cos(.55))/(width < 700 ? 4600 : 6300));
     if (reset || mark || !initialized || view?.regional) {
-      camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(14000).add(target);
+      const elevation=mark?.inclination??(mark?.local?(mark.category==='bridge'?1.03:.88):.55);
+      const theta=mark?.bearing??0;
+      camera.position.set(Math.sin(elevation)*Math.sin(theta),-Math.sin(elevation)*Math.cos(theta),Math.cos(elevation)).multiplyScalar(14000).add(target);
       if (mark?.span) camera.zoom = Math.max(Math.min(width,height)/mark.span,Math.max(width,height/Math.cos(.55))/(width<700?4300:6000));
       else if (mark && !mark.place) {
         const b = locations[mark.id]?.bounds;
@@ -604,4 +799,136 @@ export async function openCity(meta, onView, choose) {
     if (!e.persisted) for (const slot of workers) slot.worker?.terminate();
   });
   return {select,loadLandmarks};
+}
+
+// At Netham the eastern road deck is present in the DTM across part of the channel.
+// Keep the original geometry. Within the two walls only, draw the exposed water
+// corridor between the observed reaches. The cutaway is reversible and inferred.
+function chamberMesh(v,uv,ix,runs,spacing) {
+  const cut=clipHighSurface(v,uv,ix,runs,spacing,[-7.785,46.215,-2.777,2.777],u=>6.278-.00188*u);
+  // The coarse DTM blends the upper road into the low canal yard and masks a sash.
+  // Adjacent yard returns cluster at 8.2 m. Keep the original substrate outside the apron.
+  const yard=clipHighSurface(cut.position,cut.uv,cut.index,cut.runs,spacing,[4.006,11.732,6.753,9.649],()=>8.211);
+  yard.chamber=cut.changed;yard.forecourt=yard.changed;yard.changed+=cut.changed;
+  return yard;
+}
+function clipHighSurface(v,uv,ix,runs,spacing,banks,cap) {
+  const ox=76.49073,oy=208.14036,c=.9970637841,s=-.0765755434;
+  const newVertices=[],newUV=[],insertions=new Map(),next=runs.slice();
+  const point=i=>{
+    const x=v[3*i],y=v[3*i+1];
+    return [x,y,v[3*i+2],c*(x-ox)+s*(y-oy),-s*(x-ox)+c*(y-oy),i];
+  };
+  function vertex(p,low=false) {
+    const z=low?Math.min(p[2],cap(p[3])):p[2];
+    if(p[5]>=0&&z===p[2])return p[5];
+    const id=(v.length+newVertices.length)/3;
+    newVertices.push(p[0],p[1],z);
+    newUV.push(.5+.001*p[0],.5+.001*p[1]);
+    return id;
+  }
+  function split(poly,distance) {
+    const a=[],b=[];
+    let last=poly.at(-1),d=distance(last);
+    for(const p of poly){
+      const t=distance(p);
+      if((d<0&&t>0)||(d>0&&t<0)){
+        const f=d/(d-t);
+        const q=last.map((x,j)=>x+f*(p[j]-x));q[5]=-1;
+        a.push(q);b.push(q);
+      }
+      if(t>=0)a.push(p);
+      if(t<=0)b.push(p);
+      last=p;d=t;
+    }
+    return [a,b];
+  }
+  const planes=[p=>p[3]-banks[0],p=>banks[1]-p[3],p=>p[4]-banks[2],p=>banks[3]-p[4],p=>p[2]-cap(p[3])];
+  function refine(i){
+    const tri=[point(ix[i]),point(ix[i+1]),point(ix[i+2])];
+    if(planes.some(f=>tri.every(p=>f(p)<=0)))return;
+    const area=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+    const exterior=[];
+    let inside=tri;
+    for(const plane of planes){
+      const [keep,rest]=split(inside,plane);
+      if(keep.length<3)return;
+      if(rest.length>=3)exterior.push(rest);
+      inside=keep;
+    }
+    const out=[];
+    function fan(poly,low){
+      const ids=poly.map(p=>vertex(p,low));
+      for(let j=1;j+1<poly.length;j++)
+        if(area(poly[0],poly[j],poly[j+1])>1e-9)out.push(ids[0],ids[j],ids[j+1]);
+      return ids;
+    }
+    for(const piece of exterior)fan(piece,false);
+    const lower=fan(inside,true);
+    for(let k=0;k<inside.length;k++){
+      const j=(k+1)%inside.length,a=inside[k],b=inside[j];
+      if(!planes.slice(0,4).some(f=>Math.abs(f(a))+Math.abs(f(b))<1e-8))continue;
+      if(Math.hypot(a[0]-b[0],a[1]-b[1])<.00001)continue;
+      const u=vertex(a),w=vertex(b);
+      if(a[2]-cap(a[3])>.00001)out.push(u,lower[j],lower[k]);
+      if(b[2]-cap(b[3])>.00001)out.push(u,w,lower[j]);
+    }
+    if(out.length)insertions.set(i,out);
+  }
+  const wide=Math.ceil(1000/spacing/8);
+  let delta=0;
+  for(let j=0;j+1<runs.length;j++){
+    const x=(j%wide)*spacing*8-500,y=Math.floor(j/wide)*spacing-500;
+    if(x<126&&x+8*spacing>66&&y<220&&y+spacing>200){
+      for(let i=runs[j];i<runs[j+1];i+=3){
+        refine(i);
+        const change=insertions.get(i);
+        if(change)delta+=change.length-3;
+      }
+    }
+    next[j+1]+=delta;
+  }
+  const append=(base,extra)=>{
+    const a=new Float32Array(base.length+extra.length);
+    a.set(base);a.set(extra,base.length);return a;
+  };
+  const position=append(v,newVertices),uvs=append(uv,newUV);
+  const index=new Uint32Array(ix.length+delta);
+  let from=0,to=0;
+  for(const [i,newRows] of insertions){
+    index.set(ix.subarray(from,i),to);to+=i-from;
+    index.set(newRows,to);to+=newRows.length;from=i+3;
+  }
+  index.set(ix.subarray(from),to);
+  return {position,uv:uvs,index,runs:next,changed:insertions.size};
+}
+function nethamDisplay(T,land,active,bridges,gates,repaint) {
+  if(!land)return;
+  const d=land.material?.userData?.drape;
+  if(!d)return;
+  let dirty=false;
+  if(active!==Boolean(d.netham)){
+    if(active){
+      const raw=land.geometry;
+      const q=chamberMesh(raw.attributes.position.array,raw.attributes.uv.array,raw.index.array,d.runs,d.spacing);
+      const view=new T.BufferGeometry();
+      view.setAttribute('position',new T.BufferAttribute(q.position,3));
+      view.setAttribute('uv',new T.BufferAttribute(q.uv,2));
+      const up=new Int8Array(q.position.length);
+      for(let i=2;i<up.length;i+=3)up[i]=127;
+      view.setAttribute('normal',new T.BufferAttribute(up,3,true));
+      view.setIndex(new T.BufferAttribute(q.index,1));
+      d.netham={raw,runs:d.runs,changed:q.changed};
+      d.runs=q.runs;land.geometry=view;raw.dispose();
+    }else{
+      land.geometry.dispose();
+      land.geometry=d.netham.raw;d.runs=d.netham.runs;delete d.netham;
+    }
+    dirty=true;
+  }
+  const raised=active&&bridges,locks=active&&gates;
+  if(raised!==Boolean(d.nethamRaised)||locks!==Boolean(d.nethamGates)){
+    d.nethamRaised=raised;d.nethamGates=locks;dirty=true;
+  }
+  if(dirty)repaint(land.material);
 }

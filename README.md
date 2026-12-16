@@ -10,7 +10,122 @@ The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the p
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
 
-This stage provides bare ground, mapped water and woodland, crossing estimates and water infrastructure. Place pins locate sites. Building geometry and detailed landmark models are pending.
+## Water infrastructure
+
+Open [Saltford Water Recycling Centre](./#place-saltford_works) or [Netham Lock and Weir](./#place-netham_lock), then select a structure for its source and height checks. Use **Layers** to compare the river, wastewater, lock, bridge and waterworks groups. Clear **Landmarks** to see the original terrain with the ordinary buildings. Loading errors leave those originals in place.
+
+### Saltford
+
+The model includes 38 circular structures, 24 building groups and the mapped bridge with its footway. The site contains the Defra facility point recorded as **BATH STW**. The bridge and a western building postdate the two main survey surfaces. Their heights and architectural details are inferred. One inferred tree intersected the new bridge and five inferred crowns occupied two basin interiors. These six symbols have been omitted.
+
+While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terrain in two basins. The December 2014 and January 2019 median returns are 20.55 m and 12.97 m ODN in the west, 20.50 m and 12.39 m in the east. The difference alone cannot establish water levels, a process state or present conditions. The earlier patches remain in the full-scene result.
+
+| [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
+| --- | ---: | ---: | ---: |
+| Full scene | 26,230 | 0.312 m | 23.99% |
+| Fixed basin structures | 16,985 | 0.279 m | 1.64% |
+| Building exteriors | 4,845 | 0.718 m | 41.88% |
+| Western addition alone | 1,284 | 7.199 m | 100% |
+| Other buildings | 3,561 | 0.173 m | 20.92% |
+| Later bridge and approaches | 1,397 | 2.978 m | 76.02% |
+
+### Netham
+
+The two road crossings retain separate plans and profiles. The lower and upper levels at the lock keeper’s cottage follow the canal and the road. The cottage roof fit used 62 first returns. Both the brick stack and the western gates have limited evidence. The two gate positions are a static interpretation. The two weir arms follow the mapped line over the terrain. The adjacent pump building follows **Waterworks**.
+
+Where the road surface masked the channel, the detailed view clips only a 54 m by 5.554 m strip between the walls. It interpolates the visible water from nearby terrain medians of 6.28 m and 6.16 m ODN, with a small display offset. The national DSM has no valid values in the two outer reference strips. A second cut over the small cottage apron keeps interpolated road heights below the lower windows. The original terrain arrays return when the landmark is disabled. The heights give no navigable clearance, bed depth, discharge or tidal predictions.
+
+| [Netham evidence](landmarks/netham_lock/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
+| --- | ---: | ---: | ---: |
+| Full scene | 1,250 | 0.178 m | 10.32% |
+| Cottage and yard | 89 | 0.129 m | 13.48% |
+| Road bridges | 327 | 0.153 m | 1.83% |
+| Weir and side sluices | 296 | 0.205 m | 6.42% |
+| Water below and between roads | 165 | 4.297 m | 74.55% |
+
+The full scene compares the top visible triangle at each paired location. The section rows also test surfaces under other objects and can overlap. Each comparison uses the larger absolute difference across the two dates. At a crossing the first return can be the road, so the lower water surface remains inferred.
+
+## Bridges in detail
+
+Select [Clifton Suspension Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_suspension_bridge) or [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-pulteney_bridge) from search or the expanded map. Click a model for EA survey dates, results at individual locations and a link to the earlier crossing profile. Switch **Landmark models & evidence** off to inspect the original buildings and spans. **Weirs & locks** independently controls the three mapped bands at Pulteney.
+
+The [landmark catalogue](landmarks.json) locates each editable assembly in the same grid as the ordinary buildings. Its pose is embedded in the scene. A tile version mismatch cancels the claims for the entire landmark. The viewer keeps the ordinary buildings and crossing geometry visible until the replacement loads, and restores them on exit or failure.
+
+| Bridge | Evidence and limitations |
+| --- | --- |
+| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The full bridge surface fails the height check. Returns under the deck and between thin elements are included. |
+| [Pulteney](landmarks/pulteney_bridge/evidence.json) | Of 1,160 paired surface locations, 11.12% differ by more than 2 m. The eastern terrace and narrow adjoining roof require review. |
+
+See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
+
+## Bristol architecture and harbour
+
+Search for each name below. The landmark switch also shows the original building layer. The ship has a separate water film under **Rivers**. With the ship visible, its local ground uses a grid spacing of at most 4 m to keep the edge of the dry dock clear.
+
+| Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
+| --- | ---: | ---: | ---: | ---: |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,316 | 0.102 m | 19.45% | 2.145 m |
+| [Wills Memorial Building](./#place-wills_memorial_building) | 4,794 | 0.566 m | 28.66% | 0.529 m |
+| [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
+| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
+| [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
+| [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
+| [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
+
+The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills exceeds the surface limit. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+
+### Temple Gate
+
+Choose **Brunel’s Old Station** to see the original terminus on the west end of Temple Meads. Five mapped building groups give way to a separate assembly only after it loads. The roof height changes where the railway sheds meet. The shared plan boundary has 839 paired samples and no gaps in the upper surface.
+
+The comparison uses 2005 and 2019 data. Of 29 control areas, 21 have at least five cells on both dates. One of these, the small side gate, differs by more than 2 m. Three open archways are modelled. The vaults, timber framing and doors are inferred. The [station record](landmarks/brunels_old_station/evidence.json) includes the small controls as well.
+
+### College Green
+
+In **Bristol City Hall**, the entrance dome sits between two taller end arches. The curved ramp and two low fountain bases face the pond. Turn off **Lakes, ponds & baths** to see the same terrain without mapped water. The fountains do not simulate flow.
+
+The 2016 and 2019 surveys gave separate ridge radii of 118.30 m and 118.42 m. Of 5,096 positions paired with 2019, 5,090 use the January 2016 survey and six use a March 2003 survey sampled at 2 m. The 2016 subset alone has a median difference of 0.160 m with 17.17% above 2 m. Of 34 control areas, 30 have sufficient data and four differ by more than 2 m. The [City Hall record](landmarks/bristol_city_hall/evidence.json) retains these differences. Narrow balconies, the entrance screens and part of the ramp include mixed returns.
+
+A mixed 1 m cell has a missing surface or more than 2 m of relief among 25 samples. At Temple Gate and City Hall respectively, 59.35% and 59.50% of mixed cells differ by more than 2 m on at least one survey. For the remaining cells the figures are 6.66% and 6.33%. The table includes both groups. These checks use the surveys that informed the models.
+
+## Bath architecture
+
+Search for **The Circus** to open the landmark. Choose the street entry in the suggestions or enter `w49549786` or `w49549785` to inspect each part of the ring road. Connected streets retain a single name suggestion. You can also search by a constituent OSM way ID.
+
+Choose a location in search or on the expanded map. The **Landmark models & evidence** switch restores the ordinary footprints. Select a detailed building for the survey dates and local height comparisons. In the Roman Baths, **Lakes, ponds & baths** and **Waterworks, wells & springs** control the two water surfaces separately.
+
+| Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
+| --- | ---: | ---: | ---: | --- |
+| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.82% | Review the complete surface and fine stonework. |
+| [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,602 | 0.543 m | 21.48% | Pool levels and the York Street arch underside are estimates. |
+| [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
+| [The Circus](./#place-the_circus) | 6,399 | 0.346 m | 15.42% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
+
+The figures use the larger absolute error across two EA surface models at each paired location. They include architectural edges. The [reference notes](SOURCES.md#bath-architecture) explain the limits of each comparison. Heights use metres ODN. Windows, railings, carving and finishes include interpretation.
+
+## Buildings, roads and planting
+
+[Explore Clifton](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_village) · [The Circus](https://canopy-world.github.io/canopy-geometry-avon/#street-w49549786) · [Pulteney street](https://canopy-world.github.io/canopy-geometry-avon/#street-w4279571) · [One Bristol building by its earlier ID](https://canopy-world.github.io/canopy-geometry-avon/#building-osm_w336738641)
+
+Search by street, place, 1 km square, water feature or building ID. If different streets have the same name, choose the tile and OSM way number from the results. Zoom to a roof, click it and expand **EA LiDAR evidence**. This shows the retained observations, the method used to set the top and the tile check. Turn off **Buildings** to read terrain beneath the model. In Layers, the two tree controls separate recorded positions from modelled rows and canopy peaks.
+
+- 595,259 building groups, 596,922 profiles and 480 courtyard rings in 2,315 occupied squares. All 2,383 project squares have terrain and public-realm data. [Check coverage and heights by square](docs/building-checks.csv). Of the 68 squares without a building centroid, eight receive plans from a neighbour and 60 have no retained footprint.
+- A centroid assigns each group to one file. A plan keeps all its parts even where it crosses a square boundary. The viewer follows incoming references and chooses among 633 district modules, massing, full roof geometry and close facade detail. Full scenes are used where a supported floor or edge needs extra data. The 177 district images and two overview scales also show the building stock.
+- Of the 596,922 profiles, 121,709 have an interior elevation supported by two LiDAR surveys. The top uses that value directly on 12,256 flat roofs. Other tops are estimates, including fitted ridges. The [method notes](SOURCES.md#building-elevations) describe the selection, the adjustments for terrain and cases where a bridge hides a roof.
+- Comparing each top with the in-plan 95th percentile on each date gives a median of **0.317 m** for the larger error across 518,345 qualifying profiles. **12.74%** exceed 2 m. Of 1,985 qualifying squares, 1,387 meet both targets and **598 need review**. Another 330 occupied squares lack a comparable pair. The same surfaces informed the model. These figures describe agreement with the input observations.
+- The [street tables](SOURCES.md#street-and-planting-layers) distinguish mapped points from inferred features. The additional [grade-separated ways](docs/road-profiles.csv) contain 955 deck profiles and 1,900 approaches. Existing water crossings have their own comparison below. Landmark-specific architecture remains a separate stage. Treat the scene as a visual model, with limited evidence for small structures, frontage details, plant, ground contact and bridge clearances.
+
+### Editable source and packed site
+
+The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/a4adecf65d3ade97c90befbb5c4e72efd953096f/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
+
+Run the local checks below on a fresh checkout. To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
+
+```sh
+git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-buildings
+python3 tools/pack_buildings.py --compare-source
+python3 tools/pack_buildings.py
+```
 
 ## Grid and boundary
 
@@ -18,7 +133,7 @@ The project footprint covers 2,221.7175 km². The largest part covers 2,221.7125
 
 The [first stage list](docs/phase1.csv) gives all 520 squares and their grid bounds. Of these, 501 were in the preview and 19 are additions. The [boundary comparison](docs/boundary-diff.csv) lists the 66 added squares and 11 retained addresses. In [status.json](status.json), `inside` tests positive area against the project boundary and `terrainDelivered` records actual terrain and realm availability. The index also retains `preview` and `inPhaseOne` independently of delivery.
 
-All 520 original terrain files remain byte-identical. In these cells the mapped areas, paths, site points and source identifiers are unchanged. The viewer now refines steep slopes locally, including changes between the 2 m samples. Finer relief lets the viewer show 15 further schematic spans there. An additional check across whole triangles moves 44 former spans to plan symbols. All raised decks remain estimates.
+All 520 original terrain files remain byte-identical. In these cells the original water and woodland records are retained alongside the additional street and land-use layers. The viewer now refines steep slopes locally, including changes between the 2 m samples. Finer relief lets the viewer show 15 further schematic spans there. An additional check across whole triangles moves 34 former spans to plan symbols. All raised decks remain estimates.
 
 - British National Grid (EPSG:27700) uses metres. Subtract 380000 from easting and 170000 from northing to obtain local east `e` and north `n`. Add those offsets for the inverse. Vertical values `u` are metres above Ordnance Datum Newlyn (ODN).
 - Grid address `b_i_j` uses `i = floor(e / 1000) + 4` and `j = floor(n / 1000) + 4`. West and south bounds are inclusive. The local centre is `(1000i − 3500, 1000j − 3500)`. A point in scene coordinates `(e, n, u)` appears in Three.js at `(e, u, −n)`.
@@ -42,11 +157,11 @@ All 520 original terrain files remain byte-identical. In these cells the mapped 
 - At the closest zoom, the final JavaScript triangles were also sampled at all 2,383,000,000 original EA pixel centres. Against the 2 cm input heights, the median absolute difference is 0.013 m, the 95th percentile is 0.055 m and the maximum is 0.250 m. The mesh retains 3,252,253 original centres on steep or irregular ground. More distant levels deliberately simplify the relief. These figures describe the display, independent of terrain survey accuracy.
 - Native survey comparisons use a 25 m sampling grid and require at least 180 days between flight intervals. The national and archived project IDs must differ wherever both exist. The archive omits a project ID for 17,129 comparisons, which rely on dated products. Restricting the test to known pairs of IDs leaves 2,084 tiles, 2,930,505 positions, a 0.06 m median absolute difference and 0.4459% above 2 m. 2,096 of 2,383 tiles have pairs. Across 2,947,634 valid comparisons, the median absolute difference is 0.06 m and 0.4524% exceed 2 m. 4 tiles exceed 1 m median or 25% above 2 m. These are terrain checks. Older ground states, tides, excavation and older coordinate transformations can affect this comparison.
 - The water index covers 30,779 distinct mapped features. 1,231 flow links have source nodes in [flow.json](flow.json). Clipped source features were reassembled by ID and compared with their prepared source geometry. The test found no lost features, duplicate fragments or new breaks in flow lines. 196 active cells have no hydrographic record in these sources.
-- 1,155 schematic decks use estimated heights at their approaches. 53 span multiple cells. Their clipped triangles were reassembled and checked for shared elevations. A boundary may show a bridge approach when the actual crossing is beyond the loaded area. At each of four resolutions, 58,509 sampled points on displayed spans were checked against the actual terrain triangles. These include 45,021 sampled points within the mapped water area. At those probes, both the deck top and its illustrative edge stayed above the rendered ground. The map has no measured water levels or bridge clearances. The additional [whole-face test](SOURCES.md#crossing-comparisons) checked 742,723 triangle overlaps at four resolutions. No remaining contact above the stated tolerances intersects the selected open-water polygons or channel lines. The ends and shoulders of 454 estimated spans meet or enter surrounding ground away from those features. [Crossings with surface offsets](docs/crossing-offsets.csv) lists 23 crossings more than 10 m from mapped water polygons or stream strokes. All intersect an OS flow link. 13 have a mapped culvert within 5 m. At 10 the flow network is the only evidence within 5 m. No surface was added from the flow line alone.
+- 1,177 schematic decks use estimated heights. [Avonmouth Bridge](./sources.html?bridge=osm_w85523487#crossings) and 47 other estimates use fitted longitudinal profiles. Some profiles remain plan-only after screening. The other crossings use terrain at their approaches. 56 span multiple cells. Their clipped triangles were reassembled and checked for shared elevations. A boundary may show a bridge approach when the actual crossing is beyond the loaded area. At each of four resolutions, 62,831 sampled points on displayed spans were checked against the actual terrain triangles. These include 48,549 sampled points within the mapped water area. At those probes, both the deck top and its illustrative edge stayed above the rendered ground. The map has no measured water levels or bridge clearances. The additional [whole-face test](SOURCES.md#crossing-comparisons) checked 809,772 triangle overlaps at four resolutions. No remaining contact above the stated tolerances intersects the selected open-water polygons or channel lines. The ends and shoulders of 441 estimated spans meet or enter surrounding ground away from those features. [Crossings with surface offsets](docs/crossing-offsets.csv) lists 23 crossings more than 10 m from mapped water polygons or stream strokes. All intersect an OS flow link. 13 have a mapped culvert within 5 m. At 10 the flow network is the only evidence within 5 m. No surface was added from the flow line alone.
 - The optional [inferred brook centres](SOURCES.md#optional-inferred-brook-centres) layer contains 18 link estimates. The corresponding OS lines stay independently selectable. These overlays are for comparison and do not change the network or the terrain.
 - The standing-water comparison identifies 91 mapped ponds or reservoirs whose inner 90% terrain range exceeds 2 m. Near views mark them with diagonal hatching. See [methods](SOURCES.md#standing-water-screen).
 
-- Of 1,699 crossing estimates, 544 remain plan symbols because of terrain conflicts or unclear separation. The national DSM flags 450 comparisons outside the height thresholds. At least one time-separated surface pair has sufficient common samples for 1,166 crossings, of which 474 have an out-of-range result. The discrete return check has enough samples at 1,227 estimates and flags 347 of those. It may use the same flight as the national raster. The [comparison records](crossing-checks.json) retain disagreements and limited observations. Selecting a crossing by ID opens its checks.
+- Of 1,699 crossing estimates, 522 remain plan symbols because of terrain conflicts or unclear separation. The national DSM flags 421 comparisons outside the height thresholds. At least one time-separated surface pair has sufficient common samples for 1,166 crossings, of which 448 have an out-of-range result. The discrete return check has enough samples at 1,227 estimates and flags 318 of those. It may use the same flight as the national raster. The [comparison records](crossing-checks.json) retain disagreements and limited observations. Selecting a crossing by ID opens its checks.
 - The EA channel inventory has 379 culvert records and 833 open channels. The other EA layers contain 132 controls or fish passes, and 204 outfall structures. Search by asset ID, for example [ea_39915](./#source-ea_39915). Each inventory is separate. An EA outfall structure alone does not identify wastewater.
 - The separate Defra layer has 32 reported works positions and 32 discharge points from 31 December 2022. Try [Bath works](./#source-defra_UKENSW_WXW_TP000005) and [the Wellow Brook record](./#source-defra_UKENSW_DP000152). Expand the nearby OS links on a discharge record to inspect alternative mapped axes. Connected links follow common source nodes visible in the release. The reported coordinates stay independent of the mapped site outlines. No flow, pollutant or present-day condition can be inferred from these positions alone.
 
@@ -80,6 +195,10 @@ Run these from the repository root with a recent Node.js that supports ES module
 node tools/check.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-evidence.mjs
+node tools/check-urban.mjs
+node tools/check-landmarks.mjs
+python3 tools/check_buildings.py
+python3 tools/pack_buildings.py --check
 node tools/export-water.mjs --osm > ../avon-osm.ndjson
 python3 -m http.server 8080 --bind 127.0.0.1
 ```

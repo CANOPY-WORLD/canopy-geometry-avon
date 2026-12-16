@@ -1,6 +1,9 @@
+import {setup,clear,update} from './focus.js?v=5945624a6c23';
+import {approachMasks,cutApproach} from './passages.js?v=5945624a6c23';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
+  field:['Field','#d3ce97'],grass:['Grass','#a6bf89'],pasture:['Pasture','#b4c68e'],bush:['Scrub','#92ab74'],orchard:['Orchard','#a2b17b'],neighbourhood:['Residential land','#d6d1bd'],industrial:['Industrial','#c5c1b9'],retail:['Retail','#d3c7bb'],yard:['Yard','#cfc2ab'],campus:['Campus','#cfcab5'],park:['Park','#96b983'],allotment:['Allotment','#b3ba85'],sports:['Sports','#8eb47c'],garden:['Garden','#b4bd91'],sand:['Sand','#e1d4ad'],rock:['Rock','#b6aba1'],wetland:['Wetland','#92b6a0'],quarry:['Quarry','#c7b69f'],burial:['Burial ground','#b0bd9a'],court:['Sports or play surface','#a2ad86'],parking:['Parking','#b3ada4'],paving:['Paved area','#c5baab'],runway:['Runway','#98938a'],platform:['Platform','#bbafa2'],trail:['Trail','#baaa8d'],walk:['Pedestrian route','#c4b8a7'],cycle:['Cycleway','#a29f8a'],steps:['Steps','#a59580'],sidestreet:['Other road','#b3aa9c'],access:['Access road','#b3aaa0'],road:['Road','#918e89'],artery:['Main road','#827f7a'],motorway:['Motorway','#797775'],railbed:['Rail track bed','#817c76'],rail:['Railway','#514c4a'],
   trace:['Estimated brook centre','#803365'],
   eachannel:['EA open channel','#003566'],eaculvert:['EA culvert','#7749a1'],
   eabarrier:['EA control structure','#ac480b'],eagate:['EA control gate','#bd5b24'],
@@ -14,7 +17,9 @@ const categories={
   bridge:['Crossing','#bc8659'],well:['Spring or well','#156b9b'],waterworks:['Water infrastructure','#a46836'],
   pump:['Pump','#ac5139'],wastewater:['Wastewater works','#9f5039'],treatment:['Treatment basin','#926542']
 };
-const family={trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
+const family={
+  field:'parcels',grass:'parcels',pasture:'parcels',bush:'parcels',orchard:'parcels',neighbourhood:'parcels',industrial:'parcels',retail:'parcels',yard:'parcels',campus:'parcels',park:'parcels',allotment:'parcels',sports:'parcels',garden:'parcels',sand:'parcels',rock:'parcels',wetland:'parcels',quarry:'parcels',burial:'parcels',court:'parcels',parking:'streets',paving:'paths',runway:'streets',platform:'tracks',trail:'paths',walk:'paths',cycle:'paths',steps:'paths',sidestreet:'streets',access:'streets',road:'streets',artery:'streets',motorway:'streets',railbed:'tracks',rail:'tracks',
+  trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
   river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
   well:'supply',waterworks:'supply',pump:'pump',wastewater:'sewage',treatment:'sewage'};
 const levels=[[-8,169,203,192],[8,186,210,183],[27,198,214,174],[56,212,218,175],[90,222,219,176],[130,226,211,171],[175,224,201,165],[240,226,210,194],[330,239,230,215]];
@@ -60,15 +65,21 @@ function pixels(d){
   ctx.putImageData(im,0,0);
   return cn;
 }
-function render(canvas,d){
+function render(canvas,d,window){
   const g=canvas.getContext('2d',{alpha:false}),size=canvas.width;
   g.setTransform(1,0,0,1,0,0);
   const ramp=pixels(d);
-  g.drawImage(ramp,.5,.5,500,500,0,0,size,size);
+  const s=window?.density||size/1000;
+  const left=window?.west??d.e,top=window?.north??(d.n+1000);
+  g.drawImage(ramp,.5,.5,500,500,(d.e-left)*s,(top-d.n-1000)*s,1000*s,1000*s);
   ramp.width=ramp.height=0;
-  const s=size/1000;
-  const above=new Set(d.decks.flatMap(([id,, ,other])=>[id,...other]));
-  g.setTransform(s,0,0,-s,-d.e*s,(d.n+1000)*s);
+
+  const above=new Set([...d.decks.flatMap(([id,, ,other])=>[id,...other]),...(d.lifted||[])]);
+  if(d.saltfordRaised){above.add('osm_w1286925466');above.add('osm_w1347093553')}
+  if(d.nethamRaised){above.add('osm_w73895987');above.add('osm_w661118257')}
+  if(d.nethamGates)for(const key of ['42682103','1538991938','1538991939','42682110','1527526518','1527526519'])above.add('osm_w'+key);
+  const lifted=approachMasks(d);
+  g.setTransform(s,0,0,-s,-left*s,top*s);
   g.lineCap='round';g.lineJoin='round';
   function trace(ring,close){
     for(let i=0;i<ring.length;i++){
@@ -78,10 +89,26 @@ function render(canvas,d){
   }
   function drawShape([id,ring,holes,col]){
     const k=kind(id);
-    if(!visible(k)||above.has(ref(id)))return;
+    const key=ref(id),layer=family[k];
+    if(!visible(k)||above.has(key)||key.startsWith('way_')&&above.has('osm_'+key.slice(4)))return;
+    const mask=lifted.get(key);
+    if(mask)cutApproach(g,d,mask);
     g.beginPath();trace(ring,true);for(const hole of holes)trace(hole,true);
     g.fillStyle=col;
-    if(k==='pond'&&Object.hasOwn(pondChecks,ref(id))){
+    if(k==='canal'&&key==='osm_w177011614'){g.fillStyle='#749998';g.fill('evenodd');}else if(k==='weir'&&key==='osm_w48174917'){
+      // Three interpreted lips clipped to the mapped Pulteney footprint.
+      // The gate switch and the full source polygon remain the pick target.
+      g.save();g.clip('evenodd');
+      g.fillStyle='#559ca8';g.fill('evenodd');
+      const lines=[[[-4767.178,-5134.983],[-4767.255,-5134.737],[-4767.411,-5134.246],[-4767.644,-5133.508],[-4767.955,-5132.526],[-4768.524,-5131.241],[-4769.352,-5129.654],[-4770.438,-5127.765],[-4771.781,-5125.575],[-4773.125,-5123.353],[-4774.469,-5121.101],[-4775.812,-5118.818],[-4777.155,-5116.504],[-4778.483,-5114.236],[-4779.795,-5112.013],[-4781.092,-5109.835],[-4782.373,-5107.703],[-4783.673,-5105.524],[-4784.992,-5103.298],[-4786.331,-5101.025],[-4787.688,-5098.706],[-4788.869,-5096.698],[-4789.875,-5095.002],[-4790.704,-5093.618],[-4791.357,-5092.547],[-4791.918,-5091.602],[-4792.387,-5090.784],[-4792.763,-5090.093],[-4793.047,-5089.529],[-4793.297,-5088.989],[-4793.513,-5088.474],[-4793.696,-5087.984],[-4793.844,-5087.519],[-4793.949,-5087.047],[-4794.01,-5086.567],[-4794.027,-5086.08],[-4794.001,-5085.586],[-4793.954,-5085.118],[-4793.887,-5084.677],[-4793.799,-5084.262],[-4793.692,-5083.873],[-4793.56,-5083.524],[-4793.405,-5083.215],[-4793.226,-5082.945],[-4793.023,-5082.715],[-4792.787,-5082.503],[-4792.519,-5082.308],[-4792.219,-5082.131],[-4791.886,-5081.972],[-4791.546,-5081.833],[-4791.2,-5081.715],[-4790.847,-5081.618],[-4790.487,-5081.542],[-4790.095,-5081.483],[-4789.669,-5081.441],[-4789.21,-5081.417],[-4788.719,-5081.41],[-4788.183,-5081.419],[-4787.603,-5081.445],[-4786.978,-5081.488],[-4786.31,-5081.547],[-4785.669,-5081.639],[-4785.057,-5081.765],[-4784.472,-5081.925],[-4783.915,-5082.118],[-4783.048,-5082.482],[-4781.869,-5083.015],[-4780.379,-5083.719],[-4778.578,-5084.594],[-4776.768,-5085.479],[-4774.947,-5086.373],[-4773.117,-5087.278],[-4771.277,-5088.193],[-4769.455,-5089.146],[-4767.651,-5090.135],[-4765.865,-5091.161],[-4764.096,-5092.224],[-4762.335,-5093.283],[-4760.581,-5094.339],[-4758.835,-5095.391],[-4757.096,-5096.44],[-4755.791,-5097.226],[-4754.922,-5097.751],[-4754.487,-5098.013]],[[-4766.171,-5134.949],[-4766.219,-5134.709],[-4766.316,-5134.229],[-4766.462,-5133.509],[-4766.655,-5132.549],[-4767.121,-5131.295],[-4767.858,-5129.746],[-4768.867,-5127.904],[-4770.148,-5125.767],[-4771.412,-5123.646],[-4772.658,-5121.541],[-4773.888,-5119.453],[-4775.1,-5117.38],[-4776.28,-5115.37],[-4777.427,-5113.423],[-4778.541,-5111.54],[-4779.623,-5109.72],[-4780.736,-5107.844],[-4781.878,-5105.914],[-4783.051,-5103.928],[-4784.254,-5101.888],[-4785.275,-5100.158],[-4786.112,-5098.738],[-4786.768,-5097.63],[-4787.24,-5096.832],[-4787.649,-5096.096],[-4787.993,-5095.423],[-4788.274,-5094.812],[-4788.49,-5094.264],[-4788.693,-5093.717],[-4788.883,-5093.172],[-4789.061,-5092.628],[-4789.226,-5092.085],[-4789.35,-5091.564],[-4789.431,-5091.066],[-4789.471,-5090.589],[-4789.47,-5090.134],[-4789.448,-5089.711],[-4789.407,-5089.318],[-4789.346,-5088.955],[-4789.266,-5088.624],[-4789.161,-5088.311],[-4789.033,-5088.017],[-4788.881,-5087.74],[-4788.705,-5087.483],[-4788.482,-5087.233],[-4788.212,-5086.991],[-4787.896,-5086.758],[-4787.533,-5086.532],[-4787.179,-5086.348],[-4786.834,-5086.206],[-4786.498,-5086.107],[-4786.171,-5086.048],[-4785.809,-5086.012],[-4785.412,-5085.996],[-4784.98,-5086.002],[-4784.513,-5086.029],[-4783.981,-5086.08],[-4783.384,-5086.155],[-4782.722,-5086.253],[-4781.995,-5086.376],[-4781.3,-5086.513],[-4780.639,-5086.664],[-4780.011,-5086.829],[-4779.417,-5087.008],[-4778.658,-5087.281],[-4777.735,-5087.65],[-4776.649,-5088.113],[-4775.399,-5088.671],[-4774.098,-5089.275],[-4772.747,-5089.926],[-4771.346,-5090.622],[-4769.894,-5091.365],[-4768.462,-5092.12],[-4767.051,-5092.886],[-4765.661,-5093.664],[-4764.29,-5094.453],[-4762.853,-5095.331],[-4761.348,-5096.299],[-4759.776,-5097.356],[-4758.137,-5098.503],[-4756.907,-5099.363],[-4756.088,-5099.936],[-4755.678,-5100.223]],[[-4765.164,-5134.915],[-4765.183,-5134.681],[-4765.222,-5134.212],[-4765.279,-5133.51],[-4765.355,-5132.572],[-4765.717,-5131.349],[-4766.364,-5129.839],[-4767.297,-5128.042],[-4768.514,-5125.96],[-4769.698,-5123.939],[-4770.848,-5121.982],[-4771.963,-5120.087],[-4773.045,-5118.255],[-4774.077,-5116.504],[-4775.059,-5114.833],[-4775.991,-5113.244],[-4776.874,-5111.736],[-4777.798,-5110.164],[-4778.764,-5108.529],[-4779.771,-5106.831],[-4780.82,-5105.07],[-4781.68,-5103.618],[-4782.35,-5102.475],[-4782.832,-5101.641],[-4783.124,-5101.117],[-4783.38,-5100.59],[-4783.6,-5100.062],[-4783.784,-5099.531],[-4783.932,-5098.999],[-4784.088,-5098.445],[-4784.253,-5097.869],[-4784.427,-5097.271],[-4784.609,-5096.651],[-4784.751,-5096.082],[-4784.853,-5095.564],[-4784.916,-5095.098],[-4784.939,-5094.683],[-4784.943,-5094.303],[-4784.927,-5093.959],[-4784.893,-5093.649],[-4784.84,-5093.375],[-4784.763,-5093.098],[-4784.661,-5092.818],[-4784.536,-5092.536],[-4784.387,-5092.25],[-4784.176,-5091.963],[-4783.905,-5091.675],[-4783.573,-5091.385],[-4783.179,-5091.093],[-4782.811,-5090.864],[-4782.467,-5090.698],[-4782.148,-5090.595],[-4781.854,-5090.555],[-4781.523,-5090.541],[-4781.155,-5090.551],[-4780.75,-5090.587],[-4780.308,-5090.648],[-4779.78,-5090.74],[-4779.166,-5090.864],[-4778.466,-5091.019],[-4777.68,-5091.205],[-4776.932,-5091.386],[-4776.222,-5091.562],[-4775.551,-5091.732],[-4774.918,-5091.897],[-4774.268,-5092.081],[-4773.602,-5092.284],[-4772.919,-5092.507],[-4772.219,-5092.748],[-4771.429,-5093.072],[-4770.547,-5093.478],[-4769.574,-5093.967],[-4768.51,-5094.537],[-4767.469,-5095.094],[-4766.451,-5095.637],[-4765.456,-5096.166],[-4764.484,-5096.682],[-4763.37,-5097.379],[-4762.115,-5098.259],[-4760.717,-5099.321],[-4759.178,-5100.566],[-4758.024,-5101.5],[-4757.254,-5102.122],[-4756.869,-5102.433]]];
+      for(const path of lines){
+        g.beginPath();trace(path,false);
+        for(const [color,width] of [['#326b79',1.15],['#87babd',.89],['#dae9db',.46]]){
+          g.lineWidth=width;g.strokeStyle=color;g.stroke();
+        }
+      }
+      g.restore();
+    }else if(k==='pond'&&Object.hasOwn(pondChecks,ref(id))){
       // World-anchored strokes continue across a kilometre boundary.
       // Keep relief visible where the mapped footprint and DTM disagree.
       g.save();g.clip('evenodd');g.fillStyle='#4a92a6';g.globalAlpha=.35;
@@ -92,14 +119,44 @@ function render(canvas,d){
         g.moveTo(d.e-1,q-d.e+1);g.lineTo(d.e+1001,q-d.e-1001);
       }
       g.stroke();g.restore();
+    }else if(layer==='parcels'){
+      g.globalAlpha=.68;g.fill('evenodd');g.globalAlpha=1;
+    }else if(layer==='streets'||layer==='paths'||layer==='tracks'){
+      g.globalAlpha=layer==='paths'?.86:.93;g.fill('evenodd');g.globalAlpha=1;
     }else if(k==='wood'){
       g.globalAlpha=.55;g.fill('evenodd');g.globalAlpha=1;
     }else if(['wastewater','waterworks','pump'].includes(k)) {
       g.globalAlpha=.48;g.fill('evenodd');g.globalAlpha=1;
       g.strokeStyle=col;g.lineWidth=Math.max(1.2,1.25/s);g.stroke();
     }else g.fill('evenodd');
+    if(mask)g.restore();
   }
-  for(const entry of d.shapes)if(kind(entry[0])!=='bridge')drawShape(entry);
+  const travel=[],other=[];
+  for(const entry of d.shapes){
+    const k=kind(entry[0]),layer=family[k];
+    if(layer==='parcels')drawShape(entry);
+    else if(layer==='streets'||layer==='paths'||layer==='tracks')travel.push(entry);
+    else if(k!=='bridge')other.push(entry);
+  }
+  for(const entry of other)if(kind(entry[0])==='wood')drawShape(entry);
+  // Clip polygons can end precisely on a tile edge. Stroke only genuine sides.
+  if(visible('road')&&visible('walk')&&s>=1.02){
+    g.strokeStyle='#d4c6b2';g.lineWidth=2.75;
+    for(const [id,ring,holes]of travel){
+      const key=ref(id);
+      if(!d.sources[key]?.[4]||above.has(key)||above.has('osm_'+key.slice(4)))continue;
+      const hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
+      g.beginPath();
+      for(const loop of [ring,...holes])for(let i=0;i<loop.length;i++){
+        const [x,y]=loop[i],[X,Y]=loop[(i+1)%loop.length];
+        if((x===X&&(x===d.e||x===d.e+1000))||(y===Y&&(y===d.n||y===d.n+1000)))continue;
+        g.moveTo(x,y);g.lineTo(X,Y);
+      }
+      g.stroke();if(hidden)g.restore();
+    }
+  }
+  for(const entry of travel)drawShape(entry);
+  for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
   function line([id,points]){
     const k=kind(id);
     if(!visible(k)||above.has(ref(id)))return;
@@ -152,16 +209,23 @@ export function drapedMaterial(T,d){
   render(el,d);
   const map=new T.CanvasTexture(el);
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
-  const m=new T.MeshBasicMaterial({map,side:T.DoubleSide});
+  // Common neutral normal preserves the field hillshade across LOD edges and
+  // lets displaced roofs, trees and structures cast onto the same terrain.
+  const m=new T.MeshLambertMaterial({map,color:0xeceff2,side:T.DoubleSide});
   m.userData.drape=d;
+  if(d.spacing===2)setup(T,m);
   return m;
 }
+export function updateFocus(T,m,x,y,span){update(T,m,x,y,span,render)}
 export function repaint(m){
+  const focus=m?.userData?.focus;
+  if(focus?.view){render(focus.close.value.image,m.userData.drape,focus.view);focus.close.value.needsUpdate=true}
   if(m?.userData?.drape){render(m.map.image,m.userData.drape);m.map.needsUpdate=true;}
 }
 export function freeDrape(m){
   if(m?.userData?.span){m.dispose();return}
   if(!m?.userData?.drape)return;
+  clear(m);
   const image=m.map.image;m.map.dispose();image.width=image.height=0;
   delete m.userData.drape;m.dispose();
 }
@@ -196,8 +260,8 @@ export function identify(d,x,y,tolerance,span){
   return [...matches].map(id=>{
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');
-    const title=(name?name+' · ':'')+categories[k][0];
-    const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):source==='osm'?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+    const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
+    const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
     return {title,provider,style,code};
   });
 }
@@ -210,12 +274,13 @@ export function spanMesh(T,d){
     positions.push(...a,...b,...c);ids.push(id);
     for(let i=0;i<3;i++)colors.push(col.r,col.g,col.b);
   }
-  for(const [id,xyz,tri,,,edgeDepth] of d.decks){
+  for(const [id,xyz,tri,,,edgeDepth,road] of d.decks){
+    const paint=road?new T.Color(road[3]):top,fascia=road?paint.clone().multiplyScalar(.55):edge;
     const pt=i=>xyz.slice(3*i,3*i+3);
     const sides=new Map();
     for(let f=0;f<tri.length;f+=3){
       const a=tri[f],b=tri[f+1],c=tri[f+2];
-      face(pt(a),pt(b),pt(c),top,id);
+      face(pt(a),pt(b),pt(c),paint,id);
       for(const [v,w] of [[a,b],[b,c],[c,a]]){
         const key=Math.min(v,w)+'_'+Math.max(v,w);
         if(!sides.delete(key))sides.set(key,[v,w]);
@@ -226,7 +291,7 @@ export function spanMesh(T,d){
       if([0,1].some(k=>Math.abs(a[k])===500&&a[k]===b[k]))continue;
       if(!(edgeDepth>0&&edgeDepth<=.45))throw Error('Invalid illustrative edge');
       c[2]-=edgeDepth;q[2]-=edgeDepth;
-      face(a,b,c,edge,id);face(a,c,q,edge,id);
+      face(a,b,c,fascia,id);face(a,c,q,fascia,id);
     }
   }
   const g=new T.BufferGeometry();

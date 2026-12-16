@@ -18,6 +18,7 @@ for(const cell of cells){
   function item(id,type,coordinates){
     const layer=id.slice(0,id.indexOf('_'));
     const source=id.slice(id.indexOf('_')+1,id.lastIndexOf('_'));
+    if(mod.parcels&&Object.hasOwn(mod.parcels,source))return;
     if((layer==='wood'&&!woodland)||(osm&&!source.startsWith('osm_')&&!source.startsWith('fit_')))return;
     const [name,style,width,version]=mod.sources[source];
     const provider=source.startsWith('fit_')?'Inferred brook centre':source.startsWith('ea_')?'EA AIMS':source.startsWith('defra_')?'Defra':source.startsWith('osm_')?'OpenStreetMap':source.startsWith('or_')?'OS Open Rivers':'OS OpenMap Local';

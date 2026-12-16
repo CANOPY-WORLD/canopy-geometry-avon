@@ -90,6 +90,10 @@ for(const c of meta.cells){
   function visit(id){
     assert(!used.has(id),id);used.add(id);
     const s=id.slice(id.indexOf('_')+1,id.lastIndexOf('_'));
+    if(/^(?:way|area)_[wr]\d+$/.test(s)){
+      assert(Object.hasOwn(mod.parcels,s));
+      return;
+    }
     assert(Object.hasOwn(mod.sources,s));
     if(!id.startsWith('wood_')){assert(Object.hasOwn(records,s));sources.add(s)}
   }

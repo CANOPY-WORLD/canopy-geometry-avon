@@ -1,0 +1,1542 @@
+{
+  "note": "Each scene embeds its world pose in east, north, ODN metres and yaw degrees. A narrow margin keeps incomplete or discrepant evidence visible. Hide claims apply only after assembly. Group hashes cover full expressions without trailing commas.",
+  "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0.",
+  "tiles": {
+    "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
+    "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
+    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
+    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22",
+    "b_-18_6": "2e9cd72556192aa891fa65fbab5b787ee302706433f6427c632657e682244677",
+    "b_-18_7": "feea1c0bf017abdc842942b415fbf5582f1419f38e0ea843bc850c05a69bd030",
+    "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
+    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0",
+    "b_-7_2": "1ad21e28b5ea8077a0ab670ba8818fa8c951988d0abd9645cba1a9d6cd5af936",
+    "b_-15_6": "a4bd57ec7fc06ac3e234154d03f40f5255c6ef10df8150bf91115534a159eed0"
+  },
+  "existing": [],
+  "landmarks": [
+    {
+      "key": "clifton_suspension_bridge",
+      "name": "Clifton Suspension Bridge",
+      "tile": "b_-20_7",
+      "geometryTiles": [
+        "b_-20_6",
+        "b_-20_7"
+      ],
+      "worldPose": [
+        -23529.82694,
+        3072.17308,
+        0,
+        31.67201
+      ],
+      "sha": "1ee66bf1d1fe65fb96676337e15f28746aa1df59a38b403cd89979d825c22ebd",
+      "bytes": 1480579,
+      "hide": [
+        {
+          "tile": "b_-20_7",
+          "group": "bld_osm_w379999560",
+          "groupSha": "90efaf43dd338cd9f51a726e152a53f83f5f0ad5384575180d38eae7ed13839a"
+        },
+        {
+          "tile": "b_-20_7",
+          "group": "bld_osm_w379999559",
+          "groupSha": "5fce6debd78ffb2f8eed55526393f4bc3b7defef18f456786b79403faa4a4c7e"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The deck, towers and visible chains are fitted estimates. Thin metalwork, stone courses and the bridge ends are interpretive. Underground anchorages and internal chambers are omitted.",
+      "focus": [
+        83.47,
+        235
+      ],
+      "priority": 1,
+      "category": "bridge",
+      "alias": [
+        "Leigh Woods tower",
+        "Brunel bridge",
+        "Clifton tower"
+      ],
+      "spans": [
+        "osm_w3578235",
+        "ramp1_w377184275",
+        "ramp0_w377184274",
+        "ramp0_w377184335",
+        "ramp1_w865979002",
+        "ramp0_w865979000",
+        "ramp1_w377184327",
+        "ramp1_w377184334",
+        "ramp1_w377184273"
+      ],
+      "proof": {
+        "path": "landmarks/clifton_suspension_bridge/evidence.json",
+        "bytes": 11192,
+        "sha": "96b598967aa5baaf5e5bf3df3ca4292cfef0ccf90aac3b20ab3e9457d5b6525d"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 2,
+        "paired": 2,
+        "surface": "review"
+      },
+      "bounds": [
+        -23671.00853,
+        2983.10393,
+        43.4,
+        -23388.81556,
+        3161.13722,
+        106.624
+      ],
+      "parts": 12391,
+      "spanCheck": [
+        "review",
+        216,
+        216,
+        6.662,
+        119,
+        true
+      ]
+    },
+    {
+      "key": "pulteney_bridge",
+      "name": "Pulteney Bridge",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4811.345,
+        -5051.75,
+        0,
+        31.02489
+      ],
+      "sha": "6b68dae07bbf7fdc0b4e0ff9ee6d36eebd22aa3702f8c883bd8ed009e0aae06f",
+      "bytes": 706207,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w1486711459",
+          "groupSha": "9763eb8cc0e567bd6f5d02d04b7aa46442cf5fe0878e83aeca4c0ed2ee137238"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843887",
+          "groupSha": "28d29497d20259fcdb29378608e16389c72703f9a62822a15c7ffe17731f6593"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843889",
+          "groupSha": "2e37b8669811f822582deaff782b17a35dfa237e4c06c227f99f9e7492166a6f"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843904",
+          "groupSha": "bd372763edb808640e6ca9e2b8cf8190d966bd5034eb69011e3b375d348f10a5"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843912",
+          "groupSha": "304a9bbc01c5875d0edd59567a68c7052f1c38c895d6bacffd30543074f67c2a"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843913",
+          "groupSha": "e4c75319c769e4aea2f356873e9eb192fa0d8f26c6e8ad500fa2bf046bbba234"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843918",
+          "groupSha": "b98b32aa7521dc16107449704847e6e6e833faf178bcb9fa7588c1dada69a351"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843920",
+          "groupSha": "7e30fd44932470c5a3972d8e84b0ecd6ed7d676225634dddc8a454c66a739f5a"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843930",
+          "groupSha": "dce9b61c12ae21598ce818ccfd5fb923ccedd86b9fdebaeb521e910936a432b9"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843934",
+          "groupSha": "f98ce3d30a9b26d874d021b64fd210ec8998b95b05312b864bd83cf4d04b10e2"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w373843938",
+          "groupSha": "7e4b0d8ce39545dc09302203dd4bdf93d806d819f52c147a71c3c0448a2b81fe"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w50600953",
+          "groupSha": "1f6969418a84256da3c68608848fe6371a74540c7ff3c9db35787e32fc5f7769"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w50600955",
+          "groupSha": "0322d133273c224d922582b2ae63ace660e6a75234a24773ee8e24bdc11feb6e"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w594182155",
+          "groupSha": "7d8c56251fd81106988c065b2a113ff4f984545607003242ef41f86650df86f4"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The shop ranges and deck fit EA returns. The terrace uses an inferred level. Mixed edge returns exceed the two-metre screen. Arch intrados, cutwaters, glazing, roof trim and the narrow eastern link are reconstructed. Water follows terrain. This is not a clearance, flood or structural survey.",
+      "focus": [
+        24.7,
+        72,
+        1.219,
+        0.536
+      ],
+      "priority": 2,
+      "category": "bridge",
+      "alias": [
+        "Pulteney Bridge shops",
+        "Bath weir crossing",
+        "Arch bridge over the Avon"
+      ],
+      "spans": [
+        "osm_w4279571",
+        "ramp1_w3024962",
+        "ramp0_w1523504809",
+        "ramp1_w1523504808",
+        "ramp0_w1523504796"
+      ],
+      "proof": {
+        "path": "landmarks/pulteney_bridge/evidence.json",
+        "bytes": 25342,
+        "sha": "ec0ba34953780c8bc6789d197a129dc1f34bedd089559239f58e9ab325058e90"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 25,
+        "paired": 25,
+        "surface": "within"
+      },
+      "bounds": [
+        -4840.05435,
+        -5071.29261,
+        15.38,
+        -4779.71604,
+        -5030.99524,
+        40.97
+      ],
+      "parts": 6270,
+      "spanCheck": [
+        "compatible",
+        40,
+        40,
+        0.052,
+        0,
+        true
+      ]
+    },
+    {
+      "key": "bath_abbey",
+      "name": "Bath Abbey",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4877.36,
+        -5230.77,
+        0,
+        7.31
+      ],
+      "sha": "bcbdc180e5d773d78e3c7424e870e1662fa916dbae57b374c35391d6c85aff40",
+      "bytes": 2087693,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w39333604",
+          "groupSha": "8e9e7c4c72dd06550472cfff2f7f0bed1513f1b71c7646c19f366abce4bf1bdc"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The full two-date surface needs review. The nave, aisle roofs, crossing and pinnacles are separate fits. Slender stonework has sparse returns. Window tracery, clock hands, stone reliefs and door panels are interpretations. No internal chambers are modelled.",
+      "focus": [
+        43.25,
+        99,
+        1.086,
+        -0.757
+      ],
+      "priority": 3,
+      "category": "church",
+      "alias": [
+        "Abbey Church of St Peter and St Paul",
+        "Abbey Churchyard",
+        "Bath Abbey church"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bath_abbey/evidence.json",
+        "bytes": 23239,
+        "sha": "ef548fe1e4c647ebacebcd7c1f5e502da7494d6e32fafeb02b80c544883baee8"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 18,
+        "paired": 18,
+        "surface": "review"
+      },
+      "bounds": [
+        -4911.72407,
+        -5252.34595,
+        20.411,
+        -4841.61127,
+        -5208.35805,
+        73.688
+      ],
+      "parts": 13561
+    },
+    {
+      "key": "roman_baths",
+      "name": "Roman Baths and Grand Pump Room",
+      "tile": "b_-1_-2",
+      "geometryTiles": [
+        "b_-1_-2"
+      ],
+      "worldPose": [
+        -4935.02519,
+        -5274.26422,
+        0,
+        16.1452
+      ],
+      "sha": "ddab9074d4bc6c3ebd7a27cbc64fb57a26cc6a48265f645dd409b5a83e11669d",
+      "bytes": 1299012,
+      "hide": [
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_r2617911",
+          "groupSha": "1c877d426f6d042d899d9a613e69f353dadadcc6894cfafd8d7a81dac5e52a46"
+        },
+        {
+          "tile": "b_-1_-2",
+          "group": "bld_osm_w500279536",
+          "groupSha": "92f1a6653b60250148beaefeee89893cf9c87386ddc5d7c32eb9838c3e453bb8"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Modelled fabric. The pool levels, intricate sculpture, basement outlines and the underside of the street arch are inferred. Water and roofs with sparse or conflicting returns require review.",
+      "focus": [
+        29.6,
+        99,
+        0.737,
+        0.795
+      ],
+      "priority": 4,
+      "category": "architecture",
+      "alias": [
+        "Roman Baths",
+        "The Roman Baths",
+        "Great Bath",
+        "Grand Pump Room",
+        "Pump Room",
+        "Kings Spring",
+        "King’s Spring",
+        "York Street Arch",
+        "Queens Bath",
+        "Concert Room"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/roman_baths/evidence.json",
+        "bytes": 21748,
+        "sha": "b3ecbaa9b13e05ee4536b6aae5bf3f7891ebdb29360b566d7d44b160523b19cd"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -4973.28125,
+        -5303.78236,
+        18.103,
+        -4901.07216,
+        -5242.87689,
+        42.613
+      ],
+      "parts": 10143
+    },
+    {
+      "key": "royal_crescent",
+      "name": "Royal Crescent",
+      "tile": "b_-2_-1",
+      "geometryTiles": [
+        "b_-2_-1"
+      ],
+      "worldPose": [
+        -5535.853,
+        -4596.27,
+        0,
+        0
+      ],
+      "sha": "e4dbad49cb6296ba39a4a06cb42b9d98a625767ba9a48a9bb2f7cf8d224a89a6",
+      "bytes": 2980152,
+      "hide": [
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w121115396",
+          "groupSha": "4ff0615d523086e9af82399d903210402ec831799db0c4ddeb384d82f8873786"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102950",
+          "groupSha": "3d9a3a53257a0c0b8a9d0423de5ed6a175590dee515a1e39d7358c0fafc3d371"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102949",
+          "groupSha": "7fe3d2a2d3592726f490fb2f3876862fbf4c05b1b9c472c8debdde37e105d2cd"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102940",
+          "groupSha": "081336d7774170f7ccec35dddff4f5e8834189ccefa89a1697ce60d336575d88"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102939",
+          "groupSha": "4716b0a544695b93ea2a309f0c3fecf22d008753694f306f506de3051cd7d5d8"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102948",
+          "groupSha": "f4e9063ccf8922c7c62f45d3afe5bac441463f1e40bad0a3f805e7385c7f459a"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102947",
+          "groupSha": "4bb8689a998b6f51dc9764b5e72985ad722bfce3136418c9fe724c50fb29c230"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102946",
+          "groupSha": "76cddf8de437bb18f070d9f323f235600a0f3dc4f315a9ec52857cdaaa4dae46"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102945",
+          "groupSha": "03eb3b591956daddde77fd0a69a6849a02e3c8be87ccb9f5dc3b59926c5f2d49"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102944",
+          "groupSha": "b3d6137f5e1ee0d58d0c13d1dd81c648b4eb43e99a39eea189d554de04109d19"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102943",
+          "groupSha": "d8fea4ccdba3e5151ade392ef4e95ff356b7ea2adf02fc87b2c88d1360206182"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102942",
+          "groupSha": "eb03db9ed966ce9bb34787998cfcc85c763e3a05922f282b15a473b216c194b4"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102941",
+          "groupSha": "5034af910c7c69a4319beb0b2fad9bcb1444f6c25af38d35a9876422ffbc7124"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w1561075025",
+          "groupSha": "a689a8e96dde74b6e6a6fcf7b322aaaa175c84257960d1dad6d53383615070d8"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w121115400",
+          "groupSha": "72eeb506624ae92ae013b80c4e4663e6f4019249095e9b2400785fc402e2372c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w1561075024",
+          "groupSha": "3c719d97d4249245cb333e8874feb8efbad1bb1899f578f20aed2fb113086649"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102926",
+          "groupSha": "710910633dfc21638cc953d5fb8f7a2f8a087973ac1de195f466b3fefcf28634"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102927",
+          "groupSha": "177ecff0090ce3071d1c139f900a5da7a15842ed8dcd7c6cc97a68432ac8625e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102928",
+          "groupSha": "4e8c4bd1a6b81a297de04ef7961a0db8df7bd2f18dcb0a23082dad504670035e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102929",
+          "groupSha": "2a7e14a34bb50b9047ea3bdd0a8b638956cf8963a03b5e65a70524a01207bae1"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102930",
+          "groupSha": "513f337db021215afbc1ff0caa4846c8ec1cbd808d67c58dcd38216631223ac7"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102931",
+          "groupSha": "ee2a19de60868fb468a7e4fcdcd934bb19af6b068996babe02750decf16bda20"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102932",
+          "groupSha": "95123cd073037cdb3c3b4342467e67e08bc33e02a5a431e95908b93fbee55731"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102933",
+          "groupSha": "84c0db1cd12fdfe7d6c635f1c6459cd91a0a5bd8cbba323774c3d657809e1227"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102934",
+          "groupSha": "841df7129f6a7cd5a16f32c4b789dbec8048487f58cf3c524e8ee1b85fedfe13"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102935",
+          "groupSha": "497709ea6f37cdef37ad50bbff33461cdcdc6ea8ccd820ca0a500976b42ca60d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102936",
+          "groupSha": "7726e1558186ee1b7aea6bab6231be001f0d1215479151f80ac492326fc96ade"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102937",
+          "groupSha": "6a87ac767e689b3dc28ddaeb47e4c33794f5e0764441aac2a6051b701eaa229d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w678102938",
+          "groupSha": "806610482fc813843ae0539c636563442ed59b75b485b5b83a0fe2f3d0ac5f33"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w845486774",
+          "groupSha": "3a5fe5c6903a3282ac4a0db70077c288f7bf2c98d3b9a67849b0c024c4b8dde2"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Thirty houses plus No. 1A. The two hotel houses share one original group. Separate roof fits use dated LiDAR. Sash divisions, doors, retaining walls, parapet details and chimney pots include interpretations.",
+      "focus": [
+        57.58,
+        198,
+        1.021,
+        -0.261
+      ],
+      "priority": 5,
+      "category": "architecture",
+      "alias": [
+        "The Royal Crescent",
+        "Royal Crescent Hotel",
+        "No. 1 Royal Crescent",
+        "No. 1A Royal Crescent",
+        "Royal Crescent Bath"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/royal_crescent/evidence.json",
+        "bytes": 59021,
+        "sha": "c74aeca43d39bc7135ca641ea9f02c069312d67af19c73201bbae1445062117e"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 31,
+        "paired": 31,
+        "surface": "within"
+      },
+      "bounds": [
+        -5636.19204,
+        -4662.9221,
+        47.236,
+        -5426.721,
+        -4539.346,
+        71.94
+      ],
+      "parts": 30709
+    },
+    {
+      "key": "the_circus",
+      "name": "The Circus",
+      "tile": "b_-2_-1",
+      "geometryTiles": [
+        "b_-2_-1"
+      ],
+      "worldPose": [
+        -5237.1543,
+        -4725.0108,
+        0,
+        0
+      ],
+      "sha": "5406d0a8f5324edfb1199e32cb4db13ada2c8ca0f80834c3b9ccee2458fcad4e",
+      "bytes": 3767796,
+      "hide": [
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607716",
+          "groupSha": "00cc8c7b2ccc84f98c4290f61a8fa0c8639170753758dc1339ded6611d281503"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w845760964",
+          "groupSha": "e2b4f64936b814e15c8f58b62279761de1c617121e209a808df14a09d0bcbd83"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607715",
+          "groupSha": "fd5d8d8267316c06fd411c1c866e01ba9717230e1413ee72d59fb5b11f25a719"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607714",
+          "groupSha": "fccb25498d60d1b9159d970696f9784c0ce2876c5c8461432fb749e8596070a3"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607713",
+          "groupSha": "4392d39b1fefb3f101b1539d26e102a539d1f3b6c12ade1da2b90edafcdc5791"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607712",
+          "groupSha": "0466d30019476e5e8770948f8a15b031956d39d1dde755a1399d82dc4638b2d5"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607711",
+          "groupSha": "463ae74ea6b13c8604a61aeca9bf22a1545a0f54e565916c65fa03c5b859a284"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607710",
+          "groupSha": "ea07fbb9e95f5781fb3d5b730bd2d41640a60dff392c2f6ca0e38aca41ac576c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607709",
+          "groupSha": "38f86e1ba65a156c8cb5f1489d18880cb8112a6c20851997604b3bd90e7ee396"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607708",
+          "groupSha": "ac6183b9cf317d21b9d72a759bad1d1f63d03c22892111bdea6e00bc37c54a32"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607707",
+          "groupSha": "2132ab099a424da03e3985378fa71d4988b0d48726e20567e9a66dd2f337d741"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607688",
+          "groupSha": "6becea57116fd503380a78057cec9608987a77742927d8f8dae65adfa852049c"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607687",
+          "groupSha": "ae8f89f48690c12c1718adb59decb62f1cbd138ff07f3d586a9c3eb2ab557115"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607686",
+          "groupSha": "eba4b2a2e7fac3e8fc96c08d678ecda3c9b4c95acde86c5e47e11ce50492fd4e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607685",
+          "groupSha": "4d6e30048f5a7fe9d2c5df8dc0f519bf1ef903818610630ef3345cc936bdb3b3"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607684",
+          "groupSha": "949615b7143fab99e9e74709bf437002d68ebbe73f5db620cd75f6b4441de7bb"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607683",
+          "groupSha": "7934c8b8e7f4a889654e8be97b13116edf847b382952f5cb93bb26e8cb4e4be1"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607682",
+          "groupSha": "260cf9d596ae5922cfa311cda677d53df9c7def3c1b8172119372a5d5f73b068"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607681",
+          "groupSha": "c33307302247862ead1867e1f623de30cba0bfef720336c099fdb52616915737"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607680",
+          "groupSha": "38c0cb2d51a969e5bf4c4c8b8985d794d5da88caf1701a66cfeef2a8c8c0ad93"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607679",
+          "groupSha": "0da552969e7e3d52e87a0f0f7fd36db777d7b72253190b876d00b77651f3a7b4"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607677",
+          "groupSha": "7e12eee2078d63cca9ed8eb27ab72b7c8ad30a9f0aea0df0c3a944ddddfe0e7a"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607676",
+          "groupSha": "1fee37f6bd6c925d1038260e9fb4a0d669623409d683dcfc67b39e66be8dbc16"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607675",
+          "groupSha": "ec9645cd4728dc6fff47cb0059ab3c29a70d881f7557cba0259d8705c2233855"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607674",
+          "groupSha": "1ce0607bdb2046d7e9e76384cef2fd39da81397e0a02a54a926f9e7a98013280"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607673",
+          "groupSha": "2aca9c67294645b9882f93a1ad2b360c0d7c8dacf0d0585e4083ff8f3bb38987"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607672",
+          "groupSha": "3aab4298827214370fbfe006c235411d33572d62ff7440ba5b838e7da97ab612"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607671",
+          "groupSha": "b0a40392698544a1d125327448fc756509ff9f626f53a51c95cf71ff21f6f64d"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607670",
+          "groupSha": "94b8f6468ce6211cf34b406e4f5c3ebc1b0505571c590e44613f8638b28e25e6"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607669",
+          "groupSha": "7fbdee6753607ad59af7aa48b1493f35d9448a1daaff7599c2b7ac1af1409136"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607668",
+          "groupSha": "383a526378457c3d43aba8686480f029e5e18ca29d52b1fa9c0abe77ca30307e"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607667",
+          "groupSha": "b661b86eb3ac271320dd9f0c9b407638052c3d442b688162c144a1adcfc6eb4f"
+        },
+        {
+          "tile": "b_-2_-1",
+          "group": "bld_osm_w676607666",
+          "groupSha": "9931c4bfa8850f3d9098b05aa2a9d46bd265da5c00c676bd473c50dd59918cbb"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Thirty numbered houses and three corner properties. Three open street axes. LiDAR supports the circle and separate roof fits. Carving, ironwork, window divisions and garden elevations are interpretations.",
+      "focus": [
+        54.68,
+        179,
+        0.695,
+        -0.222
+      ],
+      "priority": 6,
+      "category": "architecture",
+      "alias": [
+        "The Circus Bath",
+        "Circus House",
+        "Brock Street",
+        "Gay Street",
+        "Bennett Street",
+        "1 Brock Street",
+        "36 Brock Street",
+        "King’s Circus"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/the_circus/evidence.json",
+        "bytes": 65412,
+        "sha": "3be3a19f3e41d285c8669f878ce3b5c198372bd72cb0cff4564d5bd73e0cb715"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 33,
+        "paired": 33,
+        "surface": "within"
+      },
+      "bounds": [
+        -5300.5115,
+        -4788.12073,
+        41.46,
+        -5171.33797,
+        -4661.08908,
+        66.99
+      ],
+      "parts": 40642
+    },
+    {
+      "key": "bristol_cathedral",
+      "name": "Bristol Cathedral",
+      "tile": "b_-18_6",
+      "geometryTiles": [
+        "b_-18_6"
+      ],
+      "worldPose": [
+        -21644.08569,
+        2684.30986,
+        0,
+        4.127
+      ],
+      "sha": "4b66b06fe2813eeb16fcc4289890a4f0851ea908c71758af048ae0f10614d7a0",
+      "bytes": 3919578,
+      "hide": [
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w48937931",
+          "groupSha": "d3e8e0f8d145388071c34b5bfb0c73170b87ad0cd8c367b979a1ef303a927706"
+        },
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w929874980",
+          "groupSha": "531cfac24f1dcac6cf4d6c2124fa71013dc1cd64e5e08778f079933193356d65"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Tower and roof levels are fitted to 2016 and 2019 LiDAR. The peak comparison needs review. The stair turrets have varying or sparse returns. The north cloister and sacristy are inferred under mixed returns. Tracery, statues, doors, clocks, colours and interior divisions are interpreted.",
+      "focus": [
+        32.11,
+        121,
+        1.038,
+        -2.449
+      ],
+      "priority": 7,
+      "category": "church",
+      "alias": [
+        "Cathedral of the Holy and Undivided Trinity",
+        "St Augustine’s Abbey",
+        "Bristol Cathedral Chapter House",
+        "Bristol Cathedral Cloisters",
+        "College Green Cathedral"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_cathedral/evidence.json",
+        "bytes": 37734,
+        "sha": "e25409df6648813484fbb5ba9e5697f2a9ad4465efabbe5c39a87d0d6d57700b"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 22,
+        "paired": 19,
+        "surface": "within"
+      },
+      "bounds": [
+        -21690.94273,
+        2645.07881,
+        13.051,
+        -21592.54004,
+        2711.13284,
+        59.921
+      ],
+      "parts": 21709
+    },
+    {
+      "key": "wills_memorial_building",
+      "name": "Wills Memorial Building",
+      "tile": "b_-18_7",
+      "geometryTiles": [
+        "b_-18_7"
+      ],
+      "worldPose": [
+        -21899.69622,
+        3200.33836,
+        0,
+        -18.975
+      ],
+      "sha": "45ee3defe9241088e9de481c4e6b1abde429f0d00ce0efb667fe0fb082476c95",
+      "bytes": 3214897,
+      "hide": [
+        {
+          "tile": "b_-18_7",
+          "group": "bld_osm_w175488942",
+          "groupSha": "d37216c9ab11831a633a876d656cb58221fc888dd3ada23dee9d5005582d4b50"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Roof ridges and tower levels use EA point returns from 2016 and 2019. The full paired surface exceeds the 25% tolerance. The north apron, aisle edges, carved parapet and corner pinnacles are inferred or need review.",
+      "focus": [
+        68.741,
+        158,
+        1.189,
+        -0.756
+      ],
+      "priority": 8,
+      "category": "architecture",
+      "alias": [
+        "Wills Tower",
+        "Wills Memorial Tower",
+        "Wills Memorial Building Great Hall",
+        "Great George",
+        "Bristol University Tower",
+        "Wills Memorial Library"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/wills_memorial_building/evidence.json",
+        "bytes": 31997,
+        "sha": "9e37328d9d46dcada225d7d20c97bb2c6d3c3a681d22f602a3c0a27b941eab3f"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 15,
+        "surface": "review"
+      },
+      "bounds": [
+        -21935.94012,
+        3161.97335,
+        41.667,
+        -21811.38488,
+        3268.23034,
+        109.609
+      ],
+      "parts": 19636
+    },
+    {
+      "key": "cabot_tower",
+      "name": "Cabot Tower",
+      "tile": "b_-19_6",
+      "geometryTiles": [
+        "b_-19_6"
+      ],
+      "worldPose": [
+        -22067.34833,
+        2958.17926,
+        0,
+        36.088
+      ],
+      "sha": "f46f56f5e72fa9fe842efe972a97868161947f8f3c7c3b36d157d8fba4da017b",
+      "bytes": 875019,
+      "hide": [
+        {
+          "tile": "b_-19_6",
+          "group": "bld_osm_w22751075",
+          "groupSha": "3b494a2669c20ac1219fb361f490f189800930b9e9918a3ec638a3e8db3860eb"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The narrow finial, four balconies and the open deck require review. Their full 1 m surface is mixed with wall and ground returns. The two highest point returns are close to the modelled tip.",
+      "focus": [
+        95.431,
+        47,
+        1.338,
+        -2.86
+      ],
+      "priority": 9,
+      "category": "architecture",
+      "alias": [
+        "Brandon Hill",
+        "Brandon Hill Tower",
+        "Cabot Tower Bristol"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/cabot_tower/evidence.json",
+        "bytes": 17936,
+        "sha": "fc8cac5a55e6aaf147f9ba41d464fb933dcdbb57159515c1fa9663729b2dcd1d"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 8,
+        "paired": 3,
+        "surface": "review"
+      },
+      "bounds": [
+        -22071.88826,
+        2953.63933,
+        78.448,
+        -22062.8084,
+        2962.71919,
+        111.565
+      ],
+      "parts": 7179
+    },
+    {
+      "key": "bristol_temple_meads",
+      "name": "Bristol Temple Meads",
+      "tile": "b_-17_6",
+      "geometryTiles": [
+        "b_-17_6"
+      ],
+      "worldPose": [
+        -20250,
+        2400,
+        0,
+        0
+      ],
+      "sha": "d56536f7fa3eb24e818be55cbdf1613f4134a7e02fc048a0ea92e043375c4ad4",
+      "bytes": 3413660,
+      "hide": [
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w224700657",
+          "groupSha": "4055af4da5ca926006a13b3b8b61329fed9710e2e215485766d35c0ba50f037f"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130409499",
+          "groupSha": "e007898a0fd937e9de9f25227ad941761e7fc82d2732501cb9d3353ff7bfce9e"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130409500",
+          "groupSha": "98c251509a1caced0a105b2695973537130e7e3c66d72f6b7aafb1dc0965faa3"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w224700660",
+          "groupSha": "4b8a82584326e03d2a3be8b89073806870fcc7f7bc1838870b67249b1555acd2"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w130408967",
+          "groupSha": "8c9177c8db6c380c83aac65c7b8c721c18ac3aa38229eb80a9c9359a03a20d27"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w516219928",
+          "groupSha": "cc86740afaaeb69c52bf5fe4e2903afe3231c86c3449fb101da7bbe83c8ddf12"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w516219929",
+          "groupSha": "3a503be32ca0143d8b221f3fd09e22b6daeb40020bcbb020601b9f417cfae989"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The paired survey compares two different dates with a railway in use. Trains, temporary work, open platforms and glazed roof edges affect returns. The track and platform geometry is illustrative.",
+      "focus": [
+        22.181,
+        254,
+        1.013,
+        -1.762
+      ],
+      "priority": 10,
+      "category": "architecture",
+      "alias": [
+        "Temple Meads",
+        "Bristol Temple Meads Station",
+        "Joint Station",
+        "Station Approach",
+        "Temple Meads train shed"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_temple_meads/evidence.json",
+        "bytes": 35022,
+        "sha": "6d13eb2d7d66ce09f6b5ed4564b729ec683afbd235b2a627beb2a3a2b304dd80"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 25,
+        "paired": 23,
+        "surface": "within"
+      },
+      "bounds": [
+        -20386.98972,
+        2234.256,
+        7.50399,
+        -20154.53525,
+        2549.67,
+        40.016
+      ],
+      "parts": 29361
+    },
+    {
+      "key": "ss_great_britain",
+      "name": "SS Great Britain",
+      "tile": "b_-19_6",
+      "geometryTiles": [
+        "b_-19_6"
+      ],
+      "worldPose": [
+        -22181.06902,
+        2417.67413,
+        0,
+        -26.15
+      ],
+      "sha": "2636dd818785eada714c9e242858cea3f717194808c2b4724cc02524e05ed716",
+      "bytes": 1353204,
+      "hide": [
+        {
+          "tile": "b_-19_6",
+          "group": "bld_osm_w48859354",
+          "groupSha": "ad912b21ce18b209de30c6b027311940dd8703bf129da0d7d88c0e98b84c2772"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Only the 2019 surface and 2016 archive raster are paired. Slender spars, moving ropes, the water-covered glass and objects beside the ship need separate scrutiny. Six of the fourteen sufficiently sampled control patches exceed 2 m on at least one date. The mast tips are inferred.",
+      "focus": [
+        18.193,
+        102.6,
+        1.042,
+        -1.187
+      ],
+      "priority": 11,
+      "category": "architecture",
+      "alias": [
+        "ss Great Britain",
+        "Great Britain steamship",
+        "Great Western Dry Dock",
+        "Great Western Dockyard",
+        "Brunel ship",
+        "SSGB"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/ss_great_britain/evidence.json",
+        "bytes": 37322,
+        "sha": "48a9cf0629a3d78782273445bee8d519d6d7a42d90c38c14ea0c1d76099b53f1"
+      },
+      "check": {
+        "peak": "review",
+        "controls": 21,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -22233.8937,
+        2392.23043,
+        5.73,
+        -22136.16485,
+        2447.99412,
+        45.169
+      ],
+      "parts": 11499
+    },
+    {
+      "key": "saltford_works",
+      "name": "Saltford Water Recycling Centre",
+      "tile": "b_-7_2",
+      "geometryTiles": [
+        "b_-7_2"
+      ],
+      "worldPose": [
+        -10865,
+        -1645,
+        0,
+        0
+      ],
+      "sha": "60f83fb3ba02179eb7e5da6934277797544b1a442223f61d9b699447494a8022",
+      "bytes": 894594,
+      "hide": [
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_0da41e58497e4bcca3d9236aff25c6ec",
+          "groupSha": "3f110487ddf136fa1e95ff37ffbbe446f1690a4e3aac3272786da8cbf0905c1c"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_15194af7ccd14e1aa3debb3ed40d18d6",
+          "groupSha": "a848b338ff6f529cd42f8301a32b2f25a3a4c79c133330ecdda2044c86d07acb"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_1a95388db04b4c47b31c903ed4179ca6",
+          "groupSha": "0d98720cb12eff7fa0d38607089e3fa8ec99c5c373c7a7f6e9b8c25e2b8a3ce5"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_313c3f3cdb6345dcb271e4d513d5d9ab",
+          "groupSha": "2d5153b3de0955b97a5ee043a36b7fbffc5d7da4e05914120d476dcc2c694cae"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_a85747cf698c4709a18e814bc86b2f14",
+          "groupSha": "95217b33c4eab620aa9888fa43e008be5cbad87e5bb2eb9b26e8aca37bb18209"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_b47eacdbca844d14bebff1caddfc1e3d",
+          "groupSha": "bda18698227a0d81dc4ba4d76abb36824383375d5159940273c361e07a8f6300"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_os_ec3e08efb6e34428b33cb7a4ed3daa9f",
+          "groupSha": "3e05052eec67066605f0feee09f2a7b5f9304dc2ab061998313176dfb472a554"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471802",
+          "groupSha": "280bf78e3b250ef19f17bb8d46a278f5ea1de9783146bec7a9a4e7b6f01ab27a"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471803",
+          "groupSha": "109f2d79ff93147c1573c8245c8157bb9ecb97050083adfd8ea4656a6c1b3ce2"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471806",
+          "groupSha": "271e5b09cded6d5c683871072bda20732f510bed81ebee1a03124d0dc05b8579"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471807",
+          "groupSha": "2ec9de4871d551c75d73454d3ad438fc636cbe2ffa436547feb6caca9d150d23"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471808",
+          "groupSha": "5ccb332fdf38c36b0ac616f6a9cbfc46cd822e6fa00f2c7caedc5cda4f8973fc"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471809",
+          "groupSha": "31ffb4866f926d331e65bfc3929229d00194102702dc6ffbcf51b2328a3d80c6"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471810",
+          "groupSha": "3099b257c8603f21b8abf730d4cd9159deb97098da7ec7b6d6157984fc66b022"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471811",
+          "groupSha": "22e77b824a1ea3ca403ce56bd4ef0eda3dd7ce5aee98e0906d6acb4ca86f402e"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471812",
+          "groupSha": "a98627acb17812862959a533ceccdde3012fe8a700e6b9659639fddb03672f83"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471813",
+          "groupSha": "23b375b7cca4a1206846d06e37ee13864925f2faac9a3daee448059c110902d2"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471815",
+          "groupSha": "e399ecf83549b17d461a76d2d8585505168a3284f04121c56f51512fe78cba10"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1176471816",
+          "groupSha": "3926fdaf6184b6ae223fdd622d8762165d8e2c2d77591c25967c95d5bfac462a"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w127724694",
+          "groupSha": "8712167bb9e9ee2c0e12516a5e5e24e5483bda3787b24b2063add62f91b5f22e"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1529156749",
+          "groupSha": "6b17f46820f11ef8677ca0ba0f33fa54c1ef37457ccc579328d0ec7613a38fa1"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w1529156759",
+          "groupSha": "8aa7ac397dfcea6d1de5e2062d6e51dce6f43585e55498f68e66c814e4e6a1b5"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_osm_w860506551",
+          "groupSha": "a9f01749ee2207348d50d1825345aa7aee05269c27d2895fd7b9da0bb1088145"
+        },
+        {
+          "tile": "b_-7_2",
+          "group": "bld_ov_65ef79251cca4f3f87fd7e1bdf318461",
+          "groupSha": "8af36c6846c9296bd4ad718326222d278bee23f2fa20908c88e4beffc947e892"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Estimated exterior. The two large circles show the higher December 2014 returns. Clear Saltford 2014 in Layers to see the lower January 2019 terrain. The surfaces differ by about 8 m. Their cause and present heights are unknown. The later western addition and bridge have inferred heights. Both the building group and bridge exceed the full-surface tolerance separately.",
+      "focus": [
+        16.52,
+        592,
+        0.86,
+        0.536
+      ],
+      "priority": 12,
+      "category": "architecture",
+      "alias": [
+        "Saltford Works",
+        "Saltford WRC",
+        "Bath sewage treatment works",
+        "Saltford sewage works",
+        "Bath STW buildings",
+        "Saltford water recycling works"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/saltford_works/evidence.json",
+        "bytes": 80873,
+        "sha": "1d2b7e9fad2b0042cbadf526c6a24768a33a252eb203435f464896f6a90c9d01"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 67,
+        "paired": 65,
+        "surface": "within"
+      },
+      "bounds": [
+        -10983.96154,
+        -1883.11266,
+        9.91525,
+        -10540.81262,
+        -1273.76047,
+        31.96
+      ],
+      "parts": 6015
+    },
+    {
+      "key": "netham_lock",
+      "name": "Netham Lock and Weir",
+      "tile": "b_-15_6",
+      "geometryTiles": [
+        "b_-15_6"
+      ],
+      "worldPose": [
+        -18388,
+        2648,
+        0,
+        0
+      ],
+      "sha": "c6bec8e0ffc4968e8e8a879b2c975b001f34c22059d16ec69245eb5b2b6517d7",
+      "bytes": 583381,
+      "hide": [
+        {
+          "tile": "b_-15_6",
+          "group": "bld_osm_w125759269",
+          "groupSha": "78d3c645c7d96b3ad2669420b3a04066bfccd0bd21bbc147fec3fe67c5d2d1c0"
+        },
+        {
+          "tile": "b_-15_6",
+          "group": "bld_osm_w515367660",
+          "groupSha": "7efaa970abbe29f5fb0a5aedf81835786af47207b61a21dad1b4a3d694d5c35e"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Exterior interpretation. Turning off Landmarks restores the original terrain through the chamber and below the cottage forecourt. The channel beneath the two road crossings and the low paved yard are inferred from the DTM and nearby survey points. The visible gates are a static interpretation of survey returns and mapped outlines. The model gives no current water, tidal or operating information.",
+      "focus": [
+        9.21,
+        315,
+        0.875,
+        0.435
+      ],
+      "priority": 13,
+      "category": "architecture",
+      "alias": [
+        "Netham Lock",
+        "Netham Locks",
+        "Netham Weir",
+        "Netham Bridge",
+        "Netham Bridges",
+        "Netham Lock Keeper’s Cottage",
+        "Lock Keeper’s House",
+        "Feeder Canal lock",
+        "Netham Lock keepers Cottage"
+      ],
+      "spans": [
+        "osm_w42682105"
+      ],
+      "proof": {
+        "path": "landmarks/netham_lock/evidence.json",
+        "bytes": 30334,
+        "sha": "01c485546b1439830827c6dc92b62c1667e2aba8647220c4657cf2472d347112"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 16,
+        "paired": 14,
+        "surface": "within"
+      },
+      "bounds": [
+        -18484.43304,
+        2513.63274,
+        3.10554,
+        -18370.22783,
+        2722.57183,
+        16.289
+      ],
+      "parts": 5051,
+      "spanCheck": [
+        "compatible",
+        15,
+        15,
+        0.055,
+        0,
+        true
+      ]
+    },
+    {
+      "key": "brunels_old_station",
+      "name": "Brunel’s Old Station",
+      "tile": "b_-17_6",
+      "geometryTiles": [
+        "b_-17_6"
+      ],
+      "worldPose": [
+        -20429.72072,
+        2400.33967,
+        0,
+        33.78
+      ],
+      "sha": "5112c279914328ab27811a9699259bd20d1191d9daf9b5b1ef468ee9574500cf",
+      "bytes": 804726,
+      "hide": [
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w402764781",
+          "groupSha": "10ab6d30b30a88efc94a031df29afa00e0fbb04060b1a2d88af6efc04a978d68"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359890582",
+          "groupSha": "d0d2cba71a96ee296d24b1c9f4752c21975043cc6b8da009aea7860495b19964"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359890579",
+          "groupSha": "037cd98d62435091ffa254577087f62dcc1eb104912b5d3febf72eff68f8a9f2"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w15711473",
+          "groupSha": "b3dc8110f3930c80adedf88c6db85cb188a035cba914e215968e8e046b3f9fb7"
+        },
+        {
+          "tile": "b_-17_6",
+          "group": "bld_osm_w359235052",
+          "groupSha": "f0830ecfb6062a17d7493608933d32a27b58b0390b5c402f8fc7b1a7ff7b484f"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The separate 1840 terminus adjoins the later through station. The form follows the 2019 roof survey. Details of the vaults, masonry, ventilation, fittings and timber frames are estimates. No access, engineering clearance or interior survey is implied.",
+      "focus": [
+        17.741,
+        143,
+        1.041,
+        -1.461
+      ],
+      "priority": 14,
+      "category": "architecture",
+      "alias": [
+        "Bristol Old Station",
+        "Brunel’s original terminus",
+        "Brunels Old Station",
+        "Brunel's Old Station",
+        "Temple Gate",
+        "Engine Shed",
+        "Passenger Shed",
+        "1840 terminus"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/brunels_old_station/evidence.json",
+        "bytes": 38145,
+        "sha": "848f73faf1a4ab1e7ed3c3cc35c9c0108bb0e0dfccee2b85595945d1f34f7f41"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 29,
+        "paired": 21,
+        "surface": "within"
+      },
+      "bounds": [
+        -20498.12686,
+        2354.24352,
+        8.36,
+        -20368.54959,
+        2450.25409,
+        29.242
+      ],
+      "parts": 7268
+    },
+    {
+      "key": "bristol_city_hall",
+      "name": "Bristol City Hall",
+      "tile": "b_-18_6",
+      "geometryTiles": [
+        "b_-18_6"
+      ],
+      "worldPose": [
+        -21723.21312,
+        2789.43205,
+        0,
+        69.6255
+      ],
+      "sha": "a19c23e2e8d429fcb979156f6b65d5c09385070a576120d6afc27014bd2e126e",
+      "bytes": 1364755,
+      "hide": [
+        {
+          "tile": "b_-18_6",
+          "group": "bld_osm_w4309554",
+          "groupSha": "601b1bd1beb826dd3952e023f501540e59726fe46a53f4dbc1e04a3e2af5b1d7"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "The concave front, steep lead roof and three entrances follow published plans and height returns. Narrow raised parts, including finials and the balustrades, may have too few samples on either survey date. Openings, finishes and internal clearances are inferred.",
+      "focus": [
+        25.138,
+        175,
+        0.998,
+        1.164
+      ],
+      "priority": 15,
+      "category": "architecture",
+      "alias": [
+        "City Hall",
+        "College Green",
+        "Bristol Council House",
+        "The Council House",
+        "Council House",
+        "Council House Bristol",
+        "College Green fountain"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_city_hall/evidence.json",
+        "bytes": 47592,
+        "sha": "b6e2b6b44221b067e3acb447e3221559db5ec65fdbe4f06c9a37fdbd176b8708"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 34,
+        "paired": 30,
+        "surface": "within"
+      },
+      "bounds": [
+        -21763.53834,
+        2712.53814,
+        11.977,
+        -21667.62335,
+        2864.89123,
+        44.867
+      ],
+      "parts": 12612
+    }
+  ]
+}

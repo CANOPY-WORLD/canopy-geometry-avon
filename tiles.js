@@ -1,33 +1,89 @@
-import {terrainSource} from './terrain.js?v=71f31ff74266';
-import {verified, moduleURL, loadModule} from './source.js?v=71f31ff74266';
+// A named child of the landmark's main assembly can follow an existing regional water layer.
+// Both parts use the pinned public assembler. Installation happens only after the whole job succeeds.
+export function landmarkSections(build,job,runtime){
+  if(!job.icon)return runtime.assemble(build,job);
+  const root=build(runtime.commands);
+  const group=root.children[0],normal=[],overlay=[];
+  for(const child of group.children||[]){
+    if(child.id?.startsWith('Layer.'))overlay.push(child);
+    else normal.push(child);
+  }
+  if(!overlay.length)return runtime.assemble(()=>root,job);
+  if(root.children.length!==1||!normal.length)throw Error('Invalid landmark layer structure');
+  const part=children=>runtime.assemble(()=>({...root,children:[{...group,children}]}),job);
+  const result=part(normal);
+  for(const child of overlay){
+    const [,layer,name]=child.id.split('.');
+    if(!['ponds','gates','rivers','sewage','supply','bridge'].includes(layer)||!name)throw Error('Unknown landmark layer');
+    const s=part([child]);
+    if(!s.instances||!s.parts.length||s.offset.some((v,i)=>v!==result.offset[i]))throw Error('Incomplete landmark layer');
+    for(const mesh of s.parts)result.parts.push({...mesh,markLayer:layer,section:name});
+    result.instances+=s.instances;
+    for(let i=0;i<3;i++){
+      result.bounds[i]=Math.min(result.bounds[i],s.bounds[i]);
+      result.bounds[i+3]=Math.max(result.bounds[i+3],s.bounds[i+3]);
+    }
+  }
+  return result;
+}
+
+import {seat} from './seating.js?v=5945624a6c23';
+import {district} from './blocks.js?v=5945624a6c23';
+import {buildingJob} from './buildings.js?v=5945624a6c23';
+import {houses} from './houses.js?v=5945624a6c23';
+import {terrainSource} from './terrain.js?v=5945624a6c23';
+import {verified, moduleURL, loadModule} from './source.js?v=5945624a6c23';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
   const url = moduleURL(engine);
   try {
     // Resolve the assembler's one relative import from its verified blob.
-    const {assemble} = await loadModule(assembly.replace("'./viewer/engine.js'", JSON.stringify(url)));
-    return {assemble};
+    // Import only the verified library. A delayed module must never install
+    // the standalone handler over this worker after an interrupted tile.
+    const cut=assembly.indexOf("\nif(typeof self!=='undefined')self.onmessage=");
+    if(cut<0)throw Error('Unrecognised assembly entry');
+    const {assemble} = await loadModule(assembly.slice(0,cut).replace("'./viewer/engine.js'", JSON.stringify(url)));
+    const {massing,commands}=await import(url);
+    return {assemble,commands,massing};
   } finally { URL.revokeObjectURL(url); }
 }
 
 let ready;
+function library(){
+  if(!ready)ready=init().catch(error=>{ready=null;throw error});
+  return ready;
+}
 async function run({data:job}) {
   try {
     if(job.surface && job.terrain){
-      const [realm,field]=await Promise.all([
+      const [realm,field,street,api]=await Promise.all([
         verified(job.file,job.sha).then(loadModule),
-        verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha)
+        verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha),
+        job.details?verified(job.details,job.details.sha).then(loadModule):null,
+        job.details?(library()):null
       ]);
       const result=terrainSource(realm,field,job);
-      const arrays=[result.drape.z,result.drape.runs,...Object.values(result.parts[0]).filter(a=>ArrayBuffer.isView(a))];
-      self.postMessage(result,arrays.map(a=>a.buffer));
+      if(street)seat(street,result,job,api);
+      const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
+      self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);
       return;
     }
-    const {assemble} = await (ready??=init());
-    self.onmessage=run;
-    const source = await verified(job.file, job.sha);
-    const result = assemble((await loadModule(source)).default, job);
+    const runtime=await (library());
+    const stock=job.kind==='buildings'&&job.status==='base';
+    if(stock&&job.atlas&&!job.hide?.length){
+      try{
+        const far=await district(job,runtime),p=far.parts[0];
+        self.postMessage(far,[p.position.buffer,p.index.buffer,p.color.buffer]);
+        return;
+      }catch(error){console.warn('Loading the verified full tile after a district error',job.id,String(error))}
+    }
+    if(stock)job=await buildingJob(job);
+    const [source,apron]=await Promise.all([
+      verified(job.file,job.sha).then(loadModule),
+      job.apron?verified(job.apron,job.apron.sha).then(JSON.parse):null
+    ]);
+    const result=stock?houses(source.default,job,runtime,apron):landmarkSections(source.default,job,runtime);
     const buffers = new Set();
     for (const part of result.parts)
       for (const value of Object.values(part)) if (ArrayBuffer.isView(value)) buffers.add(value.buffer);

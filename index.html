@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avon catchment · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=71f31ff74266">
+<link rel="stylesheet" href="./map.css?v=5945624a6c23">
 </head>
 <body id="region">
 <header class="mapBar">
- <div class="brand">AVON / TERRAIN</div>
+ <div class="brand">AVON / 3D</div>
  <h1>Avon catchment</h1>
  <span id="total"></span>
  <a id="editor" href="https://github.com/CANOPY-WORLD/canopy-geometry-avon">Project ↗</a>
@@ -18,7 +18,7 @@
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
  <div id="places">
   <button id="whole" title="Fit all of Avon catchment">Whole Avon</button>
-  <input type="search" id="findPlace" placeholder="Place, tile or water ID" aria-label="Find a place, tile or water source ID" list="placesList" autocomplete="off">
+  <input type="search" id="findPlace" placeholder="Place, street, tile or ID" aria-label="Find a place, street, tile, water ID or building ID" list="placesList" autocomplete="off">
   <datalist id="placesList"></datalist>
   <button data-spot="bristol">Bristol</button>
   <button data-spot="bath">Bath</button>
@@ -36,15 +36,21 @@
  <div id="pins"></div>
 <div id="surveyPanel">
  <button type="button" id="showLayers" aria-expanded="false" aria-controls="layers">Layers</button>
- <section id="layers" hidden aria-label="Terrain and water layers">
+ <section id="layers" hidden aria-label="Buildings, terrain and water layers">
   <strong>Map layers</strong>
   <small id="gridCounts"></small>
   <label><input type="checkbox" id="borderLayer" value="border" checked> EA reference subcatchments</label>
   <label><input type="checkbox" id="gridLayer" value="grid"> 1 km grid</label>
   <small id="layerHint">Zoom into a district to inspect the ground.</small>
-  <label><input type="checkbox" value="rivers" checked> Rivers, canals &amp; tidal water</label>
+  <label><input type="checkbox" id="marksLayer" value="landmarks" checked> Landmark models &amp; evidence</label>
+  <label><input type="checkbox" id="housesLayer" value="buildings" checked> Buildings &amp; roof evidence</label>
+  <label><input type="checkbox" value="parcels" checked> Land use &amp; parks</label>
+  <label><input type="checkbox" value="streets" checked> Roads &amp; parking</label>
+  <label><input type="checkbox" value="paths" checked> Paths, steps &amp; paving</label>
+  <label><input type="checkbox" value="tracks" checked> Railways &amp; platforms</label>
+  <label><input type="checkbox" value="rivers"   checked> Rivers, canals &amp; tidal water</label>
   <label><input type="checkbox" value="streams" checked> Streams &amp; drains</label>
-  <label><input type="checkbox" value="ponds" checked> Lakes &amp; ponds</label>
+  <label><input type="checkbox" value="ponds" checked> Lakes, ponds &amp; baths</label>
   <label><input type="checkbox" value="axis"> OS flow centrelines</label>
   <label><input type="checkbox" value="trace"><i class="traceLine"></i> Inferred brook centres</label>
   <label><input type="checkbox" value="route" checked> Flow links without mapped water</label>
@@ -52,11 +58,18 @@
   <label><input type="checkbox" value="gates" checked> Weirs &amp; locks</label>
   <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
   <label><input type="checkbox" value="sewage" checked> Wastewater treatment</label>
+  <label id="saltfordChoice" style="display:none"><input type="checkbox" value="saltford2014" id="saltfordEarlier" checked> Saltford 2014 · two basins</label>
   <label><input type="checkbox" value="supply" checked> Waterworks, wells &amp; springs</label>
   <label><input type="checkbox" value="facility" checked><i class="sampleSite"></i> Works reports · 2022</label>
   <label><input type="checkbox" value="outfall" checked><i class="sampleSite out"></i> Discharge points · 2022</label>
   <label><input type="checkbox" value="pump" checked> Pumps</label>
   <label><input type="checkbox" value="wood" checked> Woodland</label>
+  <strong>Street detail</strong>
+  <small>Trees within 1.8 km views. Other details within 970 m.</small>
+  <label><input type="checkbox" id="treeLayer" value="trees" checked> Mapped tree positions</label>
+  <label><input type="checkbox" id="canopyLayer" value="canopy" checked> Inferred crowns &amp; tree rows</label>
+  <label><input type="checkbox" id="hedgeLayer" value="boundaries" checked> Hedges, walls &amp; fences</label>
+  <label><input type="checkbox" id="propLayer" value="furniture" checked> Street furniture &amp; lamps</label>
   <strong>EA channel inventory</strong>
   <label><input type="checkbox" value="eaculvert" checked> Culverts</label>
   <label><input type="checkbox" value="eachannel"> Open channel axes</label>
@@ -71,7 +84,7 @@
  <button id="closeProbe" aria-label="Close details">×</button>
  <strong id="elevation"></strong><div id="observed"></div>
 </section>
- <footer><a href="./sources.html">EA LiDAR · OS OpenData · OGL v3</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL</footer>
+ <footer><a href="./sources.html">EA LiDAR · OS OpenData · OGL v3</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL · <a href="./sources.html#city">Overture · Bristol City Council</a></footer>
 </main>
 <section id="chooser" aria-label="Avon catchment map">
   <div id="mapTools">
@@ -80,7 +93,7 @@
     <button id="foldMap" aria-label="Collapse map" aria-expanded="true">−</button>
   </div>
   <div class="mapBar shortcuts">
-   <label>Find a tile or place <input id="tileID" list="placeMap" placeholder="b_-1_-2" autocapitalize="off" spellcheck="false"></label>
+   <label>Tile, street, place or ID <input id="tileID" list="placeMap" placeholder="b_-1_-2" autocapitalize="off" spellcheck="false"></label>
    <datalist id="placeMap"></datalist><button id="goTile">Go</button>
    <button data-cell="b_-18_6">Bristol</button>
    <button data-cell="b_-1_-2">Bath</button>
@@ -95,5 +108,5 @@
   <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA reference and project grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=71f31ff74266"></script>
+<script type="module" src="./map.js?v=5945624a6c23"></script>
 </body></html>
