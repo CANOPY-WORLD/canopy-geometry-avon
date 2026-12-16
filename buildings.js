@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=b8299028676a';
+import {verified,loadModule} from './source.js?v=69d4b61c92f6';
 
-const index={path:'buildings.json',bytes:711195};
-const digest='e575d061c8cbc36e77160445dbbcc9da7c67d8d0b3c1cd7ebfe2542b2b218940';
+const index={path:'buildings.json',bytes:711194};
+const digest='069fef3bf2ca3bd62034f4a63969436b304c2034c5ce7b1b4b468511c8cdc3dc';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -74,6 +74,7 @@ export async function inspectHouse(cell,point,panel,title) {
     if(observed!=null)line('Two-survey interior '+observed.toFixed(2)+' m ODN. A fitted peak can differ from this level.');
     else line('No interior datum passed the two-survey test.');
     if(level!=='datum')line('Model height is inferred.');
+    if(flags.includes('roof-recheck'))line(flags.includes('ridge-fit')?'Roof shape or direction estimated again using two surveys.':'Roof levels estimated again using two surveys.');
     if(flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
     if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
     if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
