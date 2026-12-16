@@ -6,7 +6,7 @@ import {revealSourceLayer} from './drape.js?v=5945624a6c23';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5945624a6c23';
 import {bridgeEvidence} from './evidence.js?v=5945624a6c23';
 import {verified} from './source.js?v=5945624a6c23';
-import {openCity} from './camera.js?v=context1';
+import {openCity} from './camera.js?v=design1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
