@@ -1,16 +1,16 @@
-import {loadCatalogue} from './landmarks.js?v=26e7ff7694b9';
-import {markEvidence} from './proof.js?v=26e7ff7694b9';
-import {passageNote} from './passages.js?v=26e7ff7694b9';
-import {inspectHouse} from './buildings.js?v=26e7ff7694b9';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=26e7ff7694b9';
-import {bridgeEvidence} from './evidence.js?v=26e7ff7694b9';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=26e7ff7694b9';
-import {verified, loadModule} from './source.js?v=26e7ff7694b9';
-import {createBlend} from './blend.js?v=26e7ff7694b9';
-import {createSheets} from './sheets.js?v=26e7ff7694b9';
-import {overview} from './overview.js?v=26e7ff7694b9';
-import {visibleCells} from './viewport.js?v=26e7ff7694b9';
-import {drawPins} from './overview.js?v=26e7ff7694b9';
+import {loadCatalogue} from './landmarks.js?v=8abfb4e41aa4';
+import {markEvidence} from './proof.js?v=8abfb4e41aa4';
+import {passageNote} from './passages.js?v=8abfb4e41aa4';
+import {inspectHouse} from './buildings.js?v=8abfb4e41aa4';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=8abfb4e41aa4';
+import {bridgeEvidence} from './evidence.js?v=8abfb4e41aa4';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=8abfb4e41aa4';
+import {verified, loadModule} from './source.js?v=8abfb4e41aa4';
+import {createBlend} from './blend.js?v=8abfb4e41aa4';
+import {createSheets} from './sheets.js?v=8abfb4e41aa4';
+import {overview} from './overview.js?v=8abfb4e41aa4';
+import {visibleCells} from './viewport.js?v=8abfb4e41aa4';
+import {drawPins} from './overview.js?v=8abfb4e41aa4';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -205,7 +205,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=26e7ff7694b9',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=8abfb4e41aa4',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {

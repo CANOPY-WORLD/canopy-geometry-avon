@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=26e7ff7694b9';
+import {verified,loadModule} from './source.js?v=8abfb4e41aa4';
 
-const index={path:'buildings.json',bytes:711195};
-const digest='3dc1dd385732e6ceda850395b080ddb7661668213d522bfd5c1e7d687a4ebe09';
+const index={path:'buildings.json',bytes:711197};
+const digest='27325f73f777038c52693e015d26841331bf16be837ad9e61475fffb5d6dc1a3';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -66,7 +66,7 @@ export async function inspectHouse(cell,point,panel,title) {
     const {g,h,row}=selection,o=h.opt;
     const [uid,version,origin,level,observed,method,fixture,A,B,common,within,registered,zone,flags]=proof.samples[row];
     title.textContent=o.top.toFixed(2)+' m ODN · '+o.roof+' roof';
-    line(words[level]||level,'b');
+    line(flags.includes('diagonal-remnant')?'Roof inferred from the adjacent slope':words[level]||level,'b');
     if(best>.004||ties)line('Nearest plan at a shared wall or projecting roof. Check the ID.');
     line(sources[origin]+' · '+(uid||g.id.slice(4))+(version?' · v'+version:''));
     line(cell.id+' · '+g.id+' / '+h.id);
@@ -80,7 +80,15 @@ export async function inspectHouse(cell,point,panel,title) {
     if(flags.includes('partial-fit'))line('Estimated from raised patches on both dates. Parts of this outline have weak or low returns.');
     if(flags.includes('partial-recent'))line('Only part of the roof has recent height support. Older data are missing or show low returns.');
     if(flags.includes('mapped-levels'))line('Inferred wing. Two surveys support different flat levels. See the fixed outline and separate section checks.');
-    if(flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
+    if(flags.includes('parallel-pitches')){
+      line('Inferred roof section. The complete building keeps its original outline.');
+      if(flags.includes('continuous'))line('This is one strip of a continuous slope.');
+      if(flags.includes('level-wing')||flags.includes('end-wing'))line('The lower wing has a separate fitted roof level.');
+      if(flags.includes('diagonal-remnant'))line('This small corner follows the adjacent roof plane. It has just one interior sample per survey. The model differs by 4.54 m and 0.04 m at those points.');
+      else if(flags.includes('peak-mismatch'))line('High returns cross this span. The roof is more than 2 m from at least one survey’s upper level.');
+      if(!flags.includes('sparse')&&flags.includes('surface-residuals'))line('More than one quarter of the interior returns in at least one survey differ by over 2 m.');
+    }
+    if(!flags.includes('parallel-pitches')&&flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
     if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
     if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
     if(flags.includes('bridge-occlusion'))line('The survey surfaces include an overhead span. Its returns cannot establish the roof height.'+(flags.includes('exposed-samples')?' Estimate uses exposed returns on either side of a survey sheet boundary.':' A single storey is assumed with clearance beneath the span.'));
