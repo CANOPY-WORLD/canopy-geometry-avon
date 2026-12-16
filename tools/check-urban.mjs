@@ -106,7 +106,7 @@ for(const [shard,record]of Object.entries(meta.search.houses)){
     ids++;if(other)aliases++;
   }
 }
-assert.equal(ids,597430);assert.equal(aliases,101);
+assert.equal(ids,597541);assert.equal(aliases,101);
 assert.deepEqual(confirmed,roads);
 assert.deepEqual(new Set(Object.keys(targets)),roads);
 assert.equal(new Set([...roads].map(i=>i.split('_')[1])).size,2778);
@@ -125,5 +125,5 @@ plans.default({group:id=>id,box:()=>({at:()=>0}),extrude:(id,ring)=>{
 for(const id of quays)assert(rings.has(id)&&unmodified.delete(id));
 assert.equal(unmodified.size,211965);
 assert.equal(source.size,211968);
-assert.equal(totals.trees,1693223);
+assert.equal(totals.trees,1693216);
 console.log({buildings,groups,profiles,empty,connections,panels:panels.size,parcelsAndWays:source.size,roads:roads.size,fragments,faces,common,totals,ids,aliases});

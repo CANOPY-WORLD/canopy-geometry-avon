@@ -1,5 +1,5 @@
-import {verified} from './source.js?v=1be00d3e462e';
-import {bridgeEvidence} from './evidence.js?v=1be00d3e462e';
+import {verified} from './source.js?v=1ca3ee9cdf27';
+import {bridgeEvidence} from './evidence.js?v=1ca3ee9cdf27';
 const $=id=>document.getElementById(id);
 const fixed=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const add=(host,tag,text)=>{const n=document.createElement(tag);n.textContent=text;host.append(n);return n};
