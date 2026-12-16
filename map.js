@@ -1,12 +1,13 @@
-import {mapDots} from './map-dots.js?v=2d9976dcee83';
+import {mapDots} from './map-dots.js?v=8897f021a7bb';
 let renderDots;
-import {gazetteer,buildingID,isPassage} from './locate.js?v=2d9976dcee83';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=8897f021a7bb';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=2d9976dcee83';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=2d9976dcee83';
-import {bridgeEvidence} from './evidence.js?v=2d9976dcee83';
-import {verified} from './source.js?v=2d9976dcee83';
-import {openCity} from './camera.js?v=2d9976dcee83';
+import {revealSourceLayer} from './drape.js?v=8897f021a7bb';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=8897f021a7bb';
+import {bridgeEvidence} from './evidence.js?v=8897f021a7bb';
+import {initialRelief,prepare,verified} from './source.js?v=8897f021a7bb';
+import {prepareCatalogue} from './landmarks.js?v=8897f021a7bb';
+import {openCity} from './camera.js?v=8897f021a7bb';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -388,7 +389,13 @@ function route() {
 
 async function start() {
   try {
-    const meta = JSON.parse(await verified('status.json'));
+    const status=verified('status.json');
+    prepare('viewer/engine.js');
+    prepare('viewer/finishes.js');
+    prepare('coverage.json');
+    prepareCatalogue();
+    prepare(initialRelief,initialRelief.sha);
+    const meta = JSON.parse(await status);
     const west = Math.min(...meta.cells.map(c=>c.x));
     const north = Math.max(...meta.cells.map(c=>c.y))+1;
     const city = await openCity(meta, corners => {

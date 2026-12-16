@@ -2,16 +2,16 @@
   "note": "Each scene embeds its world pose in east, north, ODN metres and yaw degrees. A narrow margin keeps incomplete or discrepant evidence visible. Hide claims apply only after assembly. Group hashes cover full expressions without trailing commas.",
   "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0.",
   "tiles": {
-    "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
-    "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
-    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
-    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22",
-    "b_-18_6": "dcd95c841679a987f6e90cde11d6db64feb9a24cc511f68a7f3b0fe1c9451762",
-    "b_-18_7": "693448fb82842ac3e98d9f37dd481d5963daef6a14588bcd0dd2a5d341d5942b",
-    "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
-    "b_-17_6": "ddc0d673e8f79ae33f5dccd33ecb591f1a43f65b1c5155c20a7b15a3d289457b",
-    "b_-7_2": "1ad21e28b5ea8077a0ab670ba8818fa8c951988d0abd9645cba1a9d6cd5af936",
-    "b_-15_6": "a4bd57ec7fc06ac3e234154d03f40f5255c6ef10df8150bf91115534a159eed0"
+    "b_-20_6": "fde568d8150fa0f4358b5a811b016462519f58f45b7e4e8efc8ddd6d8bfa3f20",
+    "b_-20_7": "0a4d7fed79c0cac5e0ab30aed456b7ea2a1d9e9616a0255f71b0f5acb9968d01",
+    "b_-1_-2": "7f97c79e9740a4cb8d6b08994ffe6ca4bd691418f94db9e09ac09800d303d87d",
+    "b_-2_-1": "ccb6b67973ef63b5edfc2985bb03f89fbc2a5d0512059891caeedebdb5adb3d8",
+    "b_-18_6": "acb36d4b86a7afa23335881f8c658eae7a8fa1562ef9c1f83b6f0017628c34d2",
+    "b_-18_7": "4eb5917ded503c57c0796b31af56c356fe044ba4d1ab1b097b007785f44366c3",
+    "b_-19_6": "5a31afba478c3ea2c83f6fb954ad7bde35e58b2e24a5dbbd33f563ebeb4a3b93",
+    "b_-17_6": "f94cef777120176b05336e6cb25189e8dba99acd98eca84093f060c8c1f1d430",
+    "b_-7_2": "1a117973f2a52a03cbcd921473ac31a79c0306f1047a70b2f385c1693f366a66",
+    "b_-15_6": "ad4199002dd158234f0cde699c99dc00ebd7e31d462ce322da8beac096ff63fe"
   },
   "existing": [],
   "landmarks": [
@@ -253,7 +253,7 @@
         {
           "tile": "b_-1_-2",
           "group": "bld_osm_w39333604",
-          "groupSha": "8e9e7c4c72dd06550472cfff2f7f0bed1513f1b71c7646c19f366abce4bf1bdc"
+          "groupSha": "5ae1bd7f5ace903083310f6e62ef518b0d3237dc0909d2191b6617171fba5913"
         }
       ],
       "margin": "narrow",
@@ -734,7 +734,7 @@
         {
           "tile": "b_-2_-1",
           "group": "bld_osm_w676607669",
-          "groupSha": "7fbdee6753607ad59af7aa48b1493f35d9448a1daaff7599c2b7ac1af1409136"
+          "groupSha": "95d69cb50d802bc191e8cad610832c686a561eaf48e3e3610bd07064a3241ef2"
         },
         {
           "tile": "b_-2_-1",
@@ -1015,7 +1015,7 @@
         {
           "tile": "b_-17_6",
           "group": "bld_osm_w224700660",
-          "groupSha": "4b8a82584326e03d2a3be8b89073806870fcc7f7bc1838870b67249b1555acd2"
+          "groupSha": "ae7cdebfbabab2cd89a5619d9640de8dec9ea84e2a42aa31a2f742c64b0ae52a"
         },
         {
           "tile": "b_-17_6",

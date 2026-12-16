@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import {readField,terrainMesh} from '../terrain.js';
 import {readRelief} from '../relief.js';
 
+import {initialRelief} from '../source.js';
 const meta=JSON.parse(readFileSync('status.json'));
+assert.deepEqual(initialRelief,meta.relief);
 const info=JSON.parse(readFileSync('terrain.json'));
 const summary=new Map(info.cells.map(c=>[c.tile,c]));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');

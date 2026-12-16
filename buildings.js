@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=2d9976dcee83';
+import {verified,loadModule} from './source.js?v=8897f021a7bb';
 
-const index={path:'buildings.json',bytes:711194};
-const digest='7ced3a4ee72e30bc4f600312d8cb1cb46e739ec3631782c2f531011736f8306b';
+const index={path:'buildings.json',bytes:711195};
+const digest='e575d061c8cbc36e77160445dbbcc9da7c67d8d0b3c1cd7ebfe2542b2b218940';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});

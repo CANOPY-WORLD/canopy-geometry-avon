@@ -113,6 +113,7 @@ Search by street, place, 1 km square, water feature or building ID. If different
 - A centroid assigns each group to one file. A plan keeps all its parts even where it crosses a square boundary. The viewer follows incoming references and chooses among 633 district modules, massing, full roof geometry and close facade detail. Full scenes are used where a supported floor or edge needs extra data. The 177 district images and two overview scales also show the building stock.
 - Of the 596,958 profiles, 121,718 have an interior elevation supported by two LiDAR surveys. The top uses that value directly on 12,256 flat roofs. Other tops are estimates, including fitted ridges. The [method notes](SOURCES.md#building-elevations) describe the selection, the adjustments for terrain and cases where a bridge hides a roof.
 - Comparing each top with the in-plan 95th percentile on each date gives a median of **0.317 m** for the larger error across 518,371 qualifying profiles. **12.74%** exceed 2 m. Of 1,985 qualifying squares, 1,387 meet both targets and **598 need review**. Another 330 occupied squares lack a comparable pair. The same surfaces informed the model. These figures describe agreement with the input observations.
+- On hillsides the bottom of a wall extends below ground. A separate level controls where the facade bays begin. The [floor table](docs/floor-by-cell.csv) covers all 2,315 occupied tiles. The [steep-site checks](docs/steep-sites.csv) include 1,008 profiles where the ground still departs by over 2 m from a single fitted plane. See [grades and raised floors](SOURCES.md#facade-grades-and-raised-floors) for the limitations.
 - The [street tables](SOURCES.md#street-and-planting-layers) distinguish mapped points from inferred features. The additional [grade-separated ways](docs/road-profiles.csv) contain 955 deck profiles and 1,900 approaches. Existing water crossings have their own comparison below. Treat the scene as a visual model, with limited evidence for small structures, frontage details, plant, ground contact and bridge clearances.
 
 ### Bristol in the Avon grid
@@ -125,12 +126,12 @@ The [Bristol coverage table](docs/bristol-coverage.csv) counts the part of each 
 
 ### Editable source and packed site
 
-The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/c42e3ad1e81eb33501b2dee4fe1cbbf6555755c9/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
+The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/8b5d050fbffa23276b6f1f4f9a68bb5dbcfeec27/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
 
 Run the local checks below on a fresh checkout. To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
 
 ```sh
-git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-roof-sections
+git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-facade-grades
 python3 tools/pack_buildings.py --compare-source
 python3 tools/pack_buildings.py
 ```

@@ -27,12 +27,12 @@ export function landmarkSections(build,job,runtime){
   return result;
 }
 
-import {seat} from './seating.js?v=2d9976dcee83';
-import {district} from './blocks.js?v=2d9976dcee83';
-import {buildingJob} from './buildings.js?v=2d9976dcee83';
-import {houses} from './houses.js?v=2d9976dcee83';
-import {terrainSource} from './terrain.js?v=2d9976dcee83';
-import {verified, moduleURL, loadModule} from './source.js?v=2d9976dcee83';
+import {seat} from './seating.js?v=8897f021a7bb';
+import {district} from './blocks.js?v=8897f021a7bb';
+import {buildingJob} from './buildings.js?v=8897f021a7bb';
+import {houses} from './houses.js?v=8897f021a7bb';
+import {terrainSource} from './terrain.js?v=8897f021a7bb';
+import {verified, moduleURL, loadModule} from './source.js?v=8897f021a7bb';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
