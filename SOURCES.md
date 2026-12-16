@@ -24,6 +24,34 @@ We tested 1,237 span fragments and 2,930 approach fragments at four spacings, in
 
 An approach may still enter the surrounding bank. At individual scales there are 120 new fragment and view combinations with dry ground contact. Comparing each fragment at its worst scale, none gained a contact or exceeded its former contact area by more than 0.001 square metres or its former depth by more than 0.001 m. The estimated span ends meet the bank in 416 cases. The largest area fraction at a span is 9.74%. The initial screening distances remain in the crossing records alongside the updated mesh results.
 
+## Terrain inside the catchment
+
+The [original check](docs/checks.csv) samples each complete kilometre square at 25 m intervals. Edge squares include ground on either side of the project line. The [supplementary check](docs/terrain-pairs.csv) uses all eligible 1 m grid centres and reports the area on the inside separately. The web terrain uses the EA composite ground model. The two-date check compares the national and archived ground surveys. Their difference can include real changes between flights.
+
+The 2,383 complete squares contain 2,383,000,000 grid positions. All 2,221,717,500 centres inside the boundary have a composite elevation. We verified both heights, location and archive member for all 2,947,634 original comparisons. We used the same archive members first, then considered additional survey blocks only where no pair had been found. Flight intervals had to be at least 180 days apart and the project identifiers had to differ where available. In each set of eligible archive products, 1 m or finer grids take priority over 2 m grids, then the more recent year takes priority. All differences use the stored 2 cm values before terrain display.
+
+For each square the median absolute difference must be at most 1 m and at most a quarter of the differences may exceed 2 m. Positions with no pair are excluded. The whole-square classification is unchanged on the finer grid. The inside-only figures count every square that intersects the project and has at least one pair inside. Read the local coverage alongside the classification.
+
+| Comparison | Paired positions | Within limits | Review | No pair |
+| --- | ---: | ---: | ---: | ---: |
+| Whole squares, 25 m sample | 2,947,634 | 2,092 | 4 | 287 |
+| Whole squares, 1 m grid including additional coverage | 1,842,887,657 | 2,092 | 4 | 287 |
+| Inside the boundary, original archive members | 1,771,381,468 | 2,071 | 4 | 308 |
+| Inside the boundary, including additional coverage | 1,771,798,599 | 2,071 | 4 | 308 |
+
+The last row covers 79.75% of the area. Additional archive blocks supply 417,131 positions. Of all paired positions inside, 5,520,082 rely on dates without both project identifiers. The archive has a native spacing of 2 m at 53,455,100 positions. Resampling does not make these independent 1 m observations. The median absolute difference is 0.06 m, the 95th percentile is 0.30 m and 7,523,535 differences exceed 2 m (0.425%). There are 21 edge squares where all pairs fall outside the boundary. Their inside portions total 2.46625 km². The first 520 squares have 505 within limits, none under review and 15 without pairs on both definitions.
+
+In the [supplementary table](docs/terrain-pairs.csv) area_m2 is the area inside the boundary. inside_n and no_pair_m2 divide this area into comparable and uncovered parts. The remaining inside columns report differences among comparable positions. prior_n and prior_over2 use only the original archive members. with_project_ids and archive_2m are overlapping subsets of inside_n. whole_square_n and whole_square_status include surrounding context. outside_only marks a square with paired positions exclusively outside the project.
+
+| Square | Compared inside | Differences over 2 m | Over 2 m in mapped land cover |
+| --- | ---: | ---: | --- |
+| b_-20_-14 | 132,820 | 61,003 | 50,285 in woodland |
+| b_-7_-22 | 1,000,000 | 378,900 | 378,097 in quarry polygons |
+| b_-5_-19 | 1,000,000 | 344,011 | 342,918 in quarry polygons |
+| b_-2_8 | 284,537 | 86,346 | 76,947 in woodland |
+
+At all 870,260 positions above 2 m in those four squares, the composite agrees with the national elevation at stored precision. We evaluated the delivered triangles at every 1 m centre in these squares at all four detail levels. At the nearest level the largest absolute difference from the composite rounds to 0.250 m. Spatial overlap with woodland or a quarry does not establish why the flights disagree. All four squares remain flagged. These checks do not establish current ground elevation, water depth or flow.
+
 ## Environment Agency
 
 The display uses the [2022 LiDAR Composite Digital Terrain Model, 1 m](https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-dtm-2022-1m). The [National LiDAR Programme](https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info) provides comparison terrain and can supply individual missing source pixels. The terrain catalogue identifies any such substitutions. © Environment Agency copyright and/or database right 2022. All rights reserved. Available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
