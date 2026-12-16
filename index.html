@@ -6,6 +6,7 @@
 <title>Avon catchment · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./map.css?v=5945624a6c23">
+<link rel="stylesheet" href="./context.css">
 </head>
 <body id="region">
 <header class="mapBar">
@@ -16,6 +17,13 @@
 </header>
 <main id="atlasFrame" aria-label="Avon catchment in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <canvas id="streetOverlay" hidden aria-hidden="true"></canvas>
+ <section id="mapContext" aria-label="Neighbourhood layers">
+   <div><button id="streetNames" aria-pressed="false">Street names</button>
+   <button id="buildingTypes" aria-pressed="false">Building types</button></div>
+   <div id="contextKey" hidden><span>Listed</span><span>Flats</span><span>Office</span><span>House</span></div>
+   <small id="contextNote" role="status" hidden></small>
+ </section>
  <div id="places">
   <button id="whole" title="Fit all of Avon catchment">Whole Avon</button>
   <input type="search" id="findPlace" placeholder="Place, street, tile or ID" aria-label="Find a place, street, tile, water ID or building ID" list="placesList" autocomplete="off">
@@ -27,7 +35,7 @@
  </div>
  <div id="cameraTools">
   <button id="topView" aria-label="View from above" title="View from above">⊞</button>
-  <button id="north" title="North up" aria-label="North up">N ↑</button>
+  <button id="north" title="North up" aria-label="North up"><span id="needle">▲</span>N</button>
   <button id="closer" title="Zoom in" aria-label="Zoom in">+</button>
   <button id="wider" title="Zoom out" aria-label="Zoom out">−</button>
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
@@ -108,5 +116,5 @@
   <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA reference and project grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=5945624a6c23"></script>
+<script type="module" src="./map.js?v=context1"></script>
 </body></html>

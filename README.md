@@ -221,3 +221,23 @@ Viewer adapted from CANOPY Geometry London at b0aabd4 with shared runtime module
 Reference polygons are derived from the Environment Agency Catchment Data Explorer [Avon Bristol Rural](https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3045) and [Avon Bristol Urban](https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3046) operational catchments. © Environment Agency copyright and/or database right 2024. Contains OS data © Crown copyright and database right 2024. [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 To reproduce the initial reference only, download the two GeoJSON exports as 3045.geojson and 3046.geojson outside the repository. Run python3 tools/coverage.py /path/to/exports with Shapely 2.2 and pyproj 3.8 in a disposable checkout. It projects polygons, rounds display coordinates to metres and writes both JSON files. It replaces any later catalogue edits. Line features are excluded.
+
+## Neighbourhood layers
+
+Rotate the view to see the projected north arrow. Select **N** to reset. At spans of 3 km or less, **Street names** shows a collision-filtered selection of named roads. **Building types** projects tagged footprints onto ordinary 3D buildings. The original geometry and authored landmark materials stay intact.
+
+Red indicates an explicit listed grade, green flats, blue offices and amber houses. Listing takes precedence over use. Untagged areas retain their finishes. The overlay uses closed ways and omits relation-only outlines. Differences between survey dates, coordinate transforms and outlines can cause partial colouring. This map cannot establish legal listing status, occupancy or the number of dwellings.
+
+The downloadable [index](context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
+
+- [bristol.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261215.osm.pbf) SHA-256 `e8a93970cff5422675d9a6bb5fad1a08b5a3b18600e4ccaa850433f9bd163ce8`
+- [somerset.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261215.osm.pbf) SHA-256 `51aaab9b534d55c7e7f4af55dc6ea904d1f1173a640ae5357783122e0c640b86`
+- [gloucestershire.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/gloucestershire/gloucestershire-261215.osm.pbf) SHA-256 `e926f2fc7bc006917eca4680c0e359b90443434ff3ddc84af35705d7dafbb7ce`
+- [wiltshire.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/wiltshire/wiltshire-261215.osm.pbf) SHA-256 `0ac8a9aa46e723f68e216f9589410906d980cea2d6998d7cd6a867c5599f93bb`
+
+Rebuild from the repository root with Python 3.12, osmium 4.4.0 and pyproj 3.8.0. Store the named inputs outside the site and supply their absolute paths. For Avon, provide the directory containing the PROJ OSTN15 grid. London uses its local atlas projection and ignores the grid argument. Review removed pages separately after a refresh.
+
+```sh
+python tools/pack_context.py . /path/to/grids /path/to/bristol.osm.pbf /path/to/somerset.osm.pbf /path/to/gloucestershire.osm.pbf /path/to/wiltshire.osm.pbf
+node --test tools/check-context.mjs
+```

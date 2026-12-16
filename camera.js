@@ -1,3 +1,4 @@
+import {mapContext} from './context.mjs';
 import {loadCatalogue} from './landmarks.js?v=5945624a6c23';
 import {markEvidence} from './proof.js?v=5945624a6c23';
 import {passageNote} from './passages.js?v=5945624a6c23';
@@ -39,6 +40,7 @@ export async function openCity(meta, onView, choose) {
   controls.touches.ONE = T.TOUCH.PAN;
   controls.touches.TWO = T.TOUCH.DOLLY_ROTATE;
   const target = controls.target;
+  const context = mapContext(T,camera,target,draw,(x,y)=>{const d=fieldAt(x,y);return d?datum(d,x,y):target.z;},'vec2(sitePoint.x,-sitePoint.z)');
   const sun = new T.DirectionalLight(0xfff6e7,2.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1536,1536);
@@ -148,6 +150,8 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceMatrix.array.set(part.matrix);
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
+      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix)
+        mesh.material = context.material(material);
       mesh.userData.replacement = part.replacement;
       if(node.userData.mark)mesh.userData.mark=node.userData.mark;
       if(part.markLayer){
@@ -581,6 +585,7 @@ export async function openCity(meta, onView, choose) {
       // sightline preserves every projected coordinate while keeping the
       // coarse interpolation behind the loaded near terrain.
       camera.getWorldDirection(backdrop.position).multiplyScalar(920);
+      context.update(view);
       blend(scene,overviewScene,displayCamera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
       const ready = !timer && !motion && (view.regional ? !!city && sharp : !!city && complete===wanted.size);
