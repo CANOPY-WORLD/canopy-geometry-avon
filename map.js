@@ -1,12 +1,13 @@
-import {mapDots} from './map-dots.js?v=5945624a6c23';
+import {mapDots} from './map-dots.js?v=8897f021a7bb';
 let renderDots;
-import {gazetteer,buildingID} from './locate.js?v=5945624a6c23';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=8897f021a7bb';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=5945624a6c23';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5945624a6c23';
-import {bridgeEvidence} from './evidence.js?v=5945624a6c23';
-import {verified} from './source.js?v=5945624a6c23';
-import {openCity} from './camera.js?v=5945624a6c23';
+import {revealSourceLayer} from './drape.js?v=8897f021a7bb';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=8897f021a7bb';
+import {bridgeEvidence} from './evidence.js?v=8897f021a7bb';
+import {initialRelief,prepare,verified} from './source.js?v=8897f021a7bb';
+import {prepareCatalogue} from './landmarks.js?v=8897f021a7bb';
+import {openCity} from './camera.js?v=8897f021a7bb';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -267,12 +268,20 @@ function setupSearch(meta,loadLandmarks) {
     input.value='';input.setCustomValidity('');input.blur();
     const layer=mark.kind==='building'?$('housesLayer'):null;
     if(layer&&!layer.checked){layer.checked=true;layer.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(mark.kind==='passage'){
+      revealSourceLayer('bridge');
+      revealSourceLayer({streets:'road',tracks:'rail',paths:'walk'}[mark.layer]);
+    }
     if(mark.kind==='street'){revealSourceLayer('road');revealSourceLayer('walk')}
     choose(mark.tile,false,mark);
     if(update)setRoute(mark.id);
     $('elevation').textContent=mark.name;
     const line=document.createElement('small');
-    line.textContent=mark.tile+' · '+(mark.match?'Earlier ID mapped by overlap to '+mark.match:mark.kind==='street'?'OSM '+mark.id.slice(7)+' · street anchor':'Select a roof for its survey record.');
+    line.textContent=mark.tile+' · '+(mark.match?'Overlapping plan · '+mark.match:mark.kind==='street'?'OSM '+mark.id.slice(7)+' · street anchor':'Select a roof for its survey record.');
+    if(mark.kind==='passage'){
+      const provenance=mark.basis==='mapped'?'mapped':'estimated';
+      line.textContent=mark.tile+' · '+mark.id+(mark.version?' v'+mark.version:'')+' · '+mark.width+' m '+provenance+' width · estimated grade';
+    }
     $('observed').replaceChildren(line);
     $('probe').hidden=false;
   },issue);
@@ -295,7 +304,10 @@ function setupSearch(meta,loadLandmarks) {
   input.onkeydown = async e => {
     if (e.key !== 'Enter') return;
     const id = input.value.trim().toLowerCase();
-    if(/^(?:bld_|building[ -]|ov_|tower_)/.test(id)&&buildingID(id)){
+    if(isPassage(id)){
+      e.preventDefault();if(!await searchAvon.street(id))issue('No crossing with this ID.');return;
+    }
+    if(/^(?:bld_|building[ -]|ov_)/.test(id)&&buildingID(id)){
       e.preventDefault();if(!await searchAvon.building(id))issue('No building with this ID.');return;
     }
     if(sourceKey(id)){e.preventDefault();await findSource(id);return}
@@ -361,6 +373,7 @@ function route() {
   const id = location.hash.slice(1);
   if (!id || id === 'whole') return showWhole();
   if(id.startsWith('source-')&&sourceKey(id.slice(7)))return findSource(id.slice(7),false);
+  if(isPassage(id))return searchAvon.street(id,false).then(ok=>{if(!ok)showWhole()});
   if(id.startsWith('street-')||id.startsWith('building-')){
     const lookup=id.startsWith('street-')?searchAvon.street:searchAvon.building;
     return lookup(id,false).then(ok=>{if(!ok)showWhole()});
@@ -376,7 +389,13 @@ function route() {
 
 async function start() {
   try {
-    const meta = JSON.parse(await verified('status.json'));
+    const status=verified('status.json');
+    prepare('viewer/engine.js');
+    prepare('viewer/finishes.js');
+    prepare('coverage.json');
+    prepareCatalogue();
+    prepare(initialRelief,initialRelief.sha);
+    const meta = JSON.parse(await status);
     const west = Math.min(...meta.cells.map(c=>c.x));
     const north = Math.max(...meta.cells.map(c=>c.y))+1;
     const city = await openCity(meta, corners => {

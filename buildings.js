@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=5945624a6c23';
+import {verified,loadModule} from './source.js?v=8897f021a7bb';
 
-const index={path:'buildings.json',bytes:711193};
-const digest='4b5d293accd9a0a3006e5ae97db20b3a00a088ae2d7baa63a29a85c7d6bb0712';
+const index={path:'buildings.json',bytes:711195};
+const digest='e575d061c8cbc36e77160445dbbcc9da7c67d8d0b3c1cd7ebfe2542b2b218940';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -36,8 +36,8 @@ async function features(cell){
   if(proof.id!==cell.id||proof.samples.length!==r.profiles||root.id!==cell.id)throw Error('Evidence order');
   return {root,proof};
 }
-const sources={osm:'OpenStreetMap',osm_repaired:'OSM · inferred closure',os:'OS OpenMap Local',ov_ml:'Overture · ML footprint',ov_osm:'Overture · OSM',old_tower:'Bristol tower footprint'};
-const words={beneath:'Estimated below a bridge',nearby:'Estimated from nearby buildings','level-estimate':'Interior level with uncertain peak',
+const sources={osm:'OpenStreetMap',osm_repaired:'OSM · inferred closure',os:'OS OpenMap Local',ov_ml:'Overture · ML footprint',ov_osm:'Overture · OSM'};
+const words={'section-fit':'Roof section fitted to two EA surfaces','points-section':'Narrow feature estimated from EA point returns','recent-section':'Recent observations preferred after a large change',beneath:'Estimated below a bridge',nearby:'Estimated from nearby buildings','level-estimate':'Interior level with uncertain peak',
   'paired-level':'Estimated from both surface medians',adjusted:'Adjusted two-survey estimate',datum:'Two-survey interior datum',fit2:'Two-survey roof fit',mix2:'Combined surface estimate',A:'National survey estimate',B:'Historical survey estimate',prior:'Building-type estimate',levels:'Estimated from storeys',tag:'Mapped height estimate',relief:'Adjusted for terrain', 'tag-fit':'Mapped form and surface fit'};
 export async function inspectHouse(cell,point,panel,title) {
   const key=cell.sha,box=document.createElement('div');
@@ -74,6 +74,9 @@ export async function inspectHouse(cell,point,panel,title) {
     if(observed!=null)line('Two-survey interior '+observed.toFixed(2)+' m ODN. A fitted peak can differ from this level.');
     else line('No interior datum passed the two-survey test.');
     if(level!=='datum')line('Model height is inferred.');
+    if(flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
+    if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
+    if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
     if(flags.includes('bridge-occlusion'))line('The survey surfaces include an overhead span. Its returns cannot establish the roof height.'+(flags.includes('exposed-samples')?' Estimate uses exposed returns on either side of a survey sheet boundary.':' A single storey is assumed with clearance beneath the span.'));
     if(flags.includes('bridge-floor'))line('Shop floor follows the inferred grade on Pulteney Bridge.');
     if(flags.includes('low-return'))line('Many samples in at least one flight are near ground. The building may have changed.');

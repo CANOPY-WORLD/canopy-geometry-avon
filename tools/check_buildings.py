@@ -141,7 +141,7 @@ def main():
         check(c['profiles'] == row['profiles'] == count == len(evidence['samples']) and c['groups'] == row['groups'] == groups, 'Count')
         totals = [a + b for a, b in zip(totals, (groups, count, holes))]
     check(set(index) == {k for k, c in cells.items() if c.get('kind') == 'buildings'}, 'Tile inventory')
-    print(len(index), 'cells,', totals[0], 'groups,', totals[1], 'profiles,', totals[2], 'courtyards')
+    print(len(index), 'cells,', totals[0], 'groups,', totals[1], 'profiles,', totals[2], 'interior rings')
 
 
 if __name__ == '__main__':
