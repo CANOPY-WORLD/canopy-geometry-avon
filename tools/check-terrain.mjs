@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import {readField,terrainMesh} from '../terrain.js';
 import {readRelief} from '../relief.js';
 
+import {initialRelief} from '../source.js';
 const meta=JSON.parse(readFileSync('status.json'));
+assert.deepEqual(initialRelief,meta.relief);
 const info=JSON.parse(readFileSync('terrain.json'));
 const summary=new Map(info.cells.map(c=>[c.tile,c]));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -139,7 +141,7 @@ for(const c of meta.cells){
   assert((await import('../'+cluster)).default[c.x+'_'+c.y],c.id);
   if(!mesh)continue;
   for(const spacing of [2,4,10,20]){
-    const {position:v,index:t}=terrainMesh(field,spacing);
+    const {position:v,index:t}=terrainMesh(field,spacing,mod.landings);
     assert.equal(t.length/3,2*v.length/3-4002);
     let area=0;
     for(let i=0;i<t.length;i+=3){
