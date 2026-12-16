@@ -247,8 +247,8 @@
         0,
         7.31
       ],
-      "sha": "aadee11ee39eef06ff40ae9f708e96489fdbcfa6cf5771d6abb63a361c7e145a",
-      "bytes": 2089388,
+      "sha": "328d6ba8897f871c6857c1d7ae42b0b7112d46efc3af287737fd065ab523f7d1",
+      "bytes": 2372722,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -274,8 +274,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 24987,
-        "sha": "06351d5664f7500ebf2b50e9011c92ef5d68fab3b4b8370900dbadf66baa2a1b"
+        "bytes": 39542,
+        "sha": "02dc3e3c7f1f1bf70b348fcf253a58e45219440dfcfc859b1bfbaabddc927cda"
       },
       "check": {
         "peak": "review",
@@ -288,10 +288,10 @@
         -5252.34595,
         20.411,
         -4841.61127,
-        -5208.35805,
+        -5208.35288,
         73.688
       ],
-      "parts": 13583
+      "parts": 16456
     },
     {
       "key": "roman_baths",
@@ -807,8 +807,8 @@
         0,
         4.127
       ],
-      "sha": "f81210fc2f589691961b2bd13d79099f96e2e78732ee53f0eb4942355d079ebd",
-      "bytes": 3920394,
+      "sha": "1b7103b316d04fe5a9b92834fe9bc55ef62d5f00bc8b724e6318e4b5c08d7866",
+      "bytes": 4028252,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -841,8 +841,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 39232,
-        "sha": "c3466e7b46e781d3033e7c5bb2912357a1ebddc7bdbce2ae9d70e8fec5096425"
+        "bytes": 53584,
+        "sha": "e2b184b19bc3132fa7e1905a0616aac131e310ba3dc13f58f3f1bc6cf409f128"
       },
       "check": {
         "peak": "review",
@@ -854,11 +854,11 @@
         -21690.94273,
         2645.07881,
         13.051,
-        -21592.54004,
+        -21591.0828,
         2711.13284,
         59.921
       ],
-      "parts": 21710
+      "parts": 22594
     },
     {
       "key": "wills_memorial_building",
@@ -873,8 +873,8 @@
         0,
         -18.975
       ],
-      "sha": "2e29f2711da9cfd5e8c403e19b98ca3e64060c22358feadd16bd38c95068c6ef",
-      "bytes": 3447441,
+      "sha": "0f16497dc92846771b1cd3820e19b54532f100e8770f3ef8ec94e4bf8c282a28",
+      "bytes": 3500425,
       "hide": [
         {
           "tile": "b_-18_7",
@@ -903,8 +903,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/wills_memorial_building/evidence.json",
-        "bytes": 41360,
-        "sha": "4f71aee0307666861625281fc8e71b0ddea7239cc4cec1ba04c79ce1eede8328"
+        "bytes": 51587,
+        "sha": "92e3edc6ff1a8bb5b2b12f2be0c057d37ed1eb0b35a375b24b3cf070002d9253"
       },
       "check": {
         "peak": "within",
@@ -918,9 +918,9 @@
         41.963,
         -21811.79225,
         3268.1632,
-        109.609
+        109.614
       ],
-      "parts": 21419
+      "parts": 21830
     },
     {
       "key": "cabot_tower",

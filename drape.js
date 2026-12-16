@@ -1,5 +1,5 @@
-import {setup,clear,update} from './focus.js?v=ee236d91d99e';
-import {approachMasks,cutApproach} from './passages.js?v=ee236d91d99e';
+import {setup,clear,update} from './focus.js?v=1be00d3e462e';
+import {approachMasks,cutApproach} from './passages.js?v=1be00d3e462e';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={

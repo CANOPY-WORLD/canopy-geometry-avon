@@ -20,13 +20,14 @@ These are checks of the displayed ground. The raster does not establish river le
 
 ## Checking the landmark models
 
-Compare the [surfaces, controls and ground contacts](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv). The 15 models use 95,552 paired positions. Twelve meet both limits for the whole surface. Ten also meet them for control heights. Nine still qualify when the older footprint is included and missing samples count as failures.
+The 15 detailed places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
-- At [Wills Memorial Building](./#place-wills_memorial_building), look for the curved end of the Great Hall, the library slopes and the lower stair roofs. The 2016 and 2019 surveys constrain their shape. The number of differences above 2 m fell from 1,374 to 1,194 at the same 4,794 locations, including 18 that left the outline.
-- At [Bath Abbey](./#place-bath_abbey), the sixteen flying buttresses follow a shared roof profile. The stone sections are inferred. Narrow pinnacles and aisle shoulders remain difficult to represent on a one-metre grid.
+- At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
+- At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
+- At [Bath Abbey](./#place-bath_abbey), look for the recessed end windows, the pierced stonework above the north clock and the small pitched roof beside the south transept. Across the same 2,054 cells as the preceding model, the median error fell from 0.328 m to 0.230 m. The count over 2 m rose from 591 to 606. The Abbey remains under review.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [methods and limitations](SOURCES.md#landmark-rechecks) explain the comparisons. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [latest three edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Water infrastructure
 
@@ -82,15 +83,15 @@ Search for each name below. The landmark switch also shows the original building
 
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
-| [Bristol Cathedral](./#place-bristol_cathedral) | 3,316 | 0.102 m | 19.45% | 2.145 m |
-| [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.246 m | 24.81% | 0.448 m |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,348 | 0.089 m | 19.41% | 1.858 m |
+| [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
 | [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
-The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills meets the limit on the new footprint. It remains under review because 25.09% exceed the tolerance on the union of the two footprints, counting all missing positions as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills passes by a small margin when all missing positions count as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
 
 ### Temple Gate
 
@@ -114,7 +115,7 @@ Choose a location in search or on the expanded map. The **Landmark models & evid
 
 | Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
 | --- | ---: | ---: | ---: | --- |
-| [Bath Abbey](./#place-bath_abbey) | 2,054 | 0.328 m | 28.77% | Review the complete surface and fine stonework. |
+| [Bath Abbey](./#place-bath_abbey) | 2,059 | 0.234 m | 29.58% | The complete surface and 12 of 18 paired controls need review. |
 | [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,598 | 0.537 m | 21.32% | Pool levels and the York Street arch underside are estimates. |
 | [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
 | [The Circus](./#place-the_circus) | 6,397 | 0.346 m | 15.40% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
