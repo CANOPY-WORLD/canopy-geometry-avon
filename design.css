@@ -1,0 +1,22 @@
+#designPanel,.sampleRoom{color:#193e33;background:#fffffaf7;border:1px solid #174e3729;border-radius:12px;box-shadow:0 5px 18px #12352c25;padding:12px;font:13px system-ui}
+#designPanel{width:min(276px,calc(100vw - 86px));max-height:38dvh;overflow:auto}
+#designPanel strong{display:block;margin:0 0 7px}
+.editTools .tools,.editTools .actions{margin:7px 0;display:flex;flex-wrap:wrap;gap:4px}
+.editTools small{display:block;line-height:1.4;font-size:12px}
+.sampleRoom button,#mapContext #designPanel button{border:1px solid #d6e1db;background:white;color:#153f34;border-radius:7px;padding:7px 8px;font:12px system-ui;cursor:pointer}
+.sampleRoom button[aria-pressed=true],#mapContext #designPanel button[aria-pressed=true],#mapContext #designToggle[aria-expanded=true]{background:#105b47;color:white}
+.sampleRoom button:disabled,#mapContext #designPanel button:disabled{opacity:.45;cursor:default}
+.sampleRoom{width:min(880px,95vw);max-height:94dvh;margin:auto}
+.sampleRoom::backdrop{background:#09291fa8}
+.sampleRoom header{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sampleRoom strong{flex:1}
+.sampleRoom canvas{width:100%;height:clamp(165px,52dvh,510px);cursor:crosshair;display:block;border-radius:9px}
+#mapContext:has(#designToggle[aria-expanded=true]){z-index:4}
+@media(max-width:550px){#mapContext #designToggle,#mapContext #streetNames,#mapContext #buildingTypes{padding:8px 6px}}
+@media(max-width:760px),(max-height:600px){
+ #atlasFrame:has(#designToggle[aria-expanded=true]) #terrainPanel,
+ #region:has(#designToggle[aria-expanded=true]) #chooser:not(.expanded){visibility:hidden}
+ #region #atlasFrame #mapContext:has(#designToggle[aria-expanded=true]){top:58px}
+ #mapContext #designPanel{max-height:34dvh}
+ #mapContext #designPanel button{padding:6px;font-size:11px}
+}

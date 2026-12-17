@@ -241,3 +241,13 @@ Rebuild from the repository root with Python 3.12, osmium 4.4.0 and pyproj 3.8.0
 python tools/pack_context.py . /path/to/grids /path/to/bristol.osm.pbf /path/to/somerset.osm.pbf /path/to/gloucestershire.osm.pbf /path/to/wiltshire.osm.pbf
 node --test tools/check-context.mjs
 ```
+
+## Design proposals
+
+Select **Design** on a neighbourhood, then **Zoom in**. The garden tools work after the local tile is ready and the camera span is at most 600 m. Click open ground to add a tree, a square of four or sixteen trees at 6 m spacing, a planting bed, a path segment or a bench. The placement check skips centres underneath loaded ordinary buildings. It does not test full footprints, underground services, site boundaries, water, road use, detailed landmarks or planting suitability.
+
+**Hide existing tree** masks a matched trunk and its three crown instances. This applies to street trees in the detailed 3D layer. Source records, evidence and distant baked maps are unchanged. **View original** temporarily hides proposals and restores source trees. **Clear proposal** restores the original model and can be undone within this session.
+
+**Example room** opens a separate 12 × 8 m demonstration. In plan or 3D, add 3 m partitions, desks, chairs, shelves and sofas on a 10 cm grid. The room checks rectangular bounds and overlaps. It does not represent a surveyed floor. Use **Move** and select an item, then click a destination or rotate by 90 degrees. **Remove** deletes a proposal item. **Undo** and **Redo** operate separately in each editor.
+
+The browser saves the last proposal on this device for each site and space. **Export** downloads a JSON design record. The garden uses the site's local east and north in metres. The room origin is the floor centre. Rotations are quarter turns counterclockwise. The `exclude` entries identify existing tree centres to hide. Both layers are visual studies. They never write to the source database or trigger a solver.

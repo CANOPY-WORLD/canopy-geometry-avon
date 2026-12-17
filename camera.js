@@ -1,3 +1,4 @@
+import {design} from './design.mjs';
 import {mapContext} from './context.mjs';
 import {loadCatalogue} from './landmarks.js?v=5945624a6c23';
 import {markEvidence} from './proof.js?v=5945624a6c23';
@@ -150,8 +151,11 @@ export async function openCity(meta, onView, choose) {
         mesh.instanceMatrix.array.set(part.matrix);
         mesh.instanceColor = new T.InstancedBufferAttribute(part.tints,3);
       } else mesh = new T.Mesh(geometry,material);
-      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix)
+      mesh.userData.crown=part.type==='foliage'&&!!part.matrix;
+      if(job.key.startsWith('b_') && !part.apron && !part.street && !part.matrix){
+        mesh.userData.buildingBody=true;
         mesh.material = context.material(material);
+      }
       mesh.userData.replacement = part.replacement;
       if(node.userData.mark)mesh.userData.mark=node.userData.mark;
       if(part.markLayer){
@@ -585,6 +589,7 @@ export async function openCity(meta, onView, choose) {
       // sightline preserves every projected coordinate while keeping the
       // coarse interpolation behind the loaded near terrain.
       camera.getWorldDirection(backdrop.position).multiplyScalar(920);
+      updateProposal(view);
       context.update(view);
       blend(scene,overviewScene,displayCamera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
@@ -602,6 +607,22 @@ export async function openCity(meta, onView, choose) {
     ray.setFromCamera({x,y},camera);
     return ray.ray.intersectPlane(ground,new T.Vector3());
   }
+  function proposalHeight(x,y){
+    const field=fieldAt(x,y);
+    return field?datum(field,x,y):target.z;
+  }
+  function pickGround(x,y){
+    camera.updateMatrixWorld();
+    ground.constant=-target.z;
+    let hit;
+    for(let i=0;i<5;i++){
+      hit=point(x,y);
+      if(!hit || !fieldAt(hit.x,hit.y))return null;
+      ground.constant=-proposalHeight(hit.x,hit.y);
+    }
+    return hit;
+  }
+  const updateProposal=design(T,scene,canvas,draw,pickGround,proposalHeight,'avon',loaded,camera,zoom);
   function changed(immediate = false) {
     if (!initialized) return;
     canvas.dataset.state = 'loading';
