@@ -16,8 +16,8 @@ async function catalogue(readLocal){
 
 export const avonRevision='e51129ece99bc1df49d00e913afe09b1c4a6b19a';
 const origins=[
-  'https://srst-by722.github.io/avon-catchment-geometry-atlas/',
-  'https://raw.githubusercontent.com/SRST-by722/avon-catchment-geometry-atlas/'+avonRevision+'/'
+  'https://canopy-world.github.io/canopy-geometry-avon-atlas/',
+  'https://raw.githubusercontent.com/CANOPY-WORLD/canopy-geometry-avon-atlas/'+avonRevision+'/'
 ];
 const sections=new Set(["terrain","realm","atlas","buildings","details","districts","building-evidence","find","context","checks","aprons","coast"]);
 export function inAvonAtlas(name) {

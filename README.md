@@ -4,14 +4,14 @@
 
 ## Matching atlas data
 
-This viewer reads its display tiles from the [Avon catchment geometry atlas](https://github.com/SRST-by722/avon-catchment-geometry-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a) at revision `e51129ece99bc1df49d00e913afe09b1c4a6b19a`. The primary Pages endpoint and the commit-specific backup must pass the same decoded length and SHA-256 checks. The overview, landmarks and lookup indices stay with the viewer. Source credits and limitations appear in [SOURCES.md](SOURCES.md).
+This viewer reads its display tiles from the [Avon catchment geometry atlas](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a) at revision `e51129ece99bc1df49d00e913afe09b1c4a6b19a`. The primary Pages endpoint and the commit-specific backup must pass the same decoded length and SHA-256 checks. The overview, landmarks and lookup indices stay with the viewer. Source credits and limitations appear in [SOURCES.md](SOURCES.md).
 
 For local data checks and command-line export, use a separate working copy. Place the twelve data directories from the pinned revision alongside the viewer files. Keep the viewer’s own root files. The following commands prepare a fresh directory from the viewer repository root.
 
 ```sh
 mkdir avon-check
 git archive HEAD | tar -x -C avon-check
-git clone --depth 1 --branch v1.0.0 https://github.com/SRST-by722/avon-catchment-geometry-atlas.git avon-check-data
+git clone --depth 1 --branch v1.0.0 https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas.git avon-check-data
 if test "$(git -C avon-check-data rev-parse HEAD)" = e51129ece99bc1df49d00e913afe09b1c4a6b19a
 then
   git -C avon-check-data archive HEAD terrain realm atlas buildings details districts building-evidence find context checks aprons coast | tar -x -C avon-check
@@ -411,7 +411,7 @@ Rotate the view to see the projected north arrow. Select **N** to reset. At span
 
 Red indicates an explicit listed grade, green flats, blue offices and amber houses. Listing takes precedence over use. Untagged areas retain their finishes. The overlay uses closed ways and omits relation-only outlines. Differences between survey dates, coordinate transforms and outlines can cause partial colouring. This map cannot establish legal listing status, occupancy or the number of dwellings.
 
-The downloadable [index](https://github.com/SRST-by722/avon-catchment-geometry-atlas/blob/e51129ece99bc1df49d00e913afe09b1c4a6b19a/context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
+The downloadable [index](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/blob/e51129ece99bc1df49d00e913afe09b1c4a6b19a/context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
 
 - [bristol.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261215.osm.pbf) SHA-256 `e8a93970cff5422675d9a6bb5fad1a08b5a3b18600e4ccaa850433f9bd163ce8`
 - [somerset.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261215.osm.pbf) SHA-256 `51aaab9b534d55c7e7f4af55dc6ea904d1f1173a640ae5357783122e0c640b86`
