@@ -2,12 +2,12 @@ import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
 import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-estuary21';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-estuary21';
+import {revealSourceLayer} from './drape.js?v=avon-severn1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-estuary21';
-import {prepareCatalogue} from './landmarks.js?v=avon-estuary21';
-import {openCity} from './camera.js?v=avon-estuary21';
+import {prepareCatalogue} from './landmarks.js?v=avon-severn1';
+import {openCity} from './camera.js?v=avon-severn1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -47,7 +47,8 @@ async function findSource(text,update=true){
     input.value='';input.setCustomValidity('');input.blur();
     const sharedSpan=['osm_w673437079','osm_w912985733','osm_w85523488','osm_w85525221'].includes(id);
     const name=sharedSpan||id==='osm_w85523487'?'Avonmouth Bridge · M5':label||kind;
-    const spot={id:'record_'+id,name,x,y,z,tile,kind,source:id,place:true,span:kind==='wastewater'?770:310};
+    const crossing=kind==='bridge'&&[...placesByID.values()].find(m=>m.plan?.includes(id));
+    const spot={id:'record_'+id,name,x,y,z:crossing?crossing.z:z,tile,kind,source:id,place:true,span:kind==='wastewater'?770:310};
     choose(tile,false,spot);
     if(update)setRoute('source-'+id);
     $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;
@@ -66,7 +67,15 @@ async function findSource(text,update=true){
     traceNotice($('observed'),id,hydroDescriptor);
     flowNotice($('observed'),id,hydroDescriptor);
     if(kind==='bridge' && !assessment?.length && cells.get(tile)?.button.dataset.inside==='false'){
-      const note=document.createElement('small');note.textContent='Mapped crossing plan. No deck elevation is asserted here.';$('observed').append(note);
+      const note=document.createElement('small');
+      note.textContent=crossing?'Mapped alignment. A fitted 3D deck is available under Landmark models and Bridges.':'Mapped crossing plan. No deck elevation is asserted here.';
+      $('observed').append(note);
+      if(crossing){
+        const link=document.createElement('button');
+        link.textContent='View '+crossing.name;
+        link.onclick=()=>choose(crossing.tile,true,crossing);
+        $('observed').append(link);
+      }
     }
     if(assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
     else if(sharedSpan){

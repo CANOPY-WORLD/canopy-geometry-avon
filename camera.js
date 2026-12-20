@@ -1,12 +1,12 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
-import {loadCatalogue} from './landmarks.js?v=avon-estuary21';
-import {markEvidence} from './proof.js?v=avon-estuary21';
+import {loadCatalogue} from './landmarks.js?v=avon-severn1';
+import {markEvidence} from './proof.js?v=avon-severn1';
 import {passageNote} from './passages.js?v=avon-estuary21';
 import {inspectHouse} from './buildings.js?v=avon-estuary21';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-estuary21';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
 import {verified, loadModule} from './source.js?v=avon-estuary21';
 import {createBlend} from './blend.js?v=avon-estuary21';
 import {createSheets} from './sheets.js?v=avon-estuary21';
@@ -68,10 +68,15 @@ export async function openCity(meta, onView, choose) {
   }
 
   const deckClaims=new Map();
+  const crossingsByTile=new Map();
   let current;
   async function loadLandmarks(){
     if(!current)current=loadCatalogue(meta,claims).then(ids=>{
       for(const m of meta.landmarks)if(ids.has(m.id))for(const key of m.spans)deckClaims.set(key,m.id);
+      for(const m of meta.landmarks)if(ids.has(m.id)&&m.plan)for(const t of m.geometryTiles){
+        if(!crossingsByTile.has(t))crossingsByTile.set(t,[]);
+        crossingsByTile.get(t).push(m);
+      }
       return ids;
     }).catch(err=>{current=null;console.warn('Using ordinary buildings and crossings',err);return new Set()});
     return current;
@@ -527,7 +532,12 @@ export async function openCity(meta, onView, choose) {
       const near = d < (close ? 1500 : 800);
       if (!intersects && !(mark.core && near && b)) continue;
       // Keep base buildings at broad scales and outside the camera neighbourhood.
-      if (mark.local && !mark.fallback && (view.span > 4200 || d > 850)) continue;
+      if(mark.plan){
+        // Long spans may be visible from the landing several tiles from the pivot.
+        const [x0,y0,,x1,y1]=mark.bounds;
+        const extent=Math.hypot(Math.max(x0-target.x,0,target.x-x1),Math.max(y0-target.y,0,target.y-y1));
+        if(view.span>6200||extent>Math.max(480,view.span*.83))continue;
+      }else if (mark.local && !mark.fallback && (view.span > 4200 || d > 850)) continue;
       if (mark.core && !near && view.span > 2100) continue;
       queue.push({...mark, key:mark.id, mode:'icon', icon:true, priority:d+450});
     }
@@ -552,6 +562,23 @@ export async function openCity(meta, onView, choose) {
           m.visible=on&&!loaded.has(m.userData.replacement);
         }
       canvas.dataset.landmarks=[...loaded.values()].filter(n=>n.userData.mark).map(n=>n.userData.mark.id).sort().join(',');
+      // A plan is draped until the corresponding verified scene has been installed.
+      // Each bank can load or fail independently on the shared Beachley tile.
+      const activeCrossings=new Set();
+      for(const [tile,bridges]of crossingsByTile){
+        const material=loaded.get('land:'+tile)?.children[0]?.material;
+        const surface=material?.userData?.drape;
+        if(!surface)continue;
+        const ready=bridges.filter(b=>loaded.get(b.id)?.userData?.mark?.sha===b.sha);
+        for(const b of ready)activeCrossings.add(b.id);
+        const state=ready.map(b=>b.id).join(' ');
+        if((surface.crossingState||'')===state)continue;
+        surface.crossingState=state;
+        surface.crossingIDs=ready.flatMap(b=>b.plan);
+        surface.crossingFill=ready.flatMap(b=>b.channel||[]);
+        repaint(material);
+      }
+      canvas.dataset.raisedCrossings=[...activeCrossings].sort().join(',');
       const chamber=canvas.dataset.landmarks.split(',').includes('netham_lock');
       const waterway=loaded.get('land:b_-15_6')?.children[0];
       const raisedRoads=$('layers').querySelector('[value="bridge"]').checked;

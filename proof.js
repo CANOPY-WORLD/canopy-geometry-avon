@@ -33,6 +33,24 @@ export async function markEvidence(mark,hit){
   }catch(e){status.textContent='Evidence unavailable. Select this landmark to retry.';return}
   if(!panel.isConnected)return;
   status.textContent=mark.condition;
+  if(mark.plan){
+    const q=d.checks,road=q.road,r=road.paired,f=q.surface.paired;
+    const exception=q.controls.filter(c=>!c.paired||c.error>2);
+    add(panel,'b','Road surface');
+    add(panel,'small',r.n.toLocaleString('en-GB')+' of '+road.total.toLocaleString('en-GB')+' sections checked twice · '+fixed(r.median)+' m median · '+fixed(r.max)+' m maximum.');
+    add(panel,'small',((road.total-r.n)?(road.total-r.n)+' sections rely on interpolation. ':'')+'The comparison uses the larger of the two errors at each section.');
+    add(panel,'b','Upper surface including cables');
+    add(panel,'small',f.n.toLocaleString('en-GB')+' paired cells · '+fixed(f.median)+' m median · '+fixed(f.percent,1)+'% over 2 m.');
+    if(q.multilevel){
+      const v=q.multilevel;
+      add(panel,'small',v.tile+' · '+fixed(v.raster.percent,2)+'% over 2 m in the raster, '+fixed(v.paired['2019-2020'].worstReturn.percent,2)+'% for paired upper returns. Some cells include the water below.');
+    }
+    if(exception.length)add(panel,'small',exception.length+' gantry peaks differ by over 2 m in the earlier flight. Their current form is inferred.');
+    add(panel,'small','Environment Agency and Welsh Government LiDAR. The detail and the continuation of water beneath the deck are inferred. No tide or navigation clearance is measured.');
+    const link=add(panel,'a','Survey checks and sources');
+    link.href=mark.proof.path;link.target='_blank';link.rel='noopener';
+    return;
+  }
   if(mark.category==='bridge'&&mark.spans.length){
     add(panel,'b','Inferred deck and structural details');
     const b=mark.spans[0],check=mark.spanCheck;

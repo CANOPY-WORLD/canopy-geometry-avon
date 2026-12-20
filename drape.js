@@ -76,6 +76,7 @@ function render(canvas,d,window){
   ramp.width=ramp.height=0;
 
   const above=new Set([...d.decks.flatMap(([id,, ,other])=>[id,...other]),...(d.lifted||[])]);
+  for(const id of d.crossingIDs||[])above.add(id);
   if(d.saltfordRaised){above.add('osm_w1286925466');above.add('osm_w1347093553')}
   if(d.nethamRaised){above.add('osm_w73895987');above.add('osm_w661118257')}
   if(d.nethamGates)for(const key of ['42682103','1538991938','1538991939','42682110','1527526518','1527526519'])above.add('osm_w'+key);
@@ -158,6 +159,14 @@ function render(canvas,d,window){
   }
   for(const entry of travel)drawShape(entry);
   for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
+  // Some tidal polygons stop on either side of a mapped bridge deck.
+  // Paint only the narrow inferred gaps, on the existing height field,
+  // with the same layer switches as the neighbouring mapped water.
+  for(const [layer,rings] of d.crossingFill||[]){
+    if(!visible(layer))continue;
+    g.beginPath();for(const ring of rings)trace(ring,true);
+    g.fillStyle=layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
+  }
   function line([id,points]){
     const k=kind(id);
     if(!visible(k)||above.has(ref(id)))return;
@@ -263,13 +272,19 @@ export function identify(d,x,y,tolerance,span){
   for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
   for(const [id,ring,holes] of d.shapes)if(visible(kind(id))&&inside(x,y,ring)&&!holes.some(p=>inside(x,y,p)))matches.add(id);
   if(span&&visible('bridge')&&!Array.from(matches).some(id=>ref(id)===span))matches.add('bridge_'+span+'_pick');
-  return [...matches].map(id=>{
+  const candidates=(d.crossingFill||[]).filter(([layer,[outer,...holes]])=>
+    visible(layer)&&inside(x,y,outer)&&!holes.some(p=>inside(x,y,p)));
+  const inferred=candidates.slice(-1).map(([layer,,refs])=>({
+    title:layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
+    provider:'Adjacent OS polygons · '+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
+  }));
+  return inferred.concat([...matches].map(id=>{
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');
     const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
     const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
     return {title,provider,style,code};
-  });
+  }));
 }
 
 // Crossing estimates. A separate narrow deck leaves the channel visible below it.

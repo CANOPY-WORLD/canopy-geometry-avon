@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = '25db81564600bfec2b67d43b53aa64fa13de9868fdeefc914e4ce9ebe093f78e';
+const catalogueSha = 'dc08598efb1fbf958907735a2a985e3e9ea132ba7bbb6b3b9552e1472dbda958';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -22,7 +22,17 @@ export function registerCatalogue(meta, claims, catalogue) {
     const {key:id, name, tile, geometryTiles, worldPose:[x,y], sha, bytes, hide} = m;
     if (!geometryTiles.every(t=>cells.has(t) && cells.get(t)===catalogue.tiles[t])) continue;
     const previous = marks.get(id);
-    if (m.upgradeOf) {
+    if(m.fromPlace){
+      // A crossing can replace only its own indexed estuary place. Guard the
+      // source plan and terrain on every tile, including the opposite bank.
+      if(!previous?.place||!previous.estuary||previous.name!==name||m.category!=='bridge'||hide.length||!m.plan?.length)continue;
+      const fresh=geometryTiles.every(t=>{
+        const c=meta.cells.find(cell=>cell.id===t),p=m.footprint[t];
+        return c&&p&&c.terrainSha===p[0]&&c.realmSha===p[1];
+      });
+      if(!fresh)continue;
+      local.add(id);
+    }else if (m.upgradeOf) {
       // Reuse the Atlas job and its existing visibility claims. A failed
       // upgrade compiles the previous scene under the same ID.
       if (previous?.sha!==m.upgradeOf) continue;
@@ -37,7 +47,9 @@ export function registerCatalogue(meta, claims, catalogue) {
     const mark = {id,name,tile,geometryTiles,x,y,sha,bytes,local:true,file:{path:'landmarks/'+id+'/scene.js',bytes},
       z:m.focus[0],span:m.focus[1],inclination:m.focus[2],bearing:m.focus[3],category:m.category,alias:m.alias,proof:m.proof,condition:m.condition,
       spans:m.spans,spanCheck:m.spanCheck,bounds:m.bounds};
-    if (previous) {
+    if(m.fromPlace){
+      Object.assign(previous,mark,{place:false,kind:'bridge',plan:m.plan,channel:m.channel});
+    }else if (previous) {
       mark.fallback = {file:previous.file,sha:previous.sha};
       Object.assign(previous,mark,{name:previous.name});
     } else {

@@ -16,7 +16,17 @@ Pan with the left mouse button, orbit with the right button and zoom with the wh
 
 The 241 additional terrain squares extend the view to both banks of the Severn. The original 2,383 catchment squares and the 2,221.7175 km² study boundary stay fixed. The viewer has 2,624 terrain squares, plus 11 reference links. A separate [estuary ledger](docs/estuary.csv) accounts for every additional square. Do not add the square footprints to a drainage area.
 
-At district scale, switch intertidal ground and high/low water marks separately in **Layers**. Search for M4 or M48 to inspect the mapped alignments. This stage includes transport and land-use plans, woodland, trees and utility points. The 246 additional crossing records are plan geometry. The two Severn crossings have no modelled towers or decks in this layer. Building counts and architectural checks below refer to the original catchment.
+At district scale, switch intertidal ground and high and low water marks separately in **Layers**. The 246 crossing records retain their mapped plans. Search for **M4**, **M48** or **Wye Bridge** to load the detailed spans. Select the bridge to see its survey record. The plans return if the model is off or cannot load. Building counts and architectural checks below refer to the original catchment.
+
+### Two routes across the estuary
+
+| Section and evidence | Road sections with two dates | Median road difference | Paired upper cells | Median upper difference | Upper cells over 2 m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [M4 Prince of Wales Bridge](landmarks/severn_m4/evidence.json) | 1,021 of 1,027 | 0.064 m | 175,425 | 0.149 m | 15.29% |
+| [M48 Severn Bridge](landmarks/severn_m48/evidence.json) | 358 of 360 | 0.069 m | 58,919 | 0.217 m | 19.54% |
+| [Beachley Viaduct and Wye Bridge](landmarks/wye_bridge/evidence.json) | 240 of 240 | 0.100 m | 36,918 | 0.158 m | 7.40% |
+
+Each paired comparison uses the larger absolute difference. The first comparison may include the flight used in fitting. Eight road sections under overhead structures remain inferred. Two dated point surveys support all ten tower tops within 2 m. Three M4 gantries still need review. One M4 square, **b_-24_19**, exceeds the upper-surface threshold at 26.26%. The [tile checks](docs/severn-checks.csv), [road sections](docs/severn-profiles.csv) and [survey notes](SOURCES.md#crossing-models) show why the two tests differ. Do not infer clearance, tide level or foundation depth from the display.
 
 | Estuary terrain source | 1 m pixel centres |
 | --- | ---: |
