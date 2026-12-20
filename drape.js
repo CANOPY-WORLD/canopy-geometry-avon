@@ -89,11 +89,21 @@ function render(canvas,d,window){
     }
     if(close)g.closePath();
   }
+  // Leave the approach visible right up to the edge of an installed strip.
+  function excludeStrip(key){
+    const lane=d.brook;
+    const shape=lane?.approach?.includes(key)?lane.shape:lane?.roadKeys?.includes(key)?lane.carriageway:null;
+    if(!shape)return false;
+    g.save();g.beginPath();
+    g.rect(d.e-2,d.n-2,1004,1004);
+    trace(shape,true);g.clip('evenodd');
+    return true;
+  }
   function drawShape([id,ring,holes,col]){
     const k=kind(id);
     const key=ref(id),layer=family[k];
     if(!visible(k)||above.has(key)||key.startsWith('way_')&&above.has('osm_'+key.slice(4)))return;
-    const mask=lifted.get(key);
+    const strip=excludeStrip(key),mask=lifted.get(key);
     if(mask)cutApproach(g,d,mask);
     g.beginPath();trace(ring,true);for(const hole of holes)trace(hole,true);
     g.fillStyle=col;
@@ -132,6 +142,7 @@ function render(canvas,d,window){
       g.strokeStyle=col;g.lineWidth=Math.max(1.2,1.25/s);g.stroke();
     }else g.fill('evenodd');
     if(mask)g.restore();
+    if(strip)g.restore();
   }
   const travel=[],other=[];
   for(const entry of d.shapes){
@@ -147,14 +158,14 @@ function render(canvas,d,window){
     for(const [id,ring,holes]of travel){
       const key=ref(id);
       if(!d.sources[key]?.[4]||above.has(key)||above.has('osm_'+key.slice(4)))continue;
-      const hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
+      const strip=excludeStrip(key),hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
       g.beginPath();
       for(const loop of [ring,...holes])for(let i=0;i<loop.length;i++){
         const [x,y]=loop[i],[X,Y]=loop[(i+1)%loop.length];
         if((x===X&&(x===d.e||x===d.e+1000))||(y===Y&&(y===d.n||y===d.n+1000)))continue;
         g.moveTo(x,y);g.lineTo(X,Y);
       }
-      g.stroke();if(hidden)g.restore();
+      g.stroke();if(hidden)g.restore();if(strip)g.restore();
     }
   }
   for(const entry of travel)drawShape(entry);
@@ -174,14 +185,16 @@ function render(canvas,d,window){
     g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
   }
   // The blue strip is the illustrative EA centre, including the unmapped
-  // bank-to-bank break. Draw it on the actual modified relief before the axes.
+  // bank-to-bank break. Draw it on the active relief before the axes.
   if(d.brook&&visible('brook')){
     g.beginPath();trace(d.brook.line,false);
     g.strokeStyle='#247e9f';g.lineWidth=1.55;g.stroke();
   }
   function line([id,points]){
     const k=kind(id);
-    if(!visible(k)||above.has(ref(id)))return;
+    // Only suppress the individual gap segment between the same two bank
+    // polygons. The original line is still queryable and returns with the plan.
+    if(!visible(k)||above.has(ref(id))||id===d.brook?.ignore)return;
     const values=d.sources[ref(id)];
     if(!values||!categories[k])throw Error('Uncatalogued layer '+id);
     const w=values[2];

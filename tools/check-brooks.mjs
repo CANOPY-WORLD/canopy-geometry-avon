@@ -133,19 +133,122 @@ function verifyDeck(d,base,floor,q){
   return {id:q.id,area:fix(area),triangles:tri.length/3,deck:round(deck),terminals:round(ties),grade:round(grade),
     belowEdge:round(band),centre:round(cross),sides:round(widths),drop:round(path),reproduction:round(diff)};
 }
+function fixedMesh(m,r){
+  return [m.position,m.index,m.uv,r].map(h=>digest(new Uint8Array(h.buffer,h.byteOffset,h.byteLength))).join('.');
+}
+function verifyStrip(d,ground,q){
+  const [deck]=d.decks.filter(r=>r[0]===q.id);
+  const [,p,tri,,,lip]=deck,edges=new Map(),twice=new Set();
+  const [[x,y],[a,b]]=q.banks,L=Math.hypot(a-x,b-y),dx=(a-x)/L,dy=(b-y)/L;
+  const lo=q.steps[0][0],hi=q.steps.at(-1)[0],w=q.width/2;
+  function st(x0,y0){
+    const s=(x0-x)*dx+(y0-y)*dy,t=(y0-y)*dx-(x0-x)*dy;
+    let i=1;
+    while(i<q.steps.length-1&&s>q.steps[i][0])i++;
+    const u=q.steps[i-1],v=q.steps[i],r=mix(u,v,(s-u[0])/(v[0]-u[0]));
+    return [s,t-r[1],r[2],r[3]];
+  }
+  const height=mark(),ends=mark(),edge=mark(),core=mark(),passage=mark(),grade=mark();
+  let area=0;
+  for(let l=0;l<tri.length;l+=3){
+    const [i,j,k]=tri.slice(l,l+3),[u,v,r]=[i,j,k].map(n=>raw(p,n));
+    const face=orient(u,v,r);assert(face>0);area+=face/2;
+    for(const [e,f]of [[i,j],[j,k],[k,i]]){
+      const id=Math.min(e,f)*1048576+Math.max(e,f);
+      assert(!twice.has(id));
+      if(!edges.has(id))edges.set(id,[e,f]);
+      else{
+        assert.deepEqual(edges.get(id),[f,e]);
+        twice.add(id);edges.delete(id);
+      }
+    }
+    for(let i=0;i<=10;i++)for(let j=0;j<=10-i;j++){
+      const [x0,y0,z]=u.map((o,l)=>(o*(10-i-j)+v[l]*i+r[l]*j)/10);
+      const [s,t,top,join]=st(x0,y0);
+      assert(s>=lo-.0001&&s<=hi+.0001&&abs(t)<=w+.0001);
+      const g=ground(x0,y0);
+      record(height,z-g);
+      if(s-lo<.00006||hi-s<.00006)record(ends,z-g-.018);
+      if(join>.9999&&abs(t)<.46)record(grade,z-top);
+      const h=section(q.axis,x0,y0);
+      if(h.r<.75){
+        record(passage,z-g-lip);
+        if(abs(t)<=.45)record(core,z-g-lip);
+      }
+    }
+  }
+  const loop=new Map();
+  for(const [e,f] of edges.values()){
+    assert(!loop.has(e));loop.set(e,f);
+    const [s,t]=st(...mix(raw(p,e),raw(p,f),.5));
+    record(edge,Math.min(abs(abs(t)-w),abs(s-lo),abs(s-hi)));
+  }
+  const first=loop.keys().next().value;let here=first;
+  do{
+    assert(loop.has(here));
+    const next=loop.get(here);loop.delete(here);here=next;
+  }while(here!==first);
+  assert.equal(loop.size,0);
+  assert(abs(area-(hi-lo)*q.width)<.001);
+  assert(edge.max<.00006&&height.low>.0178&&ends.max<.00025&&core.low>.1);
+  assert(d.paths.some(([code])=>code===q.ignore));
+  assert.deepEqual(d.brook.approach,q.approach);
+  assert.equal(d.brook.ignore,q.ignore);
+  return {id:q.id,area:fix(area),triangles:tri.length/3,edge:round(edge),deck:round(height),terminals:round(ends),
+   grade:round(grade),centre:round(core),belowEdge:round(passage)};
+}
+// Exercise the exact geometry used by the separate street layer, including the
+// two segment boundaries. Each shared node must match in all three components.
+function checkRoad(q,d,floor){
+  const spec=q.companion,p=[],tri=[],keys=new Map(),joints=new Map();
+  assert(d.decks.at(-1)[3].includes(spec.id)&&d.brook.carriageway.length===2*spec.steps.length);
+  for(const key of spec.parts){
+    const row=d.passages.find(r=>r[0]===key),xyz=row[1],t=row[2],join=new Set(),map=[];
+    assert.equal(row[6][0],'surface tie');
+    for(let n=0;n<xyz.length;n+=3){
+      const [x,y,z]=xyz.slice(n,n+3),id=x+' '+y;
+      if(keys.has(id)){
+        const index=keys.get(id);
+        assert.equal(p[3*index+2],z);
+        join.add(index);map.push(index);
+      }else{
+        map.push(p.length/3);keys.set(id,p.length/3);p.push(x,y,z);
+      }
+    }
+    for(const n of t)tri.push(map[n]);
+    if(key!==spec.parts[0]){
+      assert(join.size>=2);
+      joints.set(key,join.size);
+    }
+  }
+  const result=verifyStrip({...d,decks:[[spec.id,p,tri,[],null,.28]]},floor,{...q,...spec});
+  result.joints=[...joints.values()];return result;
+}
+
 const summary=[];
 for(const [key,q] of Object.entries(openings)){
   const site=meta.cells.find(c=>c.id===key);
   assert.equal(site.realmSha,q.realmSha);assert.equal(site.terrainSha,q.terrainSha);
   assert.equal(brookFor(q.id),q);assert.equal(brookID(q.label),q.id);
-  assert(hydro[q.id][3]==='bridge'&&hydro[q.id][7].at(-1)===false);
+  assert.equal(hydro[q.id][3],'bridge');
+  if(q.foot){
+    assert.equal(q.id,'osm_w1453656521');
+    assert.equal(hydro[q.id][5],'footway');
+    assert.equal(hydro[q.id].length,7); // No baseline grade supplied for this footway.
+  }else assert.equal(hydro[q.id][7].at(-1),false);
   const bytes=read(site.realm);assert.equal(digest(bytes),site.realmSha);
   const field=unzip(read(site.terrain));assert.equal(field.length,site.terrainBytes);assert.equal(digest(field),site.terrainSha);
   const realm=await import('../'+site.realm);
   const job={...site,sha:site.realmSha,spacing:2,key:'land:'+site.id,brook:q};
   const data=terrainSource(realm,new Uint8Array(field).buffer,job);
   const src=data.parts[0],run=data.drape.runs,base=heightAt(src,data.drape);
-  const n=data.drape.decks.length;
+  const n=data.drape.decks.length,prior=q.steps&&fixedMesh(src,run);
+  if(q.steps){
+    for(const delta of [{ea:['missing']},{ignore:'missing'},{approach:['missing']}]){
+      assert.equal(fitBrook(data,{...job,brook:{...q,...delta}}),false);
+      assert(data.drape.decks.length===n&&!data.drape.brook);
+    }
+  }
   for(const j of [{brook:null},{spacing:20},{spacing:10},{spacing:4},{sha:'stale'},{terrainSha:'stale'},{key:'land:other'}]){
     assert.equal(fitBrook(data,{...job,...j}),false);
     assert(data.parts[0]===src&&data.drape.runs===run&&data.drape.decks.length===n&&!data.drape.brook);
@@ -155,10 +258,20 @@ for(const [key,q] of Object.entries(openings)){
   assert.equal(fitBrook(data,job),true);assert.equal(fitBrook(data,job),false);
   assert.equal(data.drape.decks.length,n+1);assert.equal(data.drape.brook.id,q.id);
   const floor=heightAt(data.parts[0],data.drape);
+  if(q.steps){
+    assert(src===data.parts[0]&&run===data.drape.runs);
+    assert.equal(prior,fixedMesh(src,run));
+    const road=verifyStrip(data.drape,floor,q);
+    const companion=q.companion?checkRoad(q,data.drape,floor):null;
+    summary.push({tile:key,mesh:{added:0,unchanged:true},road,companion,staleAndDisabled:10});
+    if(!full)console.log(key,'original ground',road.triangles,road.terminals.n,road.centre.low);
+    continue;
+  }
   const mesh=verifyMesh(data,src,run,base,floor,q);
   const road=verifyDeck(data.drape,base,floor,q);
   summary.push({tile:key,mesh,road,staleAndDisabled:7});
   if(!full)console.log(key,mesh.added,road.triangles,road.terminals.n,road.reproduction.max);
 }
-assert.equal(summary.length,5);
+assert.equal(summary.length,8);
+assert.equal(summary.filter(item=>item.mesh.unchanged).length,3);
 if(full)console.log(JSON.stringify(summary));

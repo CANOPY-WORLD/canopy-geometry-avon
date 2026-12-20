@@ -1,14 +1,14 @@
-import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-brooks1';
+import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-lanes2';
 import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
 import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-estuary21';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-brooks1';
+import {revealSourceLayer} from './drape.js?v=avon-lanes2';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-surveys1';
 import {prepareCatalogue} from './landmarks.js?v=avon-midford1';
-import {openCity} from './camera.js?v=avon-brooks1';
+import {openCity} from './camera.js?v=avon-lanes2';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -52,7 +52,7 @@ async function findSource(text,update=true){
     const sharedSpan=['osm_w673437079','osm_w912985733','osm_w85523488','osm_w85525221'].includes(id);
     const name=sharedSpan||id==='osm_w85523487'?'Avonmouth Bridge · M5':label||kind;
     const crossing=kind==='bridge'&&[...placesByID.values()].find(m=>m.plan?.includes(id));
-    const spot={id:'record_'+id,name,x,y,z:crossing?crossing.z:z,tile,kind,source:id,place:true,span:section?104:kind==='wastewater'?770:310};
+    const spot={id:'record_'+id,name,x,y,z:crossing?crossing.z:z,tile,kind,source:id,place:true,span:(section||id==='osm_w29882361')?104:kind==='wastewater'?770:310};
     choose(tile,false,spot);
     if(update)setRoute('source-'+id);
     $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;

@@ -1,0 +1,44 @@
+part,source,n,median,medianAbs,p95Abs,maxAbs,over2,pct,status
+full,y05,243,-0.027,0.132,3.868,10.708,31,12.7572,within
+full,y16,243,-0.01,0.059,1.475,6.942,8,3.29218,within
+full,y19,243,4.091,4.091,20.676,23.55,139,57.20165,review
+full,early,243,0.152,0.152,5.166,10.708,39,16.04938,within
+full,both,243,4.091,4.091,20.676,23.55,139,57.20165,review
+marked,y05,132,-0.075,0.129,2.682,10.708,10,7.57576,within
+marked,y16,132,-0.023,0.063,1.903,6.434,6,4.54545,within
+marked,y19,132,4.391,4.391,19.915,21.322,84,63.63636,review
+marked,early,132,0.139,0.139,4.38,10.708,16,12.12121,within
+marked,both,132,4.391,4.391,19.915,21.322,84,63.63636,review
+ties,y05,111,0.011,0.16,4.541,6.664,21,18.91892,within
+ties,y16,111,0.01,0.054,0.757,6.942,2,1.8018,within
+ties,y19,111,1.917,1.917,22.129,23.55,55,49.54955,review
+ties,early,111,0.214,0.214,5.362,6.942,23,20.72072,within
+ties,both,111,1.917,1.917,22.129,23.55,55,49.54955,review
+extension,y05,18,2.246,2.246,6.26,6.594,10,55.55556,review
+extension,y16,18,-0.01,0.064,0.449,0.593,0,0.0,within
+extension,y19,18,-0.04,0.142,2.264,4.233,1,5.55556,within
+extension,early,18,2.246,2.246,6.26,6.594,10,55.55556,review
+extension,both,18,0.146,0.146,2.264,4.233,1,5.55556,within
+centres,y05,38,-0.068,0.088,1.633,3.517,2,5.26316,within
+centres,y16,38,-0.013,0.018,0.086,0.141,0,0.0,within
+centres,y19,38,4.688,4.688,20.485,20.896,28,73.68421,review
+centres,early,38,0.088,0.088,1.633,3.517,2,5.26316,within
+centres,both,38,4.688,4.688,20.485,20.896,28,73.68421,review
+marked returns,2016 all,431,5.634,5.634,19.261,21.123,266,61.71694,review
+marked returns,2016 last,165,-0.028,0.059,2.226,7.685,9,5.45455,within
+marked returns,2016 ground,34,-0.077,0.083,0.957,1.292,0,0.0,within
+ties returns,2016 all,323,6.058,6.058,21.622,24.13,190,58.82353,review
+ties returns,2016 last,134,0.007,0.045,1.107,10.378,4,2.98507,within
+ties returns,2016 ground,55,-0.0,0.044,0.191,0.443,0,0.0,within
+available returns,2016 all,754,5.809,5.809,20.189,24.13,456,60.47745,review
+available returns,2016 last,299,-0.012,0.051,1.788,10.378,13,4.34783,within
+available returns,2016 ground,89,-0.034,0.055,0.795,1.292,0,0.0,within
+marked returns,2019 all,318,0.469,0.979,18.752,21.359,150,47.16981,review
+marked returns,2019 last,196,-0.071,0.128,12.235,17.706,32,16.32653,within
+marked returns,2019 ground,59,-0.185,0.185,1.299,2.316,1,1.69492,within
+ties returns,2019 all,274,1.132,1.156,21.453,24.133,135,49.27007,review
+ties returns,2019 last,162,-0.04,0.102,14.134,16.317,25,15.4321,within
+ties returns,2019 ground,86,-0.063,0.069,0.667,1.214,0,0.0,within
+available returns,2019 all,592,0.548,1.073,20.268,24.133,285,48.14189,review
+available returns,2019 last,358,-0.056,0.116,12.59,17.706,57,15.92179,within
+available returns,2019 ground,145,-0.115,0.12,1.136,2.316,1,0.68966,within

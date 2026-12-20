@@ -78,8 +78,20 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <tr><th scope="row"><a href="./#source-osm_w79552544">Wellow Brook road crossing</a></th><td>60.91 m</td><td>58.48 m</td><td>18 of 63 · Review</td></tr>
 </tbody></table>
 <p>The two heights are metres ODN at the EA channel crossing. They do not measure clearance or water level. Each count covers the entire road width and uses the larger absolute difference from the 2016 and 2019 surfaces. At close range, the blue line through each opening shows a possible passage where mapped water may be interrupted.</p>
-<p>Across the five roads, 80 of 347 pixel comparisons and 20 of 77 centre sections differ by over 2 m. In 48 of those 80 pixels the 2019 point cloud records both a low return near the road and a high return above it. We keep both observations. Six other crossings remain plans because of uncertain alignments, conflicting heights or limited returns.</p>
+<p>Across the five roads, 80 of 347 pixel comparisons and 20 of 77 centre sections differ by over 2 m. In 48 of those 80 pixels the 2019 point cloud records both a low return near the road and a high return above it. We keep both observations. Three others have raised strips on unchanged ground. The final three remain plans because of conflicting heights or limited returns.</p>
 <p><a href="docs/brook-choices.csv">All eleven locations</a> · <a href="docs/brook-stations.csv">Road centres</a> · <a href="docs/brook-checks.csv">Survey comparisons</a> · <a href="docs/brook-returns.csv">Point returns</a> · <a href="docs/brook-totals.csv">Totals</a> · <a href="docs/brook-flights.csv">Flights</a> · <a href="docs/brook-mesh.csv">Mesh checks</a> · <a href="SOURCES.md">Methods</a></p>
+<h2 id="brook-strips">Three more crossings with unchanged ground</h2>
+<p>Use <strong>Brook cutaways</strong> at close range. These three strips use the original ground underneath. The stream line follows the EA channel between two mapped banks. Switch off the option to compare the OSM line and the original road surface. All three upper fits need review.</p>
+<table><thead><tr><th scope="col">Crossing</th><th scope="col">Fitted top</th><th scope="col">Over 2 m on span</th><th scope="col">With approaches</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="./#source-osm_w1453656521">Frome Road footway</a></th><td>70.02 m</td><td>10 of 13</td><td>22 of 45</td></tr>
+<tr><th scope="row"><a href="./#source-osm_w189103953">Stoneage Lane</a></th><td>61.47 m</td><td>17 of 47</td><td>27 of 88</td></tr>
+<tr><th scope="row"><a href="./#source-osm_w39442774">Withyditch Lane</a></th><td>59.29 m</td><td>57 of 72</td><td>90 of 110</td></tr>
+</tbody></table>
+<p>Fitted heights are metres ODN at the EA centreline. At Frome Road the eastern end continues 11.6 m beyond the mapped sidewalk. It is an estimated shoulder beside an existing road bridge. These shapes cannot establish a pedestrian route, water level or structural clearance.</p>
+<p>Beside the footway, <a href="./#source-osm_w29882361">Frome Road</a> and its approaches have a separate check. Across the full width 21 of 191 pixels differ by over 2 m in 2016 or 2019. The median absolute difference is 0.114 m. These road pixels are outside the three counts above.</p>
+<p>The larger difference from the 2016 and 2019 upper surfaces exceeds 2 m at 139 of 243 pixels. At 112 of these pixels a single flight recorded both a near and a high return. The road surface is only one possible source of a low return. The comparison includes the high observations.</p>
+<p><a href="docs/lanes-supports.csv">Water and road positions</a> · <a href="docs/lanes-evaluations.csv">Fitted surfaces</a> · <a href="docs/lanes-returns.csv">Point returns</a> · <a href="docs/lanes-combined.csv">Totals</a> · <a href="docs/lanes-mesh.csv">Geometry checks</a> · <a href="docs/lanes-flights.csv">Survey inputs</a></p>
 <h2 id="midford">Midford Brook Viaduct</h2>
 <p><a href="./#place-midford_viaduct">Open the viaduct</a> and look for the brook beneath arch 6. The <a href="https://www.bradfordonavonmuseum.co.uk/viaduct">reported 348 ft structure</a> is shorter than the full A36 alignment. The adjacent water outlines overlap the piers by 8.60 m². A small intervening patch of river is inferred. There is no measured water level.</p>
 <p>EA LiDAR from January 2016 and winter 2018–19 supports all 124 road sections. The larger absolute difference has a median of 0.014 m. Fit and check share inputs. The upper surface including approaches has 191 of 1,414 paired cells above 2 m. Six east parapet controls still need review.</p>
@@ -129,10 +141,11 @@ if(query){
     if(!Object.hasOwn(records,query))throw Error();
     const report=records[query],link=document.createElement('a');
     link.href='./#source-'+encodeURIComponent(query);link.textContent='View '+query;
+    const raised=["osm_w1453656521","osm_w189103953","osm_w29882361","osm_w39442774"].includes(query);
     const brook=["osm_w189103937","osm_w222348665","osm_w236061946","osm_w518403477","osm_w79552544"].includes(query);
-    caption.append(link,brook?' · original plan with a separate optional brook cutaway':report.display==='span'?' · inferred deck profile':' · plan only, estimate excluded from 3D');
-    if(brook){
-      const alt=document.createElement('a');alt.href='#brook-openings';alt.textContent='Compare the two views';
+    caption.append(link,raised?' · inferred upper strip on unchanged ground':brook?' · original plan with a separate optional brook cutaway':report.display==='span'?' · inferred deck profile':' · plan only, estimate excluded from 3D');
+    if(brook||raised){
+      const alt=document.createElement('a');alt.href=raised?'#brook-strips':'#brook-openings';alt.textContent='Compare the two views';
       caption.append(' · ',alt);
     }
     const check=document.createElement('p'),g=report.ground;

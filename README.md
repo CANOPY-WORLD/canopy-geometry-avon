@@ -77,9 +77,17 @@ These are checks of the displayed ground. The raster does not establish river le
 
 [A37 over Cam Brook](./#source-osm_w518403477) · [Mill Lane](./#source-osm_w189103937) · [Goosard Lane](./#source-osm_w222348665) · [Camerton Hill](./#source-osm_w236061946) · [Wellow Brook road crossing](./#source-osm_w79552544)
 
-Open one of these crossings and turn off **Bridges & inferred decks** to inspect the passage. Keep **Streams & drains** on. Turn off **Brook cutaways** to restore the original terrain and mapped approach. The option applies at the closest terrain resolution. Search for **Camerton Hill · Cam Brook** or the original way ID. The other six [crossing plans](docs/brook-choices.csv) remain visible without a new deck.
+Open one of these crossings and turn off **Bridges & inferred decks** to inspect the passage. Keep **Streams & drains** on. Turn off **Brook cutaways** to restore the original terrain and mapped approach. The option applies at the closest terrain resolution. Search for **Camerton Hill · Cam Brook** or the original way ID. Of the other six [crossing plans](docs/brook-choices.csv), three have an optional raised strip described below and three retain their original display.
 
 The original terrain sometimes follows the road across the stream. This optional view follows the mapped EA channel using an earlier ground profile and fits a separate road above it. The cut, bank width, deck edges and approach transitions are estimates. The [comparison](sources.html#brook-openings) identifies three crossings where the two surface surveys warrant review. The profiles do not give water level, channel depth or usable clearance.
+
+## Three crossings with the original terrain
+
+[Frome Road footway](./#source-osm_w1453656521) · [Stoneage Lane](./#source-osm_w189103953) · [Withyditch Lane](./#source-osm_w39442774)
+
+At these three sites **Brook cutaways** raises a footway or a road above the existing ground. It leaves the ground heights alone. At Frome Road, follow the Wellow Brook footway beside the [separate road bridge](./#source-osm_w29882361). The road and its two approaches share the same end sections. The eastern connection extends 11.6 m beyond the mapped sidewalk and is an estimate. None of these strips is a verified route.
+
+All three need review. Of the 243 surface comparisons across the strips and approaches, 139 differ by over 2 m in 2016 or 2019. [Check the three sites](sources.html#brook-strips) and [compare surface and return measurements](SOURCES.md#three-upper-strips).
 
 ## Midford Brook Viaduct
 

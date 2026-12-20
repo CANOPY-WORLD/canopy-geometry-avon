@@ -1,4 +1,4 @@
-// An optional cutaway for five mapped crossings. Keep the published survey,
+// Five inferred cuts and three upper-only road strips. Keep the published survey,
 // original vertex plan, surveyed banks outside the strip and all tile edges.
 // Heights here describe a display, not flow, clearance, foundations or depth.
 const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -174,12 +174,93 @@ export function cutaway(source,run,spec){
   return {mesh:{...source,position:join(raw,extra),uv:join(uv,st),index},runs,
     bridge:deck(spec,parts),selected:selected.size,extra:count/3};
 }
+// Where upper returns agree but the buried stream bed is ambiguous, keep the
+// complete terrain mesh. Raise only a road strip with two tapered approaches.
+// Each station gives distance, lateral offset, 2016 upper fit and join weight.
+function lane(q,source,d){
+  const [[x,y],[a,b]]=q.banks,L=Math.hypot(a-x,b-y),dx=(a-x)/L,dy=(b-y)/L,w=q.width*.5;
+  const around=(s,t)=>[x+dx*s-dy*t+500+d.e,y+dy*s+dx*t+500+d.n];
+  const shape=[...q.steps.map(([s,t])=>around(s,t-w)),...q.steps.map(([s,t])=>around(s,t+w)).reverse()];
+  const ns=new Map(),pos=[],tri=[],p=source.position;
+  const xyz=i=>{
+    const e=p[i*3],n=p[i*3+1];
+    return [e,n,p[i*3+2],dx*(e-x)+dy*(n-y),dx*(n-y)-dy*(e-x)];
+  };
+  for(const [,i,j,k] of candidates(source,d.runs,q)){
+    const patch=[xyz(i),xyz(j),xyz(k)];
+    if(patch.every(v=>v[4]>w+4)||patch.every(v=>v[4]<-w-4))continue;
+    const low=Math.min(...patch.map(v=>v[3])),high=Math.max(...patch.map(v=>v[3]));
+    for(let m=1;m<q.steps.length;m++){
+      const [s,t,z,h]=q.steps[m-1],[r,u,f,g]=q.steps[m];
+      if(high<=s||low>=r)continue;
+      const mix=(v,i,j)=>i+(j-i)*(v[3]-s)/(r-s);
+      const side=v=>v[4]-mix(v,t,u);
+      let poly=patch;
+      for(const test of [v=>v[3]-s,v=>r-v[3],v=>w-side(v),v=>w+side(v)])poly=clip(poly,test);
+      if(poly.length<3)continue;
+      const lift=v=>mix(v,z,f)-.018-v[2];
+      function vertex(v){
+        const X=Math.fround(v[0]),Y=Math.fround(v[1]),key=X+' '+Y;
+        if(ns.has(key))return ns.get(key);
+        const index=pos.length/3;
+        ns.set(key,index);
+        pos.push(X,Y,Math.fround(v[2]+.018+mix(v,h,g)*Math.max(0,lift(v))));
+        return index;
+      }
+      for(const part of split(poly,lift)){
+        const ids=part.map(vertex);
+        for(let l=2;l<ids.length;l++){
+          const face=[ids[0],ids[l-1],ids[l]];
+          if(orient(...face.map(v=>pos.slice(v*3,v*3+2)))>1e-9)tri.push(...face);
+        }
+      }
+    }
+  }
+  if(!tri.length)throw Error('Missing road surface');
+  const deck=[q.id,pos,tri,[],null,q.foot ? .15 : .22];
+  return {shape,deck};
+}
+function installLane(q,source,d){
+  if(!d.paths.some(([id])=>id===q.ignore)||!q.ea.every(key=>d.paths.some(([id])=>id===key)))return false;
+  if(!d.paths.some(([id])=>id.startsWith('bridge_'+q.id+'_')))return false;
+  if(!q.approach.every(key=>d.sources[key]))return false;
+  const {shape,deck}=lane(q,source,d);
+  const companion=q.companion;
+  let carriageway,roadKeys;
+  if(companion){
+    // Keep the existing road and both approach IDs. Shared end sections
+    // close the two mitres. Suppress the duplicate flat bridge only on success.
+    const {id,parts,steps,ends}=companion;
+    if(!d.sources[id]||!d.sources[companion.source]||ends.length!==4||
+       !parts.every(key=>d.passages?.filter(r=>r[0]===key).length===1))return false;
+    const replacement=d.passages.map(row=>{
+      const i=parts.indexOf(row[0]);
+      if(i===-1)return row;
+      const sub={...companion,steps:steps.slice(ends[i],ends[i+1]+1)};
+      const {deck:[,position,tri]}=lane(sub,source,d);
+      const next=row.slice();
+      next[1]=position;next[2]=tri;
+      next[6]=row[6].slice();next[6][0]='surface tie';
+      return next;
+    });
+    carriageway=lane(companion,source,d).shape;
+    roadKeys=[companion.source,...parts.map(k=>'way_'+k.split('_')[1])];
+    deck[3]=[id];
+    d.passages=replacement;
+  }
+  d.decks=[...d.decks,deck];
+  d.brook={id:q.id,shape,approach:q.approach,carriageway,roadKeys,ignore:q.ignore,
+    line:q.axis.map(([x,y])=>[x+500+d.e,y+500+d.n])};
+  return true;
+}
+
 export function fitBrook(result,job){
   const q=job.brook;
   if(!q||job.spacing!==2||q.realmSha!==job.sha||q.terrainSha!==job.terrainSha||
      'land:'+q.tile!==job.key||!result.drape.sources[q.id]||!result.drape.sources[q.brook])return false;
   const d=result.drape;
   if(d.decks.some(row=>row[0]===q.id))return false;
+  if(q.steps)return installLane(q,result.parts[0],d);
   const data=cutaway(result.parts[0],d.runs,q);
   result.parts[0]=data.mesh;
   d.runs=data.runs;
