@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avon catchment · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=5945624a6c23">
+<link rel="stylesheet" href="./map.css?v=avon-works1">
+<link rel="preload" as="image" crossorigin="anonymous" href="./overview.webp?v=avon-port1" media="(min-width: 700px)">
+<link rel="preload" as="image" crossorigin="anonymous" href="./overview-small.webp?v=avon-port1" media="(max-width: 699px)">
 <link rel="stylesheet" href="./context.css">
 <link rel="stylesheet" href="./design.css">
 </head>
@@ -33,6 +35,9 @@
   <button data-spot="bath">Bath</button>
   <button data-spot="cam">Cam Brook</button>
   <button data-spot="wellow">Wellow Brook</button>
+  <button data-spot="estuary">Avonmouth</button>
+  <button data-spot="severn_m4" title="Prince of Wales Bridge">M4</button>
+  <button data-spot="severn_m48" title="Severn Bridge">M48</button>
  </div>
  <div id="cameraTools">
   <button id="topView" aria-label="View from above" title="View from above">⊞</button>
@@ -58,6 +63,9 @@
   <label><input type="checkbox" value="paths" checked> Paths, steps &amp; paving</label>
   <label><input type="checkbox" value="tracks" checked> Railways &amp; platforms</label>
   <label><input type="checkbox" value="rivers"   checked> Rivers, canals &amp; tidal water</label>
+  <label><input type="checkbox" value="foreshore" checked> Intertidal ground</label>
+  <label><input type="checkbox" value="tideedge"> High &amp; low water marks</label>
+  <small>Shown at district scale. Survey dates vary. Tidal outlines give no water depth.</small>
   <label><input type="checkbox" value="streams" checked> Streams &amp; drains</label>
   <label><input type="checkbox" value="ponds" checked> Lakes, ponds &amp; baths</label>
   <label><input type="checkbox" value="axis"> OS flow centrelines</label>
@@ -66,11 +74,13 @@
   <label><input type="checkbox" value="culvert" checked> OSM covered reaches</label>
   <label><input type="checkbox" value="gates" checked> Weirs &amp; locks</label>
   <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
+  <label><input type="checkbox" id="brookLayer" value="cutaways" checked> Brook cutaways</label>
+  <small>Five channel cuts and three raised strips on Cam and Wellow Brooks. Turn off for the original view. <a href="./sources.html#brook-openings" target="_blank" rel="noopener">Locations</a></small>
   <label><input type="checkbox" value="sewage" checked> Wastewater treatment</label>
   <label id="saltfordChoice" style="display:none"><input type="checkbox" value="saltford2014" id="saltfordEarlier" checked> Saltford 2014 · two basins</label>
   <label><input type="checkbox" value="supply" checked> Waterworks, wells &amp; springs</label>
-  <label><input type="checkbox" value="facility" checked><i class="sampleSite"></i> Works reports · 2022</label>
-  <label><input type="checkbox" value="outfall" checked><i class="sampleSite out"></i> Discharge points · 2022</label>
+  <label><input type="checkbox" value="facility" checked><i class="sampleSite"></i> Works · 2022 &amp; 2024</label>
+  <label><input type="checkbox" value="outfall" checked><i class="sampleSite out"></i> Discharges · 2022 &amp; 2024</label>
   <label><input type="checkbox" value="pump" checked> Pumps</label>
   <label><input type="checkbox" value="wood" checked> Woodland</label>
   <strong>Street detail</strong>
@@ -93,7 +103,7 @@
  <button id="closeProbe" aria-label="Close details">×</button>
  <strong id="elevation"></strong><div id="observed"></div>
 </section>
- <footer><a href="./sources.html">EA LiDAR · OS OpenData · OGL v3</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL · <a href="./sources.html#city">Overture · Bristol City Council</a></footer>
+ <footer><a href="./sources.html">EA · Welsh Government · OS OpenData · OGL v3</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL · <a href="./sources.html#city">Overture · Bristol City Council</a></footer>
 </main>
 <section id="chooser" aria-label="Avon catchment map">
   <div id="mapTools">
@@ -108,14 +118,17 @@
    <button data-cell="b_-1_-2">Bath</button>
    <button data-cell="b_-12_-9">Cam Brook</button>
    <button data-cell="b_-13_-12">Wellow Brook</button>
+   <button data-cell="b_-25_12">Avonmouth</button>
+   <button data-cell="b_-25_20">M4</button>
+   <button data-cell="b_-21_24">M48</button>
   </div>
   <div id="mapArea">
    <div id="scrollMap"><div id="cityGrid" aria-label="Avon one kilometre cells"></div></div>
    <div id="mapZoom"><button aria-label="Zoom in on map" id="mapIn">+</button><button id="mapFit">Fit</button><button aria-label="Zoom out on map" id="mapOut">−</button></div>
    <div id="mapStatus" role="status">Loading coverage…</div>
   </div>
-  <div class="mapKey"><span>3D available</span><span>Reference grid</span><small>1 km squares · EA reference and project grid</small></div>
+  <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=design1"></script>
+<script type="module" src="./map.js?v=avon-lanes2"></script>
 </body></html>

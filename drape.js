@@ -1,5 +1,5 @@
-import {setup,clear,update} from './focus.js?v=5945624a6c23';
-import {approachMasks,cutApproach} from './passages.js?v=5945624a6c23';
+import {setup,clear,update} from './focus.js?v=avon-estuary21';
+import {approachMasks,cutApproach} from './passages.js?v=avon-midford1';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
@@ -10,6 +10,7 @@ const categories={
   eafish:['EA fish pass','#26654e'],eaoutlet:['EA outfall structure','#8c4f25'],
   facility:['Defra works position','#6a4c9f'],outfall:['Defra discharge point','#aa3352'],
   route:['OS flow link · surface unconfirmed','#365e79'],
+  foreshore:['Intertidal ground','#acac87'],tideedge:['Tidal boundary','#665d46'],
   wood:['Woodland','#78a482'],river:['River','#1c81aa'],pond:['Open water','#368db0'],
   canal:['Canal','#3688a8'],tidal:['Tidal water','#33829f'],stream:['Mapped water line','#238abc'],
   brook:['Watercourse','#2688b0'],drain:['Ditch or drain','#558da3'],centreline:['OS flow link','#103e66'],connector:['OSM connection · snapped','#733d87'],
@@ -20,7 +21,7 @@ const categories={
 const family={
   field:'parcels',grass:'parcels',pasture:'parcels',bush:'parcels',orchard:'parcels',neighbourhood:'parcels',industrial:'parcels',retail:'parcels',yard:'parcels',campus:'parcels',park:'parcels',allotment:'parcels',sports:'parcels',garden:'parcels',sand:'parcels',rock:'parcels',wetland:'parcels',quarry:'parcels',burial:'parcels',court:'parcels',parking:'streets',paving:'paths',runway:'streets',platform:'tracks',trail:'paths',walk:'paths',cycle:'paths',steps:'paths',sidestreet:'streets',access:'streets',road:'streets',artery:'streets',motorway:'streets',railbed:'tracks',rail:'tracks',
   trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
-  river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
+  foreshore:'foreshore',tideedge:'tideedge',river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
   well:'supply',waterworks:'supply',pump:'pump',wastewater:'sewage',treatment:'sewage'};
 const levels=[[-8,169,203,192],[8,186,210,183],[27,198,214,174],[56,212,218,175],[90,222,219,176],[130,226,211,171],[175,224,201,165],[240,226,210,194],[330,239,230,215]];
 const tones=Array.from({length:721},(_,i)=>{
@@ -75,6 +76,7 @@ function render(canvas,d,window){
   ramp.width=ramp.height=0;
 
   const above=new Set([...d.decks.flatMap(([id,, ,other])=>[id,...other]),...(d.lifted||[])]);
+  for(const id of d.crossingIDs||[])above.add(id);
   if(d.saltfordRaised){above.add('osm_w1286925466');above.add('osm_w1347093553')}
   if(d.nethamRaised){above.add('osm_w73895987');above.add('osm_w661118257')}
   if(d.nethamGates)for(const key of ['42682103','1538991938','1538991939','42682110','1527526518','1527526519'])above.add('osm_w'+key);
@@ -87,11 +89,21 @@ function render(canvas,d,window){
     }
     if(close)g.closePath();
   }
+  // Leave the approach visible right up to the edge of an installed strip.
+  function excludeStrip(key){
+    const lane=d.brook;
+    const shape=lane?.approach?.includes(key)?lane.shape:lane?.roadKeys?.includes(key)?lane.carriageway:null;
+    if(!shape)return false;
+    g.save();g.beginPath();
+    g.rect(d.e-2,d.n-2,1004,1004);
+    trace(shape,true);g.clip('evenodd');
+    return true;
+  }
   function drawShape([id,ring,holes,col]){
     const k=kind(id);
     const key=ref(id),layer=family[k];
     if(!visible(k)||above.has(key)||key.startsWith('way_')&&above.has('osm_'+key.slice(4)))return;
-    const mask=lifted.get(key);
+    const strip=excludeStrip(key),mask=lifted.get(key);
     if(mask)cutApproach(g,d,mask);
     g.beginPath();trace(ring,true);for(const hole of holes)trace(hole,true);
     g.fillStyle=col;
@@ -130,6 +142,7 @@ function render(canvas,d,window){
       g.strokeStyle=col;g.lineWidth=Math.max(1.2,1.25/s);g.stroke();
     }else g.fill('evenodd');
     if(mask)g.restore();
+    if(strip)g.restore();
   }
   const travel=[],other=[];
   for(const entry of d.shapes){
@@ -145,21 +158,43 @@ function render(canvas,d,window){
     for(const [id,ring,holes]of travel){
       const key=ref(id);
       if(!d.sources[key]?.[4]||above.has(key)||above.has('osm_'+key.slice(4)))continue;
-      const hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
+      const strip=excludeStrip(key),hidden=lifted.get(key);if(hidden)cutApproach(g,d,hidden);
       g.beginPath();
       for(const loop of [ring,...holes])for(let i=0;i<loop.length;i++){
         const [x,y]=loop[i],[X,Y]=loop[(i+1)%loop.length];
         if((x===X&&(x===d.e||x===d.e+1000))||(y===Y&&(y===d.n||y===d.n+1000)))continue;
         g.moveTo(x,y);g.lineTo(X,Y);
       }
-      g.stroke();if(hidden)g.restore();
+      g.stroke();if(hidden)g.restore();if(strip)g.restore();
     }
   }
   for(const entry of travel)drawShape(entry);
+  // Keep the draped approaches on each bank when a shorter bridge replaces
+  // a longer plan. Use the same layer switch as the source road.
+  if(visible('motorway'))for(const [,ring,col] of d.crossingApproaches||[]){
+    g.beginPath();trace(ring,true);g.fillStyle=col;
+    g.globalAlpha=.93;g.fill('evenodd');g.globalAlpha=1;
+  }
   for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
+  // Some water polygons stop on either side of a mapped bridge deck.
+  // Paint only the narrow inferred gaps, on the existing height field,
+  // with the same layer switches as the neighbouring mapped water.
+  for(const [layer,rings] of d.crossingFill||[]){
+    if(!visible(layer))continue;
+    g.beginPath();for(const ring of rings)trace(ring,true);
+    g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
+  }
+  // The blue strip is the illustrative EA centre, including the unmapped
+  // bank-to-bank break. Draw it on the active relief before the axes.
+  if(d.brook&&visible('brook')){
+    g.beginPath();trace(d.brook.line,false);
+    g.strokeStyle='#247e9f';g.lineWidth=1.55;g.stroke();
+  }
   function line([id,points]){
     const k=kind(id);
-    if(!visible(k)||above.has(ref(id)))return;
+    // Only suppress the individual gap segment between the same two bank
+    // polygons. The original line is still queryable and returns with the plan.
+    if(!visible(k)||above.has(ref(id))||id===d.brook?.ignore)return;
     const values=d.sources[ref(id)];
     if(!values||!categories[k])throw Error('Uncatalogued layer '+id);
     const w=values[2];
@@ -167,6 +202,11 @@ function render(canvas,d,window){
     g.strokeStyle=categories[k][1];
     g.lineWidth=Math.max(k==='centreline' ? .8 : w||1.7,(k==='centreline'?1.25:1.45)/s);
     if(k==='trace'){g.lineWidth=Math.max(1.15,1.9/s);g.setLineDash([Math.max(8,6/s),Math.max(2,2.5/s)])}
+    if(k==='tideedge'){
+      const low=values[1]==='Low Water Mark';
+      g.strokeStyle=low?'#14496a':'#634623';g.lineWidth=Math.max(.8,1.6/s);
+      if(low)g.setLineDash([5,3]);
+    }
     if(k==='culvert')g.setLineDash([5,4]);
     if(k==='eaculvert'){g.lineWidth=Math.max(2.5,2/s);g.setLineDash([Math.max(5,5/s),Math.max(3,3/s)])}
     if(k==='eachannel'){g.lineWidth=Math.max(.85,1.35/s);g.setLineDash([Math.max(7,5/s),Math.max(3,2/s)])}
@@ -257,13 +297,23 @@ export function identify(d,x,y,tolerance,span){
   for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
   for(const [id,ring,holes] of d.shapes)if(visible(kind(id))&&inside(x,y,ring)&&!holes.some(p=>inside(x,y,p)))matches.add(id);
   if(span&&visible('bridge')&&!Array.from(matches).some(id=>ref(id)===span))matches.add('bridge_'+span+'_pick');
-  return [...matches].map(id=>{
+  const candidates=(d.crossingFill||[]).filter(([layer,[outer,...holes]])=>
+    visible(layer)&&inside(x,y,outer)&&!holes.some(p=>inside(x,y,p)));
+  const inferred=candidates.slice(-1).map(([layer,,refs])=>({
+    title:layer==='river'?'Inferred river under the viaduct':layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
+    provider:(layer==='river'?'OS and OpenStreetMap · ':'Adjacent OS polygons · ')+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
+  }));
+  if(visible('motorway'))for(const [code,ring] of d.crossingApproaches||[]){
+    if(inside(x,y,ring))inferred.push({title:'Fitted road approach',provider:'OpenStreetMap · '+code,
+      style:'Mapped alignment with an inferred taper to the deck.',code:'fit_approach'});
+  }
+  return inferred.concat([...matches].map(id=>{
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');
     const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
     const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
-    return {title,provider,style,code};
-  });
+    return {title,provider,style,code,fragment:id};
+  }));
 }
 
 // Crossing estimates. A separate narrow deck leaves the channel visible below it.

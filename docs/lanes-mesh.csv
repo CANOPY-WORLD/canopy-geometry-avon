@@ -1,0 +1,5 @@
+tile,way,terrainUnchanged,triangles,area_m2,samples,minLift_m,maxLift_m,endSamples,endOffsetResidual_m,outlineSamples,outlineResidual_m,refused
+b_-7_-12,osm_w1453656521,True,322,44.950033,21252,0.017988,5.322908,118,4e-06,146,1.5e-05,10
+b_-7_-8,osm_w189103953,True,464,88.199996,30624,0.017998,1.765715,158,2e-06,120,6e-06,10
+b_-6_-8,osm_w39442774,True,593,107.80002,39138,0.017996,2.568141,153,3e-06,151,1.4e-05,10
+b_-7_-12,osm_w29882361,True,1418,192.06169,93588,0.017996,5.696442,239,4e-06,196,1.4e-05,shared with footway

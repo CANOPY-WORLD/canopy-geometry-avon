@@ -11,8 +11,8 @@ b_-26_7,0,66.2,144.0,0.04,0.12,1297,0.06,0.25,6,,911,911,0,3,0.06,0.3293,sampled
 b_-26_8,0,18.25,121.9,0.04,0.12,2824,0.065,0.25,13,,1525,1525,0,2,0.08,0.6557,sampled,
 b_-26_9,0,4.4,61.6,0.045,0.12,1666,0.075,0.25,84,,1600,1600,0,3,0.08,0.0625,sampled,
 b_-26_10,0,4.5,19.14,0.04,0.12,1805,0.07,0.25,26,,1600,1600,0,4,0.04,0.5,sampled,
-b_-26_11,0,-5.1,19.9,0.035,0.12,1826,0.058,0.25,17,,1600,1600,0,2,0.1,0.1875,sampled,
-b_-26_12,0,-5.55,18.64,0.035,0.12,12586,0.065,0.25,18,,1600,1600,0,2,0.08,0.875,sampled,
+b_-26_11,0,-5.1,19.9,0.035,0.12,1826,0.058,0.25,23,,1600,1600,0,2,0.1,0.1875,sampled,
+b_-26_12,0,-5.55,18.64,0.035,0.12,12586,0.065,0.25,26,,1600,1600,0,2,0.08,0.875,sampled,
 b_-25_-3,0,148.85,180.5,0.03,0.12,105,0.04,0.25,2,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-25_-2,0,163.45,192.65,0.03,0.12,18,0.038,0.245,0,EA surface present. No mapped hydrological feature in the selected vector layers.,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-25_-1,0,145.95,189.2,0.035,0.12,2039,0.055,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,0,0,0,0,,,no common independent observation,No common two-date terrain sample
@@ -22,8 +22,8 @@ b_-25_6,0,93.4,164.1,0.035,0.12,344,0.048,0.25,13,,616,616,0,2,0.06,0.0,sampled,
 b_-25_7,0,54.3,132.3,0.035,0.12,686,0.05,0.25,20,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-25_8,0,27.94,100.4,0.035,0.12,1498,0.055,0.25,24,,623,623,0,2,0.06,0.1605,sampled,
 b_-25_9,0,7.65,61.75,0.04,0.12,1940,0.067,0.25,7,,1600,1600,0,2,0.12,0.5625,sampled,
-b_-25_10,0,-5.2,25.0,0.05,0.12,3597,0.08,0.25,37,,1600,1600,0,5,0.08,1.8125,sampled,
-b_-25_11,0,-5.25,18.72,0.045,0.12,4481,0.075,0.25,20,,1600,1600,0,2,0.12,0.6875,sampled,
+b_-25_10,0,-5.2,25.0,0.05,0.12,3597,0.08,0.25,48,,1600,1600,0,5,0.08,1.8125,sampled,
+b_-25_11,0,-5.25,18.72,0.045,0.12,4481,0.075,0.25,26,,1600,1600,0,2,0.12,0.6875,sampled,
 b_-24_-6,0,50.9,152.25,0.035,0.12,1690,0.053,0.25,25,,532,532,0,1,0.04,0.0,sampled,
 b_-24_-5,0,97.65,151.1,0.03,0.12,390,0.042,0.25,16,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-24_-4,0,103.0,174.2,0.03,0.12,653,0.045,0.25,23,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
@@ -36,9 +36,9 @@ b_-24_5,0,129.5,155.8,0.03,0.12,103,0.045,0.25,1,,0,0,0,0,,,no common independen
 b_-24_6,0,74.9,143.3,0.035,0.12,340,0.052000000000000005,0.25,26,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-24_7,0,39.15,121.95,0.04,0.12,888,0.062,0.25,21,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-24_8,0,14.1,94.95,0.035,0.12,1221,0.055,0.25,8,,1050,1050,0,1,0.02,0.0952,sampled,
-b_-24_9,0,-5.12,43.05,0.045,0.12,4382,0.07,0.25,24,,1600,1600,0,3,0.1,0.1875,sampled,
-b_-24_10,0,-5.2,34.15,0.055,0.12,5796,0.092,0.25,34,,1600,1600,0,1,0.14,0.4375,sampled,
-b_-24_11,0,-0.1,41.5,0.045,0.12,1828,0.068,0.25,20,,1600,1600,0,1,0.12,0.0625,sampled,
+b_-24_9,0,-5.12,43.05,0.045,0.12,4382,0.07,0.25,37,,1600,1600,0,3,0.1,0.1875,sampled,
+b_-24_10,0,-5.2,34.15,0.055,0.12,5796,0.092,0.25,44,,1600,1600,0,1,0.14,0.4375,sampled,
+b_-24_11,0,-0.1,41.5,0.045,0.12,1828,0.068,0.25,22,,1600,1600,0,1,0.12,0.0625,sampled,
 b_-23_-13,0,251.5,282.1,0.035,0.12,600,0.05,0.25,4,,1575,0,1575,1,0.16,0.0,sampled,
 b_-23_-12,0,247.55,275.58,0.03,0.12,137,0.035,0.25,2,,1306,0,1306,1,0.14,0.2297,sampled,
 b_-23_-11,0,245.25,270.05,0.03,0.12,88,0.04,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,1600,0,1600,1,0.18,0.0,sampled,
@@ -58,8 +58,8 @@ b_-23_5,0,59.35,151.95,0.045,0.12,13790,0.082,0.25,0,EA surface present. No mapp
 b_-23_6,0,86.2,148.4,0.035,0.12,329,0.055,0.25,2,,0,0,0,0,,,no common independent observation,No common two-date terrain sample
 b_-23_7,0,45.7,113.25,0.04,0.12,975,0.065,0.25,16,,65,65,0,1,0.16,0.0,sampled,
 b_-23_8,0,20.15,76.9,0.03,0.12,271,0.045,0.25,6,,732,732,0,2,0.06,0.0,sampled,
-b_-23_9,0,-5.1,40.9,0.035,0.12,2981,0.06,0.25,24,,1600,1600,0,2,0.16,0.1875,sampled,
-b_-23_10,0,-5.1,64.05,0.05,0.12,6486,0.083,0.25,8,,1600,1600,0,1,0.14,0.375,sampled,
+b_-23_9,0,-5.1,40.9,0.035,0.12,2981,0.06,0.25,31,,1600,1600,0,2,0.16,0.1875,sampled,
+b_-23_10,0,-5.1,64.05,0.05,0.12,6486,0.083,0.25,18,,1600,1600,0,1,0.14,0.375,sampled,
 b_-23_11,0,4.6,69.48,0.05,0.12,2658,0.082,0.25,14,,1600,1600,0,3,0.08,0.3125,sampled,
 b_-22_-13,0,263.62,295.15,0.03,0.12,206,0.04,0.25,2,,870,0,870,1,0.18,0.6897,sampled,
 b_-22_-12,0,182.06,280.55,0.035,0.12,670,0.055,0.25,17,,626,0,626,1,0.2,2.0767,sampled,
@@ -83,8 +83,8 @@ b_-22_5,0,47.0,152.1,0.05,0.12,19519,0.085,0.25,2,,1059,1059,0,1,0.04,0.0,sample
 b_-22_6,0,97.65,146.5,0.03,0.12,90,0.04,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,388,388,0,2,0.1,4.1237,sampled,
 b_-22_7,0,64.15,123.65,0.035,0.12,328,0.048,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,1469,1469,0,1,0.1,3.1314,sampled,
 b_-22_8,0,7.8,102.1,0.045,0.12,1456,0.07,0.25,20,,1582,1582,0,1,0.08,0.0632,sampled,
-b_-22_9,0,-4.55,50.15,0.04,0.12,5506,0.07,0.25,22,,1600,1600,0,2,0.18,0.3125,sampled,
-b_-22_10,0,-4.9,59.55,0.05,0.12,4942,0.085,0.25,8,,1600,1600,0,1,0.14,0.0,sampled,
+b_-22_9,0,-4.55,50.15,0.04,0.12,5506,0.07,0.25,29,,1600,1600,0,2,0.18,0.3125,sampled,
+b_-22_10,0,-4.9,59.55,0.05,0.12,4942,0.085,0.25,14,,1600,1600,0,1,0.14,0.0,sampled,
 b_-22_11,0,11.9,98.0,0.05,0.12,1932,0.077,0.25,1,,1600,1600,0,4,0.08,0.25,sampled,
 b_-21_-17,0,247.55,273.95,0.03,0.12,140,0.037,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,1114,0,1114,1,0.12,0.0,sampled,
 b_-21_-16,0,248.95,288.45,0.03,0.12,58,0.043000000000000003,0.25,1,,1600,45,1555,2,0.18,0.4375,sampled,
@@ -111,8 +111,8 @@ b_-21_4,0,6.4,51.15,0.04,0.12,1426,0.06,0.25,68,,1600,1600,0,1,0.06,0.625,sample
 b_-21_5,0,7.92,98.3,0.035,0.12,734,0.052000000000000005,0.25,9,,1600,1600,0,1,0.02,0.0,sampled,
 b_-21_6,0,24.25,128.9,0.035,0.12,635,0.053,0.25,3,,1473,1473,0,4,0.06,0.1358,sampled,
 b_-21_7,0,47.0,117.3,0.035,0.12,1010,0.055,0.25,1,,1600,1600,0,2,0.1,0.125,sampled,
-b_-21_8,0,-4.1,92.65,0.055,0.12,14020,0.095,0.25,5,,1600,1600,0,1,0.14,7.6875,sampled,
-b_-21_9,0,-4.1,78.75,0.055,0.12,4322,0.08700000000000001,0.25,24,,1600,1600,0,2,0.14,0.25,sampled,
+b_-21_8,0,-4.1,92.65,0.055,0.12,14020,0.095,0.25,11,,1600,1600,0,1,0.14,7.6875,sampled,
+b_-21_9,0,-4.1,78.75,0.055,0.12,4322,0.08700000000000001,0.25,39,,1600,1600,0,2,0.14,0.25,sampled,
 b_-21_10,0,5.8,43.52,0.045,0.12,2226,0.073,0.25,27,,1600,1600,0,4,0.1,0.25,sampled,
 b_-21_11,0,8.3,98.3,0.055,0.12,2525,0.085,0.25,39,,1600,1600,0,3,0.06,0.1875,sampled,
 b_-21_12,0,14.75,96.66,0.05,0.12,2294,0.08,0.25,23,,1600,1600,0,2,0.22,11.8125,sampled,
@@ -141,9 +141,9 @@ b_-20_2,0,43.2,114.5,0.04,0.12,331,0.058,0.25,37,,1600,1600,0,2,0.04,0.0625,samp
 b_-20_3,0,12.25,76.1,0.035,0.12,531,0.052000000000000005,0.25,17,,1600,1600,0,1,0.02,0.6875,sampled,
 b_-20_4,0,5.64,50.15,0.04,0.12,1416,0.067,0.25,65,,1600,1600,0,1,0.04,0.5625,sampled,
 b_-20_5,0,-0.28,24.25,0.04,0.12,2397,0.06,0.25,53,,1600,1600,0,2,0.04,0.5,sampled,
-b_-20_6,0,-2.8,103.75,0.06,0.12,15922,0.095,0.25,63,,1600,1600,0,2,0.12,3.8125,sampled,
-b_-20_7,0,-3.4,105.18,0.065,0.12,30204,0.113,0.25,19,,1600,1600,0,1,0.16,6.875,sampled,
-b_-20_8,0,-3.65,97.0,0.04,0.12,12591,0.07,0.25,12,,1600,1600,0,2,0.08,3.375,sampled,
+b_-20_6,0,-2.8,103.75,0.06,0.12,15922,0.095,0.25,84,,1600,1600,0,2,0.12,3.8125,sampled,
+b_-20_7,0,-3.4,105.18,0.065,0.12,30204,0.113,0.25,27,,1600,1600,0,1,0.16,6.875,sampled,
+b_-20_8,0,-3.65,97.0,0.04,0.12,12591,0.07,0.25,18,,1600,1600,0,2,0.08,3.375,sampled,
 b_-20_9,0,25.8,95.7,0.045,0.12,1500,0.07,0.25,2,,1600,1600,0,5,0.12,0.0625,sampled,
 b_-20_10,0,23.0,76.2,0.04,0.12,815,0.063,0.25,0,EA surface present. No mapped hydrological feature in the selected vector layers.,1586,1586,0,3,0.08,0.1261,sampled,
 b_-20_11,0,13.15,79.6,0.04,0.12,978,0.065,0.25,40,,1600,1600,0,1,0.06,0.0625,sampled,
@@ -174,7 +174,7 @@ b_-19_2,0,30.0,60.3,0.04,0.12,817,0.06,0.25,22,,1599,1599,0,2,0.06,0.2502,sample
 b_-19_3,0,14.12,72.0,0.05,0.12,1259,0.075,0.25,22,,1600,1600,0,2,0.04,0.0,sampled,
 b_-19_4,0,6.6,68.4,0.05,0.12,3376,0.078,0.25,1,,1600,1600,0,2,0.04,0.0625,sampled,
 b_-19_5,0,6.05,29.32,0.04,0.12,1312,0.062,0.25,5,,1600,1600,0,2,0.04,0.1875,sampled,
-b_-19_6,0,-1.05,79.0,0.06,0.12,17434,0.1,0.25,48,,1600,1600,0,2,0.12,2.25,sampled,
+b_-19_6,0,-1.05,79.0,0.06,0.12,17434,0.1,0.25,60,,1600,1600,0,2,0.12,2.25,sampled,
 b_-19_7,0,36.4,80.3,0.055,0.12,8399,0.09,0.25,5,,1600,1600,0,2,0.1,0.75,sampled,
 b_-19_8,0,48.65,101.45,0.06,0.12,6953,0.092,0.25,4,,1600,1600,0,7,0.08,0.5625,sampled,
 b_-19_9,0,60.5,101.44,0.04,0.12,1991,0.06,0.25,8,,1600,1600,0,2,0.08,0.1875,sampled,
@@ -208,7 +208,7 @@ b_-18_2,0,23.9,64.05,0.045,0.12,1874,0.07,0.25,40,,1593,1593,0,1,0.06,2.2599,sam
 b_-18_3,0,12.75,71.2,0.045,0.12,1028,0.068,0.25,55,,1600,1600,0,1,0.06,0.4375,sampled,
 b_-18_4,0,8.5,70.0,0.05,0.12,1845,0.075,0.25,21,,1600,1600,0,2,0.06,0.5,sampled,
 b_-18_5,0,5.5,40.96,0.05,0.12,4960,0.08,0.25,29,,1600,1600,0,2,0.06,0.8125,sampled,
-b_-18_6,0,0.48,63.35,0.045,0.12,17879,0.083,0.25,97,,1600,1600,0,3,0.06,3.8125,sampled,
+b_-18_6,0,0.48,63.35,0.045,0.12,17879,0.083,0.25,113,,1600,1600,0,3,0.06,3.8125,sampled,
 b_-18_7,0,5.85,81.92,0.055,0.12,9943,0.095,0.25,10,,1600,1600,0,1,0.06,2.25,sampled,
 b_-18_8,0,24.88,81.65,0.06,0.12,5649,0.095,0.25,4,,1600,1600,0,2,0.06,0.125,sampled,
 b_-18_9,0,30.16,80.75,0.05,0.12,1918,0.075,0.25,11,,1600,1600,0,1,0.08,0.25,sampled,
@@ -242,7 +242,7 @@ b_-17_2,0,50.3,68.05,0.035,0.12,793,0.055,0.25,5,,1600,1600,0,1,0.06,0.75,sample
 b_-17_3,0,42.35,68.65,0.04,0.12,363,0.057,0.25,18,,1600,1600,0,1,0.04,0.25,sampled,
 b_-17_4,0,13.3,67.28,0.045,0.12,743,0.07,0.25,7,,1600,1600,0,1,0.06,0.3125,sampled,
 b_-17_5,0,0.9,62.4,0.05,0.12,4794,0.08,0.25,21,,1600,1600,0,2,0.06,0.25,sampled,
-b_-17_6,0,0.9,21.85,0.04,0.12,8771,0.068,0.25,94,,1600,1600,0,3,0.1,2.3125,sampled,
+b_-17_6,0,0.9,21.85,0.04,0.12,8771,0.068,0.25,125,,1600,1600,0,3,0.1,2.3125,sampled,
 b_-17_7,0,6.1,43.5,0.04,0.12,6625,0.068,0.25,41,,1600,1600,0,3,0.07,2.1875,sampled,
 b_-17_8,0,7.7,61.85,0.06,0.12,5799,0.095,0.25,13,,1600,1600,0,2,0.08,0.375,sampled,
 b_-17_9,0,13.5,66.0,0.045,0.12,920,0.068,0.25,10,,1600,1600,0,1,0.08,0.3125,sampled,
@@ -279,7 +279,7 @@ b_-16_2,0,50.26,77.6,0.035,0.12,97,0.052000000000000005,0.25,3,,1600,1600,0,1,0.
 b_-16_3,0,29.4,65.7,0.04,0.12,874,0.06,0.25,59,,1600,1600,0,1,0.06,0.625,sampled,
 b_-16_4,0,29.9,85.54,0.04,0.12,614,0.063,0.25,3,,1600,1600,0,1,0.06,0.0,sampled,
 b_-16_5,0,2.45,80.4,0.055,0.12,4593,0.088,0.25,16,,1600,1600,0,2,0.08,0.5,sampled,
-b_-16_6,0,2.05,25.35,0.04,0.12,4831,0.068,0.25,32,,1600,1600,0,2,0.06,0.8125,sampled,
+b_-16_6,0,2.05,25.35,0.04,0.12,4831,0.068,0.25,34,,1600,1600,0,2,0.06,0.8125,sampled,
 b_-16_7,0,6.65,28.7,0.04,0.12,4009,0.065,0.25,4,,1600,1600,0,2,0.06,0.625,sampled,
 b_-16_8,0,6.7,34.02,0.05,0.12,5533,0.075,0.25,76,,1600,1600,0,2,0.06,0.8125,sampled,
 b_-16_9,0,9.8,78.25,0.055,0.12,3250,0.085,0.25,14,,1600,1600,0,1,0.1,1.1875,sampled,
@@ -318,7 +318,7 @@ b_-15_2,0,38.5,91.75,0.045,0.12,1121,0.07,0.25,49,,1600,1600,0,1,0.06,0.0625,sam
 b_-15_3,0,27.72,72.3,0.045,0.12,1647,0.07200000000000001,0.25,39,,1600,1600,0,1,0.08,2.0,sampled,
 b_-15_4,0,22.4,85.05,0.05,0.12,3504,0.08,0.25,62,,1600,1600,0,1,0.06,0.1875,sampled,
 b_-15_5,0,2.7,61.7,0.045,0.12,2375,0.073,0.25,13,,1600,1600,0,2,0.06,0.25,sampled,
-b_-15_6,0,2.7,39.66,0.045,0.12,8535,0.075,0.25,49,,1600,1600,0,2,0.06,1.6875,sampled,
+b_-15_6,0,2.7,39.66,0.045,0.12,8535,0.075,0.25,67,,1600,1600,0,2,0.06,1.6875,sampled,
 b_-15_7,0,10.74,51.25,0.045,0.12,1997,0.068,0.25,1,,1600,1600,0,1,0.06,0.4375,sampled,
 b_-15_8,0,11.15,53.1,0.045,0.12,1712,0.07,0.25,17,,1600,1600,0,1,0.06,1.0,sampled,
 b_-15_9,0,7.7,44.2,0.05,0.12,4632,0.08,0.25,44,,1577,1577,0,1,0.06,0.8244,sampled,
@@ -2382,3 +2382,244 @@ b_35_13,0,128.85,205.1,0.035,0.12,1527,0.058,0.25,4,,0,0,0,0,,,no common indepen
 b_35_14,0,107.78,180.3,0.04,0.12,1121,0.06,0.25,41,,29,29,0,1,0.44,3.4483,sampled,
 b_35_15,0,100.6,123.3,0.035,0.12,635,0.048,0.25,39,,977,977,0,1,0.3,6.8577,sampled,
 b_35_16,0,98.1,110.45,0.04,0.12,895,0.06,0.25,75,,1566,1566,0,1,0.26,6.1303,sampled,
+b_-34_13,0,-4.7,-3.15,0.06,0.12,39992,0.16,0.25,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-34_14,0,-4.3,-0.5,0.045,0.12,2,0.095,0.2475,15,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-34_15,0,-3.45,-1.6,0.04,0.12,0,0.0625,0.2125,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-34_16,0,-3.4,-1.3,0.045,0.12,0,0.06,0.19,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_12,972366,-5.0,-2.75,0.02,0.12,0,0.095,0.22,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_13,109845,-4.85,-2.8,0.05,0.12,30184,0.135,0.25,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_14,0,-4.8,-3.1,0.045,0.12,6,0.0975,0.2475,27,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_15,0,-3.85,-2.35,0.04,0.12,1,0.075,0.235,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_16,0,-2.8,-1.3,0.04,0.12,0,0.06,0.19,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_17,0,-2.25,-0.55,0.045,0.12,0,0.06,0.17,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-33_18,0,-2.05,11.1,0.045,0.12,3258,0.0775,0.25,53,Mapped extents only. No bathymetry.,778,0,778,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-32_11,399386,-6.05,-5.0,0.02,0.075,0,0.04,0.1225,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_12,987004,-6.0,-2.85,0.02,0.115,0,0.0475,0.19,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_13,331360,-4.4,-2.7,0.05,0.12,4413,0.1125,0.25,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_14,0,-4.65,-3.08,0.04,0.12,11194,0.1025,0.25,15,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_15,0,-4.6,-2.6,0.05,0.12,7504,0.11,0.25,9,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_16,0,-3.95,-1.7,0.045,0.12,0,0.0725,0.245,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_17,0,-2.95,-0.7,0.05,0.12,0,0.0625,0.165,2,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-32_18,0,-1.25,9.7,0.045,0.12,365,0.07,0.25,6,Mapped extents only. No bathymetry.,62,0,62,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-31_10,0,-6.1,109.55,0.055,0.12,6276,0.0875,0.25,11,Mapped extents only. No bathymetry.,1218,1218,0,3,0.06,0.49261,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-31_11,0,-6.15,4.9,0.03,0.12,147,0.04,0.25,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-31_12,545423,-6.1,-4.4,0.02,0.115,8,0.035,0.2475,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-31_13,902138,-4.8,-2.65,0.02,0.12,1,0.09,0.2425,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-31_14,0,-4.24,9.74,0.05,0.12,3449,0.0925,0.25,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m spacing. WG 2022 selected for Denny Island. See denny.csv for both squares at 1 m. Ground remains uncertain.
+b_-31_15,0,-4.2,13.9,0.035,0.12,436,0.055,0.25,21,Mapped extents only. No bathymetry.,4,0,4,1,4.93,75.0,review,Four dry stations at 25 m disagree across dates. WG 2022 selected for Denny Island. See denny.csv for both squares at 1 m. Ground remains uncertain.
+b_-31_16,0,-3.9,-1.7,0.035,0.12,0,0.06,0.2,12,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-31_17,0,-3.45,-0.8,0.055,0.12,0,0.075,0.19,2,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-31_18,0,-2.1,0.4,0.055,0.12,0,0.08,0.2425,2,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_10,0,3.3,83.78,0.055,0.12,3135,0.085,0.25,23,Mapped extents only. No bathymetry.,1600,1600,0,3,0.06,0.1875,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-30_11,0,-6.05,61.2,0.045,0.12,5516,0.08,0.25,11,Mapped extents only. No bathymetry.,646,646,0,3,0.06,1.39319,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-30_12,110586,-6.0,-4.65,0.035,0.12,0,0.05,0.2025,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_13,893379,-5.1,-2.8,0.02,0.1,0,0.0475,0.1175,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_14,26872,-3.6,-2.5,0.06,0.12,18,0.095,0.25,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_15,0,-4.46,-1.7,0.06,0.12,49953,0.1175,0.25,6,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_16,0,-4.35,-1.3,0.055,0.12,4,0.08,0.2425,10,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_17,0,-2.85,-0.2,0.045,0.12,4,0.085,0.245,9,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_18,0,-2.1,0.1,0.055,0.12,0,0.08,0.2075,2,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-30_19,0,-0.8,6.05,0.04,0.12,2,0.0725,0.25,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_9,0,3.1,12.1,0.04,0.12,1246,0.06,0.25,91,Mapped extents only. No bathymetry.,1571,1571,0,5,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-29_10,0,2.2,22.35,0.04,0.12,3369,0.0625,0.25,69,Mapped extents only. No bathymetry.,1531,1531,0,2,0.08,0.52253,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-29_11,0,-6.05,61.3,0.045,0.12,9255,0.075,0.25,46,Mapped extents only. No bathymetry.,730,730,0,1,0.1,1.50685,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-29_12,0,-5.95,-4.7,0.03,0.12,0,0.04,0.145,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_13,238859,-5.85,-2.75,0.035,0.12,2,0.05,0.2375,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_14,197759,-5.55,-2.6,0.055,0.12,10,0.095,0.2475,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_15,0,-4.38,-2.0,0.055,0.12,3292,0.09,0.25,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_16,0,-4.45,-1.4,0.04,0.12,13,0.065,0.2475,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_17,0,-3.45,-0.65,0.055,0.12,1,0.08,0.2075,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_18,0,-2.9,-0.15,0.045,0.12,0,0.0675,0.2,9,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-29_19,0,-1.35,1.3,0.035,0.12,1,0.0525,0.205,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_9,0,4.64,23.24,0.04,0.12,874,0.06,0.25,153,Mapped extents only. No bathymetry.,1570,1570,0,3,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-28_10,0,5.4,20.1,0.05,0.12,2506,0.0775,0.25,140,Mapped extents only. No bathymetry.,1512,1512,0,1,0.1,0.46296,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-28_11,0,-5.85,15.7,0.05,0.12,4391,0.0925,0.25,103,Mapped extents only. No bathymetry.,680,680,0,1,0.14,1.47059,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-28_12,0,-5.9,-4.4,0.02,0.115,2,0.03,0.18,2,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_13,0,-5.85,-4.7,0.02,0.1,0,0.03,0.14,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_14,2531,-5.8,-2.5,0.04,0.12,83,0.07,0.25,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_15,0,-5.35,-2.35,0.05,0.12,6,0.095,0.2475,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_16,0,-3.75,-0.6,0.045,0.12,1,0.0725,0.25,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_17,0,-3.6,-0.95,0.045,0.12,0,0.0675,0.195,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_18,0,-4.55,-0.75,0.025,0.12,0,0.04,0.15,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_19,0,-3.1,0.7,0.025,0.12,0,0.04,0.155,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-28_21,0,-4.9,16.3,0.04,0.12,2785,0.065,0.25,48,Mapped extents only. No bathymetry.,1428,0,1428,2,0.08,0.35014,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-27_11,0,-5.6,14.32,0.04,0.12,4058,0.07,0.25,70,Mapped extents only. No bathymetry.,1240,1240,0,1,0.06,0.24194,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-27_12,0,-5.75,10.9,0.03,0.12,6814,0.04,0.25,13,Mapped extents only. No bathymetry.,110,110,0,1,0.18,2.72727,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-27_13,0,-5.75,-5.35,0.02,0.07,0,0.03,0.1125,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_14,0,-5.7,-5.3,0.02,0.065,0,0.03,0.09,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_15,0,-5.9,-2.85,0.03,0.12,14,0.045,0.2475,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_16,5277,-5.4,-2.75,0.06,0.12,56,0.095,0.25,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_17,0,-4.44,-1.55,0.055,0.12,4487,0.0975,0.25,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_18,0,-5.1,0.6,0.035,0.12,5863,0.0675,0.25,9,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_19,0,-5.1,1.05,0.025,0.12,277,0.04,0.25,15,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_20,0,-2.7,4.1,0.025,0.12,36,0.035,0.2475,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-27_21,0,2.2,17.4,0.04,0.12,2138,0.0675,0.25,42,Mapped extents only. No bathymetry.,1269,0,1269,2,0.08,0.55162,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-26_13,0,-5.55,13.7,0.03,0.12,2004,0.045,0.25,7,Mapped extents only. No bathymetry.,304,304,0,1,0.02,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-26_14,0,-5.6,-3.9,0.02,0.1,0,0.04,0.165,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_15,0,-5.9,-5.25,0.02,0.07,0,0.04,0.1025,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_16,25926,-6.0,-3.35,0.02,0.12,0,0.03,0.185,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_17,495812,-6.0,-3.35,0.02,0.12,39,0.03,0.25,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_18,125643,-6.3,-3.35,0.035,0.12,3126,0.075,0.25,1,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_19,0,-5.9,-2.3,0.03,0.12,242,0.075,0.25,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-26_20,0,-5.7,2.95,0.025,0.12,161,0.04,0.25,21,Mapped extents only. No bathymetry.,12,0,12,1,0.42,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-26_21,0,-5.35,20.7,0.04,0.12,2955,0.06,0.25,17,Mapped extents only. No bathymetry.,1104,0,1104,2,0.06,2.62681,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_12,0,5.85,18.65,0.035,0.12,2573,0.0525,0.25,5,Mapped extents only. No bathymetry.,1390,1390,0,2,0.08,0.93525,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_13,0,-3.9,15.8,0.035,0.12,4075,0.06,0.25,21,Mapped extents only. No bathymetry.,1312,1312,0,1,0.02,2.28659,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_14,0,-5.55,14.72,0.035,0.12,1917,0.0575,0.25,28,Mapped extents only. No bathymetry.,452,452,0,1,0.1,0.88496,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_15,0,-5.55,2.2,0.02,0.12,1,0.04,0.25,3,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-25_16,0,-5.5,-2.7,0.03,0.12,13,0.1,0.25,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-25_17,0,-6.06,-2.05,0.045,0.12,13375,0.1225,0.25,13,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-25_18,0,-6.08,-0.65,0.06,0.12,53196,0.1675,0.25,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-25_19,0,-5.95,0.2,0.035,0.12,151,0.0925,0.25,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-25_20,0,-6.0,-0.3,0.04,0.12,1359,0.07,0.25,19,Mapped extents only. No bathymetry.,26,0,26,2,0.11,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_21,0,-5.85,17.5,0.03,0.12,1459,0.0475,0.25,14,Mapped extents only. No bathymetry.,41,0,41,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_22,0,-5.8,17.7,0.04,0.12,4644,0.075,0.25,42,Mapped extents only. No bathymetry.,919,0,919,2,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_23,0,1.4,21.75,0.035,0.12,1295,0.0525,0.25,42,Mapped extents only. No bathymetry.,1552,0,1552,2,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_24,0,4.64,21.95,0.04,0.12,1172,0.0675,0.25,48,Mapped extents only. No bathymetry.,1132,0,1132,1,0.06,0.08834,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-25_25,0,5.86,29.7,0.04,0.12,1052,0.0675,0.25,39,Mapped extents only. No bathymetry.,1570,0,1570,1,0.06,0.12739,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_12,0,3.86,28.06,0.04,0.12,1337,0.0625,0.25,51,Mapped extents only. No bathymetry.,1584,1584,0,3,0.1,2.58838,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_13,0,2.95,27.88,0.045,0.12,2718,0.08,0.25,61,Mapped extents only. No bathymetry.,1565,1565,0,2,0.08,0.95847,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_14,0,2.2,14.12,0.04,0.12,2281,0.0675,0.25,82,Mapped extents only. No bathymetry.,1533,1533,0,1,0.1,0.06523,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_15,0,-3.05,15.6,0.045,0.12,4533,0.0775,0.25,42,Mapped extents only. No bathymetry.,875,875,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_16,0,-4.35,12.02,0.025,0.12,698,0.0375,0.25,23,Mapped extents only. No bathymetry.,68,68,0,1,0.07,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_17,0,-5.62,0.4,0.035,0.12,2267,0.065,0.25,13,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-24_18,0,-6.02,-0.25,0.065,0.12,27299,0.1875,0.25,11,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-24_19,0,-5.2,1.3,0.035,0.12,986,0.06,0.25,21,Mapped extents only. No bathymetry.,17,17,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_20,0,-5.5,0.15,0.045,0.12,1715,0.0775,0.25,23,Mapped extents only. No bathymetry.,27,27,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_21,0,-5.85,-1.05,0.03,0.12,157,0.08,0.25,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-24_22,0,-5.8,2.45,0.025,0.12,4578,0.04,0.25,6,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-24_23,0,-5.75,15.45,0.035,0.12,4440,0.07,0.25,31,Mapped extents only. No bathymetry.,673,0,673,1,0.1,0.14859,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_24,0,4.64,18.7,0.035,0.12,1388,0.06,0.25,92,Mapped extents only. No bathymetry.,1572,0,1572,1,0.14,0.31807,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_25,0,7.7,50.44,0.04,0.12,2827,0.0625,0.25,9,Mapped extents only. No bathymetry.,704,0,704,2,0.04,3.125,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-24_26,0,29.25,80.7,0.035,0.12,714,0.055,0.25,5,Mapped extents only. No bathymetry.,1597,36,1561,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_12,0,3.6,19.9,0.045,0.12,1450,0.0725,0.25,77,Mapped extents only. No bathymetry.,1539,1539,0,2,0.04,0.12995,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_13,0,1.0,18.4,0.045,0.12,2029,0.0775,0.25,122,Mapped extents only. No bathymetry.,1491,1491,0,2,0.06,0.20121,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_14,0,4.85,11.94,0.045,0.12,2840,0.08,0.25,97,Mapped extents only. No bathymetry.,1514,1514,0,1,0.12,0.06605,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_15,0,3.75,13.0,0.05,0.12,3603,0.08,0.25,54,Mapped extents only. No bathymetry.,1574,1574,0,1,0.08,0.44473,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_16,0,0.4,19.86,0.055,0.12,4204,0.0875,0.25,64,Mapped extents only. No bathymetry.,1420,1420,0,1,0.1,0.28169,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_17,0,-1.8,14.08,0.045,0.12,3311,0.08,0.25,74,Mapped extents only. No bathymetry.,729,729,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_18,0,-5.16,10.52,0.04,0.12,1456,0.07,0.25,30,Mapped extents only. No bathymetry.,337,337,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_19,0,-4.7,11.65,0.04,0.12,567,0.1,0.25,46,Mapped extents only. No bathymetry.,196,196,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_20,0,-5.3,3.65,0.035,0.12,88,0.0525,0.25,18,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-23_21,0,-5.3,-4.6,0.02,0.12,0,0.04,0.14,6,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-23_22,0,-5.25,-2.1,0.02,0.12,0,0.035,0.1775,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-23_23,0,-5.1,7.6,0.02,0.12,4,0.03,0.235,5,Mapped extents only. No bathymetry.,24,0,24,1,0.42,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_24,0,-4.7,12.6,0.04,0.12,1882,0.07,0.25,42,Mapped extents only. No bathymetry.,1340,0,1340,1,0.12,0.8209,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_25,0,5.06,50.1,0.04,0.12,2458,0.07,0.25,30,Mapped extents only. No bathymetry.,1583,0,1583,3,0.12,1.70562,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-23_26,0,-4.3,76.8,0.045,0.12,9527,0.075,0.25,16,Mapped extents only. No bathymetry.,1521,1010,511,2,0.1,0.78895,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_12,0,5.04,80.75,0.045,0.12,972,0.07,0.25,17,Mapped extents only. No bathymetry.,1591,1591,0,1,0.04,0.12571,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_13,0,5.28,22.4,0.045,0.12,2049,0.075,0.25,109,Mapped extents only. No bathymetry.,1560,1560,0,1,0.04,0.0641,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_14,0,4.9,17.0,0.04,0.12,2593,0.07,0.25,72,Mapped extents only. No bathymetry.,1560,1560,0,1,0.1,0.64103,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_15,0,4.56,20.6,0.045,0.12,1986,0.0725,0.25,72,Mapped extents only. No bathymetry.,1541,1541,0,1,0.08,0.51914,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_16,0,4.6,10.9,0.05,0.12,2637,0.08,0.25,62,Mapped extents only. No bathymetry.,1551,1551,0,1,0.1,0.32237,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_17,0,3.56,12.25,0.05,0.12,2479,0.08,0.25,94,Mapped extents only. No bathymetry.,1525,1525,0,1,0.08,1.77049,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_18,0,3.55,16.78,0.05,0.12,4115,0.0875,0.25,91,Mapped extents only. No bathymetry.,1573,1573,0,1,0.06,0.12715,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_19,0,-12.36,18.88,0.055,0.12,8039,0.095,0.25,115,Mapped extents only. No bathymetry.,1575,1575,0,1,0.08,0.06349,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_20,0,-5.2,11.38,0.035,0.12,2364,0.06,0.25,83,Mapped extents only. No bathymetry.,837,837,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_21,0,-5.2,7.3,0.02,0.12,500,0.04,0.25,4,Mapped extents only. No bathymetry.,4,4,0,1,0.06,0.0,limited,Limited paired dry-land stations. Insufficient for tile-wide acceptance.
+b_-22_22,0,-5.2,-3.55,0.02,0.08,0,0.04,0.11,10,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-22_23,0,-5.1,5.75,0.02,0.12,181,0.04,0.25,9,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-22_24,0,-4.95,19.85,0.04,0.12,1521,0.0675,0.25,18,Mapped extents only. No bathymetry.,555,555,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_25,0,-4.75,41.7,0.045,0.12,2772,0.075,0.25,36,Mapped extents only. No bathymetry.,1205,1205,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-22_26,0,-4.75,41.7,0.04,0.12,1776,0.06,0.25,34,Mapped extents only. No bathymetry.,1410,1410,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_14,0,5.2,73.08,0.04,0.12,944,0.065,0.25,15,Mapped extents only. No bathymetry.,1586,1586,0,1,0.1,0.25221,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_15,0,4.06,50.0,0.04,0.12,752,0.06,0.25,54,Mapped extents only. No bathymetry.,1545,1545,0,1,0.06,1.22977,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_16,0,4.35,16.08,0.04,0.12,939,0.0675,0.25,73,Mapped extents only. No bathymetry.,1547,1547,0,1,0.14,6.07628,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_17,0,4.65,16.16,0.045,0.12,1317,0.0725,0.25,109,Mapped extents only. No bathymetry.,1543,1543,0,1,0.08,0.84251,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_18,0,-2.2,12.2,0.045,0.12,2354,0.075,0.25,73,Mapped extents only. No bathymetry.,1564,1564,0,1,0.06,0.25575,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_19,0,-5.6,17.4,0.05,0.12,5813,0.085,0.25,111,Mapped extents only. No bathymetry.,1586,1586,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_20,0,4.8,12.35,0.04,0.12,2305,0.06,0.25,77,Mapped extents only. No bathymetry.,1528,1528,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_21,0,-5.2,17.65,0.035,0.12,2312,0.055,0.25,23,Mapped extents only. No bathymetry.,1004,1004,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_22,0,-5.2,8.25,0.03,0.12,429,0.0475,0.25,12,Mapped extents only. No bathymetry.,104,104,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_23,0,-5.2,-0.4,0.02,0.12,0,0.04,0.2075,6,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-21_24,0,-5.3,19.22,0.03,0.12,2697,0.0475,0.25,15,Mapped extents only. No bathymetry.,264,264,0,1,0.08,0.37879,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_25,0,-4.7,18.8,0.025,0.12,2386,0.04,0.25,8,Mapped extents only. No bathymetry.,157,157,0,1,0.08,0.63694,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-21_26,0,-5.1,43.7,0.03,0.12,1734,0.0425,0.25,12,Mapped extents only. No bathymetry.,308,308,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_15,0,5.16,69.65,0.045,0.12,2430,0.075,0.25,28,Mapped extents only. No bathymetry.,1595,1595,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_16,0,5.04,14.8,0.04,0.12,2543,0.06,0.25,74,Mapped extents only. No bathymetry.,1583,1583,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_17,0,4.62,8.0,0.035,0.12,2673,0.0575,0.25,101,Mapped extents only. No bathymetry.,1574,1574,0,1,0.08,0.25413,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_18,0,4.16,12.24,0.04,0.12,3354,0.07,0.25,90,Mapped extents only. No bathymetry.,1571,1571,0,1,0.08,0.06365,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_19,0,4.16,16.45,0.04,0.12,2000,0.06,0.25,91,Mapped extents only. No bathymetry.,1582,1582,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_20,0,4.55,15.34,0.04,0.12,1078,0.06,0.25,120,Mapped extents only. No bathymetry.,1585,1585,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_21,0,4.74,11.1,0.04,0.12,2203,0.06,0.25,62,Mapped extents only. No bathymetry.,1580,1580,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_22,0,-3.45,23.82,0.045,0.12,2871,0.07,0.25,55,Mapped extents only. No bathymetry.,1496,1496,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_23,0,-5.15,51.55,0.04,0.12,5525,0.065,0.25,13,Mapped extents only. No bathymetry.,809,809,0,1,0.02,1.11248,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_24,0,-5.1,7.0,0.035,0.12,841,0.075,0.25,19,Mapped extents only. No bathymetry.,13,13,0,1,0.36,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-20_25,0,-4.9,-2.35,0.02,0.12,0,0.04,0.225,5,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-20_26,0,-4.85,-2.2,0.02,0.12,0,0.0625,0.2475,7,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-19_16,0,5.36,31.7,0.035,0.12,696,0.055,0.25,38,Mapped extents only. No bathymetry.,1599,1599,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_17,0,4.98,16.25,0.04,0.12,2772,0.065,0.25,128,Mapped extents only. No bathymetry.,1561,1561,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_18,0,4.7,13.0,0.04,0.12,1875,0.065,0.25,92,Mapped extents only. No bathymetry.,1549,1549,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_19,0,4.84,9.3,0.04,0.12,2532,0.065,0.25,130,Mapped extents only. No bathymetry.,1568,1568,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_20,0,5.06,16.28,0.04,0.12,1278,0.0625,0.25,94,Mapped extents only. No bathymetry.,1575,1575,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_21,0,4.98,26.7,0.04,0.12,1636,0.0625,0.25,31,Mapped extents only. No bathymetry.,1589,1589,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_22,0,4.92,24.5,0.035,0.12,1383,0.055,0.25,38,Mapped extents only. No bathymetry.,1589,1589,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_23,0,7.0,48.5,0.04,0.12,2541,0.065,0.25,14,Mapped extents only. No bathymetry.,1590,1590,0,1,0.02,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_24,0,-4.85,44.45,0.035,0.12,1204,0.0675,0.25,9,Mapped extents only. No bathymetry.,473,473,0,1,0.06,0.21142,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-19_25,0,-5.0,-1.6,0.02,0.12,0,0.04,0.23,12,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-19_26,0,-4.3,0.85,0.02,0.075,1,0.0275,0.1975,12,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-19_27,0,-4.35,1.3,0.02,0.1,0,0.0275,0.18,4,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-18_16,0,6.7,76.3,0.04,0.12,1570,0.06,0.25,41,Mapped extents only. No bathymetry.,1572,1572,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_17,0,5.16,45.95,0.045,0.12,3576,0.075,0.25,95,Mapped extents only. No bathymetry.,1578,1578,0,1,0.1,0.82383,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_18,0,4.9,11.85,0.035,0.12,1618,0.055,0.25,64,Mapped extents only. No bathymetry.,1557,1557,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_19,0,4.88,9.08,0.04,0.12,2310,0.0625,0.25,106,Mapped extents only. No bathymetry.,1563,1563,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_20,0,5.2,10.1,0.04,0.12,1753,0.0625,0.25,54,Mapped extents only. No bathymetry.,1575,1575,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_21,0,5.24,28.0,0.04,0.12,1453,0.0625,0.25,34,Mapped extents only. No bathymetry.,1596,1596,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_22,0,4.8,25.5,0.035,0.12,2674,0.06,0.25,52,Mapped extents only. No bathymetry.,1583,1583,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_23,0,4.6,42.15,0.035,0.12,1882,0.05,0.25,30,Mapped extents only. No bathymetry.,1587,1587,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_24,0,-2.35,39.5,0.035,0.12,2070,0.055,0.25,30,Mapped extents only. No bathymetry.,1466,1466,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_25,0,-4.9,10.05,0.025,0.12,1201,0.04,0.25,30,Mapped extents only. No bathymetry.,227,227,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-18_26,0,-4.25,0.95,0.02,0.08,0,0.0275,0.0925,17,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-18_27,0,-3.25,1.3,0.02,0.065,0,0.0275,0.08,8,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No dry land at the 25 m test spacing. No bed or tide height is asserted.
+b_-17_18,0,5.25,39.1,0.035,0.12,399,0.05,0.25,45,Mapped extents only. No bathymetry.,1565,1565,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_19,0,5.2,30.04,0.04,0.12,1739,0.06,0.25,82,Mapped extents only. No bathymetry.,1567,1567,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_20,0,5.2,35.4,0.04,0.12,1389,0.0625,0.25,78,Mapped extents only. No bathymetry.,1589,1589,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_21,0,5.16,27.8,0.04,0.12,1279,0.06,0.25,119,Mapped extents only. No bathymetry.,1565,1565,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_22,0,5.32,29.9,0.035,0.12,1257,0.055,0.25,42,Mapped extents only. No bathymetry.,1593,1593,0,1,0.06,0.06277,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_23,0,5.2,24.05,0.035,0.12,692,0.055,0.25,8,Mapped extents only. No bathymetry.,1598,1598,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_24,0,4.35,40.75,0.035,0.12,1129,0.0525,0.25,29,Mapped extents only. No bathymetry.,1583,1583,0,2,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_25,0,-3.2,41.55,0.035,0.12,1998,0.05,0.25,24,Mapped extents only. No bathymetry.,1453,1453,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_26,0,-3.4,9.7,0.03,0.12,727,0.04,0.25,16,Mapped extents only. No bathymetry.,473,473,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-17_27,0,-3.0,8.05,0.02,0.12,59,0.035,0.25,8,Mapped extents only. No bathymetry.,9,9,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_19,0,6.24,56.2,0.035,0.12,1103,0.0525,0.25,22,Mapped extents only. No bathymetry.,1596,1596,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_20,0,7.24,64.85,0.04,0.12,1380,0.0575,0.25,47,Mapped extents only. No bathymetry.,1590,1590,0,1,0.1,0.06289,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_21,0,9.3,76.55,0.035,0.12,608,0.0575,0.25,6,Mapped extents only. No bathymetry.,1597,1597,0,1,0.06,0.06262,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_22,0,21.7,77.76,0.04,0.12,427,0.06,0.25,45,Mapped extents only. No bathymetry.,1600,1600,0,1,0.04,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_23,0,11.76,74.25,0.04,0.12,1154,0.06,0.25,22,Mapped extents only. No bathymetry.,1598,1598,0,2,0.04,0.12516,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_24,0,12.12,56.65,0.035,0.12,1359,0.05,0.25,12,Mapped extents only. No bathymetry.,1582,1582,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_25,0,5.78,40.0,0.035,0.12,2127,0.055,0.25,31,Mapped extents only. No bathymetry.,1597,1597,0,1,0.14,0.25047,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_26,0,-1.4,27.7,0.04,0.12,3224,0.07,0.25,59,Mapped extents only. No bathymetry.,1566,1566,0,1,0.14,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-16_27,0,-0.15,13.0,0.04,0.12,3815,0.065,0.25,28,Mapped extents only. No bathymetry.,1404,1404,0,1,0.16,9.25926,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_20,0,13.28,73.7,0.04,0.12,1216,0.065,0.25,25,Mapped extents only. No bathymetry.,1558,1558,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_21,0,38.5,92.95,0.035,0.12,1204,0.055,0.25,0,Mapped extents only. No bathymetry.,1567,1567,0,1,0.1,0.06382,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_22,0,45.85,88.6,0.035,0.12,384,0.05,0.25,10,Mapped extents only. No bathymetry.,1598,1598,0,2,0.06,0.06258,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_23,0,29.16,82.25,0.035,0.12,592,0.05,0.25,9,Mapped extents only. No bathymetry.,1600,1600,0,2,0.06,0.5625,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_24,0,9.6,67.0,0.035,0.12,897,0.0575,0.25,27,Mapped extents only. No bathymetry.,1596,1596,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_25,0,4.42,26.9,0.035,0.12,1188,0.0525,0.25,20,Mapped extents only. No bathymetry.,1593,1593,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_26,0,3.05,24.15,0.04,0.12,1657,0.065,0.25,39,Mapped extents only. No bathymetry.,1591,1591,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-15_27,0,3.4,9.95,0.04,0.12,1483,0.06,0.25,39,Mapped extents only. No bathymetry.,1599,1599,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_21,0,38.5,98.4,0.04,0.12,959,0.065,0.25,19,Mapped extents only. No bathymetry.,303,303,0,2,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_22,0,69.8,97.25,0.035,0.12,117,0.0575,0.25,11,Mapped extents only. No bathymetry.,445,445,0,2,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_23,0,28.6,91.6,0.035,0.12,933,0.055,0.25,13,Mapped extents only. No bathymetry.,1169,1169,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_24,0,9.82,40.1,0.035,0.12,1214,0.0525,0.25,30,Mapped extents only. No bathymetry.,1600,1600,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_25,0,5.35,17.6,0.035,0.12,1501,0.0525,0.25,38,Mapped extents only. No bathymetry.,1587,1587,0,1,0.12,0.25205,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_26,0,3.78,13.15,0.035,0.12,2269,0.0575,0.25,42,Mapped extents only. No bathymetry.,1594,1594,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-14_27,0,3.5,9.16,0.04,0.12,2775,0.065,0.25,67,Mapped extents only. No bathymetry.,1577,1577,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_22,0,58.9,106.25,0.035,0.12,707,0.05,0.25,7,Mapped extents only. No bathymetry.,1558,1558,0,1,0.12,0.12837,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_23,0,35.9,86.75,0.04,0.12,1027,0.0625,0.25,40,Mapped extents only. No bathymetry.,1314,1314,0,1,0.08,0.0761,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_24,0,14.2,52.0,0.035,0.12,625,0.055,0.25,41,Mapped extents only. No bathymetry.,1600,1600,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_25,0,9.1,29.3,0.035,0.12,521,0.0525,0.25,53,Mapped extents only. No bathymetry.,1589,1589,0,1,0.12,0.06293,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_26,0,3.84,19.92,0.04,0.12,1527,0.06,0.25,35,Mapped extents only. No bathymetry.,1585,1585,0,1,0.14,0.31546,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-13_27,0,3.6,8.8,0.04,0.12,1665,0.0625,0.25,50,Mapped extents only. No bathymetry.,1551,1551,0,1,0.1,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-12_23,0,42.0,102.2,0.04,0.12,928,0.06,0.25,9,Mapped extents only. No bathymetry.,1600,1600,0,1,0.08,0.0625,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-12_24,0,29.2,55.05,0.04,0.12,783,0.06,0.25,38,Mapped extents only. No bathymetry.,1594,1594,0,1,0.06,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-12_25,0,11.4,44.05,0.04,0.12,675,0.06,0.25,33,Mapped extents only. No bathymetry.,1596,1596,0,1,0.12,0.18797,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-12_26,0,3.95,31.25,0.035,0.12,1431,0.0575,0.25,22,Mapped extents only. No bathymetry.,1595,1595,0,1,0.14,0.0627,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-12_27,0,4.04,10.76,0.04,0.12,3603,0.06,0.25,36,Mapped extents only. No bathymetry.,1598,1598,0,1,0.12,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-11_24,0,34.66,79.7,0.035,0.12,707,0.0575,0.25,105,Mapped extents only. No bathymetry.,1598,1598,0,1,0.08,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-11_25,0,30.2,74.1,0.035,0.12,829,0.05,0.25,11,Mapped extents only. No bathymetry.,1599,1599,0,1,0.12,0.06254,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-11_26,0,8.46,69.4,0.04,0.12,2149,0.0625,0.25,31,Mapped extents only. No bathymetry.,1600,1600,0,1,0.16,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-10_24,0,45.35,109.32,0.035,0.12,1204,0.055,0.25,15,Mapped extents only. No bathymetry.,486,486,0,1,0.07,0.0,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-10_25,0,43.02,72.5,0.035,0.12,1402,0.0525,0.25,20,Mapped extents only. No bathymetry.,860,860,0,1,0.06,0.34884,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-10_26,0,34.8,70.4,0.035,0.12,1375,0.0475,0.25,19,Mapped extents only. No bathymetry.,1241,1241,0,1,0.12,0.16116,sampled,Dry-land stations only. See estuary.csv for source pairing.
+b_-9_24,0,37.96,106.85,0.035,0.12,819,0.055,0.25,25,Mapped extents only. No bathymetry.,0,0,0,0,,,no common independent observation,No common independently dated dry-land sample.

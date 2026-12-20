@@ -27,12 +27,13 @@ export function landmarkSections(build,job,runtime){
   return result;
 }
 
-import {seat} from './seating.js?v=5945624a6c23';
-import {district} from './blocks.js?v=5945624a6c23';
-import {buildingJob} from './buildings.js?v=5945624a6c23';
-import {houses} from './houses.js?v=5945624a6c23';
-import {terrainSource} from './terrain.js?v=5945624a6c23';
-import {verified, moduleURL, loadModule} from './source.js?v=5945624a6c23';
+import {seat} from './seating.js?v=avon-estuary21';
+import {district} from './blocks.js?v=avon-estuary21';
+import {buildingJob} from './buildings.js?v=avon-port1';
+import {houses} from './houses.js?v=avon-estuary21';
+import {fitBrook} from './brook-cut.js?v=avon-lanes2';
+import {terrainSource} from './terrain.js?v=avon-estuary21';
+import {verified, moduleURL, loadModule} from './source.js?v=avon-port1';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -57,13 +58,24 @@ function library(){
 async function run({data:job}) {
   try {
     if(job.surface && job.terrain){
-      const [realm,field,street,api]=await Promise.all([
+      const [realm,field,street,api,coast]=await Promise.all([
         verified(job.file,job.sha).then(loadModule),
         verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha),
         job.details?verified(job.details,job.details.sha).then(loadModule):null,
-        job.details?(library()):null
+        job.details?(library()):null,
+        job.coast?verified(job.coast,job.coast.sha).then(JSON.parse):null
       ]);
       const result=terrainSource(realm,field,job);
+      if(coast){
+        result.drape.shapes.push(...coast.shapes);
+        result.drape.paths.push(...coast.paths);
+        Object.assign(result.drape.sources,coast.sources);
+      }
+      // The source terrain and plan stay intact if the optional patch is unavailable.
+      if(job.brook){
+        try{fitBrook(result,job)}
+        catch(err){console.warn('Retained survey terrain for '+job.key,err)}
+      }
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);

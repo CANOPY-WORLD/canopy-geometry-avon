@@ -1,0 +1,5 @@
+side,width,total,median,medianAbs,p95Abs,maxAbs,over2,pct,status,samples
+west,1,124,0.133,0.133,4.507,12.584,8,8.51064,within,94
+west,4,31,0.077,0.077,2.498,6.911,3,9.67742,within,31
+east,1,124,0.205,0.205,12.386,12.809,28,28.57143,review,98
+east,4,31,0.156,0.156,1.234,1.399,0,0,within,30

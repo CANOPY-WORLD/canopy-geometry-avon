@@ -1,0 +1,1011 @@
+{
+  "key": "severn_m48",
+  "sha": "252f71ce7d7492b7f786dbd77da8b6e787e7565bbffc3c0f8996727a5ca67016",
+  "title": "Severn Bridge · M48",
+  "method": "EA discrete return peak controls and dated EA or Welsh Government surface grids. Road heights and cable alignments are fitted. Dimensions of secondary members and the lower extent of supports are inferred. The submerged display limit carries no bathymetric meaning.",
+  "units": "EPSG:27700 plan, metres ODN vertically",
+  "mappedWays": [
+    "osm_w115306874",
+    "osm_w28124022",
+    "osm_w3390433",
+    "osm_w470680885",
+    "osm_w83266038"
+  ],
+  "station": [
+    0,
+    1799.23
+  ],
+  "components": {
+    "roadBays": 183,
+    "viaductPiers": 3,
+    "anchorages": 2,
+    "hangers": 340,
+    "mainCables": 2
+  },
+  "verticesChecked": 454524,
+  "degenerate": 0,
+  "checks": {
+    "controls": [
+      {
+        "label": "EastNorth",
+        "kind": "tower",
+        "station": 507.23,
+        "centre": [
+          356207.9889,
+          190051.6084
+        ],
+        "model": 138.38,
+        "reading": 138.38,
+        "radius": 3.76,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.36,
+            "absDelta": 0.02,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 138.37,
+            "absDelta": 0.01,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 136.26,
+            "absDelta": 2.12,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.36,
+            "absDelta": 0.02,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 136.31,
+            "absDelta": 2.07,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "dsm",
+            "peak": 136.287,
+            "absDelta": 2.093,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 138.37,
+            "absDelta": 0.01,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.02
+      },
+      {
+        "label": "EastSouth",
+        "kind": "tower",
+        "station": 507.23,
+        "centre": [
+          356195.6694,
+          190031.8363
+        ],
+        "model": 138.38,
+        "reading": 138.38,
+        "radius": 3.76,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.39,
+            "absDelta": 0.01,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 138.153,
+            "absDelta": 0.227,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 136.29,
+            "absDelta": 2.09,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.39,
+            "absDelta": 0.01,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 138.12,
+            "absDelta": 0.26,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "dsm",
+            "peak": 136.367,
+            "absDelta": 2.013,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 138.153,
+            "absDelta": 0.227,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.227
+      },
+      {
+        "label": "EastCentre",
+        "kind": "beam",
+        "station": 507.23,
+        "centre": [
+          356201.8292,
+          190041.7224
+        ],
+        "model": 87.705,
+        "reading": 86.75,
+        "radius": 2.34,
+        "pair": [
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 89.45,
+            "absDelta": 1.745,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 87.81,
+            "absDelta": 0.105,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 89.45,
+            "absDelta": 1.745,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 87.81,
+            "absDelta": 0.105,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 1.745
+      },
+      {
+        "label": "EastUpper",
+        "kind": "beam",
+        "station": 507.23,
+        "centre": [
+          356201.8292,
+          190041.7224
+        ],
+        "model": 133.095,
+        "reading": 132.14,
+        "radius": 2.34,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 133.15,
+            "absDelta": 0.055,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 133.196,
+            "absDelta": 0.101,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 126.93,
+            "absDelta": 6.165,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 133.15,
+            "absDelta": 0.055,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 133.16,
+            "absDelta": 0.065,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "dsm",
+            "peak": 130.08,
+            "absDelta": 3.015,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 133.196,
+            "absDelta": 0.101,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.101
+      },
+      {
+        "label": "WestNorth",
+        "kind": "tower",
+        "station": 1494.44,
+        "centre": [
+          355370.3135,
+          190573.9911
+        ],
+        "model": 138.46,
+        "reading": 138.46,
+        "radius": 3.76,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.52,
+            "absDelta": 0.06,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 137.33,
+            "absDelta": 1.13,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2005-12-05",
+            "type": "dsm",
+            "peak": 135.9,
+            "absDelta": 2.56,
+            "detected": true
+          },
+          {
+            "date": "2009-02-10",
+            "type": "dsm",
+            "peak": 136.23,
+            "absDelta": 2.23,
+            "detected": true
+          },
+          {
+            "date": "2011-03-19",
+            "type": "dsm",
+            "peak": 136.11,
+            "absDelta": 2.35,
+            "detected": true
+          },
+          {
+            "date": "2016-02-11",
+            "type": "dsm",
+            "peak": 136.49,
+            "absDelta": 1.97,
+            "detected": true
+          },
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 136.21,
+            "absDelta": 2.25,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.52,
+            "absDelta": 0.06,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 138.38,
+            "absDelta": 0.08,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 138.43,
+            "absDelta": 0.03,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 137.33,
+            "absDelta": 1.13,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 1.13
+      },
+      {
+        "label": "WestSouth",
+        "kind": "tower",
+        "station": 1494.44,
+        "centre": [
+          355357.9941,
+          190554.219
+        ],
+        "model": 138.46,
+        "reading": 138.46,
+        "radius": 3.76,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.52,
+            "absDelta": 0.06,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 137.37,
+            "absDelta": 1.09,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2005-12-05",
+            "type": "dsm",
+            "peak": 136.07,
+            "absDelta": 2.39,
+            "detected": true
+          },
+          {
+            "date": "2009-02-10",
+            "type": "dsm",
+            "peak": 135.4,
+            "absDelta": 3.06,
+            "detected": true
+          },
+          {
+            "date": "2011-03-19",
+            "type": "dsm",
+            "peak": 135.52,
+            "absDelta": 2.94,
+            "detected": true
+          },
+          {
+            "date": "2016-02-11",
+            "type": "dsm",
+            "peak": 136.27,
+            "absDelta": 2.19,
+            "detected": true
+          },
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 136.21,
+            "absDelta": 2.25,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 138.52,
+            "absDelta": 0.06,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 138.4,
+            "absDelta": 0.06,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 137.41,
+            "absDelta": 1.05,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 137.37,
+            "absDelta": 1.09,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 1.09
+      },
+      {
+        "label": "WestCentre",
+        "kind": "beam",
+        "station": 1494.44,
+        "centre": [
+          355364.1538,
+          190564.1051
+        ],
+        "model": 87.705,
+        "reading": 86.75,
+        "radius": 2.34,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 88.46,
+            "absDelta": 0.755,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 88.44,
+            "absDelta": 0.735,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 88.46,
+            "absDelta": 0.755,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 87.84,
+            "absDelta": 0.135,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 88.17,
+            "absDelta": 0.465,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 88.44,
+            "absDelta": 0.735,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.755
+      },
+      {
+        "label": "WestUpper",
+        "kind": "beam",
+        "station": 1494.44,
+        "centre": [
+          355364.1538,
+          190564.1051
+        ],
+        "model": 133.095,
+        "reading": 132.14,
+        "radius": 2.34,
+        "pair": [
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 132.79,
+            "absDelta": 0.305,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 132.43,
+            "absDelta": 0.665,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2005-12-05",
+            "type": "dsm",
+            "peak": 132.12,
+            "absDelta": 0.975,
+            "detected": true
+          },
+          {
+            "date": "2009-02-10",
+            "type": "dsm",
+            "peak": 122.75,
+            "absDelta": 10.345,
+            "detected": true
+          },
+          {
+            "date": "2011-03-19",
+            "type": "dsm",
+            "peak": 121.19,
+            "absDelta": 11.905,
+            "detected": true
+          },
+          {
+            "date": "2016-02-11",
+            "type": "dsm",
+            "peak": 115.91,
+            "absDelta": 17.185,
+            "detected": true
+          },
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 132.26,
+            "absDelta": 0.835,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 132.79,
+            "absDelta": 0.305,
+            "detected": true
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 133.19,
+            "absDelta": 0.095,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 133.1,
+            "absDelta": 0.005,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 132.43,
+            "absDelta": 0.665,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.665
+      }
+    ],
+    "road": {
+      "total": 360,
+      "paired": {
+        "n": 358,
+        "median": 0.0693,
+        "p95": 0.2109,
+        "max": 0.2323,
+        "over2": 0,
+        "percent": 0,
+        "state": "within"
+      },
+      "unpaired": {
+        "tower crossbeam": 2
+      },
+      "byTile": {
+        "b_-20_23": {
+          "total": 86,
+          "n": 86,
+          "median": 0.063,
+          "p95": 0.1116,
+          "max": 0.174,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        },
+        "b_-20_24": {
+          "total": 63,
+          "n": 62,
+          "median": 0.0633,
+          "p95": 0.0961,
+          "max": 0.1164,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        },
+        "b_-21_24": {
+          "total": 211,
+          "n": 210,
+          "median": 0.1028,
+          "p95": 0.2171,
+          "max": 0.2323,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        }
+      },
+      "pavementChecks": {
+        "samples": 165554,
+        "holes": 0,
+        "maximumQuarterMetreStep": 0.0078,
+        "maximumOffsetFromCurve": 0.068,
+        "boundaries": [
+          {
+            "s": 428.2452,
+            "left": "b_-20_23",
+            "right": "b_-20_24",
+            "step": 0.0052
+          },
+          {
+            "s": 744.9917,
+            "left": "b_-20_24",
+            "right": "b_-21_24",
+            "step": 0.0026
+          }
+        ]
+      }
+    },
+    "surface": {
+      "footprint": 58919,
+      "paired": {
+        "n": 58919,
+        "median": 0.2173,
+        "p95": 40.536,
+        "max": 91.365,
+        "over2": 11513,
+        "percent": 19.54,
+        "state": "within"
+      },
+      "byTile": {
+        "b_-20_23": {
+          "total": 13851,
+          "n": 13851,
+          "median": 0.147,
+          "p95": 34.3933,
+          "max": 67.8349,
+          "over2": 2294,
+          "percent": 16.562,
+          "state": "within"
+        },
+        "b_-20_24": {
+          "total": 10242,
+          "n": 10242,
+          "median": 0.1775,
+          "p95": 50.8332,
+          "max": 90.576,
+          "over2": 2147,
+          "percent": 20.963,
+          "state": "within"
+        },
+        "b_-21_24": {
+          "total": 34826,
+          "n": 34826,
+          "median": 0.2538,
+          "p95": 41.8001,
+          "max": 91.365,
+          "over2": 7072,
+          "percent": 20.307,
+          "state": "within"
+        }
+      },
+      "primary": {
+        "n": 58919,
+        "median": 0.1107,
+        "p95": 29.6428,
+        "max": 90.576,
+        "over2": 8537,
+        "percent": 14.489,
+        "state": "within"
+      },
+      "independent": {
+        "n": 58919,
+        "median": 0.203,
+        "p95": 32.1072,
+        "max": 91.365,
+        "over2": 8964,
+        "percent": 15.214,
+        "state": "within"
+      },
+      "otherEpoch": {
+        "2020-09-20_P_12096": 58615,
+        "2018-04-19_P_10632": 302,
+        "2017-03-13_P_10908": 2
+      },
+      "allPasses": {
+        "2005-12-05_P_3734": {
+          "n": 20473,
+          "median": 0.2734,
+          "p95": 45.8302,
+          "max": 124.448,
+          "over2": 4603,
+          "percent": 22.483,
+          "state": "within"
+        },
+        "2009-02-10_D0110864": {
+          "n": 30108,
+          "median": 0.4407,
+          "p95": 40.475,
+          "max": 131.4473,
+          "over2": 6208,
+          "percent": 20.619,
+          "state": "within"
+        },
+        "2011-03-19_D0139520": {
+          "n": 30470,
+          "median": 0.215,
+          "p95": 45.9157,
+          "max": 121.6518,
+          "over2": 6383,
+          "percent": 20.948,
+          "state": "within"
+        },
+        "2016-02-11_P_10431": {
+          "n": 32619,
+          "median": 0.2655,
+          "p95": 39.678,
+          "max": 136.9276,
+          "over2": 7437,
+          "percent": 22.8,
+          "state": "within"
+        },
+        "2017-03-13_P_10908": {
+          "n": 58788,
+          "median": 0.1605,
+          "p95": 24.9918,
+          "max": 91.298,
+          "over2": 7276,
+          "percent": 12.377,
+          "state": "within"
+        },
+        "2018-04-19_P_10632": {
+          "n": 58526,
+          "median": 0.6987,
+          "p95": 52.026,
+          "max": 128.5802,
+          "over2": 22548,
+          "percent": 38.526,
+          "state": "review"
+        },
+        "2019-03-23_P_11528": {
+          "n": 58772,
+          "median": 0.1105,
+          "p95": 29.3111,
+          "max": 90.576,
+          "over2": 8485,
+          "percent": 14.437,
+          "state": "within"
+        },
+        "2020-09-20_P_12096": {
+          "n": 58762,
+          "median": 0.2031,
+          "p95": 32.1447,
+          "max": 91.365,
+          "over2": 8922,
+          "percent": 15.183,
+          "state": "within"
+        }
+      },
+      "modelEpoch": {
+        "2019-03-23_P_11528": 58772,
+        "2020-09-20_P_12096": 147
+      }
+    },
+    "cables": [
+      {
+        "epoch": "2018-04-19",
+        "component": "main-hanger-zone",
+        "n": 6452,
+        "median": 0.13,
+        "p95": 0.4393,
+        "max": 76.8387,
+        "over2": 101,
+        "percent": 1.565,
+        "state": "within"
+      },
+      {
+        "epoch": "2018-04-19",
+        "component": "main-envelope",
+        "n": 655,
+        "median": 0.1628,
+        "p95": 0.4909,
+        "max": 1.3139,
+        "over2": 0,
+        "percent": 0.0,
+        "state": "within"
+      },
+      {
+        "epoch": "2019-03-23",
+        "component": "main-hanger-zone",
+        "n": 5646,
+        "median": 0.1102,
+        "p95": 0.5333,
+        "max": 76.7718,
+        "over2": 135,
+        "percent": 2.391,
+        "state": "within"
+      },
+      {
+        "epoch": "2019-03-23",
+        "component": "main-envelope",
+        "n": 659,
+        "median": 0.1472,
+        "p95": 0.7245,
+        "max": 3.3558,
+        "over2": 4,
+        "percent": 0.607,
+        "state": "within"
+      },
+      {
+        "epoch": "2020-09-20",
+        "component": "main-hanger-zone",
+        "n": 5919,
+        "median": 0.1416,
+        "p95": 0.5708,
+        "max": 76.7998,
+        "over2": 117,
+        "percent": 1.977,
+        "state": "within"
+      },
+      {
+        "epoch": "2020-09-20",
+        "component": "main-envelope",
+        "n": 533,
+        "median": 0.2488,
+        "p95": 0.8724,
+        "max": 4.5881,
+        "over2": 4,
+        "percent": 0.75,
+        "state": "within"
+      },
+      {
+        "epoch": "2024-04-12",
+        "component": "main-hanger-zone",
+        "n": 5421,
+        "median": 0.1434,
+        "p95": 0.7495,
+        "max": 76.8081,
+        "over2": 138,
+        "percent": 2.546,
+        "state": "within"
+      },
+      {
+        "epoch": "2024-04-12",
+        "component": "main-envelope",
+        "n": 623,
+        "median": 0.2271,
+        "p95": 0.7848,
+        "max": 44.5536,
+        "over2": 9,
+        "percent": 1.445,
+        "state": "within"
+      }
+    ],
+    "terrain": {
+      "heights": {
+        "2": {
+          "samples": 19062,
+          "interior": 18846,
+          "lowestNet": 13.819,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "east": {
+            "min": 0.0369,
+            "median": 0.0863,
+            "max": 0.1942
+          }
+        },
+        "4": {
+          "samples": 19062,
+          "interior": 18846,
+          "lowestNet": 13.8941,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "east": {
+            "min": 0.0531,
+            "median": 0.0838,
+            "max": 0.1919
+          }
+        },
+        "10": {
+          "samples": 19062,
+          "interior": 18846,
+          "lowestNet": 13.8941,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "east": {
+            "min": 0.0611,
+            "median": 0.0913,
+            "max": 0.1942
+          }
+        },
+        "20": {
+          "samples": 19062,
+          "interior": 18846,
+          "lowestNet": 13.8941,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "east": {
+            "min": 0.0531,
+            "median": 0.0838,
+            "max": 0.1919
+          }
+        }
+      },
+      "jointEast": {
+        "minimum": 0.0267,
+        "clipped": 0,
+        "n": 6561,
+        "worstAt": [
+          0.6,
+          -0.25
+        ],
+        "maxEdge": 0.1942
+      },
+      "bearings": 7,
+      "contact": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "minSkirt": [
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ]
+    },
+    "moduleJoin": {
+      "samples": 1151,
+      "maxDelta": 0.0002
+    }
+  },
+  "source": {
+    "m48": "https://historicengland.org.uk/listing/the-list/list-entry/1119760?section=official-list-entry",
+    "m48_profile": "https://severnbridges.org/2012/05/17/design-of-the-severn-bridge/",
+    "m48_build": "https://severnbridges.org/2012/05/17/building-the-severn-bridge/",
+    "ea_laser": "https://www.data.gov.uk/dataset/977a4ca4-1759-4f26-baa7-b566bd7ca7bf/lidar-point-cloud",
+    "wg": "https://datamap.gov.wales/layers/geonode%3Awelsh_government_lidar_tile_catalogue_2020_2023"
+  }
+}

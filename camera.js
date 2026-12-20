@@ -1,18 +1,22 @@
+import {openings,brookNote} from './openings.js?v=avon-lanes2';
+import {section as brookSection} from './brook-cut.js?v=avon-lanes2';
 import {design} from './design.mjs';
-import {mapContext} from './context.mjs';
-import {loadCatalogue} from './landmarks.js?v=5945624a6c23';
-import {markEvidence} from './proof.js?v=5945624a6c23';
-import {passageNote} from './passages.js?v=5945624a6c23';
-import {inspectHouse} from './buildings.js?v=5945624a6c23';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=5945624a6c23';
-import {bridgeEvidence} from './evidence.js?v=5945624a6c23';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=5945624a6c23';
-import {verified, loadModule} from './source.js?v=5945624a6c23';
-import {createBlend} from './blend.js?v=5945624a6c23';
-import {createSheets} from './sheets.js?v=5945624a6c23';
-import {overview} from './overview.js?v=5945624a6c23';
-import {visibleCells} from './viewport.js?v=5945624a6c23';
-import {drawPins} from './overview.js?v=5945624a6c23';
+import {mapContext} from './context.mjs?v=avon-estuary21';
+import {loadCatalogue} from './landmarks.js?v=avon-midford1';
+import {markEvidence} from './proof.js?v=avon-midford1';
+import {passageNote} from './passages.js?v=avon-midford1';
+import {roadContacts} from './approach.js?v=avon-midford1';
+import {inspectHouse} from './buildings.js?v=avon-port1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
+import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-lanes2';
+import {verified, loadModule} from './source.js?v=avon-surveys1';
+import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
+import {createBlend} from './blend.js?v=avon-estuary21';
+import {createSheets} from './sheets.js?v=avon-denny1';
+import {overview} from './overview.js?v=avon-surveys1';
+import {visibleCells} from './viewport.js?v=avon-estuary21';
+import {drawPins} from './overview.js?v=avon-surveys1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -68,10 +72,15 @@ export async function openCity(meta, onView, choose) {
   }
 
   const deckClaims=new Map();
+  const crossingsByTile=new Map();
   let current;
   async function loadLandmarks(){
     if(!current)current=loadCatalogue(meta,claims).then(ids=>{
       for(const m of meta.landmarks)if(ids.has(m.id))for(const key of m.spans)deckClaims.set(key,m.id);
+      for(const m of meta.landmarks)if(ids.has(m.id)&&m.plan)for(const t of m.geometryTiles){
+        if(!crossingsByTile.has(t))crossingsByTile.set(t,[]);
+        crossingsByTile.get(t).push(m);
+      }
       return ids;
     }).catch(err=>{current=null;console.warn('Using ordinary buildings and crossings',err);return new Set()});
     return current;
@@ -175,7 +184,9 @@ export async function openCity(meta, onView, choose) {
     if(payload.drape?.decks.length)addSpans(node,payload.drape.decks);
     if(payload.drape?.passages.length){
       for(const family of ['streets','paths','tracks']){
-        const rows=payload.drape.passages.filter(row=>row[6][2]===family);
+        const found=payload.drape.passages.filter(row=>row[6][2]===family);
+        const rows=family==='streets'?roadContacts(job,payload.parts[0],found):found;
+        if(rows!==found)node.userData.roadTies=rows.filter(r=>r[6][0]==='road contact').length;
         if(!rows.length)continue;
         addSpans(node,rows,family);
       }
@@ -213,7 +224,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=5945624a6c23',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-lanes2',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -349,7 +360,45 @@ export async function openCity(meta, onView, choose) {
       targetBox.append(note);
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
-    const audit=cells.get(tileID)?.survey;
+    const cell=cells.get(tileID),audit=cell?.survey;
+    const brook=openings[tileID];
+    const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
+    if(brook?.companion?.parts.includes(span)){
+      brookNote(targetBox,brook.companion.id,!!d.brook);
+    }else if(inspectBrook&&inspectBrook.r<4.6&&(!span||span===brook.id)){
+      if(inspectBrook.r<2.7)$('elevation').textContent=h.toFixed(2)+(brook.steps?' m ODN · original ground':' m ODN · inferred cutaway');
+      brookNote(targetBox,brook.id,true);
+    }else if(brook&&(span===brook.id||matches.some(m=>m.code===brook.id)))brookNote(targetBox,brook.id,!!d.brook);
+    else for(const m of matches)if(m.code.startsWith('osm_')&&brookNote(targetBox,m.code,false))break;
+    const denny=tileID==='b_-31_14'||tileID==='b_-31_15';
+    if(cell?.estuary){
+      const i=Math.max(0,Math.min(999,Math.floor(x-d.e)));
+      const j=Math.max(0,Math.min(999,Math.floor(y-d.n)));
+      const address=j*1000+i;
+      const within=runs=>{
+        let l=0,r=runs?.length||0;
+        while(l<r){const m=(l+r)>>>1;if(runs[m]<=address)l=m+1;else r=m}
+        return l%2===1;
+      };
+      const gap=within(cell.groundSource?.visual);
+      const supplier=within(cell.groundSource?.wg)?'Welsh Government 1 m DTM':'EA 1 m composite DTM';
+      const note=document.createElement('small');
+      note.className=gap?'surveyGap':'surveyOrigin';note.dataset.source=gap?'visual-only':supplier;
+      note.textContent=gap?'No DTM return in this pixel. Interpolated for display only.':supplier+' · source at this pixel';
+      targetBox.append(note);
+      if(denny&&within(cell.groundSource?.wg)){
+        const caution=document.createElement('small');
+        caution.className='surveyGap';
+        caution.dataset.terrain='denny';
+        caution.textContent='Denny Island · 1 April 2022 terrain. Earlier ground estimates disagree.';
+        targetBox.append(caution);
+      }
+      if(gap)$('elevation').textContent='Tidal survey gap · display only';
+      const water=document.createElement('small');
+      water.textContent='Estuary extension. No measured depth or tide stage is provided.';
+      targetBox.append(water);
+    }
+    showWaterCheck(targetBox,cell,x-d.e,y-d.n,meta.surveySheets,verified);
     if(audit){
       const item=document.createElement('details'),summary=document.createElement('summary');
       item.className='survey-check';item.dataset.tile=tileID;
@@ -357,15 +406,28 @@ export async function openCity(meta, onView, choose) {
       summary.textContent=tileID+' · '+(audit.review?'Survey dates disagree':audit.n?'Two-date terrain check':'No paired terrain sample');
       item.append(summary);
       const add=text=>{const line=document.createElement('small');line.textContent=text;item.append(line)};
-      add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      if(cell?.estuary){
+        add('Dry-land stations only. The two surfaces have separate survey dates. Coastal heights can vary.');
+        if(audit.support==='limited')add('Sparse paired observations. Tile-wide accuracy remains uncertain.');
+      }else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
       if(audit.n){
         add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
         if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
         if(audit.review){
           const [hits,context]=audit.quarry?[audit.quarry,'quarry areas']:[audit.wood,'woodland'];
-          add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
+          if(cell?.estuary)add('Survey heights disagree here. Treat the present ground as uncertain.');
+          else add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
         }
-      }else add('There is no common 25 m sample from two eligible surveys for this square.');
+      }else if(cell?.estuary&&!audit.groundStations)add('No dry land at the 25 m test spacing.');
+      else add('There is no common 25 m sample from two eligible surveys for this square.');
+      if(denny){
+        add('Denny Island spans two squares. Across all 2,128 land pixels the 2005–06 and 2022 ground models differ by a median of 5.14 m. Present heights are uncertain.');
+        const evidence=document.createElement('a');
+        evidence.href='docs/denny.csv';evidence.download='denny-terrain.csv';
+        evidence.textContent='Denny Island comparisons (CSV)';
+        item.append(evidence,document.createElement('br'));
+      }
+      terrainNotes(item,cell);
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }
@@ -381,7 +443,7 @@ export async function openCity(meta, onView, choose) {
         state.textContent='Disused crossing. Access is unconfirmed.';targetBox.append(state);
       }
     }
-    for(const {title,provider,style,code} of matches){
+    for(const {title,provider,style,code,fragment} of matches){
       if(code.startsWith('defra_')){
         renderReport(targetBox,code,meta.hydro.reported);
         continue;
@@ -389,9 +451,11 @@ export async function openCity(meta, onView, choose) {
       const block=document.createElement('div'),citation=document.createElement('small');
       block.textContent=title+(style?' · '+style.replaceAll('_',' '):'');
       citation.textContent=provider;block.append(citation);targetBox.append(block);
+      if(Object.hasOwn(meta.hydro.reported.byOutline,code))renderReport(block,code,meta.hydro.reported);
       pondNotice(block,code,meta.hydro);
       traceNotice(block,code,meta.hydro);
       flowNotice(block,code,meta.hydro);
+      fragmentNotice(block,cell,fragment);
     }
     $('probe').hidden=false;
     if(!$('layers').hidden)$('showLayers').click();
@@ -404,7 +468,7 @@ export async function openCity(meta, onView, choose) {
   let city, opening, fitting = false;
   function loadCity() {
     if (city || opening) return;
-    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6300, meta)
+    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 7000, meta)
       .then(group => {
         city = group;
         sheets.useRelief?.(group.userData.relief);
@@ -472,8 +536,10 @@ export async function openCity(meta, onView, choose) {
       const nearby=c.details&&view.span<=1800&&d<1750;
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
-      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':''),d,{
-        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,
+      const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':''),d,{
+        brook,
+        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
 
@@ -502,7 +568,12 @@ export async function openCity(meta, onView, choose) {
       const near = d < (close ? 1500 : 800);
       if (!intersects && !(mark.core && near && b)) continue;
       // Keep base buildings at broad scales and outside the camera neighbourhood.
-      if (mark.local && !mark.fallback && (view.span > 4200 || d > 850)) continue;
+      if(mark.plan){
+        // Long spans may be visible from the landing several tiles from the pivot.
+        const [x0,y0,,x1,y1]=mark.bounds;
+        const extent=Math.hypot(Math.max(x0-target.x,0,target.x-x1),Math.max(y0-target.y,0,target.y-y1));
+        if(view.span>6200||extent>Math.max(480,view.span*.83))continue;
+      }else if (mark.local && !mark.fallback && (view.span > 4200 || d > 850)) continue;
       if (mark.core && !near && view.span > 2100) continue;
       queue.push({...mark, key:mark.id, mode:'icon', icon:true, priority:d+450});
     }
@@ -527,6 +598,26 @@ export async function openCity(meta, onView, choose) {
           m.visible=on&&!loaded.has(m.userData.replacement);
         }
       canvas.dataset.landmarks=[...loaded.values()].filter(n=>n.userData.mark).map(n=>n.userData.mark.id).sort().join(',');
+      // A plan is draped until the corresponding verified scene has been installed.
+      // Each bank can load or fail independently on the shared Beachley tile.
+      const activeCrossings=new Set();
+      for(const [tile,bridges]of crossingsByTile){
+        const material=loaded.get('land:'+tile)?.children[0]?.material;
+        const surface=material?.userData?.drape;
+        if(!surface)continue;
+        const ready=bridges.filter(b=>loaded.get(b.id)?.userData?.mark?.sha===b.sha);
+        for(const b of ready)activeCrossings.add(b.id);
+        const state=ready.map(b=>b.id).join(' ');
+        if((surface.crossingState||'')===state)continue;
+        surface.crossingState=state;
+        surface.crossingIDs=ready.flatMap(b=>b.plan);
+        surface.crossingFill=ready.flatMap(b=>b.channel||[]);
+        surface.crossingApproaches=ready.flatMap(b=>b.approaches||[]);
+        repaint(material);
+      }
+      canvas.dataset.raisedCrossings=[...activeCrossings].sort().join(',');
+      canvas.dataset.brooks=Object.keys(openings).map(k=>loaded.get('land:'+k)?.children[0]?.material?.userData?.drape?.brook?.id).filter(Boolean).sort().join(',');
+      canvas.dataset.roadTies=loaded.get('land:b_2_-4')?.userData.roadTies||0;
       const chamber=canvas.dataset.landmarks.split(',').includes('netham_lock');
       const waterway=loaded.get('land:b_-15_6')?.children[0];
       const raisedRoads=$('layers').querySelector('[value="bridge"]').checked;
@@ -535,6 +626,11 @@ export async function openCity(meta, onView, choose) {
       const opening=waterway?.material?.userData?.drape?.netham;
       if(opening)canvas.dataset.nethamCut=String(opening.changed);
       else delete canvas.dataset.nethamCut;
+      const works=loaded.get('bristol_works');
+      if(works){
+        const items=works.children.filter(m=>m.visible&&m.userData.markLayer==='sewage');
+        canvas.dataset.works=String(new Set(items.map(m=>m.userData.section)).size);
+      }else delete canvas.dataset.works;
       const saltford=canvas.dataset.landmarks.split(',').includes('saltford_works');
       const waste=$('layers').querySelector('[value="sewage"]').checked;
       const land=loaded.get('land:b_-7_2')?.children[0]?.material;
@@ -597,7 +693,7 @@ export async function openCity(meta, onView, choose) {
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
         view.regional ? (city ? (sharp ? meta.active.toLocaleString('en-GB')+' terrain tiles · Overview' : 'Refining map…') : 'Opening overview…') :
-        ready ? (cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
+        ready ? (cells.get(focus)?.estuary?'Estuary · outside the catchment':cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
       $('retry').hidden = !failed.size;
     });
   }
@@ -626,7 +722,7 @@ export async function openCity(meta, onView, choose) {
   function changed(immediate = false) {
     if (!initialized) return;
     canvas.dataset.state = 'loading';
-    const tx=clamp(target.x,-32000,34000),ty=clamp(target.y,-36000,32000);
+    const tx=clamp(target.x,meta.extent[0]-1000,meta.extent[2]+2000),ty=clamp(target.y,-36000,32000);
     const surface=fieldAt(tx,ty);
     const z=(!fitting?focusedHeight(tx,ty):undefined)??(surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z);
     const shift=new T.Vector3(tx,ty,z).sub(target);
@@ -713,10 +809,10 @@ export async function openCity(meta, onView, choose) {
     fitting = true;
     focus = 'whole';
     landmark = null;
-    target.set(1000,-2000,0);
+    target.set((meta.extent[0]+meta.extent[2])/2,(meta.extent[1]+meta.extent[3])/2,0);
     camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(40000).add(target);
     controls.minZoom = Math.min(width/90000,height/88000);
-    camera.zoom = Math.min(width/78000,height/71000);
+    camera.zoom = Math.min(width/(meta.extent[2]-meta.extent[0]+13000),height/71000);
     controls.update();
     initialized = true;
     changed(true);

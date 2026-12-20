@@ -1,0 +1,588 @@
+{
+  "key": "wye_bridge",
+  "sha": "1a6675ccd7188f85372f5f1fef7b4cc3d97e8b21223a24af6e22b71eefad2204",
+  "title": "Wye Bridge",
+  "method": "EA discrete return peak controls and dated EA or Welsh Government surface grids. Road heights and cable alignments are fitted. Dimensions of secondary members and the lower extent of supports are inferred. The submerged display limit carries no bathymetric meaning.",
+  "units": "EPSG:27700 plan, metres ODN vertically",
+  "mappedWays": [
+    "osm_w115306873",
+    "osm_w115306875",
+    "osm_w115306876",
+    "osm_w28124026",
+    "osm_w28124038",
+    "osm_w28124040",
+    "osm_w4324255",
+    "osm_w470703758",
+    "osm_w83266036",
+    "osm_w470703757"
+  ],
+  "station": [
+    1799.23,
+    2997.063
+  ],
+  "components": {
+    "roadBays": 123,
+    "viaductPiers": 14,
+    "stays": 8
+  },
+  "verticesChecked": 245064,
+  "degenerate": 0,
+  "checks": {
+    "controls": [
+      {
+        "label": "BeachleyTower",
+        "kind": "tower",
+        "station": 2545.55,
+        "centre": [
+          354471.9979,
+          191119.8808
+        ],
+        "model": 63.818,
+        "reading": 63.818,
+        "radius": 2.18,
+        "pair": [
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 63.8,
+            "absDelta": 0.018,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 63.86,
+            "absDelta": 0.042,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2005-12-05",
+            "type": "dsm",
+            "peak": 55.49,
+            "absDelta": 8.328,
+            "detected": true
+          },
+          {
+            "date": "2009-02-10",
+            "type": "dsm",
+            "peak": 48.54,
+            "absDelta": 15.278,
+            "detected": false
+          },
+          {
+            "date": "2011-03-19",
+            "type": "dsm",
+            "peak": 26.83,
+            "absDelta": 36.988,
+            "detected": false
+          },
+          {
+            "date": "2016-02-11",
+            "type": "dsm",
+            "peak": 26.7,
+            "absDelta": 37.118,
+            "detected": false
+          },
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 61.01,
+            "absDelta": 2.808,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 27.39,
+            "absDelta": 36.428,
+            "detected": false
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 63.8,
+            "absDelta": 0.018,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 63.86,
+            "absDelta": 0.042,
+            "detected": true
+          },
+          {
+            "date": "2022-04-01",
+            "type": "dsm",
+            "peak": 63.86,
+            "absDelta": 0.042,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 35.84,
+            "absDelta": 27.978,
+            "detected": false
+          }
+        ],
+        "paired": true,
+        "error": 0.042
+      },
+      {
+        "label": "GwentTower",
+        "kind": "tower",
+        "station": 2779.9,
+        "centre": [
+          354273.1427,
+          191243.8831
+        ],
+        "model": 63.806,
+        "reading": 63.806,
+        "radius": 2.18,
+        "pair": [
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 63.68,
+            "absDelta": 0.126,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 63.76,
+            "absDelta": 0.046,
+            "detected": true
+          }
+        ],
+        "history": [
+          {
+            "date": "2005-12-05",
+            "type": "dsm",
+            "peak": 49.63,
+            "absDelta": 14.176,
+            "detected": false
+          },
+          {
+            "date": "2009-02-10",
+            "type": "dsm",
+            "peak": 57.75,
+            "absDelta": 6.056,
+            "detected": true
+          },
+          {
+            "date": "2011-03-19",
+            "type": "dsm",
+            "peak": 58.9,
+            "absDelta": 4.906,
+            "detected": true
+          },
+          {
+            "date": "2016-02-11",
+            "type": "dsm",
+            "peak": 50.42,
+            "absDelta": 13.386,
+            "detected": false
+          },
+          {
+            "date": "2017-03-13",
+            "type": "dsm",
+            "peak": 56.82,
+            "absDelta": 6.986,
+            "detected": true
+          },
+          {
+            "date": "2018-04-19",
+            "type": "point",
+            "peak": 28.91,
+            "absDelta": 34.896,
+            "detected": false
+          },
+          {
+            "date": "2019-03-23",
+            "type": "point",
+            "peak": 63.68,
+            "absDelta": 0.126,
+            "detected": true
+          },
+          {
+            "date": "2020-09-20",
+            "type": "point",
+            "peak": 63.84,
+            "absDelta": 0.034,
+            "detected": true
+          },
+          {
+            "date": "2022-04-01",
+            "type": "dsm",
+            "peak": 63.89,
+            "absDelta": 0.084,
+            "detected": true
+          },
+          {
+            "date": "2024-04-12",
+            "type": "point",
+            "peak": 63.76,
+            "absDelta": 0.046,
+            "detected": true
+          }
+        ],
+        "paired": true,
+        "error": 0.126
+      }
+    ],
+    "road": {
+      "total": 240,
+      "paired": {
+        "n": 240,
+        "median": 0.1003,
+        "p95": 0.1447,
+        "max": 0.1684,
+        "over2": 0,
+        "percent": 0,
+        "state": "within"
+      },
+      "unpaired": {},
+      "byTile": {
+        "b_-21_24": {
+          "total": 25,
+          "n": 25,
+          "median": 0.05,
+          "p95": 0.0627,
+          "max": 0.0647,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        },
+        "b_-22_24": {
+          "total": 80,
+          "n": 80,
+          "median": 0.0895,
+          "p95": 0.1284,
+          "max": 0.1429,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        },
+        "b_-22_25": {
+          "total": 135,
+          "n": 135,
+          "median": 0.1104,
+          "p95": 0.1514,
+          "max": 0.1684,
+          "over2": 0,
+          "percent": 0,
+          "state": "within"
+        }
+      },
+      "pavementChecks": {
+        "samples": 110239,
+        "holes": 0,
+        "maximumQuarterMetreStep": 0.0073,
+        "maximumOffsetFromCurve": 0.0074,
+        "boundaries": [
+          {
+            "s": 1923.2127,
+            "left": "b_-21_24",
+            "right": "b_-22_24",
+            "step": 0.0072
+          },
+          {
+            "s": 2318.6576,
+            "left": "b_-22_24",
+            "right": "b_-22_25",
+            "step": 0.0032
+          }
+        ]
+      }
+    },
+    "surface": {
+      "footprint": 36918,
+      "paired": {
+        "n": 36918,
+        "median": 0.158,
+        "p95": 6.0837,
+        "max": 38.0759,
+        "over2": 2732,
+        "percent": 7.4,
+        "state": "within"
+      },
+      "byTile": {
+        "b_-21_24": {
+          "total": 3872,
+          "n": 3872,
+          "median": 0.1125,
+          "p95": 2.5432,
+          "max": 22.5691,
+          "over2": 208,
+          "percent": 5.372,
+          "state": "within"
+        },
+        "b_-22_24": {
+          "total": 12169,
+          "n": 12169,
+          "median": 0.1421,
+          "p95": 1.2744,
+          "max": 19.6343,
+          "over2": 481,
+          "percent": 3.953,
+          "state": "within"
+        },
+        "b_-22_25": {
+          "total": 20877,
+          "n": 20877,
+          "median": 0.1807,
+          "p95": 11.1464,
+          "max": 38.0759,
+          "over2": 2043,
+          "percent": 9.786,
+          "state": "within"
+        }
+      },
+      "primary": {
+        "n": 36918,
+        "median": 0.0875,
+        "p95": 1.3998,
+        "max": 36.5871,
+        "over2": 1682,
+        "percent": 4.556,
+        "state": "within"
+      },
+      "independent": {
+        "n": 36918,
+        "median": 0.1452,
+        "p95": 1.6606,
+        "max": 38.0759,
+        "over2": 1188,
+        "percent": 3.218,
+        "state": "within"
+      },
+      "otherEpoch": {
+        "2020-09-20_P_12096": 3872,
+        "2022-04-01_31": 33046
+      },
+      "allPasses": {
+        "2005-12-05_P_3734": {
+          "n": 36918,
+          "median": 0.1156,
+          "p95": 5.7797,
+          "max": 36.5371,
+          "over2": 2790,
+          "percent": 7.557,
+          "state": "within"
+        },
+        "2009-02-10_D0110864": {
+          "n": 36918,
+          "median": 0.0942,
+          "p95": 1.6072,
+          "max": 36.866,
+          "over2": 1760,
+          "percent": 4.767,
+          "state": "within"
+        },
+        "2011-03-19_D0139520": {
+          "n": 32417,
+          "median": 0.1474,
+          "p95": 3.0823,
+          "max": 37.868,
+          "over2": 1816,
+          "percent": 5.602,
+          "state": "within"
+        },
+        "2016-02-11_P_10431": {
+          "n": 36918,
+          "median": 0.1051,
+          "p95": 6.2551,
+          "max": 37.888,
+          "over2": 3098,
+          "percent": 8.392,
+          "state": "within"
+        },
+        "2017-03-13_P_10908": {
+          "n": 36918,
+          "median": 0.086,
+          "p95": 1.2941,
+          "max": 36.658,
+          "over2": 1579,
+          "percent": 4.277,
+          "state": "within"
+        },
+        "2018-04-19_P_10632": {
+          "n": 36906,
+          "median": 0.1245,
+          "p95": 2.6809,
+          "max": 37.888,
+          "over2": 1954,
+          "percent": 5.295,
+          "state": "within"
+        },
+        "2019-03-23_P_11528": {
+          "n": 36918,
+          "median": 0.0875,
+          "p95": 1.3998,
+          "max": 36.5871,
+          "over2": 1682,
+          "percent": 4.556,
+          "state": "within"
+        },
+        "2020-09-20_P_12096": {
+          "n": 30452,
+          "median": 0.0905,
+          "p95": 1.9355,
+          "max": 36.679,
+          "over2": 1502,
+          "percent": 4.932,
+          "state": "within"
+        },
+        "2022-04-01_31": {
+          "n": 33046,
+          "median": 0.1496,
+          "p95": 1.6598,
+          "max": 38.0759,
+          "over2": 1015,
+          "percent": 3.071,
+          "state": "within"
+        }
+      },
+      "modelEpoch": {
+        "2019-03-23_P_11528": 36918
+      }
+    },
+    "cables": [
+      {
+        "epoch": "2018-04-19",
+        "component": "central-stays",
+        "n": 78,
+        "median": 0.3508,
+        "p95": 0.7483,
+        "max": 0.7843,
+        "over2": 0,
+        "percent": 0.0,
+        "state": "within"
+      },
+      {
+        "epoch": "2019-03-23",
+        "component": "central-stays",
+        "n": 710,
+        "median": 0.3306,
+        "p95": 0.6908,
+        "max": 0.9175,
+        "over2": 0,
+        "percent": 0.0,
+        "state": "within"
+      },
+      {
+        "epoch": "2020-09-20",
+        "component": "central-stays",
+        "n": 646,
+        "median": 0.2718,
+        "p95": 0.7156,
+        "max": 0.9798,
+        "over2": 0,
+        "percent": 0.0,
+        "state": "within"
+      },
+      {
+        "epoch": "2024-04-12",
+        "component": "central-stays",
+        "n": 219,
+        "median": 0.2542,
+        "p95": 0.4774,
+        "max": 0.836,
+        "over2": 0,
+        "percent": 0.0,
+        "state": "within"
+      }
+    ],
+    "terrain": {
+      "heights": {
+        "2": {
+          "samples": 12699,
+          "interior": 12564,
+          "lowestNet": 8.7125,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "west": {
+            "min": 0.049,
+            "median": 0.1471,
+            "max": 0.2354
+          }
+        },
+        "4": {
+          "samples": 12699,
+          "interior": 12564,
+          "lowestNet": 8.714,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "west": {
+            "min": 0.0521,
+            "median": 0.1471,
+            "max": 0.2605
+          }
+        },
+        "10": {
+          "samples": 12699,
+          "interior": 12564,
+          "lowestNet": 8.7184,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "west": {
+            "min": 0.0521,
+            "median": 0.1471,
+            "max": 0.2605
+          }
+        },
+        "20": {
+          "samples": 12699,
+          "interior": 12564,
+          "lowestNet": 8.8567,
+          "clippedOutsideLandings": 0,
+          "clippedTotal": 0,
+          "west": {
+            "min": 0.0521,
+            "median": 0.1471,
+            "max": 0.2605
+          }
+        }
+      },
+      "jointWest": {
+        "minimum": 0.0219,
+        "clipped": 0,
+        "n": 6561,
+        "worstAt": [
+          2996.863,
+          1.0
+        ],
+        "maxEdge": 0.2976
+      },
+      "bearings": 14,
+      "contact": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "minSkirt": [
+        1.1718,
+        1.1618,
+        1.1198,
+        1.15
+      ]
+    },
+    "moduleJoin": {
+      "samples": 1151,
+      "maxDelta": 0.0002
+    }
+  },
+  "source": {
+    "wye": "https://historicengland.org.uk/listing/the-list/list-entry/1119761?section=overview",
+    "wye_spans": "https://b2.co.uk/world-bridges/wye-bridge/",
+    "wye_strength": "https://severnbridges.org/2020/01/27/modification-and-strengthening-of-wye-bridge-and-viaducts/",
+    "m48_build": "https://severnbridges.org/2012/05/17/building-the-severn-bridge/",
+    "ea_laser": "https://www.data.gov.uk/dataset/977a4ca4-1759-4f26-baa7-b566bd7ca7bf/lidar-point-cloud",
+    "wg": "https://datamap.gov.wales/layers/geonode%3Awelsh_government_lidar_tile_catalogue_2020_2023"
+  }
+}

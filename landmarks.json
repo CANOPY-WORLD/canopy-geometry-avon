@@ -1,17 +1,33 @@
 {
   "note": "Each scene embeds its world pose in east, north, ODN metres and yaw degrees. A narrow margin keeps incomplete or discrepant evidence visible. Hide claims apply only after assembly. Group hashes cover full expressions without trailing commas.",
-  "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0.",
+  "credits": "© OpenStreetMap contributors and Overture Maps, ODbL 1.0. Contains OS data © Crown copyright and database right 2026. Contains Environment Agency information, OGL v3.0. The Severn crossings also use Welsh Government LiDAR under the Open Government Licence v3.0.",
   "tiles": {
-    "b_-20_6": "d5f561b6c8c24dbc028338a189a3241dfad38d057812c4d77c74841a4f9da928",
-    "b_-20_7": "2fd280d4b030659f08dee6a66ad0ffa50824af1722930e5db7b988b512571896",
-    "b_-1_-2": "1c1c068649164780c891dcbd605c885e2afe52d1712fdbc4b8af92c1d07ec985",
-    "b_-2_-1": "f32988a9ba0647f7e38f58f745186bad78de20003180ba7f8b95bc3772eb0e22",
-    "b_-18_6": "2e9cd72556192aa891fa65fbab5b787ee302706433f6427c632657e682244677",
-    "b_-18_7": "feea1c0bf017abdc842942b415fbf5582f1419f38e0ea843bc850c05a69bd030",
-    "b_-19_6": "c689825bea22fdcfe639601c7b1f1868bfa0e2ce084dd4cde1e86a3c6705ee56",
-    "b_-17_6": "d8c2081562a01fbd83ae70c4dae445dfc742835eb39055ff634393980f805dd0",
-    "b_-7_2": "1ad21e28b5ea8077a0ab670ba8818fa8c951988d0abd9645cba1a9d6cd5af936",
-    "b_-15_6": "a4bd57ec7fc06ac3e234154d03f40f5255c6ef10df8150bf91115534a159eed0"
+    "b_-20_6": "fde568d8150fa0f4358b5a811b016462519f58f45b7e4e8efc8ddd6d8bfa3f20",
+    "b_-20_7": "26c2f5e5bc2b276922d23e2195d44087e09807c74aa9dc581970e49839a07a69",
+    "b_-1_-2": "ada64997105dca3384c1df4ce402b0b49c814a70e6d3e6a0dc0bf9070472f036",
+    "b_-2_-1": "ec0b06376e13b850abbc617277cb7e937a862947f5103585f142ff8cbbcbc1d8",
+    "b_-18_6": "24ff818d82036a2b806e0be4ae235079fc8c4f7d6dd24e7584ad413d9f6b511c",
+    "b_-18_7": "56fc6849f73d9d0d4b4e2bebf94138d15c69b28261e57973c9055e85a5a7f4b0",
+    "b_-19_6": "5a31afba478c3ea2c83f6fb954ad7bde35e58b2e24a5dbbd33f563ebeb4a3b93",
+    "b_-17_6": "137ca05522ca8e234a32d77ffdf7f8144dedc626969b8171a11a456be0d23f93",
+    "b_-7_2": "1a117973f2a52a03cbcd921473ac31a79c0306f1047a70b2f385c1693f366a66",
+    "b_-15_6": "ad4199002dd158234f0cde699c99dc00ebd7e31d462ce322da8beac096ff63fe",
+    "b_-22_19": "889205a87d37abc5fecae1952e9b4aa3a71727d525ae03c12d4689b28fdb8e85",
+    "b_-23_19": "27b6f5f71209300d6b1a7fd240bce3f9ff4e9990fa22d1011c5a3936d89ee414",
+    "b_-24_19": "cfafc2f537ac2e90585f006acf330bcc87ebc056bd6e05d84f80c55a369b829d",
+    "b_-24_20": "fab3ab75d9c4ee014738b812e9a7b043df5f9ab94a3b8ec11b61b9e1c58ab53f",
+    "b_-25_20": "8b2f703aab0a5125097cad73691a039e35ea03deef033a2ed490fe50f5fe579b",
+    "b_-26_20": "75921815c900e9f7d5d831d6a53ff6a4d72fdf11cf150f5e2e907b119cfeb6c1",
+    "b_-26_21": "6c473ad546ef32d245f40d6ab118f7084131a2adb2cd6988940e455ef1a06646",
+    "b_-27_21": "bdae4f47a15c80fe3ec6ba86d687ccd076deb8e8a20fb14f36ad894dadd48f55",
+    "b_-20_23": "237f35150e898a8bef7c5d88fe8e762ce6b512760824af38a1d3a21c742078ee",
+    "b_-20_24": "b3c8e7dbe0cc125f6285221a8995a9b67e12ea614131b3a1e1e851c9d404984f",
+    "b_-21_24": "21a5e1dc99e986b085b535b4ed58afa8976016ec9fa5b92c1fbd823cef2218e1",
+    "b_-22_24": "c7beee06eca7f3632257de3af767e5156dce4c7fc94d0728ad7e38d8bb8f4a6f",
+    "b_-22_25": "afb9956beaf1d62be6250ccecc6707b07e8ff1793c21bd30ec120df87bb37a05",
+    "b_-23_13": "75a9e94aa429cf475dd2d8337682b7aca0ac3011cd2e2b655a806f26d0791198",
+    "b_2_-4": "52305e8a5d8957b654dce46c3b337eba37b5918229fc6281fd03ba887bbf70db",
+    "b_2_-5": "7f3f28a971bf724c8ded050be40313126242ccc3349cdbb9dd85cd6d8f8dde58"
   },
   "existing": [],
   "landmarks": [
@@ -29,8 +45,8 @@
         0,
         31.67201
       ],
-      "sha": "1ee66bf1d1fe65fb96676337e15f28746aa1df59a38b403cd89979d825c22ebd",
-      "bytes": 1480579,
+      "sha": "c2285876d6695c394b4dbb6c0fec07c34419873fd0212026faf5a556bfd72ab2",
+      "bytes": 1481341,
       "hide": [
         {
           "tile": "b_-20_7",
@@ -69,8 +85,8 @@
       ],
       "proof": {
         "path": "landmarks/clifton_suspension_bridge/evidence.json",
-        "bytes": 11192,
-        "sha": "96b598967aa5baaf5e5bf3df3ca4292cfef0ccf90aac3b20ab3e9457d5b6525d"
+        "bytes": 12693,
+        "sha": "1d95d5b39b763015f6936cda0351c496546b85dde83f90e44bad95ec63d1f113"
       },
       "check": {
         "peak": "within",
@@ -86,7 +102,7 @@
         3161.13722,
         106.624
       ],
-      "parts": 12391,
+      "parts": 12399,
       "spanCheck": [
         "review",
         216,
@@ -109,8 +125,8 @@
         0,
         31.02489
       ],
-      "sha": "6b68dae07bbf7fdc0b4e0ff9ee6d36eebd22aa3702f8c883bd8ed009e0aae06f",
-      "bytes": 706207,
+      "sha": "8368e9c0343aedc99dd2d570f07b9c77ad1dc63e8e7fbc87cf75b61c40842498",
+      "bytes": 706496,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -207,8 +223,8 @@
       ],
       "proof": {
         "path": "landmarks/pulteney_bridge/evidence.json",
-        "bytes": 25342,
-        "sha": "ec0ba34953780c8bc6789d197a129dc1f34bedd089559239f58e9ab325058e90"
+        "bytes": 26839,
+        "sha": "e8a1da35a791d6f8dcbd6875dd83879d06151452604ac7e5967221e031ca0063"
       },
       "check": {
         "peak": "within",
@@ -247,13 +263,13 @@
         0,
         7.31
       ],
-      "sha": "bcbdc180e5d773d78e3c7424e870e1662fa916dbae57b374c35391d6c85aff40",
-      "bytes": 2087693,
+      "sha": "328d6ba8897f871c6857c1d7ae42b0b7112d46efc3af287737fd065ab523f7d1",
+      "bytes": 2372722,
       "hide": [
         {
           "tile": "b_-1_-2",
           "group": "bld_osm_w39333604",
-          "groupSha": "8e9e7c4c72dd06550472cfff2f7f0bed1513f1b71c7646c19f366abce4bf1bdc"
+          "groupSha": "5ae1bd7f5ace903083310f6e62ef518b0d3237dc0909d2191b6617171fba5913"
         }
       ],
       "margin": "narrow",
@@ -274,8 +290,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 23239,
-        "sha": "ef548fe1e4c647ebacebcd7c1f5e502da7494d6e32fafeb02b80c544883baee8"
+        "bytes": 39542,
+        "sha": "02dc3e3c7f1f1bf70b348fcf253a58e45219440dfcfc859b1bfbaabddc927cda"
       },
       "check": {
         "peak": "review",
@@ -288,10 +304,10 @@
         -5252.34595,
         20.411,
         -4841.61127,
-        -5208.35805,
+        -5208.35288,
         73.688
       ],
-      "parts": 13561
+      "parts": 16456
     },
     {
       "key": "roman_baths",
@@ -306,8 +322,8 @@
         0,
         16.1452
       ],
-      "sha": "ddab9074d4bc6c3ebd7a27cbc64fb57a26cc6a48265f645dd409b5a83e11669d",
-      "bytes": 1299012,
+      "sha": "00916d8ed37165f286444b2b9779672063ea97429913ed735dd4b32eb12870cf",
+      "bytes": 1305919,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -345,8 +361,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/roman_baths/evidence.json",
-        "bytes": 21748,
-        "sha": "b3ecbaa9b13e05ee4536b6aae5bf3f7891ebdb29360b566d7d44b160523b19cd"
+        "bytes": 23233,
+        "sha": "c0cf74bf17a4acb1a2ba54099c4016bef0dec8fecbd636510488dd1205a9dbb0"
       },
       "check": {
         "peak": "within",
@@ -362,7 +378,7 @@
         -5242.87689,
         42.613
       ],
-      "parts": 10143
+      "parts": 10213
     },
     {
       "key": "royal_crescent",
@@ -377,8 +393,8 @@
         0,
         0
       ],
-      "sha": "e4dbad49cb6296ba39a4a06cb42b9d98a625767ba9a48a9bb2f7cf8d224a89a6",
-      "bytes": 2980152,
+      "sha": "1e844ced9eacfd411068424998580a2e95f6b0a0f969fcea204b093bca232d3f",
+      "bytes": 2975543,
       "hide": [
         {
           "tile": "b_-2_-1",
@@ -551,8 +567,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/royal_crescent/evidence.json",
-        "bytes": 59021,
-        "sha": "c74aeca43d39bc7135ca641ea9f02c069312d67af19c73201bbae1445062117e"
+        "bytes": 60523,
+        "sha": "6353d4b1fb603138394b8deba8f8cc719adf161c415581d6bd28170be8d33c68"
       },
       "check": {
         "peak": "within",
@@ -568,7 +584,7 @@
         -4539.346,
         71.94
       ],
-      "parts": 30709
+      "parts": 30655
     },
     {
       "key": "the_circus",
@@ -583,8 +599,8 @@
         0,
         0
       ],
-      "sha": "5406d0a8f5324edfb1199e32cb4db13ada2c8ca0f80834c3b9ccee2458fcad4e",
-      "bytes": 3767796,
+      "sha": "7b60ebe09a0fc4df6c4a4a8f391d1e75b0b14c578266b734268e00eab2b0c8fd",
+      "bytes": 3755062,
       "hide": [
         {
           "tile": "b_-2_-1",
@@ -734,7 +750,7 @@
         {
           "tile": "b_-2_-1",
           "group": "bld_osm_w676607669",
-          "groupSha": "7fbdee6753607ad59af7aa48b1493f35d9448a1daaff7599c2b7ac1af1409136"
+          "groupSha": "95d69cb50d802bc191e8cad610832c686a561eaf48e3e3610bd07064a3241ef2"
         },
         {
           "tile": "b_-2_-1",
@@ -775,8 +791,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/the_circus/evidence.json",
-        "bytes": 65412,
-        "sha": "3be3a19f3e41d285c8669f878ce3b5c198372bd72cb0cff4564d5bd73e0cb715"
+        "bytes": 66912,
+        "sha": "ef0c2df6ed4948c40a4581d530b757f76ec36496bfa556e442293b3d56d23ee4"
       },
       "check": {
         "peak": "within",
@@ -792,7 +808,7 @@
         -4661.08908,
         66.99
       ],
-      "parts": 40642
+      "parts": 40483
     },
     {
       "key": "bristol_cathedral",
@@ -807,8 +823,8 @@
         0,
         4.127
       ],
-      "sha": "4b66b06fe2813eeb16fcc4289890a4f0851ea908c71758af048ae0f10614d7a0",
-      "bytes": 3919578,
+      "sha": "1b7103b316d04fe5a9b92834fe9bc55ef62d5f00bc8b724e6318e4b5c08d7866",
+      "bytes": 4028252,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -841,8 +857,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 37734,
-        "sha": "e25409df6648813484fbb5ba9e5697f2a9ad4465efabbe5c39a87d0d6d57700b"
+        "bytes": 53584,
+        "sha": "e2b184b19bc3132fa7e1905a0616aac131e310ba3dc13f58f3f1bc6cf409f128"
       },
       "check": {
         "peak": "review",
@@ -854,11 +870,11 @@
         -21690.94273,
         2645.07881,
         13.051,
-        -21592.54004,
+        -21591.0828,
         2711.13284,
         59.921
       ],
-      "parts": 21709
+      "parts": 22594
     },
     {
       "key": "wills_memorial_building",
@@ -873,8 +889,8 @@
         0,
         -18.975
       ],
-      "sha": "45ee3defe9241088e9de481c4e6b1abde429f0d00ce0efb667fe0fb082476c95",
-      "bytes": 3214897,
+      "sha": "0f16497dc92846771b1cd3820e19b54532f100e8770f3ef8ec94e4bf8c282a28",
+      "bytes": 3500425,
       "hide": [
         {
           "tile": "b_-18_7",
@@ -883,7 +899,7 @@
         }
       ],
       "margin": "narrow",
-      "condition": "Roof ridges and tower levels use EA point returns from 2016 and 2019. The full paired surface exceeds the 25% tolerance. The north apron, aisle edges, carved parapet and corner pinnacles are inferred or need review.",
+      "condition": "The two-date test is close to its limit. Both surveys informed the fit. The north apron, aisle edges, carved parapet and corner pinnacles remain uncertain. Raw wall returns and the more conservative union of old and new sample positions need review.",
       "focus": [
         68.741,
         158,
@@ -903,24 +919,24 @@
       "spans": [],
       "proof": {
         "path": "landmarks/wills_memorial_building/evidence.json",
-        "bytes": 31997,
-        "sha": "9e37328d9d46dcada225d7d20c97bb2c6d3c3a681d22f602a3c0a27b941eab3f"
+        "bytes": 51587,
+        "sha": "92e3edc6ff1a8bb5b2b12f2be0c057d37ed1eb0b35a375b24b3cf070002d9253"
       },
       "check": {
         "peak": "within",
         "controls": 16,
         "paired": 15,
-        "surface": "review"
+        "surface": "within"
       },
       "bounds": [
         -21935.94012,
-        3161.97335,
-        41.667,
-        -21811.38488,
-        3268.23034,
-        109.609
+        3161.58797,
+        41.963,
+        -21811.79225,
+        3268.1632,
+        109.614
       ],
-      "parts": 19636
+      "parts": 21830
     },
     {
       "key": "cabot_tower",
@@ -935,8 +951,8 @@
         0,
         36.088
       ],
-      "sha": "f46f56f5e72fa9fe842efe972a97868161947f8f3c7c3b36d157d8fba4da017b",
-      "bytes": 875019,
+      "sha": "7e6d102feeb21d2ed362a1b87f6bd286749bebcfbd92cfa2f63f549032cd61aa",
+      "bytes": 875181,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -962,8 +978,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/cabot_tower/evidence.json",
-        "bytes": 17936,
-        "sha": "fc8cac5a55e6aaf147f9ba41d464fb933dcdbb57159515c1fa9663729b2dcd1d"
+        "bytes": 19403,
+        "sha": "90c41ee31892d7f4e3a743217c1d4578b3ac4a596d31d42356d8eba7b64cb641"
       },
       "check": {
         "peak": "review",
@@ -979,7 +995,7 @@
         2962.71919,
         111.565
       ],
-      "parts": 7179
+      "parts": 7181
     },
     {
       "key": "bristol_temple_meads",
@@ -994,8 +1010,8 @@
         0,
         0
       ],
-      "sha": "d56536f7fa3eb24e818be55cbdf1613f4134a7e02fc048a0ea92e043375c4ad4",
-      "bytes": 3413660,
+      "sha": "d160744fb12c3df91c3ce39ba90227403a0a6c731578c74af9395a42df20099d",
+      "bytes": 3414054,
       "hide": [
         {
           "tile": "b_-17_6",
@@ -1015,7 +1031,7 @@
         {
           "tile": "b_-17_6",
           "group": "bld_osm_w224700660",
-          "groupSha": "4b8a82584326e03d2a3be8b89073806870fcc7f7bc1838870b67249b1555acd2"
+          "groupSha": "ae7cdebfbabab2cd89a5619d9640de8dec9ea84e2a42aa31a2f742c64b0ae52a"
         },
         {
           "tile": "b_-17_6",
@@ -1053,8 +1069,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_temple_meads/evidence.json",
-        "bytes": 35022,
-        "sha": "6d13eb2d7d66ce09f6b5ed4564b729ec683afbd235b2a627beb2a3a2b304dd80"
+        "bytes": 36531,
+        "sha": "15a9fe08f866e27dd1ca41b59ec6f7505cf0e1f3f3f166d2d1b40d60bcce177a"
       },
       "check": {
         "peak": "within",
@@ -1085,8 +1101,8 @@
         0,
         -26.15
       ],
-      "sha": "2636dd818785eada714c9e242858cea3f717194808c2b4724cc02524e05ed716",
-      "bytes": 1353204,
+      "sha": "21bc522d5fa558da6bdebe0e0f2bc4f433fd9afdf5d92ad759da4d25f5cbedd2",
+      "bytes": 1353129,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -1115,8 +1131,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/ss_great_britain/evidence.json",
-        "bytes": 37322,
-        "sha": "48a9cf0629a3d78782273445bee8d519d6d7a42d90c38c14ea0c1d76099b53f1"
+        "bytes": 38817,
+        "sha": "aee57ccb4c88ff6cc3220b282c2a1d45bf6c57b0ed1c0f05206c4b29a9b00c3d"
       },
       "check": {
         "peak": "review",
@@ -1132,7 +1148,7 @@
         2447.99412,
         45.169
       ],
-      "parts": 11499
+      "parts": 11501
     },
     {
       "key": "saltford_works",
@@ -1147,8 +1163,8 @@
         0,
         0
       ],
-      "sha": "60f83fb3ba02179eb7e5da6934277797544b1a442223f61d9b699447494a8022",
-      "bytes": 894594,
+      "sha": "d958f1072d7d8f29e759f0d0112a4a2dc987b7e990721bf2249708d021485939",
+      "bytes": 894550,
       "hide": [
         {
           "tile": "b_-7_2",
@@ -1292,8 +1308,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/saltford_works/evidence.json",
-        "bytes": 80873,
-        "sha": "1d2b7e9fad2b0042cbadf526c6a24768a33a252eb203435f464896f6a90c9d01"
+        "bytes": 82505,
+        "sha": "ba03c8dd2b689d9652f8438ebeb4d3da5cef09af7778d54b4eabacfa6015242f"
       },
       "check": {
         "peak": "within",
@@ -1324,8 +1340,8 @@
         0,
         0
       ],
-      "sha": "c6bec8e0ffc4968e8e8a879b2c975b001f34c22059d16ec69245eb5b2b6517d7",
-      "bytes": 583381,
+      "sha": "ada45365cb4d4f2334be4de4937f260c96d2d0ebc78cc497e58853fb99739569",
+      "bytes": 583195,
       "hide": [
         {
           "tile": "b_-15_6",
@@ -1364,8 +1380,8 @@
       ],
       "proof": {
         "path": "landmarks/netham_lock/evidence.json",
-        "bytes": 30334,
-        "sha": "01c485546b1439830827c6dc92b62c1667e2aba8647220c4657cf2472d347112"
+        "bytes": 32033,
+        "sha": "ba83b4ffacdc3ff683bedc7f71cc568a7e125f8bd6dea29b19c53a60d7c982dd"
       },
       "check": {
         "peak": "within",
@@ -1404,8 +1420,8 @@
         0,
         33.78
       ],
-      "sha": "5112c279914328ab27811a9699259bd20d1191d9daf9b5b1ef468ee9574500cf",
-      "bytes": 804726,
+      "sha": "54edbbf94b4f75bf8b3ebadb8ed82c04b2f49909a2a3d791f6d8ab2e3a4dff0d",
+      "bytes": 804910,
       "hide": [
         {
           "tile": "b_-17_6",
@@ -1456,8 +1472,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/brunels_old_station/evidence.json",
-        "bytes": 38145,
-        "sha": "848f73faf1a4ab1e7ed3c3cc35c9c0108bb0e0dfccee2b85595945d1f34f7f41"
+        "bytes": 39638,
+        "sha": "6977a1f23e6ea2ba42b1a4125722d7ca423e29fc7e736bc13b2244c36ab8f689"
       },
       "check": {
         "peak": "within",
@@ -1473,7 +1489,7 @@
         2450.25409,
         29.242
       ],
-      "parts": 7268
+      "parts": 7272
     },
     {
       "key": "bristol_city_hall",
@@ -1488,8 +1504,8 @@
         0,
         69.6255
       ],
-      "sha": "a19c23e2e8d429fcb979156f6b65d5c09385070a576120d6afc27014bd2e126e",
-      "bytes": 1364755,
+      "sha": "946ce04803ce08344e8e94cba2953632d3903651fec59fac6da8ed83f7c11506",
+      "bytes": 1365955,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -1519,8 +1535,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_city_hall/evidence.json",
-        "bytes": 47592,
-        "sha": "b6e2b6b44221b067e3acb447e3221559db5ec65fdbe4f06c9a37fdbd176b8708"
+        "bytes": 49077,
+        "sha": "e89e8aef0a82466608f7ff62d0b1ce843ae356d476e1211a7cc33f92196f8f1a"
       },
       "check": {
         "peak": "within",
@@ -1536,7 +1552,2219 @@
         2864.89123,
         44.867
       ],
-      "parts": 12612
+      "parts": 12616
+    },
+    {
+      "key": "severn_m4",
+      "name": "Prince of Wales Bridge · M4",
+      "tile": "b_-25_20",
+      "worldPose": [
+        -28423.58775,
+        16387.66363,
+        0,
+        0
+      ],
+      "sha": "99fa53469ec9e5fed8f2a56bfd9536b88dcae7656f5577e65026da530e86a0fb",
+      "bytes": 3698368,
+      "hide": [],
+      "focus": [
+        66,
+        595,
+        1.085,
+        1.971
+      ],
+      "category": "bridge",
+      "alias": [
+        "Prince of Wales Bridge",
+        "Second Severn Crossing",
+        "M4",
+        "Shoots Bridge",
+        "Pont Tywysog Cymru"
+      ],
+      "spans": [],
+      "channel": [
+        [
+          "tidal",
+          [
+            [
+              [
+                -27745.86,
+                16125.28
+              ],
+              [
+                -27706.84,
+                16112.12
+              ],
+              [
+                -27624.85,
+                16081.53
+              ],
+              [
+                -27515.07,
+                16051.21
+              ],
+              [
+                -27497.57,
+                16045.75
+              ],
+              [
+                -27367.04,
+                16010.05
+              ],
+              [
+                -27357.34,
+                16007.65
+              ],
+              [
+                -27256.63,
+                15979.82
+              ],
+              [
+                -27109.08,
+                15951.67
+              ],
+              [
+                -27038.87,
+                15937.94
+              ],
+              [
+                -27019.33,
+                15934.54
+              ],
+              [
+                -26908.62,
+                15913.42
+              ],
+              [
+                -26819.71,
+                15903.62
+              ],
+              [
+                -26809.08,
+                15902.08
+              ],
+              [
+                -26741.29,
+                15893.74
+              ],
+              [
+                -26684.49,
+                15888.7
+              ],
+              [
+                -26565.75,
+                15875.61
+              ],
+              [
+                -26168.52,
+                15856.23
+              ],
+              [
+                -26084.44,
+                15852.44
+              ],
+              [
+                -26071.19,
+                15856.12
+              ],
+              [
+                -26070.36,
+                15856.3
+              ],
+              [
+                -26069.73,
+                15856.38
+              ],
+              [
+                -26051.38,
+                15856.58
+              ],
+              [
+                -26034.19,
+                15856.13
+              ],
+              [
+                -26029.65,
+                15856.07
+              ],
+              [
+                -26031.24,
+                15817.38
+              ],
+              [
+                -26040.37,
+                15818.0
+              ],
+              [
+                -26151.75,
+                15826.98
+              ],
+              [
+                -26152.82,
+                15827.21
+              ],
+              [
+                -26153.44,
+                15827.4
+              ],
+              [
+                -26154.04,
+                15827.64
+              ],
+              [
+                -26160.44,
+                15830.56
+              ],
+              [
+                -26169.76,
+                15830.98
+              ],
+              [
+                -26567.88,
+                15850.41
+              ],
+              [
+                -26912.54,
+                15888.43
+              ],
+              [
+                -27262.2,
+                15955.15
+              ],
+              [
+                -27632.64,
+                16057.48
+              ],
+              [
+                -28004.66,
+                16196.25
+              ],
+              [
+                -29060.39,
+                16641.14
+              ],
+              [
+                -29101.38,
+                16659.32
+              ],
+              [
+                -29191.15,
+                16697.46
+              ],
+              [
+                -29310.99,
+                16747.53
+              ],
+              [
+                -29429.61,
+                16797.61
+              ],
+              [
+                -29524.26,
+                16837.49
+              ],
+              [
+                -29582.5,
+                16862.76
+              ],
+              [
+                -29718.17,
+                16920.26
+              ],
+              [
+                -29826.65,
+                16965.82
+              ],
+              [
+                -30067.65,
+                17067.57
+              ],
+              [
+                -30136.63,
+                17094.7
+              ],
+              [
+                -30201.09,
+                17121.86
+              ],
+              [
+                -30258.29,
+                17139.66
+              ],
+              [
+                -30271.59,
+                17144.23
+              ],
+              [
+                -30301.77,
+                17154.36
+              ],
+              [
+                -30344.19,
+                17167.94
+              ],
+              [
+                -30376.81,
+                17177.72
+              ],
+              [
+                -30432.21,
+                17194.05
+              ],
+              [
+                -30425.66,
+                17218.16
+              ],
+              [
+                -30193.0,
+                17145.82
+              ],
+              [
+                -30191.85,
+                17145.4
+              ],
+              [
+                -27995.34,
+                16219.75
+              ],
+              [
+                -27907.31,
+                16186.91
+              ],
+              [
+                -27881.45,
+                16176.25
+              ]
+            ]
+          ],
+          [
+            "os_03172d4aabed470d8d122125ce230913",
+            "os_54e447717225483093168081757bd188",
+            "os_958548e4b4304982bc7d1cddfceeb99d",
+            "os_bd196b62a9854e3284fb66edf4ebd70d"
+          ]
+        ],
+        [
+          "tidal",
+          [
+            [
+              [
+                -30416.43,
+                17225.37
+              ],
+              [
+                -30414.57,
+                17224.83
+              ],
+              [
+                -30414.6,
+                17224.62
+              ],
+              [
+                -30424.0,
+                17224.25
+              ],
+              [
+                -30423.24,
+                17227.06
+              ]
+            ]
+          ],
+          [
+            "os_03172d4aabed470d8d122125ce230913",
+            "os_54e447717225483093168081757bd188",
+            "os_958548e4b4304982bc7d1cddfceeb99d",
+            "os_bd196b62a9854e3284fb66edf4ebd70d"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26029.65,
+                15856.07
+              ],
+              [
+                -26031.24,
+                15817.38
+              ],
+              [
+                -26040.37,
+                15818.0
+              ],
+              [
+                -26116.87,
+                15824.16
+              ],
+              [
+                -26115.55,
+                15853.85
+              ],
+              [
+                -26084.44,
+                15852.44
+              ],
+              [
+                -26071.19,
+                15856.12
+              ],
+              [
+                -26070.36,
+                15856.3
+              ],
+              [
+                -26069.73,
+                15856.38
+              ],
+              [
+                -26051.38,
+                15856.58
+              ],
+              [
+                -26034.19,
+                15856.13
+              ]
+            ]
+          ],
+          [
+            "os_36867ac2fefb44f19bb5fc712d0ae4ce",
+            "os_b4f10a467201411bba1f92d8b8b031ee"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26567.37,
+                15850.37
+              ],
+              [
+                -26612.81,
+                15855.37
+              ],
+              [
+                -26610.76,
+                15880.56
+              ],
+              [
+                -26565.75,
+                15875.61
+              ],
+              [
+                -26281.1,
+                15861.72
+              ],
+              [
+                -26282.19,
+                15836.46
+              ]
+            ]
+          ],
+          [
+            "os_36867ac2fefb44f19bb5fc712d0ae4ce",
+            "os_b4f10a467201411bba1f92d8b8b031ee"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26285.22,
+                15831.02
+              ],
+              [
+                -26282.41,
+                15832.1
+              ],
+              [
+                -26282.37,
+                15832.08
+              ],
+              [
+                -26282.38,
+                15831.97
+              ],
+              [
+                -26285.19,
+                15830.88
+              ]
+            ]
+          ],
+          [
+            "os_36867ac2fefb44f19bb5fc712d0ae4ce",
+            "os_b4f10a467201411bba1f92d8b8b031ee"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26769.55,
+                15897.21
+              ],
+              [
+                -26772.39,
+                15872.97
+              ],
+              [
+                -26862.95,
+                15882.94
+              ],
+              [
+                -26863.29,
+                15877.3
+              ],
+              [
+                -26863.55,
+                15876.34
+              ],
+              [
+                -26863.69,
+                15876.36
+              ],
+              [
+                -26863.43,
+                15877.32
+              ],
+              [
+                -26863.08,
+                15883.1
+              ],
+              [
+                -26863.69,
+                15883.17
+              ],
+              [
+                -26863.82,
+                15883.18
+              ],
+              [
+                -26860.32,
+                15908.09
+              ],
+              [
+                -26819.71,
+                15903.62
+              ],
+              [
+                -26809.08,
+                15902.08
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26773.94,
+                15864.38
+              ],
+              [
+                -26773.95,
+                15864.4
+              ],
+              [
+                -26773.49,
+                15865.35
+              ],
+              [
+                -26773.34,
+                15865.31
+              ],
+              [
+                -26773.82,
+                15864.37
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -27357.34,
+                16007.65
+              ],
+              [
+                -27256.63,
+                15979.82
+              ],
+              [
+                -27109.08,
+                15951.67
+              ],
+              [
+                -27038.87,
+                15937.94
+              ],
+              [
+                -27019.33,
+                15934.54
+              ],
+              [
+                -26930.25,
+                15917.54
+              ],
+              [
+                -26934.03,
+                15892.54
+              ],
+              [
+                -27262.2,
+                15955.15
+              ],
+              [
+                -27414.88,
+                15997.3
+              ],
+              [
+                -27408.35,
+                16021.35
+              ],
+              [
+                -27367.04,
+                16010.05
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -26936.2,
+                15886.3
+              ],
+              [
+                -26936.22,
+                15886.36
+              ],
+              [
+                -26934.88,
+                15887.96
+              ],
+              [
+                -26934.76,
+                15887.9
+              ],
+              [
+                -26934.77,
+                15887.88
+              ],
+              [
+                -26936.1,
+                15886.28
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -27416.8,
+                15990.23
+              ],
+              [
+                -27416.68,
+                15990.24
+              ],
+              [
+                -27416.41,
+                15989.75
+              ],
+              [
+                -27415.3,
+                15988.74
+              ],
+              [
+                -27415.37,
+                15988.62
+              ],
+              [
+                -27416.52,
+                15989.66
+              ],
+              [
+                -27416.81,
+                15990.18
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -27745.86,
+                16125.28
+              ],
+              [
+                -27706.84,
+                16112.12
+              ],
+              [
+                -27624.85,
+                16081.53
+              ],
+              [
+                -27527.01,
+                16054.51
+              ],
+              [
+                -27534.39,
+                16030.32
+              ],
+              [
+                -27632.12,
+                16057.32
+              ],
+              [
+                -27633.17,
+                16057.66
+              ],
+              [
+                -28004.66,
+                16196.25
+              ],
+              [
+                -28266.74,
+                16306.7
+              ],
+              [
+                -28256.87,
+                16329.96
+              ],
+              [
+                -27995.34,
+                16219.75
+              ],
+              [
+                -27907.31,
+                16186.91
+              ],
+              [
+                -27881.45,
+                16176.25
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -28268.14,
+                16302.76
+              ],
+              [
+                -28268.32,
+                16302.06
+              ],
+              [
+                -28268.25,
+                16301.11
+              ],
+              [
+                -28268.29,
+                16301.08
+              ],
+              [
+                -28268.39,
+                16301.12
+              ],
+              [
+                -28268.46,
+                16302.07
+              ],
+              [
+                -28268.27,
+                16302.81
+              ]
+            ]
+          ],
+          [
+            "os_81643f9ed99b4359b6f1bda18de8014d",
+            "os_c33c115f074e4fea8e54e83c49067d15"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -28836.7,
+                16546.89
+              ],
+              [
+                -28826.82,
+                16570.15
+              ],
+              [
+                -28591.13,
+                16470.82
+              ],
+              [
+                -28600.99,
+                16447.56
+              ]
+            ]
+          ],
+          [
+            "os_72b959cbc65341e392afa439381bcf91",
+            "os_c8e6112c87bd48779c2bdc87688301df"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -28837.52,
+                16544.34
+              ],
+              [
+                -28837.96,
+                16542.56
+              ],
+              [
+                -28838.1,
+                16542.61
+              ],
+              [
+                -28837.9,
+                16543.39
+              ],
+              [
+                -28837.66,
+                16544.39
+              ]
+            ]
+          ],
+          [
+            "os_72b959cbc65341e392afa439381bcf91",
+            "os_c8e6112c87bd48779c2bdc87688301df"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29654.34,
+                16893.21
+              ],
+              [
+                -29645.08,
+                16914.98
+              ],
+              [
+                -29626.87,
+                16907.3
+              ],
+              [
+                -29636.13,
+                16885.49
+              ]
+            ]
+          ],
+          [
+            "os_273fef47663f421aa83f912e3384f786",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29637.17,
+                16923.06
+              ],
+              [
+                -29642.39,
+                16921.05
+              ],
+              [
+                -29642.47,
+                16921.14
+              ],
+              [
+                -29642.45,
+                16921.19
+              ],
+              [
+                -29637.21,
+                16923.19
+              ],
+              [
+                -29637.16,
+                16923.18
+              ]
+            ]
+          ],
+          [
+            "os_273fef47663f421aa83f912e3384f786",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29705.18,
+                16914.75
+              ],
+              [
+                -29724.77,
+                16923.03
+              ],
+              [
+                -29715.59,
+                16944.69
+              ],
+              [
+                -29705.49,
+                16940.44
+              ],
+              [
+                -29695.54,
+                16943.05
+              ],
+              [
+                -29692.94,
+                16946.91
+              ],
+              [
+                -29692.81,
+                16946.86
+              ],
+              [
+                -29695.45,
+                16942.93
+              ],
+              [
+                -29705.5,
+                16940.29
+              ],
+              [
+                -29696.03,
+                16936.3
+              ]
+            ]
+          ],
+          [
+            "os_43ad45a6c16d4399ae8949b220dd59cb",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29757.48,
+                16936.77
+              ],
+              [
+                -29748.31,
+                16958.48
+              ],
+              [
+                -29737.46,
+                16953.91
+              ],
+              [
+                -29746.63,
+                16932.21
+              ]
+            ]
+          ],
+          [
+            "os_43ad45a6c16d4399ae8949b220dd59cb",
+            "os_bf70a922b9e5432f99e86599c87a8d68"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29826.65,
+                16965.82
+              ],
+              [
+                -30067.65,
+                17067.57
+              ],
+              [
+                -30136.63,
+                17094.7
+              ],
+              [
+                -30201.09,
+                17121.86
+              ],
+              [
+                -30258.29,
+                17139.66
+              ],
+              [
+                -30271.59,
+                17144.23
+              ],
+              [
+                -30301.77,
+                17154.36
+              ],
+              [
+                -30344.19,
+                17167.94
+              ],
+              [
+                -30376.81,
+                17177.72
+              ],
+              [
+                -30432.21,
+                17194.05
+              ],
+              [
+                -30425.66,
+                17218.16
+              ],
+              [
+                -30193.0,
+                17145.82
+              ],
+              [
+                -30191.85,
+                17145.4
+              ],
+              [
+                -29750.36,
+                16959.34
+              ],
+              [
+                -29759.53,
+                16937.63
+              ]
+            ]
+          ],
+          [
+            "os_43ad45a6c16d4399ae8949b220dd59cb",
+            "os_444e1f10fa554c80a3d070efbc23cf7e",
+            "os_54f812bb75a144f191dad98b466430a6",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b",
+            "os_bf70a922b9e5432f99e86599c87a8d68"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -29806.82,
+                16990.16
+              ],
+              [
+                -29805.28,
+                16986.75
+              ],
+              [
+                -29805.36,
+                16986.66
+              ],
+              [
+                -29811.13,
+                16989.09
+              ],
+              [
+                -29812.35,
+                16992.3
+              ],
+              [
+                -29814.11,
+                16998.07
+              ],
+              [
+                -29814.03,
+                16998.14
+              ],
+              [
+                -29813.98,
+                16998.11
+              ],
+              [
+                -29812.22,
+                16992.35
+              ],
+              [
+                -29811.02,
+                16989.2
+              ],
+              [
+                -29809.96,
+                16988.75
+              ],
+              [
+                -29805.48,
+                16986.86
+              ],
+              [
+                -29806.95,
+                16990.11
+              ],
+              [
+                -29808.35,
+                16995.77
+              ],
+              [
+                -29808.19,
+                16995.7
+              ]
+            ]
+          ],
+          [
+            "os_43ad45a6c16d4399ae8949b220dd59cb",
+            "os_444e1f10fa554c80a3d070efbc23cf7e",
+            "os_54f812bb75a144f191dad98b466430a6",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b",
+            "os_bf70a922b9e5432f99e86599c87a8d68"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -30414.57,
+                17224.83
+              ],
+              [
+                -30414.6,
+                17224.62
+              ],
+              [
+                -30424.0,
+                17224.25
+              ],
+              [
+                -30423.24,
+                17227.06
+              ],
+              [
+                -30416.43,
+                17225.37
+              ]
+            ]
+          ],
+          [
+            "os_43ad45a6c16d4399ae8949b220dd59cb",
+            "os_444e1f10fa554c80a3d070efbc23cf7e",
+            "os_54f812bb75a144f191dad98b466430a6",
+            "os_93b57ac498c34f07adcc3648dd1dfa7b",
+            "os_bf70a922b9e5432f99e86599c87a8d68"
+          ]
+        ]
+      ],
+      "geometryTiles": [
+        "b_-22_19",
+        "b_-23_19",
+        "b_-24_19",
+        "b_-24_20",
+        "b_-25_20",
+        "b_-26_20",
+        "b_-26_21",
+        "b_-27_21"
+      ],
+      "margin": "narrow",
+      "condition": "Two concrete portals carry 240 stays above twin viaducts. Three overhead frames and the portals obscure six road sections. One tile exceeds the raster threshold. Upper returns support the deck there.",
+      "priority": 1,
+      "proof": {
+        "path": "landmarks/severn_m4/evidence.json",
+        "sha": "a41253d20f0c2c9c464950bcfa72856088b537d840692f0ba023dfb2ee1d5bb1",
+        "bytes": 31115
+      },
+      "check": {
+        "peak": "review",
+        "controls": 9,
+        "paired": 9,
+        "surface": "within"
+      },
+      "bounds": [
+        -30815.62364,
+        15810.5194,
+        -6.44,
+        -25928.24278,
+        17304.10827,
+        150.19
+      ],
+      "parts": 28003,
+      "fromPlace": true,
+      "plan": [
+        "osm_w133451805",
+        "osm_w2954405",
+        "osm_w398032977",
+        "way_w133451804",
+        "way_w133451805",
+        "way_w1557433757",
+        "way_w22978997",
+        "way_w2954403",
+        "way_w2954405",
+        "way_w3391373"
+      ],
+      "footprint": {
+        "b_-22_19": [
+          "880bdf5c719467dfd2168c1a5d12f8402bdaaa9dc1b0c92261c534d5bce5699c",
+          "42fa4545ba5836111de62e8186cacfc01fb6db42626f37c19209fc311a23ebf9"
+        ],
+        "b_-23_19": [
+          "bacb84180f9b92bab29550c91af66c12c24d2e0314df605e96d2ee063bc578c4",
+          "db29d8a14a7272ec28f10174f49e62a5f5976f524706f28c8d6b93e9df53573b"
+        ],
+        "b_-24_19": [
+          "cfafc2f537ac2e90585f006acf330bcc87ebc056bd6e05d84f80c55a369b829d",
+          "53b51600e17354d7313603c6d2f4280040972bbe24e048c1ee3771498c81ecea"
+        ],
+        "b_-24_20": [
+          "fab3ab75d9c4ee014738b812e9a7b043df5f9ab94a3b8ec11b61b9e1c58ab53f",
+          "d7671dcfff52c49577544edf5ecbe272d9a68954509eb82301904cb70ea3c3bf"
+        ],
+        "b_-25_20": [
+          "8b2f703aab0a5125097cad73691a039e35ea03deef033a2ed490fe50f5fe579b",
+          "9317e108f4a12347e50ff550ab719067bd9cea250868618d96a66461d69ca666"
+        ],
+        "b_-26_20": [
+          "75921815c900e9f7d5d831d6a53ff6a4d72fdf11cf150f5e2e907b119cfeb6c1",
+          "cacb579cf20f22ad1f56774cd915bda630a836a43a61960c2861479d8fc35b4a"
+        ],
+        "b_-26_21": [
+          "6290f293d7c005311ad9838af6579f9034dbe9628549b9284368f3a578facbcf",
+          "c0160f3196d7aacce73b8f7e3d6f2b814ce22af4cfbaffc4e6f2e51c16ce3775"
+        ],
+        "b_-27_21": [
+          "f0611a3e5f50129c2d149cd3e9add08f086e196c4a319e895a513da1c1961814",
+          "3ce68d65011a929f448ab84e3dd767059dbbb5be27694f40050423144c557958"
+        ]
+      }
+    },
+    {
+      "key": "severn_m48",
+      "name": "Severn Bridge · M48",
+      "tile": "b_-21_24",
+      "worldPose": [
+        -24216.51199,
+        20302.60437,
+        0,
+        0
+      ],
+      "sha": "252f71ce7d7492b7f786dbd77da8b6e787e7565bbffc3c0f8996727a5ca67016",
+      "bytes": 1679252,
+      "hide": [],
+      "focus": [
+        65,
+        1034,
+        1.077,
+        2.019
+      ],
+      "category": "bridge",
+      "alias": [
+        "Severn Bridge",
+        "M48",
+        "Aust Bridge",
+        "Pont Hafren"
+      ],
+      "spans": [],
+      "channel": [
+        [
+          "tidal",
+          [
+            [
+              [
+                -23409.77,
+                19784.13
+              ],
+              [
+                -23444.36,
+                19804.73
+              ],
+              [
+                -23750.1,
+                19994.33
+              ],
+              [
+                -24791.75,
+                20644.24
+              ],
+              [
+                -24778.38,
+                20665.69
+              ],
+              [
+                -23472.02,
+                19850.62
+              ],
+              [
+                -23396.39,
+                19805.59
+              ]
+            ]
+          ],
+          [
+            "os_0484a86c41a4402a8a74ad53bdb0806e",
+            "os_174240d2469e44958658b5f83dbbd6a3",
+            "os_2c730f85e90e43bf8dea0c8f52b986c1",
+            "os_bd196b62a9854e3284fb66edf4ebd70d"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -23444.36,
+                19804.73
+              ],
+              [
+                -23627.1,
+                19918.05
+              ],
+              [
+                -23613.94,
+                19939.17
+              ],
+              [
+                -23472.02,
+                19850.62
+              ],
+              [
+                -23396.39,
+                19805.59
+              ],
+              [
+                -23409.77,
+                19784.13
+              ]
+            ]
+          ],
+          [
+            "os_b803a4b9d8c54776965638a4b5ea36ee",
+            "os_ef0c2d4f31b74a759622fc0c07aec3a8"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -23764.38,
+                20033.22
+              ],
+              [
+                -23763.68,
+                20038.07
+              ],
+              [
+                -23761.88,
+                20040.18
+              ],
+              [
+                -23761.76,
+                20040.11
+              ],
+              [
+                -23763.55,
+                20038.01
+              ],
+              [
+                -23764.24,
+                20033.17
+              ]
+            ]
+          ],
+          [
+            "os_5da5a09565d14a2b9493c4dd2c42c145",
+            "os_b78e8720a1a046f6bba49f008668a7e9"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -23823.68,
+                20040.24
+              ],
+              [
+                -23823.61,
+                20040.36
+              ],
+              [
+                -23823.64,
+                20040.38
+              ],
+              [
+                -23810.34,
+                20061.72
+              ],
+              [
+                -23764.3,
+                20032.98
+              ],
+              [
+                -23777.67,
+                20011.53
+              ]
+            ]
+          ],
+          [
+            "os_5da5a09565d14a2b9493c4dd2c42c145",
+            "os_b78e8720a1a046f6bba49f008668a7e9"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -24791.75,
+                20644.24
+              ],
+              [
+                -24778.38,
+                20665.69
+              ],
+              [
+                -24653.44,
+                20587.73
+              ],
+              [
+                -24666.81,
+                20566.27
+              ]
+            ]
+          ],
+          [
+            "os_50ab67689bb2436baf0e069d3edff67f",
+            "os_5c61f0e9ca5e4174bd10b4e64175b4c9"
+          ]
+        ]
+      ],
+      "geometryTiles": [
+        "b_-20_23",
+        "b_-20_24",
+        "b_-21_24"
+      ],
+      "margin": "narrow",
+      "condition": "Two steel portals, two main cables and 340 inclined hangers. Both tower crossbeams obscure the road below. Hanger spacing, saddle details and anchorage shapes are inferred.",
+      "priority": 1,
+      "proof": {
+        "path": "landmarks/severn_m48/evidence.json",
+        "sha": "c57f9d232fcc24e9d6c17c665549b406c9542a7368ec9bbd2d7fd3f2e8bfad6e",
+        "bytes": 24062
+      },
+      "check": {
+        "peak": "within",
+        "controls": 8,
+        "paired": 8,
+        "surface": "within"
+      },
+      "bounds": [
+        -24923.30697,
+        19759.71472,
+        -6.22,
+        -23359.1343,
+        20751.70874,
+        138.46001
+      ],
+      "parts": 12640,
+      "fromPlace": true,
+      "plan": [
+        "osm_w115306874",
+        "osm_w28124022",
+        "osm_w3390433",
+        "osm_w470680885",
+        "osm_w83266038",
+        "way_w115306874",
+        "way_w28124022",
+        "way_w3390433",
+        "way_w83266038"
+      ],
+      "footprint": {
+        "b_-20_23": [
+          "1fa833e25bf3e45cc592710a114ca06e661f7f8d5347a07dc0098ca87269230c",
+          "9fe429edf34e87d6da38cb0fa1176036dda2dc255853d64100576499e79a8f7c"
+        ],
+        "b_-20_24": [
+          "b3c8e7dbe0cc125f6285221a8995a9b67e12ea614131b3a1e1e851c9d404984f",
+          "bfbc98adc88e3968f1ea4d725a8a2bca02a3cec46b0857e409d89f31ab991b28"
+        ],
+        "b_-21_24": [
+          "fc1e608da35b2dabcbf4ef5882989545a8e6d5acba2465f43661eef1e354131b",
+          "a9f758038356cf5685c5ee24a2378fc327db9325c89329014df9717a3a393f24"
+        ]
+      }
+    },
+    {
+      "key": "wye_bridge",
+      "name": "Wye Bridge",
+      "tile": "b_-22_25",
+      "worldPose": [
+        -25627.43616,
+        21181.86216,
+        0,
+        0
+      ],
+      "sha": "1a6675ccd7188f85372f5f1fef7b4cc3d97e8b21223a24af6e22b71eefad2204",
+      "bytes": 867160,
+      "hide": [],
+      "focus": [
+        33,
+        363,
+        1.05,
+        2.089
+      ],
+      "category": "bridge",
+      "alias": [
+        "Wye Bridge M48",
+        "Beachley Viaduct",
+        "Pont Gwy"
+      ],
+      "spans": [],
+      "channel": [
+        [
+          "tidal",
+          [
+            [
+              [
+                -25530.7,
+                21135.97
+              ],
+              [
+                -25540.88,
+                21119.67
+              ],
+              [
+                -25541.11,
+                21119.81
+              ],
+              [
+                -25531.51,
+                21136.49
+              ]
+            ]
+          ],
+          [
+            "os_0484a86c41a4402a8a74ad53bdb0806e",
+            "os_cf1cb3207a81454ebe7b55b10b169934"
+          ]
+        ],
+        [
+          "tidal",
+          [
+            [
+              [
+                -25572.76,
+                21132.46
+              ],
+              [
+                -25572.62,
+                21132.7
+              ],
+              [
+                -25544.0,
+                21114.81
+              ],
+              [
+                -25544.0,
+                21114.54
+              ],
+              [
+                -25544.06,
+                21114.51
+              ]
+            ]
+          ],
+          [
+            "os_0484a86c41a4402a8a74ad53bdb0806e",
+            "os_cf1cb3207a81454ebe7b55b10b169934"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -25584.18,
+                21139.6
+              ],
+              [
+                -25570.78,
+                21161.03
+              ],
+              [
+                -25530.7,
+                21135.97
+              ],
+              [
+                -25544.1,
+                21114.53
+              ]
+            ]
+          ],
+          [
+            "os_5c61f0e9ca5e4174bd10b4e64175b4c9",
+            "os_8aa8d00fcd4e40a8ab92578a1de5ab29"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -25585.19,
+                21137.48
+              ],
+              [
+                -25586.04,
+                21135.91
+              ],
+              [
+                -25586.16,
+                21135.99
+              ],
+              [
+                -25585.36,
+                21137.46
+              ],
+              [
+                -25585.38,
+                21137.59
+              ]
+            ]
+          ],
+          [
+            "os_5c61f0e9ca5e4174bd10b4e64175b4c9",
+            "os_8aa8d00fcd4e40a8ab92578a1de5ab29"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -25681.35,
+                21230.18
+              ],
+              [
+                -25680.91,
+                21232.82
+              ],
+              [
+                -25680.43,
+                21233.38
+              ],
+              [
+                -25680.31,
+                21233.31
+              ],
+              [
+                -25680.78,
+                21232.76
+              ],
+              [
+                -25681.25,
+                21229.95
+              ],
+              [
+                -25680.42,
+                21229.43
+              ],
+              [
+                -25693.75,
+                21208.11
+              ],
+              [
+                -25747.39,
+                21241.66
+              ],
+              [
+                -25734.0,
+                21263.1
+              ]
+            ]
+          ],
+          [
+            "os_cb4c09fed54e45598b73a750dc650f4a",
+            "os_fe5fe923e3f7496db924e693112a8ef3"
+          ]
+        ],
+        [
+          "foreshore",
+          [
+            [
+              [
+                -25747.48,
+                21241.53
+              ],
+              [
+                -25747.34,
+                21241.5
+              ],
+              [
+                -25746.97,
+                21238.16
+              ],
+              [
+                -25748.1,
+                21236.86
+              ],
+              [
+                -25749.75,
+                21237.89
+              ]
+            ]
+          ],
+          [
+            "os_cb4c09fed54e45598b73a750dc650f4a",
+            "os_fe5fe923e3f7496db924e693112a8ef3"
+          ]
+        ]
+      ],
+      "geometryTiles": [
+        "b_-21_24",
+        "b_-22_24",
+        "b_-22_25"
+      ],
+      "margin": "narrow",
+      "condition": "Beachley Viaduct continues across the Wye between two central masts. The reconstructed inner and outer stays follow separate sets of returns. Trestle spacing and colour are inferred.",
+      "priority": 1,
+      "proof": {
+        "path": "landmarks/wye_bridge/evidence.json",
+        "sha": "75456b36ae34ce7007898b6814057f8059c707be87496fb7356b7c57f507cc69",
+        "bytes": 14147
+      },
+      "check": {
+        "peak": "within",
+        "controls": 2,
+        "paired": 2,
+        "surface": "within"
+      },
+      "bounds": [
+        -25920.5105,
+        20711.58488,
+        2.1,
+        -24885.97937,
+        21372.43131,
+        63.818
+      ],
+      "parts": 6800,
+      "fromPlace": true,
+      "plan": [
+        "osm_w115306876",
+        "osm_w28124038",
+        "osm_w4324255",
+        "osm_w470703758",
+        "osm_w83266036",
+        "way_w115306873",
+        "way_w115306875",
+        "way_w115306876",
+        "way_w28124026",
+        "way_w28124038",
+        "way_w28124040",
+        "way_w4324255",
+        "way_w83266036"
+      ],
+      "footprint": {
+        "b_-21_24": [
+          "fc1e608da35b2dabcbf4ef5882989545a8e6d5acba2465f43661eef1e354131b",
+          "a9f758038356cf5685c5ee24a2378fc327db9325c89329014df9717a3a393f24"
+        ],
+        "b_-22_24": [
+          "d01c117b66e3daa639af9ac667ceec5b559073da8e7f4cde6e2c17bd21db650c",
+          "a20df7cce0a152a9261ad70054fde4c61b1f52adf95ffa7b7c1664e291617545"
+        ],
+        "b_-22_25": [
+          "9b51416d46da57269ec0a10ae324727e45b5346030051974386ff475f30cb47b",
+          "df4a56968be0cdcb0042bd806e9c5377fcfb0fd821e25a529667d609e02c507c"
+        ]
+      }
+    },
+    {
+      "key": "bristol_works",
+      "name": "Bristol wastewater treatment works",
+      "tile": "b_-23_13",
+      "geometryTiles": [
+        "b_-23_13"
+      ],
+      "worldPose": [
+        -26641,
+        9491,
+        0,
+        0
+      ],
+      "sha": "d378f7444ca89395c58bba3ed8629ba0ee0b71e4f28413b190f3e6c14e088145",
+      "bytes": 538186,
+      "hide": [
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_49eccf3df20743e581f24987a197e6ab",
+          "groupSha": "b525359b239e297c1f34dfb4005b620810c431a7be0091873cdb5cb28a2747a5"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_97332beb5724454e89e727373a50c4f1",
+          "groupSha": "8ad87406d9f223f23ff02f7be7030b17e39b85152a7b497b5244d59958240c51"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_b8ed463190154b8cb0c1858fb7117fa8",
+          "groupSha": "33255780dced7a61949915d47ae08f3433817f066175998723b737ab9c60c5da"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_f139fe26fc914377941085af9da741d5",
+          "groupSha": "47ae8d3f0c5b419c44b7f09a0d6242360e9bd77a9aadea0695a7204c86829c3e"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w180166537",
+          "groupSha": "72998ce5c6a4365c009894c2fdbeb6d23a9c924d0c4adf8595a0e65d7474c0cf"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w180166538",
+          "groupSha": "5062c02c89a0d1b5b913c920641db9f3b280593c76ee419512d25c2883796156"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w888512772",
+          "groupSha": "e27ea5e75805c8a62e99491ffaf74cf85f36cf90d5d12ccc2d8bca2f877ab1bd"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027583",
+          "groupSha": "05930f7f6297a81096ab4359093970bb4d9917cb9b0c79e71cd527fdab8b2997"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027584",
+          "groupSha": "d13879d6d287daa81e0aecfff42d8d3520bf84a6125a145b30d665edccd8232e"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027585",
+          "groupSha": "213083fd6583bd09191225e55b58fc20c8f6df450f10e91a3709b2bc1ede9a3f"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027586",
+          "groupSha": "d5c4f913487bb5e68513a239a61c6910fc122f83531982940eac1b2717d2116b"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027587",
+          "groupSha": "72d6022be573bd5f62c11f41f086a1ae068fcb044462395e6fb33c77c120db79"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027588",
+          "groupSha": "7d0fb5c654b18459513f5ed8396e1268d9b471e2a57fc5f682bfdeca7006c28d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027589",
+          "groupSha": "ab322d040e5eb27edf6480a7a7e7bb34eaf69dce84fd3c341da2ae86bdf4b5c1"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027590",
+          "groupSha": "6fbf3b7fa6dbe79cd12cb0103526acfe55d3a6fb40083b106b7ec405dae7b71b"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027591",
+          "groupSha": "9920085387adc57531e0c4bb86888cecdcc97b5946538292c422c1dedc03425f"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027592",
+          "groupSha": "bbdd380dc9d7a6bfa180e54e4fb3de49c8bb51788a5584ae0e433d4896a4ccc9"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027593",
+          "groupSha": "cbe959b34b41c9a424ece1570cda7f58a6a11cef3d64254b91fe5858eef66f8d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027594",
+          "groupSha": "92b4405ad665b18598fc828d5b0a859292cc9cbca5353b102a446059102b6ccb"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027595",
+          "groupSha": "f245976a3cb6d29a0d4e192244c7dac30cc80e3800872829ad8aa318f9af1239"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027596",
+          "groupSha": "3a0d9f47cab297b9078cbb6cd60bb4d79a32db5ba3e96686fb52b2153638b993"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027597",
+          "groupSha": "28bc2c0d6183d89fc2cafca8ac5871d1922af8c5b2d6fdfa85235a8d6171b985"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027598",
+          "groupSha": "8cb0013ef0e95972f5f5b8f19be06633ce7609729267f53084f80410a0b4eeef"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027599",
+          "groupSha": "0dcae07ee842714a8fa48813ff8cc7a62bc32bae99498bf9fc605f1f3338f1b4"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027600",
+          "groupSha": "cc79b1f2674046b77e896e76010f687ee62f6cf08449dd0ceeedfdf2977f74bf"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027601",
+          "groupSha": "a6f337532b7ca5ab9eb18d9761638a5d8cd7a4b0e042679370503743975b675d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027602",
+          "groupSha": "3da4c4b25f5c374a54ed52abbbb530fc2f38c7c1c0cef448062c96d5369e15b6"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_38430dcbbec943428cc78a4b138fbb0d",
+          "groupSha": "7ccd3465bc000013b0a63e65103afee625a5ac85f83a14d0a13955c0ec9feadc"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_6252ae2019584222b4bf04388eb63162",
+          "groupSha": "ac45611e78e8ba203f7704a2055a1c54a67a2715d94bdeead0b2abd612fb4f8c"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_9f05834f185b499998750eb7f5178775",
+          "groupSha": "806be5908849320ef7ecee8f7bf4d6f800e1e49f0746b66a7fce9055c9d44a28"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_d113b60f2e774d1d8b0467bbcc97d1d2",
+          "groupSha": "9b535f3f72a72b41b1c9f178e5a243da8f07cd7063c352b68a1919630e73960a"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Selected Avonmouth exteriors. The 2015 and 2018 surveys predate recent works. Basin surfaces are inferred. Mixed returns at the edges need review.",
+      "focus": [
+        11.8,
+        765,
+        0.74,
+        0.38
+      ],
+      "priority": 19,
+      "category": "architecture",
+      "alias": [
+        "Avonmouth Works",
+        "Bristol WRC",
+        "Avonmouth sewage works",
+        "Bristol STW buildings",
+        "Bristol Water Recycling Centre"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_works/evidence.json",
+        "bytes": 62100,
+        "sha": "351e9b30a33768e29869b49f9b284d32383b1c8fdc085ca72c748fa771483f66"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 55,
+        "paired": 55,
+        "surface": "within"
+      },
+      "bounds": [
+        -26866.94772,
+        9214.44193,
+        5.89,
+        -26431.26675,
+        9783.7374,
+        25.444
+      ],
+      "parts": 5960,
+      "support": {
+        "b_-23_13": [
+          "9b4aa078d3c96aa343f1fe2184df930cb39710af16d65ab72e6276dc6444ab6a",
+          "2a99cbdb379a62b01fa4a0e2846c4603dfe0119b2e3df39bc93e74122153fb82"
+        ]
+      }
+    },
+    {
+      "key": "midford_viaduct",
+      "name": "Midford Brook Viaduct",
+      "tile": "b_2_-4",
+      "worldPose": [
+        -1935.02925,
+        -7976.9902,
+        0,
+        -118.97897
+      ],
+      "geometryTiles": [
+        "b_2_-4",
+        "b_2_-5"
+      ],
+      "alias": [
+        "Midford Viaduct",
+        "Limpley Stoke Viaduct",
+        "Warminster Road Viaduct",
+        "A36 Midford Brook",
+        "Viaduct over Midford Brook"
+      ],
+      "category": "bridge",
+      "focus": [
+        30.95,
+        156,
+        1.038,
+        1.045
+      ],
+      "hide": [],
+      "spans": [],
+      "sha": "7ca108eb0cdb20df26e81ccea2a79dea6a234df59c889aef6ed1d98a1e6b852d",
+      "bytes": 369745,
+      "priority": 20,
+      "margin": "narrow",
+      "condition": "Road levels agree with both flights. Parapet heights need review.",
+      "bounds": [
+        -1974.41805,
+        -8040.56337,
+        22.7,
+        -1899.66456,
+        -7918.75846,
+        38.0177
+      ],
+      "parts": 2643,
+      "proof": {
+        "path": "landmarks/midford_viaduct/evidence.json",
+        "sha": "a061005afeabfef3e194138110bfed0448997de259d02dd5cf6e466bbc43f7ee",
+        "bytes": 30357
+      },
+      "check": {
+        "peak": "review",
+        "controls": 33,
+        "paired": 33,
+        "surface": "within"
+      },
+      "support": {
+        "b_2_-4": [
+          "cf681eb429fe6a8f321c821af621d6fb19af2e5efd65d1c7bd32b451991b9985",
+          "12f2fecf1ab4fd3eafd4738e2bdfa896dd9e3e7773f2f1eb3d1cc83f1cb6b427"
+        ],
+        "b_2_-5": [
+          "ef60b128540dbf9e7fedf3dffabc4f23640e8024753fae151e315d7b3afbfb52",
+          "2df7319abe4451b1679efa751ffc9553c6d12f44bc13b3bb303b26aaaf445706"
+        ]
+      },
+      "plan": [
+        "osm_w238677950",
+        "way_w238677950"
+      ],
+      "channel": [
+        [
+          "river",
+          [
+            [
+              [
+                -1939.2505,
+                -7978.0908
+              ],
+              [
+                -1937.296,
+                -7974.5867
+              ],
+              [
+                -1932.6748,
+                -7976.264
+              ],
+              [
+                -1934.9054,
+                -7980.4973
+              ]
+            ]
+          ],
+          [
+            "os_7d4260eb19f1459abf962acd226b3b09",
+            "os_dfa7f9b7954247ee8f348705ed3eb8ad",
+            "osm_w1127838223"
+          ]
+        ]
+      ],
+      "approaches": [
+        [
+          "way_w238677950",
+          [
+            [
+              -1905.409,
+              -7917.98
+            ],
+            [
+              -1910.63028,
+              -7922.33637
+            ],
+            [
+              -1901.64611,
+              -7927.31207
+            ],
+            [
+              -1898.504,
+              -7921.363
+            ]
+          ],
+          "#797775"
+        ],
+        [
+          "way_w238677950",
+          [
+            [
+              -1970.42587,
+              -8030.30389
+            ],
+            [
+              -1961.44169,
+              -8035.27959
+            ],
+            [
+              -1967.84391,
+              -8050.06952
+            ],
+            [
+              -1969.01,
+              -8052.46
+            ],
+            [
+              -1972.73,
+              -8062.67
+            ],
+            [
+              -1975.43,
+              -8070.95
+            ],
+            [
+              -1977.1,
+              -8079.33
+            ],
+            [
+              -1979.56,
+              -8095.76
+            ],
+            [
+              -1979.65,
+              -8110.62
+            ],
+            [
+              -1977.53,
+              -8128.54
+            ],
+            [
+              -1977.82,
+              -8130.51
+            ],
+            [
+              -1979.05,
+              -8132.07
+            ],
+            [
+              -1980.9,
+              -8132.81
+            ],
+            [
+              -1982.87,
+              -8132.52
+            ],
+            [
+              -1984.43,
+              -8131.29
+            ],
+            [
+              -1985.17,
+              -8129.44
+            ],
+            [
+              -1987.35,
+              -8111.04
+            ],
+            [
+              -1987.24,
+              -8095.16
+            ],
+            [
+              -1984.68,
+              -8078.01
+            ],
+            [
+              -1982.89,
+              -8069
+            ],
+            [
+              -1980,
+              -8060.16
+            ],
+            [
+              -1976.1,
+              -8049.45
+            ],
+            [
+              -1974.58089,
+              -8046.33839
+            ]
+          ],
+          "#797775"
+        ]
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'a4adecf65d3ade97c90befbb5c4e72efd953096f'
+SOURCE = '8afd9536e99ab36d9e06c5879b7f891c8640e317'
 
 
 def check(data, row, tile):

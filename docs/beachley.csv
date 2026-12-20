@@ -1,0 +1,31 @@
+source,track,comparison,missing,n,median,medianAbs,p95Abs,maxAbs,over2,pct,status
+F0064836,P_11528,flight_minus_survey,0,150,0.012,0.018,0.063,0.123,0,0.0,within
+F0064836,P_11528,mesh_minus_flight,0,150,0.04,0.04,0.087,0.16,0,0.0,within
+F0064836,P_11528,composite_minus_flight,0,150,0.042,0.042,0.086,0.228,0,0.0,within
+F0064836,P_3727,flight_minus_survey,0,211,-2.64,2.64,2.677,2.72,211,100.0,review
+F0064836,P_3727,mesh_minus_flight,0,211,0.084,0.084,0.11,0.13,0,0.0,within
+F0064836,P_3727,composite_minus_flight,0,211,0.082,0.082,0.1,0.112,0,0.0,within
+F0080218,P_11528,flight_minus_survey,150,0,,,,,0,,no pair
+F0080218,P_11528,mesh_minus_flight,150,0,,,,,0,,no pair
+F0080218,P_11528,composite_minus_flight,150,0,,,,,0,,no pair
+F0080218,P_3727,flight_minus_survey,0,211,-2.657,2.657,2.693,2.723,211,100.0,review
+F0080218,P_3727,mesh_minus_flight,0,211,0.099,0.099,0.132,0.16,0,0.0,within
+F0080218,P_3727,composite_minus_flight,0,211,0.097,0.097,0.125,0.14,0,0.0,within
+P_10632,P_11528,flight_minus_survey,0,150,0.083,0.083,0.113,0.13,0,0.0,within
+P_10632,P_11528,mesh_minus_flight,0,150,-0.029,0.032,0.06,0.136,0,0.0,within
+P_10632,P_11528,composite_minus_flight,0,150,-0.027,0.03,0.065,0.205,0,0.0,within
+P_10632,P_3727,flight_minus_survey,0,211,-2.538,2.538,2.585,2.608,211,100.0,review
+P_10632,P_3727,mesh_minus_flight,0,211,-0.02,0.02,0.042,0.066,0,0.0,within
+P_10632,P_3727,composite_minus_flight,0,211,-0.02,0.02,0.039,0.056,0,0.0,within
+F0212878,P_11528,flight_minus_survey,0,150,0.024,0.024,0.054,0.06,0,0.0,within
+F0212878,P_11528,mesh_minus_flight,0,150,0.03,0.03,0.081,0.181,0,0.0,within
+F0212878,P_11528,composite_minus_flight,0,150,0.032,0.033,0.069,0.25,0,0.0,within
+F0212878,P_3727,flight_minus_survey,0,211,-2.605,2.605,2.643,2.681,211,100.0,review
+F0212878,P_3727,mesh_minus_flight,0,211,0.048,0.048,0.072,0.097,0,0.0,within
+F0212878,P_3727,composite_minus_flight,0,211,0.047,0.047,0.064,0.078,0,0.0,within
+F0218940,P_11528,flight_minus_survey,0,150,0.056,0.056,0.096,0.267,0,0.0,within
+F0218940,P_11528,mesh_minus_flight,0,150,-0.003,0.009,0.028,0.069,0,0.0,within
+F0218940,P_11528,composite_minus_flight,0,150,0.0,0.0,0.01,0.031,0,0.0,within
+F0218940,P_3727,flight_minus_survey,0,211,-2.558,2.558,2.598,2.64,211,100.0,review
+F0218940,P_3727,mesh_minus_flight,0,211,0.002,0.01,0.021,0.039,0,0.0,within
+F0218940,P_3727,composite_minus_flight,0,211,0.0,0.0,0.0,0.0,0,0.0,within

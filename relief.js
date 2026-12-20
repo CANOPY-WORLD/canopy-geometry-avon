@@ -1,4 +1,4 @@
-// Both overview scales reuse the same measured terrain lattice.
+// Both overview scales reuse the same display lattice. Tidal voids are identified in status.json.
 // Heights are sampled from the AV04 vertex grid every 50 m. East, north, up.
 export function readRelief(raw,meta){
   if(raw.byteLength!==4+886*meta.active||new DataView(raw).getUint32(0)!==0x41523031)

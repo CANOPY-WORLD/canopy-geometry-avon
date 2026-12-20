@@ -9,7 +9,7 @@ const hashes = {
   'viewer/engine.js':'7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0',
   'viewer/finishes.js':'d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b',
   'assemble.js':'355015bb3aa473a5ce6dd04cb1461979e8202b112ca6b4f722c667f46b91da75',
-  'status.json':'84c09fc24e8ac83a52edfc381d8f4416c10645c7157ebda9e00d4a973545f849',
+  'status.json':'4d7bdd78969a30dad87e90107581c17f4652eaf6c9d05e35642d3f0228382c7b',
   'coverage.json':'4b5f341022b7be9b82b7ab242d5f02ca0388b253159a295df84a877cc4b18df0'
 };
 
@@ -36,7 +36,26 @@ async function unpack(bytes, size) {
   return output.buffer;
 }
 
+// The Avon startup requests overlap the status and engine downloads. Consume
+// each result once. A failure leaves the normal checked request available.
+// The overview DTM is requested on every route. Its descriptor is checked
+// against status.json in tools/check-terrain.mjs before release.
+export const initialRelief={"path":"overview.dtm.gz","bytes":2324868,"sha":"801628260002860795906ecd9e4ebb8ed12c4d7e58d4105691e80ddcafc0002e","binary":true,"gzip":true,"tiles":2624,"step_m":50};
+const pending=new Map();
+export function prepare(path, expected=hashes[path]) {
+  const id=JSON.stringify([path,expected]);
+  if(pending.has(id))return;
+  const job=verified(path,expected);
+  pending.set(id,job);
+  job.catch(()=>{if(pending.get(id)===job)pending.delete(id)});
+}
+
 export async function verified(path, expected = hashes[path]) {
+  if(pending.size){
+    const id=JSON.stringify([path,expected]);
+    const job=pending.get(id);
+    if(job){pending.delete(id);return job}
+  }
   // A same-origin descriptor includes a byte count. Atlas paths stay strings.
   if (typeof path === 'string' && !['viewer/engine.js','viewer/finishes.js','assemble.js'].includes(path))
     path = {path};
@@ -45,7 +64,8 @@ export async function verified(path, expected = hashes[path]) {
   let reason;
   for (const host of local ? [new URL('./',import.meta.url).href] : hosts) {
     try {
-      const request=()=>fetch(host + name, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
+      const url=host+name+(local&&expected&&!name.includes('?')?'?v='+expected.slice(0,12):'');
+      const request=()=>fetch(url, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
       let response;
       try { response=await request(); }
       catch(err) {

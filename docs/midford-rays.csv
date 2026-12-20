@@ -1,0 +1,17 @@
+id,layer,spacing,stations,misses,hits,separationPlan,lowestDiff
+brook_osm_w372405291_0,brook,2,58,0,0,2.38117,11.19963
+brook_osm_w372405291_0,brook,4,58,0,0,2.38117,11.19163
+brook_osm_w372405291_0,brook,10,58,0,0,2.38117,11.19163
+brook_osm_w372405291_0,brook,20,58,0,0,2.38117,11.19163
+centreline_or_5384a760aba24a3bac04e3102277cea1_0,centreline,2,105,0,0,1.49081,10.73973
+centreline_or_5384a760aba24a3bac04e3102277cea1_0,centreline,4,105,0,0,1.49081,10.75346
+centreline_or_5384a760aba24a3bac04e3102277cea1_0,centreline,10,105,0,0,1.49081,10.7532
+centreline_or_5384a760aba24a3bac04e3102277cea1_0,centreline,20,105,0,0,1.49081,10.75346
+eachannel_ea_370580_0,eachannel,2,105,0,0,1.44227,10.70123
+eachannel_ea_370580_0,eachannel,4,105,0,0,1.44227,10.70123
+eachannel_ea_370580_0,eachannel,10,105,0,0,1.44227,10.70123
+eachannel_ea_370580_0,eachannel,20,105,0,0,1.44227,10.70123
+trace_fit_5384a760aba24a3bac04e3102277cea1_0,trace,2,105,0,0,1.48822,10.73667
+trace_fit_5384a760aba24a3bac04e3102277cea1_0,trace,4,105,0,0,1.48822,10.75145
+trace_fit_5384a760aba24a3bac04e3102277cea1_0,trace,10,105,0,0,1.48822,10.75145
+trace_fit_5384a760aba24a3bac04e3102277cea1_0,trace,20,105,0,0,1.48822,10.75145

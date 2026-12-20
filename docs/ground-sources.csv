@@ -1,0 +1,8 @@
+tile,reference,acquisition,product,tiff_sha256,source
+b_-22_21,first,P_10632,DTM_ST5085_P_10632_20180419_20180419.tif,295aecfa8c9fcafda67f827a4b2e616134eadb0c0d786d276f7e3ad920bc1197,https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/ST5085
+b_-22_21,second,P_11528,DTM_F0212876_20190323_20190323.tif,bd34e2f92b9da01c23f24dcbb3d86d8fbeb52e7bfd52c9c95cdda908668ab5fc,https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2019/1/ST5085
+b_-21_24,F0064836,P_3734,DTM_F0064836_20051205_20060128.tif,dfd7ef9003fe2a76c45088587817d74e44b701a3784253d2cbaaf7337e75c921,https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2006/1/ST5590
+b_-21_24,F0080218,P_4938,DTM_F0080218_20070417_20070417.tif,720bcb88487d9477055b589d2559e9ab746d132df54b8a9fa02ade7b71bee3d9,https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2007/1/ST5590
+b_-21_24,P_10632,P_10632,DTM_ST5590_P_10632_20180419_20180419.tif,870ca41ade321aa4e5d76a1bb66cec5f5d059a7c15664d02ca762dd45ca08e08,https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_dtm/2018/1/ST5590
+b_-21_24,F0212878,P_11528,DTM_F0212878_20190323_20190323.tif,f303e7ba54dce444057cd571d038e66a4bd859d53e2c9b6ceaba4b96f56fe4a2,https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2019/1/ST5590
+b_-21_24,F0218940,P_12096,DTM_F0218940_20200920_20200920.tif,eeca7a3e338b1a3fb2da5e203f1633063c0b6d79203c489d5ac2e68e1ab09df0,https://environment.data.gov.uk/tiles/collections/survey/lidar_tiles_dtm/2020/1/ST5590

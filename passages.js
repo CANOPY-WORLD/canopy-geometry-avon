@@ -1,9 +1,13 @@
 // The mapped roads keep their feature IDs even where two ways share a surface.
 const relation={
+  'road contact':'Inferred road grade joined to the displayed terrain. The raised section crosses a cutting. At 1 m cell centres, 51 of 481 differences to the two surveys exceed 2 m.',
   'paired':'A national profile screened against an earlier surface.',
   partial:'Partial agreement between two surveys.',
   'one surface':'A fit to one surface. A separate pass did not confirm the full grade.',
-  'historical grade':'A previous grade checked against both survey surfaces.',
+  'surface and points':'Estimated profile fitted to LiDAR returns and checked against national and archive surfaces.',
+  'surface tie':'Estimated approach using surface heights and a terrain tie.',
+  'bank tie':'Estimated link between the crossing and a mapped bank.',
+  'ground tie':'Estimated link to the ground at the end of the approach.',
   ground:'Estimated approach to a terrain sample.',
   bank:'Interpolated approach to an adjoining bank.',
   split:'Estimated grade on a continuation of a mapped road.',

@@ -82,7 +82,7 @@ export function mapContext(T,camera,target,draw,height,worldAxes) {
     if(!pages){
       if(pending.has('index')||failed.has('index')) return;
       pending.add('index');
-      fetch('./context/index.json?v=1',{signal:AbortSignal.timeout(20000)})
+      fetch('./context/index.json?v=c1514171b197',{signal:AbortSignal.timeout(20000)})
         .then(r=>r.json()).then(data=>{pages=data.pages;if(!pages)throw Error('Index');})
         .catch(()=>failed.add('index')).finally(()=>{pending.delete('index');draw();});
       return;

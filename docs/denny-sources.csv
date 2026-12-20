@@ -1,0 +1,7 @@
+provider,product,start,end,part,scope,sha256,url
+NRW,DTM,2005-12-05,2006-01-28,dtm_F0064723_20051205_20060128_mm_units.asc,archive member,54a4818aba30a698e4d132b9982c31d16b070ddb5122453239c2fd90ab6ce872,https://lle.blob.core.windows.net/lidar/1m_res_ST48_2005_dtm.zip
+NRW,DSM,2005-12-05,2006-01-28,dsm_D0064723_20051205_20060128_mm_units.asc,archive member,4547b6af17141dabbf28f02a1a8e929f955430c633a94d5831123364eb78277b,https://lle.blob.core.windows.net/lidar/1m_res_ST48_2005_dsm.zip
+Welsh Government,DTM,2022-04-01,2022-04-01,wg_del_31_345180_20220401dtm.tif,file,72f164c4d1b8c7250c4ea8d2518823abb187d34846954967d0d6afdc389b1485,https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/dtm/wg_del_31_345180_20220401dtm.tif
+Welsh Government,DSM,2022-04-01,2022-04-01,wg_del_31_345180_20220401dsm.tif,file,9af4de04d9dc5548988f73e7b6af51894e3c653037d6eecc8bc8736a5bddabe8,https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/dsm/wg_del_31_345180_20220401dsm.tif
+Welsh Government,DTM,2022-04-01,2022-04-01,wg_del_31_345181_20220401dtm.tif,file,1082c8f18e069236a0bb2deb2189e3216307279655f58120e0a381af10070989,https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/dtm/wg_del_31_345181_20220401dtm.tif
+Welsh Government,DSM,2022-04-01,2022-04-01,wg_del_31_345181_20220401dsm.tif,file,96dad76e2222cfe31dbb8c362e79153b5d3632b4e9686c0fea1b2b4810c07025,https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/dsm/wg_del_31_345181_20220401dsm.tif

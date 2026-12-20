@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = '912911144f23febe40e3dcd379f4eaa43979a428bed021f5b676aced6cbcd6da';
+const catalogueSha = 'c19e773438a13e0ad1245b1576d467c6519902b9bde64f0c02a41fc3f872b1ce';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -21,8 +21,23 @@ export function registerCatalogue(meta, claims, catalogue) {
   for (const m of catalogue.landmarks) {
     const {key:id, name, tile, geometryTiles, worldPose:[x,y], sha, bytes, hide} = m;
     if (!geometryTiles.every(t=>cells.has(t) && cells.get(t)===catalogue.tiles[t])) continue;
+    // An installation fitted to terrain and mapped water also depends on both of those layers.
+    if(m.support && !geometryTiles.every(t=>{
+      const c=meta.cells.find(item=>item.id===t),q=m.support[t];
+      return c&&q&&c.terrainSha===q[0]&&c.realmSha===q[1];
+    }))continue;
     const previous = marks.get(id);
-    if (m.upgradeOf) {
+    if(m.fromPlace){
+      // A crossing can replace only its own indexed estuary place. Guard the
+      // source plan and terrain on every tile, including the opposite bank.
+      if(!previous?.place||!previous.estuary||previous.name!==name||m.category!=='bridge'||hide.length||!m.plan?.length)continue;
+      const fresh=geometryTiles.every(t=>{
+        const c=meta.cells.find(cell=>cell.id===t),p=m.footprint[t];
+        return c&&p&&c.terrainSha===p[0]&&c.realmSha===p[1];
+      });
+      if(!fresh)continue;
+      local.add(id);
+    }else if (m.upgradeOf) {
       // Reuse the Atlas job and its existing visibility claims. A failed
       // upgrade compiles the previous scene under the same ID.
       if (previous?.sha!==m.upgradeOf) continue;
@@ -37,7 +52,14 @@ export function registerCatalogue(meta, claims, catalogue) {
     const mark = {id,name,tile,geometryTiles,x,y,sha,bytes,local:true,file:{path:'landmarks/'+id+'/scene.js',bytes},
       z:m.focus[0],span:m.focus[1],inclination:m.focus[2],bearing:m.focus[3],category:m.category,alias:m.alias,proof:m.proof,condition:m.condition,
       spans:m.spans,spanCheck:m.spanCheck,bounds:m.bounds};
-    if (previous) {
+    // A local viaduct may cover part of a longer mapped alignment.
+    // The renderer keeps its plan until this exact scene is installed.
+    if(!m.fromPlace && m.category==='bridge' && m.support && m.plan?.length){
+      Object.assign(mark,{kind:'bridge',plan:m.plan,channel:m.channel,approaches:m.approaches});
+    }
+    if(m.fromPlace){
+      Object.assign(previous,mark,{place:false,kind:'bridge',plan:m.plan,channel:m.channel});
+    }else if (previous) {
       mark.fallback = {file:previous.file,sha:previous.sha};
       Object.assign(previous,mark,{name:previous.name});
     } else {
@@ -48,7 +70,16 @@ export function registerCatalogue(meta, claims, catalogue) {
   return local;
 }
 
+let firstCatalogue;
+export function prepareCatalogue() {
+  const task=readLocal('landmarks.json',catalogueSha);
+  firstCatalogue=task;
+  task.catch(()=>{if(firstCatalogue===task)firstCatalogue=null});
+}
+
 export async function loadCatalogue(meta,claims) {
-  const text = await readLocal('landmarks.json',catalogueSha);
+  const request=firstCatalogue??readLocal('landmarks.json',catalogueSha);
+  firstCatalogue=null;
+  const text=await request;
   return registerCatalogue(meta,claims,JSON.parse(text));
 }
