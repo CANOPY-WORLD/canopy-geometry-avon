@@ -73,6 +73,14 @@ The [water and terrain table](docs/water-terrain.csv) compares the four display 
 
 These are checks of the displayed ground. The raster does not establish river level, channel depth or bridge clearance. The [methods](SOURCES.md#terrain-along-watercourses) explain the selection, the separate survey comparisons and [four illustrative crossing edges](docs/water-edges.csv).
 
+## At road level and below
+
+[A37 over Cam Brook](./#source-osm_w518403477) · [Mill Lane](./#source-osm_w189103937) · [Goosard Lane](./#source-osm_w222348665) · [Camerton Hill](./#source-osm_w236061946) · [Wellow Brook road crossing](./#source-osm_w79552544)
+
+Open one of these crossings and turn off **Bridges & inferred decks** to inspect the passage. Keep **Streams & drains** on. Turn off **Brook cutaways** to restore the original terrain and mapped approach. The option applies at the closest terrain resolution. Search for **Camerton Hill · Cam Brook** or the original way ID. The other six [crossing plans](docs/brook-choices.csv) remain visible without a new deck.
+
+The original terrain sometimes follows the road across the stream. This optional view follows the mapped EA channel using an earlier ground profile and fits a separate road above it. The cut, bank width, deck edges and approach transitions are estimates. The [comparison](sources.html#brook-openings) identifies three crossings where the two surface surveys warrant review. The profiles do not give water level, channel depth or usable clearance.
+
 ## Midford Brook Viaduct
 
 [Open the A36 viaduct](./#place-midford_viaduct) southeast of Bath. Look through the sixth of the eleven arches to find Midford Brook. The viaduct crosses a grid line. Its north and south approaches stay on the map when the stonework appears. Turn off **Landmark models** to see the original road plan, or click the viaduct for its survey comparison.

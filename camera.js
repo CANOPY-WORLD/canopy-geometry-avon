@@ -1,3 +1,5 @@
+import {openings,brookNote} from './openings.js?v=avon-brooks1';
+import {section as brookSection} from './brook-cut.js?v=avon-brooks1';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
 import {loadCatalogue} from './landmarks.js?v=avon-midford1';
@@ -7,7 +9,7 @@ import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-port1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-midford1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-brooks1';
 import {verified, loadModule} from './source.js?v=avon-surveys1';
 import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
 import {createBlend} from './blend.js?v=avon-estuary21';
@@ -222,7 +224,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-port1',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-brooks1',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -359,6 +361,13 @@ export async function openCity(meta, onView, choose) {
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
     const cell=cells.get(tileID),audit=cell?.survey;
+    const brook=openings[tileID];
+    const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
+    if(inspectBrook&&inspectBrook.r<4.6&&(!span||span===brook.id)){
+      if(inspectBrook.r<2.7)$('elevation').textContent=h.toFixed(2)+' m ODN · inferred cutaway';
+      brookNote(targetBox,brook.id,true);
+    }else if(brook&&(span===brook.id||matches.some(m=>m.code===brook.id)))brookNote(targetBox,brook.id,!!d.brook);
+    else for(const m of matches)if(m.code.startsWith('osm_')&&brookNote(targetBox,m.code,false))break;
     const denny=tileID==='b_-31_14'||tileID==='b_-31_15';
     if(cell?.estuary){
       const i=Math.max(0,Math.min(999,Math.floor(x-d.e)));
@@ -525,7 +534,9 @@ export async function openCity(meta, onView, choose) {
       const nearby=c.details&&view.span<=1800&&d<1750;
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
-      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':''),d,{
+      const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':''),d,{
+        brook,
         surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
@@ -603,6 +614,7 @@ export async function openCity(meta, onView, choose) {
         repaint(material);
       }
       canvas.dataset.raisedCrossings=[...activeCrossings].sort().join(',');
+      canvas.dataset.brooks=Object.keys(openings).map(k=>loaded.get('land:'+k)?.children[0]?.material?.userData?.drape?.brook?.id).filter(Boolean).sort().join(',');
       canvas.dataset.roadTies=loaded.get('land:b_2_-4')?.userData.roadTies||0;
       const chamber=canvas.dataset.landmarks.split(',').includes('netham_lock');
       const waterway=loaded.get('land:b_-15_6')?.children[0];

@@ -1,0 +1,22 @@
+selection,surveys,n,median,medianAbs,p95Abs,maxAbs,over2,pct,status
+road centres,2005,77,-0.078,0.099,0.292,0.9,0,0.0,within
+road centres,2016,77,0.015,0.022,0.14,2.816,1,1.2987,within
+road centres,2019,77,0.002,0.062,12.292,12.713,20,25.97403,review
+road centres,earlyPair,77,0.103,0.103,0.473,2.816,1,1.2987,within
+road centres,recentPair,77,0.065,0.065,12.292,12.713,20,25.97403,review
+road centres,class2,77,-0.04,0.04,0.09,0.112,0,0.0,within
+all pixels,2005,347,-0.078,0.113,2.279,7.607,19,5.4755,within
+all pixels,2016,347,0.012,0.037,1.139,4.927,12,3.45821,within
+all pixels,2019,347,-0.003,0.076,12.371,14.402,79,22.76657,within
+all pixels,earlyPair,347,0.115,0.115,2.856,7.607,23,6.62824,within
+all pixels,recentPair,347,0.079,0.079,12.371,14.402,80,23.05476,within
+outer 0.8 m,2005,119,-0.067,0.126,4.019,7.607,13,10.92437,within
+outer 0.8 m,2016,119,0.021,0.052,2.45,4.927,8,6.72269,within
+outer 0.8 m,2019,119,0.149,0.324,12.698,14.333,34,28.57143,review
+outer 0.8 m,earlyPair,119,0.144,0.144,4.241,7.607,15,12.60504,within
+outer 0.8 m,recentPair,119,0.509,0.509,12.698,14.333,35,29.41176,review
+inner pixels,2005,228,-0.08,0.105,0.94,7.3,6,2.63158,within
+inner pixels,2016,228,0.009,0.027,0.426,4.18,4,1.75439,within
+inner pixels,2019,228,-0.02,0.066,12.219,14.402,45,19.73684,within
+inner pixels,earlyPair,228,0.111,0.111,1.075,7.3,8,3.50877,within
+inner pixels,recentPair,228,0.071,0.071,12.219,14.402,45,19.73684,within

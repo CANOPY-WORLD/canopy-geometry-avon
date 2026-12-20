@@ -31,6 +31,7 @@ import {seat} from './seating.js?v=avon-estuary21';
 import {district} from './blocks.js?v=avon-estuary21';
 import {buildingJob} from './buildings.js?v=avon-port1';
 import {houses} from './houses.js?v=avon-estuary21';
+import {fitBrook} from './brook-cut.js?v=avon-brooks1';
 import {terrainSource} from './terrain.js?v=avon-estuary21';
 import {verified, moduleURL, loadModule} from './source.js?v=avon-port1';
 
@@ -69,6 +70,11 @@ async function run({data:job}) {
         result.drape.shapes.push(...coast.shapes);
         result.drape.paths.push(...coast.paths);
         Object.assign(result.drape.sources,coast.sources);
+      }
+      // The source terrain and plan stay intact if the optional patch is unavailable.
+      if(job.brook){
+        try{fitBrook(result,job)}
+        catch(err){console.warn('Retained survey terrain for '+job.key,err)}
       }
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];

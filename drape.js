@@ -173,6 +173,12 @@ function render(canvas,d,window){
     g.beginPath();for(const ring of rings)trace(ring,true);
     g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
   }
+  // The blue strip is the illustrative EA centre, including the unmapped
+  // bank-to-bank break. Draw it on the actual modified relief before the axes.
+  if(d.brook&&visible('brook')){
+    g.beginPath();trace(d.brook.line,false);
+    g.strokeStyle='#247e9f';g.lineWidth=1.55;g.stroke();
+  }
   function line([id,points]){
     const k=kind(id);
     if(!visible(k)||above.has(ref(id)))return;
