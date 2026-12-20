@@ -24,7 +24,8 @@
     "b_-20_24": "b3c8e7dbe0cc125f6285221a8995a9b67e12ea614131b3a1e1e851c9d404984f",
     "b_-21_24": "21a5e1dc99e986b085b535b4ed58afa8976016ec9fa5b92c1fbd823cef2218e1",
     "b_-22_24": "c7beee06eca7f3632257de3af767e5156dce4c7fc94d0728ad7e38d8bb8f4a6f",
-    "b_-22_25": "afb9956beaf1d62be6250ccecc6707b07e8ff1793c21bd30ec120df87bb37a05"
+    "b_-22_25": "afb9956beaf1d62be6250ccecc6707b07e8ff1793c21bd30ec120df87bb37a05",
+    "b_-23_13": "75a9e94aa429cf475dd2d8337682b7aca0ac3011cd2e2b655a806f26d0791198"
   },
   "existing": [],
   "landmarks": [
@@ -3321,6 +3322,223 @@
         "b_-22_25": [
           "9b51416d46da57269ec0a10ae324727e45b5346030051974386ff475f30cb47b",
           "df4a56968be0cdcb0042bd806e9c5377fcfb0fd821e25a529667d609e02c507c"
+        ]
+      }
+    },
+    {
+      "key": "bristol_works",
+      "name": "Bristol wastewater treatment works",
+      "tile": "b_-23_13",
+      "geometryTiles": [
+        "b_-23_13"
+      ],
+      "worldPose": [
+        -26641,
+        9491,
+        0,
+        0
+      ],
+      "sha": "d378f7444ca89395c58bba3ed8629ba0ee0b71e4f28413b190f3e6c14e088145",
+      "bytes": 538186,
+      "hide": [
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_49eccf3df20743e581f24987a197e6ab",
+          "groupSha": "b525359b239e297c1f34dfb4005b620810c431a7be0091873cdb5cb28a2747a5"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_97332beb5724454e89e727373a50c4f1",
+          "groupSha": "8ad87406d9f223f23ff02f7be7030b17e39b85152a7b497b5244d59958240c51"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_b8ed463190154b8cb0c1858fb7117fa8",
+          "groupSha": "33255780dced7a61949915d47ae08f3433817f066175998723b737ab9c60c5da"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_os_f139fe26fc914377941085af9da741d5",
+          "groupSha": "47ae8d3f0c5b419c44b7f09a0d6242360e9bd77a9aadea0695a7204c86829c3e"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w180166537",
+          "groupSha": "72998ce5c6a4365c009894c2fdbeb6d23a9c924d0c4adf8595a0e65d7474c0cf"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w180166538",
+          "groupSha": "5062c02c89a0d1b5b913c920641db9f3b280593c76ee419512d25c2883796156"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w888512772",
+          "groupSha": "e27ea5e75805c8a62e99491ffaf74cf85f36cf90d5d12ccc2d8bca2f877ab1bd"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027583",
+          "groupSha": "05930f7f6297a81096ab4359093970bb4d9917cb9b0c79e71cd527fdab8b2997"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027584",
+          "groupSha": "d13879d6d287daa81e0aecfff42d8d3520bf84a6125a145b30d665edccd8232e"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027585",
+          "groupSha": "213083fd6583bd09191225e55b58fc20c8f6df450f10e91a3709b2bc1ede9a3f"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027586",
+          "groupSha": "d5c4f913487bb5e68513a239a61c6910fc122f83531982940eac1b2717d2116b"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027587",
+          "groupSha": "72d6022be573bd5f62c11f41f086a1ae068fcb044462395e6fb33c77c120db79"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027588",
+          "groupSha": "7d0fb5c654b18459513f5ed8396e1268d9b471e2a57fc5f682bfdeca7006c28d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027589",
+          "groupSha": "ab322d040e5eb27edf6480a7a7e7bb34eaf69dce84fd3c341da2ae86bdf4b5c1"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027590",
+          "groupSha": "6fbf3b7fa6dbe79cd12cb0103526acfe55d3a6fb40083b106b7ec405dae7b71b"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027591",
+          "groupSha": "9920085387adc57531e0c4bb86888cecdcc97b5946538292c422c1dedc03425f"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027592",
+          "groupSha": "bbdd380dc9d7a6bfa180e54e4fb3de49c8bb51788a5584ae0e433d4896a4ccc9"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027593",
+          "groupSha": "cbe959b34b41c9a424ece1570cda7f58a6a11cef3d64254b91fe5858eef66f8d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027594",
+          "groupSha": "92b4405ad665b18598fc828d5b0a859292cc9cbca5353b102a446059102b6ccb"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027595",
+          "groupSha": "f245976a3cb6d29a0d4e192244c7dac30cc80e3800872829ad8aa318f9af1239"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027596",
+          "groupSha": "3a0d9f47cab297b9078cbb6cd60bb4d79a32db5ba3e96686fb52b2153638b993"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027597",
+          "groupSha": "28bc2c0d6183d89fc2cafca8ac5871d1922af8c5b2d6fdfa85235a8d6171b985"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027598",
+          "groupSha": "8cb0013ef0e95972f5f5b8f19be06633ce7609729267f53084f80410a0b4eeef"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027599",
+          "groupSha": "0dcae07ee842714a8fa48813ff8cc7a62bc32bae99498bf9fc605f1f3338f1b4"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027600",
+          "groupSha": "cc79b1f2674046b77e896e76010f687ee62f6cf08449dd0ceeedfdf2977f74bf"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027601",
+          "groupSha": "a6f337532b7ca5ab9eb18d9761638a5d8cd7a4b0e042679370503743975b675d"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_osm_w998027602",
+          "groupSha": "3da4c4b25f5c374a54ed52abbbb530fc2f38c7c1c0cef448062c96d5369e15b6"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_38430dcbbec943428cc78a4b138fbb0d",
+          "groupSha": "7ccd3465bc000013b0a63e65103afee625a5ac85f83a14d0a13955c0ec9feadc"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_6252ae2019584222b4bf04388eb63162",
+          "groupSha": "ac45611e78e8ba203f7704a2055a1c54a67a2715d94bdeead0b2abd612fb4f8c"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_9f05834f185b499998750eb7f5178775",
+          "groupSha": "806be5908849320ef7ecee8f7bf4d6f800e1e49f0746b66a7fce9055c9d44a28"
+        },
+        {
+          "tile": "b_-23_13",
+          "group": "bld_ov_d113b60f2e774d1d8b0467bbcc97d1d2",
+          "groupSha": "9b535f3f72a72b41b1c9f178e5a243da8f07cd7063c352b68a1919630e73960a"
+        }
+      ],
+      "margin": "narrow",
+      "condition": "Selected Avonmouth exteriors. The 2015 and 2018 surveys predate recent works. Basin surfaces are inferred. Mixed returns at the edges need review.",
+      "focus": [
+        11.8,
+        765,
+        0.74,
+        0.38
+      ],
+      "priority": 19,
+      "category": "architecture",
+      "alias": [
+        "Avonmouth Works",
+        "Bristol WRC",
+        "Avonmouth sewage works",
+        "Bristol STW buildings",
+        "Bristol Water Recycling Centre"
+      ],
+      "spans": [],
+      "proof": {
+        "path": "landmarks/bristol_works/evidence.json",
+        "bytes": 62100,
+        "sha": "351e9b30a33768e29869b49f9b284d32383b1c8fdc085ca72c748fa771483f66"
+      },
+      "check": {
+        "peak": "within",
+        "controls": 55,
+        "paired": 55,
+        "surface": "within"
+      },
+      "bounds": [
+        -26866.94772,
+        9214.44193,
+        5.89,
+        -26431.26675,
+        9783.7374,
+        25.444
+      ],
+      "parts": 5960,
+      "support": {
+        "b_-23_13": [
+          "9b4aa078d3c96aa343f1fe2184df930cb39710af16d65ab72e6276dc6444ab6a",
+          "2a99cbdb379a62b01fa4a0e2846c4603dfe0119b2e3df39bc93e74122153fb82"
         ]
       }
     }

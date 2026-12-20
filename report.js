@@ -1,5 +1,12 @@
 import {verified} from './source.js?v=avon-reports1';
 // These are dated reporting locations. The provider's coordinates stay independent of OSM site outlines.
+function worksLink(panel){
+  const link=document.createElement('a');
+  link.dataset.works='bristol_works';
+  link.href='#place-bristol_works';
+  link.textContent='Explore the Avonmouth model · historic surveys';
+  panel.append(link);
+}
 export function renderReport(parent,id,catalogue){
   const group=catalogue?.records;
   if(!group)return;
@@ -12,7 +19,9 @@ export function renderReport(parent,id,catalogue){
     back.href='#source-'+key;
     back.textContent='Compare Defra point · '+report.plantName;
     context.textContent='Nearest outline comparison only. Site identity is unconfirmed.';
-    panel.append(back,context);parent.append(panel);return;
+    panel.append(back,context);
+    if(id==='osm_w333141828'&&report.plant==='UKENSW_WXW_TP000004')worksLink(panel);
+    parent.append(panel);return;
   }
   const entry=group[id],plant=entry.type==='facility';
   const info=document.createElement('div');
@@ -37,6 +46,7 @@ export function renderReport(parent,id,catalogue){
     anchor.dataset.partner=entry.partner;
     info.append(anchor);
   }else line('Linked record outside this stage · '+entry.partner);
+  if(entry.plant==='UKENSW_WXW_TP000004')worksLink(info);
   if(plant&&entry.outline){
     const plan=entry.outline,list=document.createElement('details'),label=document.createElement('summary');
     const metres=plan.metres.toFixed(2)+' m';

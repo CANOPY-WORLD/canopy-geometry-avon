@@ -4,6 +4,24 @@ const $=id=>document.getElementById(id);
 const fixed=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'—';
 const add=(host,tag,text)=>{const n=document.createElement(tag);n.textContent=text;host.append(n);return n};
 const summary=m=>!m?.n?'Insufficient paired data':m.n.toLocaleString('en-GB')+' points · '+fixed(m.medianAbs)+' m median · '+fixed(m.pct,1)+'% over 2 m';
+// Roof edges project beyond a plan. Only identify a building for a unique close match.
+function hallAt(features,e,n){
+  const nearby=[];
+  for(const [id,item] of Object.entries(features)){
+    const p=item.planEN;
+    if(!p)continue;
+    let inside=false,d=Infinity;
+    for(let j=p.length-1,i=0;i<p.length;j=i++){
+      const [x,y]=p[j],[u,v]=p[i],dx=u-x,dy=v-y;
+      if((y>n)!==(v>n)&&e<x+(n-y)*dx/dy)inside=!inside;
+      const t=Math.min(1,Math.max(0,((e-x)*dx+(n-y)*dy)/(dx*dx+dy*dy||1)));
+      d=Math.min(d,Math.hypot(x+t*dx-e,y+t*dy-n));
+    }
+    if(inside)return id;
+    if(d<=1)nearby.push(id);
+  }
+  return nearby.length===1?nearby[0]:null;
+}
 export async function markEvidence(mark,hit){
   if(!$('layers').hidden)$('showLayers').click();
   $('probe').hidden=false;$('elevation').textContent=mark.name;
@@ -17,6 +35,12 @@ export async function markEvidence(mark,hit){
     const ids={LockGates:'1538991938, 1538991939',LockWalls:'1538991940',NethamBridges:'661118258, 661118257',FeederWater:'42682103',WeirWater:'1527526517',NethamWeir:'42682110, 1527526518, 1527526519',PumpHouse:'515367660'};
     add(panel,'b',names[section]||'Lock keeper’s cottage');
     add(panel,'small','OpenStreetMap ways · '+(ids[section]||'125759269'));
+  }else if(mark.id==='bristol_works'){
+    add(panel,'b','Avonmouth · site context');
+    add(panel,'small','Outside the catchment. The published points are separate from the mapped structures.');
+    for(const [id,label] of [['defra_UKENSW_WXW_TP000004','Works point'],['defra_UKENSW_DP000088','Discharge point'],['osm_w333141828','OSM site']]){
+      const link=add(panel,'a',label);link.href='#source-'+id;link.dataset.worksSource=id;
+    }
   }else if(mark.id==='saltford_works'){
     if(section==='SaltfordBridge'){
       add(panel,'b','Saltford bridge and footwalk');
@@ -65,6 +89,34 @@ export async function markEvidence(mark,hit){
   add(panel,'small','Top visible geometry at 1 m centres, taking the larger error across two dates. Estimates use some of the same data.');
   if(d.additional?.type==='architecture'){
     const a=d.additional, b=document.createElement('details');
+    if(a.works){
+      const features=a.works.features;
+      const id=section||hallAt(features,hit.point.x,-hit.point.z);
+      const q=id&&Object.hasOwn(features,id)?features[id]:null;
+      if(q){
+        panel.dataset.part=id;
+        panel.dataset.result=q.status;
+        const labels={hall:'Industrial building',cell:'Rectangular basin',basin:'Circular basin',tank:'Storage tank',apron:'Remaining slab'};
+        const tag=q.status==='review'?'Review':q.status==='within'?'Within thresholds':'Limited coverage';
+        const card=document.createElement('div');
+        card.className='worksPart';
+        panel.insertBefore(card,panel.querySelector('b'));
+        add(card,'b',labels[q.kind]+' · '+tag);
+        add(card,'small','Local surface · '+summary({n:q.samples,medianAbs:q.median,pct:q.percent}));
+        if(q.flags?.length)add(card,'small','Caution · '+q.flags.join(' · '));
+        add(card,'small',id);
+        const control=d.checks.controls.find(c=>c.id===id);
+        add(card,'small',fixed(q.top)+' m ODN · '+q.level+' · '+(control?.method||'Estimated adjoining slab'));
+        if(q.kind==='basin'||q.kind==='cell'){
+          add(card,'small','Interior returns · 2015 '+fixed(q.older)+' m · 2018 '+fixed(q.later)+' m ODN. No water level is implied.');
+          if(q.interpretedWalkway)add(card,'small','Walkway inferred from '+q.interpretedWalkway.returns+' elevated returns.');
+        }
+        if(control)for(const year of ['2015','2018']){
+          const h=control.peak[year];add(card,'small',year+' · '+fixed(h.p95)+' m P95 · '+h.n+' returns');
+        }
+      }else add(panel,'small','Industrial building · see individual checks below.');
+      add(panel,'small','Use Wastewater treatment for basins and tanks. The Landmarks switch also controls the buildings.');
+    }
     add(b,'summary',a.title);
     add(b,'b','Interior cells');
     add(b,'small',summary(a.comparison.interior.worse));

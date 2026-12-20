@@ -233,6 +233,8 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 .dotList input{margin:2px 5px 5px;min-width:0;padding:7px;border:1px solid var(--line);border-radius:6px;color:inherit;font-size:14px}
 .dotList section{min-height:0;overflow:auto;overscroll-behavior:contain}
 @media(pointer:coarse){.dotList input{font-size:16px}}
+#probe .worksPart{padding:3px 10px 6px;margin:6px 0 12px;border-left:3px solid #21715f;background:#e7f3ec;overflow-wrap:anywhere}
+#probe [data-result=review] .worksPart,#probe [data-result=limited] .worksPart,#probe [data-result=absent] .worksPart{border-color:#b06419;background:#fff1d9}
 #probe .markEvidence b{display:block;margin-top:7px;color:#154534}
 #probe .markEvidence small,#probe .markEvidence a{display:block;line-height:1.38;padding:2px 0}
 #probe .markEvidence details{padding:4px 0}

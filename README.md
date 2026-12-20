@@ -72,7 +72,7 @@ These are checks of the displayed ground. The raster does not establish river le
 
 ## Checking the landmark models
 
-The 15 detailed places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings and [the Bristol works](#bristol-at-avonmouth). The original 15 places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
@@ -92,6 +92,21 @@ Use a plant or discharge code in search, then follow the link between the two re
 Open the outline comparison at a works point to inspect the nearest OpenStreetMap wastewater area. Fifteen points fall within an area, 14 are outside by up to 25 m and nine are farther away. The largest separation is 616.49 m. [Potterne](./#source-defra_UKENSW_WXW_TP000066) has two overlapping outlines at equal distance. The comparison keeps both identifiers and leaves the reporting location fixed.
 
 Open [Saltford Water Recycling Centre](./#place-saltford_works) or [Netham Lock and Weir](./#place-netham_lock), then select a structure for its source and height checks. Use **Layers** to compare the river, wastewater, lock, bridge and waterworks groups. Clear **Landmarks** to see the original terrain with the ordinary buildings. Loading errors leave those originals in place.
+
+### Bristol at Avonmouth
+
+Open the [Bristol treatment works](./#place-bristol_works) and select a basin, tank or industrial building. **Wastewater treatment** switches the basins, tanks and remaining slabs. **Landmarks** restores the 31 original groups when cleared. Follow the links to the [Defra works point](./#source-defra_UKENSW_WXW_TP000004), [discharge point](./#source-defra_UKENSW_DP000088) and [mapped area](./#source-osm_w333141828). All three are outside the drainage boundary.
+
+The model covers 8 buildings, 19 tanks and 28 basins. Five broad tops use measured interior medians, 22 heights use fits to survey returns and the basin rims are inferred. The 2015 and 2018 flights predate later construction. Neither an interpreted basin surface nor the separation of two reported points establishes a water level, flow path or pollution event.
+
+| [Two-date comparison](landmarks/bristol_works/evidence.json) | Pairs | Median absolute error | Above 2 m |
+|---|---:|---:|---:|
+| Complete visible surface | 36,051 | 0.600 m | 11.05% |
+| Interiors | 29,207 | 0.540 m | 6.19% |
+| Edges and mixed cells | 6,844 | 1.195 m | 31.82% |
+| Building, tank and rim heights against local P95 | 55 | 0.794 m | 1.82% |
+
+[Individual surface checks](docs/bristol-works.csv) flag 13 basins and five tanks. All eight buildings meet both surface thresholds. Five residual slabs outside the basin footprints are listed separately. See [sources and limitations](SOURCES.md#bristol-wastewater-treatment-works).
 
 ### Saltford
 
@@ -295,6 +310,7 @@ node tools/check-context.mjs
 node tools/check-layout.mjs
 node tools/check-evidence.mjs
 node tools/check-reports.mjs
+node tools/check-works.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
 python3 tools/check_buildings.py

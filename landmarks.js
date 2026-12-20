@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = 'debc51c1b6a366be506e7a9cce033c3261c39f30a97c06551bfb1bad2816c40a';
+const catalogueSha = '431a35a738fa9c9e0c01a4323ef7e513e00abf9932fac0f3da062fac6de805ca';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -21,6 +21,11 @@ export function registerCatalogue(meta, claims, catalogue) {
   for (const m of catalogue.landmarks) {
     const {key:id, name, tile, geometryTiles, worldPose:[x,y], sha, bytes, hide} = m;
     if (!geometryTiles.every(t=>cells.has(t) && cells.get(t)===catalogue.tiles[t])) continue;
+    // An installation fitted to terrain and mapped water also depends on both of those layers.
+    if(m.support && !geometryTiles.every(t=>{
+      const c=meta.cells.find(item=>item.id===t),q=m.support[t];
+      return c&&q&&c.terrainSha===q[0]&&c.realmSha===q[1];
+    }))continue;
     const previous = marks.get(id);
     if(m.fromPlace){
       // A crossing can replace only its own indexed estuary place. Guard the

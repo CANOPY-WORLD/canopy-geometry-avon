@@ -1,10 +1,10 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
-import {loadCatalogue} from './landmarks.js?v=avon-port1';
-import {markEvidence} from './proof.js?v=avon-reports1';
+import {loadCatalogue} from './landmarks.js?v=avon-works1';
+import {markEvidence} from './proof.js?v=avon-works1';
 import {passageNote} from './passages.js?v=avon-estuary21';
 import {inspectHouse} from './buildings.js?v=avon-port1';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-reports1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
 import {verified, loadModule} from './source.js?v=avon-reports1';
@@ -588,6 +588,11 @@ export async function openCity(meta, onView, choose) {
       const opening=waterway?.material?.userData?.drape?.netham;
       if(opening)canvas.dataset.nethamCut=String(opening.changed);
       else delete canvas.dataset.nethamCut;
+      const works=loaded.get('bristol_works');
+      if(works){
+        const items=works.children.filter(m=>m.visible&&m.userData.markLayer==='sewage');
+        canvas.dataset.works=String(new Set(items.map(m=>m.userData.section)).size);
+      }else delete canvas.dataset.works;
       const saltford=canvas.dataset.landmarks.split(',').includes('saltford_works');
       const waste=$('layers').querySelector('[value="sewage"]').checked;
       const land=loaded.get('land:b_-7_2')?.children[0]?.material;
