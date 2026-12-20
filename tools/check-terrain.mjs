@@ -26,12 +26,15 @@ const sources=new Set(),edges=new Map(),seen=new Set();
 let seams=0,triangles=0,spans=0;
 assert.equal(summary.size,meta.active);
 const allCells=meta.cells;
-assert.equal(allCells.length,meta.indexed);assert.equal(meta.indexed,2394);
+assert.equal(allCells.length,meta.indexed);assert.equal(meta.indexed,2394+241);
+assert.equal(meta.estuary,241);
+assert.equal(meta.active,2383+241);
+assert.equal(allCells.filter(c=>c.estuary).length,meta.estuary);
 assert.equal(new Set(allCells.map(c=>c.id)).size,meta.indexed);
 for(const field of ['inside','preview','terrainDelivered','inPhaseOne'])assert(allCells.every(c=>typeof c[field]==='boolean'));
 assert.equal(allCells.filter(c=>c.inside).length,meta.project);
 assert.equal(allCells.filter(c=>c.terrainDelivered).length,meta.active);
-assert.equal(allCells.filter(c=>!c.inside).length,meta.referenceOnly);
+assert.equal(allCells.filter(c=>!c.inside&&!c.estuary).length,meta.referenceOnly);
 assert.equal(allCells.filter(c=>c.inside&&!c.terrainDelivered).length,meta.pending);
 assert.equal(meta.project,2383);assert.equal(meta.referenceOnly,11);
 assert.equal(allCells.filter(c=>c.inside&&c.preview).length,2317);
@@ -70,9 +73,10 @@ for(const c of allCells){
   }
   assert.equal(c.terrainDelivered,Boolean(c.terrain&&c.realm),c.id);
   assert.equal(c.terrainDelivered,c.status!=='reference');
-  if(!c.inside)assert(c.preview&&!c.terrainDelivered&&!c.inPhaseOne);
+  if(c.estuary)assert(c.terrainDelivered&&!c.preview&&!c.inside&&!c.inPhaseOne);
+  else if(!c.inside)assert(c.preview&&!c.terrainDelivered&&!c.inPhaseOne);
   if(meta.phase===1)assert.equal(c.terrainDelivered,c.inPhaseOne);
-  if(meta.phase===2)assert.equal(c.terrainDelivered,c.inside);
+  if(meta.phase===2)assert.equal(c.terrainDelivered,Boolean(c.inside||c.estuary));
 }
 console.log('Project',meta.project,'delivered',meta.active,'pending',meta.pending,'reference only',meta.referenceOnly);
 for(const c of meta.cells){
@@ -89,6 +93,13 @@ for(const c of meta.cells){
   assert(statSync(c.realm).size<=8*1024*1024);
   const mod=await import('../'+c.realm);
   const used=new Set();
+  let coast;
+  if(c.coast){
+    const data=readFileSync(c.coast.path);
+    assert.equal(data.length,c.coast.bytes);assert.equal(hash(data),c.coast.sha);
+    coast=JSON.parse(data);
+  }
+  const catalogue={...mod.sources,...coast?.sources};
   function visit(id){
     assert(!used.has(id),id);used.add(id);
     const s=id.slice(id.indexOf('_')+1,id.lastIndexOf('_'));
@@ -96,11 +107,14 @@ for(const c of meta.cells){
       assert(Object.hasOwn(mod.parcels,s));
       return;
     }
-    assert(Object.hasOwn(mod.sources,s));
+    assert(Object.hasOwn(catalogue,s));
     if(!id.startsWith('wood_')){assert(Object.hasOwn(records,s));sources.add(s)}
   }
   mod.default({group:()=>null,box:()=>({at:()=>null}),extrude:visit});
   for(const [id] of [...mod.paths,...mod.sites,...mod.routes])visit(id);
+  if(coast)for(const [id]of [...coast.paths,...coast.shapes]){
+    assert(/^(tideedge|foreshore)_/.test(id));visit(id);
+  }
   for(const [id,coords,indices] of mod.decks){
     assert(Object.hasOwn(mod.sources,id));
     assert(coords.length%3===0&&indices.length%3===0&&coords.every(Number.isFinite));
@@ -164,6 +178,8 @@ for(const c of meta.cells){
   }
 }
 assert.equal(seen.size,summary.size);
+assert.equal(seams,4618+471);
+assert.equal(matchingVertices,2624*441);
 assert.equal(sources.size,meta.hydro.count);
 assert.deepEqual(new Set(Object.keys(records)),sources);
 console.log({tiles:seen.size,matchingVertices,sourceObjects:sources.size,deckFragments:spans,seams,edgeSamples:1001*seams,shadeSamples:501*seams,triangles:mesh?triangles:'Use --meshes to check all four resolutions'});

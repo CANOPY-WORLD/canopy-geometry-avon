@@ -1,5 +1,5 @@
-import {readRelief} from './relief.js?v=8abfb4e41aa4';
-import {verified} from './source.js?v=8abfb4e41aa4';
+import {readRelief} from './relief.js?v=avon-estuary21';
+import {verified} from './source.js?v=avon-estuary21';
 
 let grid, selection, divisions, field;
 const pins = new Map();
@@ -7,7 +7,7 @@ const pins = new Map();
 export async function overview(T, small, meta) {
   const [chart,texture,raw]=await Promise.all([
     verified('coverage.json'),
-    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=8abfb4e41aa4':'./overview.webp?v=8abfb4e41aa4'),
+    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=avon-estuary21':'./overview.webp?v=avon-estuary21'),
     verified(meta.relief,meta.relief.sha)
   ]);
   field=readRelief(raw,meta);
@@ -84,7 +84,7 @@ export function drawPins(T,camera,meta,view,focus) {
     if(!pins.has(place.id)){
       const button=document.createElement('button');
       button.textContent=place.name;
-      button.onclick=()=>{ location.hash=place.tile; };
+      button.onclick=()=>{ location.hash=place.estuary?'place-'+place.id:place.tile; };
       document.getElementById('pins').append(button);
       pins.set(place.id,button);
     }
@@ -92,7 +92,7 @@ export function drawPins(T,camera,meta,view,focus) {
     const p=new T.Vector3(place.x,place.y,field.altitude(place.x,place.y,0)).project(camera);
     el.hidden = view.span<4200 || Math.abs(p.x)>.96 || Math.abs(p.y)>.94 ||
       ((place.id==='cam'||place.id==='wellow') && view.span>18000) ||
-      (small && !['bath','bristol','malmesbury','frome'].includes(place.id));
+      (small && !['bath','bristol','malmesbury','frome','severn_m48'].includes(place.id));
     el.style.left=(p.x+1)*50+'%';
     el.style.top=(1-p.y)*50+'%';
   }

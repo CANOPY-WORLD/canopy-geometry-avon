@@ -9,7 +9,7 @@ const hashes = {
   'viewer/engine.js':'7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0',
   'viewer/finishes.js':'d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b',
   'assemble.js':'355015bb3aa473a5ce6dd04cb1461979e8202b112ca6b4f722c667f46b91da75',
-  'status.json':'39d04fd182ac56c37c4a4f4c4097b0454c307cde1fd7fdd0cd183ee94a71e9c6',
+  'status.json':'e44ac008ef91184ae26c0701b4659f2b1c8f2922e028ba07df8b30af354bc769',
   'coverage.json':'4b5f341022b7be9b82b7ab242d5f02ca0388b253159a295df84a877cc4b18df0'
 };
 
@@ -40,7 +40,7 @@ async function unpack(bytes, size) {
 // each result once. A failure leaves the normal checked request available.
 // The overview DTM is requested on every route. Its descriptor is checked
 // against status.json in tools/check-terrain.mjs before release.
-export const initialRelief={"path":"overview.dtm.gz","bytes":2111342,"sha":"7bd798bb46fcce578ed00e671a52f539fec426456446b7e4cce8bada6b659515","binary":true,"gzip":true,"tiles":2383,"step_m":50};
+export const initialRelief={"path":"overview.dtm.gz","bytes":2324868,"sha":"17268ff314110d6ae0a9304d76dfcef56846b471b951b184de95235e0db43031","binary":true,"gzip":true,"tiles":2624,"step_m":50};
 const pending=new Map();
 export function prepare(path, expected=hashes[path]) {
   const id=JSON.stringify([path,expected]);
@@ -64,7 +64,8 @@ export async function verified(path, expected = hashes[path]) {
   let reason;
   for (const host of local ? [new URL('./',import.meta.url).href] : hosts) {
     try {
-      const request=()=>fetch(host + name, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
+      const url=host+name+(local&&expected&&!name.includes('?')?'?v='+expected.slice(0,12):'');
+      const request=()=>fetch(url, {mode:local?'same-origin':'cors', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(20000)});
       let response;
       try { response=await request(); }
       catch(err) {

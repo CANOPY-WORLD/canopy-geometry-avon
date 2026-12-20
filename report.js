@@ -1,4 +1,4 @@
-import {verified} from './source.js?v=8abfb4e41aa4';
+import {verified} from './source.js?v=avon-estuary21';
 // These are dated reporting locations. The provider's coordinates stay independent of OSM site outlines.
 export function renderReport(parent,id,catalogue){
   const group=catalogue?.records;

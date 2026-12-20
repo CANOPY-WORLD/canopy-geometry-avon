@@ -1,18 +1,18 @@
 import {design} from './design.mjs';
-import {mapContext} from './context.mjs';
-import {loadCatalogue} from './landmarks.js?v=8abfb4e41aa4';
-import {markEvidence} from './proof.js?v=8abfb4e41aa4';
-import {passageNote} from './passages.js?v=8abfb4e41aa4';
-import {inspectHouse} from './buildings.js?v=8abfb4e41aa4';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=8abfb4e41aa4';
-import {bridgeEvidence} from './evidence.js?v=8abfb4e41aa4';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=8abfb4e41aa4';
-import {verified, loadModule} from './source.js?v=8abfb4e41aa4';
-import {createBlend} from './blend.js?v=8abfb4e41aa4';
-import {createSheets} from './sheets.js?v=8abfb4e41aa4';
-import {overview} from './overview.js?v=8abfb4e41aa4';
-import {visibleCells} from './viewport.js?v=8abfb4e41aa4';
-import {drawPins} from './overview.js?v=8abfb4e41aa4';
+import {mapContext} from './context.mjs?v=avon-estuary21';
+import {loadCatalogue} from './landmarks.js?v=avon-estuary21';
+import {markEvidence} from './proof.js?v=avon-estuary21';
+import {passageNote} from './passages.js?v=avon-estuary21';
+import {inspectHouse} from './buildings.js?v=avon-estuary21';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
+import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-estuary21';
+import {verified, loadModule} from './source.js?v=avon-estuary21';
+import {createBlend} from './blend.js?v=avon-estuary21';
+import {createSheets} from './sheets.js?v=avon-estuary21';
+import {overview} from './overview.js?v=avon-estuary21';
+import {visibleCells} from './viewport.js?v=avon-estuary21';
+import {drawPins} from './overview.js?v=avon-estuary21';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -213,7 +213,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=8abfb4e41aa4',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-estuary21',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {
@@ -349,7 +349,27 @@ export async function openCity(meta, onView, choose) {
       targetBox.append(note);
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
-    const audit=cells.get(tileID)?.survey;
+    const cell=cells.get(tileID),audit=cell?.survey;
+    if(cell?.estuary){
+      const i=Math.max(0,Math.min(999,Math.floor(x-d.e)));
+      const j=Math.max(0,Math.min(999,Math.floor(y-d.n)));
+      const address=j*1000+i;
+      const within=runs=>{
+        let l=0,r=runs?.length||0;
+        while(l<r){const m=(l+r)>>>1;if(runs[m]<=address)l=m+1;else r=m}
+        return l%2===1;
+      };
+      const gap=within(cell.groundSource?.visual);
+      const supplier=within(cell.groundSource?.wg)?'Welsh Government 1 m DTM':'EA 1 m composite DTM';
+      const note=document.createElement('small');
+      note.className=gap?'surveyGap':'surveyOrigin';note.dataset.source=gap?'visual-only':supplier;
+      note.textContent=gap?'No DTM return in this pixel. Interpolated for display only.':supplier+' · source at this pixel';
+      targetBox.append(note);
+      if(gap)$('elevation').textContent='Tidal survey gap · display only';
+      const water=document.createElement('small');
+      water.textContent='Estuary extension. No measured depth or tide stage is provided.';
+      targetBox.append(water);
+    }
     if(audit){
       const item=document.createElement('details'),summary=document.createElement('summary');
       item.className='survey-check';item.dataset.tile=tileID;
@@ -357,15 +377,20 @@ export async function openCity(meta, onView, choose) {
       summary.textContent=tileID+' · '+(audit.review?'Survey dates disagree':audit.n?'Two-date terrain check':'No paired terrain sample');
       item.append(summary);
       const add=text=>{const line=document.createElement('small');line.textContent=text;item.append(line)};
-      add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      if(cell?.estuary){
+        add('Dry-land stations only. The two surfaces have separate survey dates. Coastal heights can vary.');
+        if(audit.support==='limited')add('Sparse paired observations. Tile-wide accuracy remains uncertain.');
+      }else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
       if(audit.n){
         add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
         if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
         if(audit.review){
           const [hits,context]=audit.quarry?[audit.quarry,'quarry areas']:[audit.wood,'woodland'];
-          add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
+          if(cell?.estuary)add('Survey heights disagree here. Treat the present ground as uncertain.');
+          else add(hits+' of '+audit.over2m+' large differences fall in mapped '+context+'. Treat present ground height as uncertain.');
         }
-      }else add('There is no common 25 m sample from two eligible surveys for this square.');
+      }else if(cell?.estuary&&!audit.groundStations)add('No dry land at the 25 m test spacing.');
+      else add('There is no common 25 m sample from two eligible surveys for this square.');
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }
@@ -404,7 +429,7 @@ export async function openCity(meta, onView, choose) {
   let city, opening, fitting = false;
   function loadCity() {
     if (city || opening) return;
-    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 6300, meta)
+    opening = overview(T, width < 700 || renderer.capabilities.maxTextureSize < 7000, meta)
       .then(group => {
         city = group;
         sheets.useRelief?.(group.userData.relief);
@@ -473,7 +498,7 @@ export async function openCity(meta, onView, choose) {
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
       if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':''),d,{
-        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,
+        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
 
@@ -597,7 +622,7 @@ export async function openCity(meta, onView, choose) {
       canvas.dataset.state = failed.size?'error':ready?'ready':'loading';
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
         view.regional ? (city ? (sharp ? meta.active.toLocaleString('en-GB')+' terrain tiles · Overview' : 'Refining map…') : 'Opening overview…') :
-        ready ? (cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
+        ready ? (cells.get(focus)?.estuary?'Estuary · outside the catchment':cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
       $('retry').hidden = !failed.size;
     });
   }
@@ -626,7 +651,7 @@ export async function openCity(meta, onView, choose) {
   function changed(immediate = false) {
     if (!initialized) return;
     canvas.dataset.state = 'loading';
-    const tx=clamp(target.x,-32000,34000),ty=clamp(target.y,-36000,32000);
+    const tx=clamp(target.x,meta.extent[0]-1000,meta.extent[2]+2000),ty=clamp(target.y,-36000,32000);
     const surface=fieldAt(tx,ty);
     const z=(!fitting?focusedHeight(tx,ty):undefined)??(surface && !fitting ? datum(surface,tx,ty) : fitting || !surface ? 0 : target.z);
     const shift=new T.Vector3(tx,ty,z).sub(target);
@@ -713,10 +738,10 @@ export async function openCity(meta, onView, choose) {
     fitting = true;
     focus = 'whole';
     landmark = null;
-    target.set(1000,-2000,0);
+    target.set((meta.extent[0]+meta.extent[2])/2,(meta.extent[1]+meta.extent[3])/2,0);
     camera.position.set(0,-Math.sin(.55),Math.cos(.55)).multiplyScalar(40000).add(target);
     controls.minZoom = Math.min(width/90000,height/88000);
-    camera.zoom = Math.min(width/78000,height/71000);
+    camera.zoom = Math.min(width/(meta.extent[2]-meta.extent[0]+13000),height/71000);
     controls.update();
     initialized = true;
     changed(true);

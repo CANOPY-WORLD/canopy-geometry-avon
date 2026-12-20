@@ -1,4 +1,4 @@
-import {verified,loadModule} from './source.js?v=8abfb4e41aa4';
+import {verified,loadModule} from './source.js?v=avon-estuary21';
 
 const index={path:'buildings.json',bytes:711197};
 const digest='27325f73f777038c52693e015d26841331bf16be837ad9e61475fffb5d6dc1a3';

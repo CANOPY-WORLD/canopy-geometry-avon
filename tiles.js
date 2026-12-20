@@ -27,12 +27,12 @@ export function landmarkSections(build,job,runtime){
   return result;
 }
 
-import {seat} from './seating.js?v=8abfb4e41aa4';
-import {district} from './blocks.js?v=8abfb4e41aa4';
-import {buildingJob} from './buildings.js?v=8abfb4e41aa4';
-import {houses} from './houses.js?v=8abfb4e41aa4';
-import {terrainSource} from './terrain.js?v=8abfb4e41aa4';
-import {verified, moduleURL, loadModule} from './source.js?v=8abfb4e41aa4';
+import {seat} from './seating.js?v=avon-estuary21';
+import {district} from './blocks.js?v=avon-estuary21';
+import {buildingJob} from './buildings.js?v=avon-estuary21';
+import {houses} from './houses.js?v=avon-estuary21';
+import {terrainSource} from './terrain.js?v=avon-estuary21';
+import {verified, moduleURL, loadModule} from './source.js?v=avon-estuary21';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -57,13 +57,19 @@ function library(){
 async function run({data:job}) {
   try {
     if(job.surface && job.terrain){
-      const [realm,field,street,api]=await Promise.all([
+      const [realm,field,street,api,coast]=await Promise.all([
         verified(job.file,job.sha).then(loadModule),
         verified({path:job.terrain,bytes:job.terrainBytes,binary:true,gzip:true},job.terrainSha),
         job.details?verified(job.details,job.details.sha).then(loadModule):null,
-        job.details?(library()):null
+        job.details?(library()):null,
+        job.coast?verified(job.coast,job.coast.sha).then(JSON.parse):null
       ]);
       const result=terrainSource(realm,field,job);
+      if(coast){
+        result.drape.shapes.push(...coast.shapes);
+        result.drape.paths.push(...coast.paths);
+        Object.assign(result.drape.sources,coast.sources);
+      }
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);

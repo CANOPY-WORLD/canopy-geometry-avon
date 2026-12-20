@@ -6,15 +6,41 @@
 
 All project cells include terrain. Open a 1 km square to inspect the terrain. Click the ground to see the estimated elevation and the identifiers of mapped features. Expand the terrain check in the popup for comparisons between survey dates, including disagreements and gaps. Turn on **OS flow centrelines** in **Layers** to compare the river network with the water surfaces and covered reaches. Search by name, tile or source ID. Try `Pulteney Weir`, `b_-1_-2` or `w48174917`.
 
-The viewer loads **2,383 terrain cells** covering 2,221.717500 km² within the project boundary. Edge cells retain their full square for context. Eleven cells from the earlier reference map keep their links and have no project terrain. The tinted EA areas are reference drainage units. The [selection table](docs/selection.csv) separates project coverage, the original preview and cells in this release. The union of seven EA Cycle 3 water-body catchments in the Cam, Wellow and Midford system is fully covered. The first stage also covers the entire [8 km square around The Centre](docs/bristol-coverage.csv) in British National Grid coordinates.
+The catchment uses **2,383 terrain cells** covering 2,221.717500 km² within the project boundary. Edge cells retain their full square for context. Eleven cells from the earlier reference map keep their links and have no project terrain. The tinted EA areas are reference drainage units. The [selection table](docs/selection.csv) separates project coverage, the original preview and cells in this release. The union of seven EA Cycle 3 water-body catchments in the Cam, Wellow and Midford system is fully covered. The first stage also covers the entire [8 km square around The Centre](docs/bristol-coverage.csv) in British National Grid coordinates.
 
 Pan with the left mouse button, orbit with the right button and zoom with the wheel or pinch. The lower-left map and **Expand** share the same selection. The fragment in the address bar links to that location. The overview and district images use generalised cartography. Inspect source shapes and layer controls in a 3D district. Chrome and Safari need WebGL2 and network access to the pinned shared engine.
+
+## Avonmouth and the Severn estuary
+
+[Avonmouth Dock](./#place-avonmouth_dock) · [Royal Portbury Dock](./#place-royal_portbury_dock) · [M4 crossing](./#place-severn_m4) · [M48 crossing](./#place-severn_m48) · [Wye](./#place-wye_bridge) · [Reported Bristol works](./#source-defra_UKENSW_WXW_TP000004)
+
+The 241 additional terrain squares extend the view to both banks of the Severn. The original 2,383 catchment squares and the 2,221.7175 km² study boundary stay fixed. The viewer has 2,624 terrain squares, plus 11 reference links. A separate [estuary ledger](docs/estuary.csv) accounts for every additional square. Do not add the square footprints to a drainage area.
+
+At district scale, switch intertidal ground and high/low water marks separately in **Layers**. Search for M4 or M48 to inspect the mapped alignments. This stage includes transport and land-use plans, woodland, trees and utility points. The 246 additional crossing records are plan geometry. The two Severn crossings have no modelled towers or decks in this layer. Building counts and architectural checks below refer to the original catchment.
+
+| Estuary terrain source | 1 m pixel centres |
+| --- | ---: |
+| EA composite | 231,688,855 |
+| Welsh Government DTM where the EA raster has no value | 2,940,979 |
+| Interpolated over mapped foreshore | 820,174 |
+| Interpolated over open tidal water | 5,549,992 |
+
+All 125,192,974 land and 2,111,978 inland-water centres have a DTM value. The 6,370,166 display-only pixels in 17 squares are flagged at pixel resolution. Try [a gap](./#b_-32_12) or [a Welsh source](./#b_-25_25) and click in the centre. A DTM return on water is neither a measured bed level nor a tide stage.
+
+- Across all 5,089 common edges, 5,094,089 elevation pairs agree at metre spacing. Of the 471 additional edges, 36 meet original tiles. All 1,157,184 overview grid entries, including shared edges, match district elevations.
+- A [dry-land comparison](docs/estuary-dates.csv) on a 25 m grid found 191,920 paired stations with at least 180 days between surveys. The median absolute difference was 0.08 m and 700 differences exceeded 2 m. Of 157 squares with land stations, 154 met the screen. [Denny Island](./#place-denny_island) has conflicting heights, [one square](./#b_-22_21) has sparse pairs and [another](./#b_-9_24) has no pair. In 84 squares the grid misses dry land.
+- At the closest view, the median difference from the 234,629,834 available, 2 cm quantised input heights is 0.015 m, the 95th percentile is 0.065 m and the maximum is 0.250 m. These figures assess display precision.
+- [Water checks](docs/estuary-water.csv) cover 109,832,257 distinct source-backed pixel centres across four display resolutions. The worst absolute difference at a centre has a 95th percentile of 0.160 m and a maximum below 0.451 m. The comparison excludes interpolated tidal pixels.
+- Across the 471 shared edges involving the new area, 751 water-line joins share both an ID and a coordinate. A further 33 OS tidal marks match by mark type and coordinate across different IDs. On the 190 km northing one high-water segment follows the edge for 8 cm. Differences in foreshore interval length (220.81 m across two edges) and water extent (0.08 m) match the uncut OS sheets. Drove Rhyne uses a common vertex within 3 cm of its original line. At Olveston Mill Rhine the source line runs to the mapped bank across the tile edge.
+- Together the two regions index 35,689 water and infrastructure objects, including 1,403 OS network links. Defra records 37 works positions and 38 discharge points in the combined view. These are dated reporting locations, with no measured emissions or flow.
+
+The street search now covers 47,210 named way IDs. Try [Avonmouth Way West](./#street-w106059950) and switch on **Street names** to see the additional [neighbourhood anchors](SOURCES.md#named-streets-in-the-estuary).
 
 ## Following a stream across the map
 
 Try [a section of The Cam](./#source-osm_w518403004). Search by a source ID from the [stream junction table](docs/stream-joins.csv) to find the original feature. Each row gives the exact grid position of a meeting with an OS line. The search marker can be elsewhere on the same feature. We restored 19 short sections of mapped OSM ways at 18 positions, totalling 71.77 m. The meetings are inferred from maps. No flow direction or hydraulic connection has been verified in the field.
 
-The [water and terrain table](docs/water-terrain.csv) compares the four display resolutions in every square. At each of 24,753,613 original 1 m pixel centres we took the largest difference from the EA ground model across the four views. The 95th percentile dropped from 0.503 m to 0.240 m. The maximum dropped from 1.698 m to 0.475 m. Along features named The Cam, Cam Brook, Wellow Brook or Midford Brook, the maximum is 0.285 m across 338,887 centres. The closest view uses the same terrain as before.
+The [water and terrain table](docs/water-terrain.csv) compares the four display resolutions in every catchment square. At each of 24,753,613 original 1 m pixel centres we took the largest difference from the EA ground model across the four views. The 95th percentile dropped from 0.503 m to 0.240 m. The maximum dropped from 1.698 m to 0.475 m. Along features named The Cam, Cam Brook, Wellow Brook or Midford Brook, the maximum is 0.285 m across 338,887 centres. The closest view uses the same terrain as before.
 
 These are checks of the displayed ground. The raster does not establish river level, channel depth or bridge clearance. The [methods](SOURCES.md#terrain-along-watercourses) explain the selection, the separate survey comparisons and [four illustrative crossing edges](docs/water-edges.csv).
 
@@ -180,7 +206,7 @@ All 520 original terrain files remain byte-identical. In these cells the origina
 | Keynsham | -2.497 | 51.416 | 365534.16 | 168671.24 | b_-11_2 |
 | Midford | -2.3455 | 51.345 | 376032.41 | 160714.59 | b_0_-6 |
 
-## What was checked
+## What was checked in the original catchment
 
 [One row per active tile](docs/checks.csv) records missing samples, the elevation range, surface conversion differences and the independent archive comparison. An empty median indicates that the check grid has no common sample. A tile with no mapped water still has terrain.
 
@@ -227,6 +253,7 @@ Run these from the repository root with a recent Node.js that supports ES module
 ```sh
 node tools/check.mjs
 node tools/check-terrain.mjs --meshes
+node tools/check-estuary.mjs
 node tools/check-evidence.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs

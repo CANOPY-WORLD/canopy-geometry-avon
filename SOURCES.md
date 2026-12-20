@@ -1,8 +1,20 @@
 # Avon terrain and hydrography
 
-The [terrain catalogue](terrain.json) lists the EA download URLs, source file names and SHA-256 checksums. The [vector receipts](docs/vector-sources.csv) record the edition fetched from each rolling download address. The same data re-packaged in a ZIP can have a different archive checksum. For the composite, `samplesSha256` covers the 5000 × 5000 decoded one-metre samples ordered north to south, west to east, stored as little-endian signed 16-bit integers in units of 0.02 m with −32768 for missing data.
+The [terrain catalogue](terrain.json) lists the EA and Welsh Government download URLs, source file names and SHA-256 checksums. The [vector receipts](docs/vector-sources.csv) record the edition fetched from each rolling download address. The same data re-packaged in a ZIP can have a different archive checksum. For the composite, `samplesSha256` covers the 5000 × 5000 decoded one-metre samples ordered north to south, west to east, stored as little-endian signed 16-bit integers in units of 0.02 m with −32768 for missing data.
 
-## Terrain along watercourses
+## Severn extension
+
+The [estuary ledger](docs/estuary.csv) records the BNG lower-left coordinates and source pixel counts for each of 241 complete 1 km squares. The [Welsh Government 1 m LiDAR catalogue](https://datamap.gov.wales/layers/geonode%3Awelsh_government_lidar_tile_catalogue_2020_2023) supplies terrain on the Welsh shore wherever the EA 2022 raster lacks data. The [historic NRW LiDAR archive](https://datamap.gov.wales/layers/geonode%3Anrw_lidar_tile_catalogue_archive) is used only for comparison. Both catalogues specify the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains Welsh Government information. Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
+
+The [date table](docs/estuary-dates.csv) and [archive receipts](docs/estuary-survey-sources.csv) list the independent checks. EA archive checksums refer to download bytes. NRW checksums refer to the stated member of the public archive. Each accepted land position is counted once. The existing median limit of 1 m and 25% limit for differences above 2 m are applied per tile. A sample of fewer than eight points or under one tenth of the available land stations is marked limited unless it already fails the screen. Historic or changing positions can disagree. This comparison cannot validate water levels.
+
+The source mask in each estuary entry of status.json is stored in groundSource. Its wg and visual lists contain alternating inclusive starts and exclusive ends. For a source pixel at integer east and north offsets i and j from the southwest corner, the index is 1000j + i, with both offsets in [0, 999]. Visual positions have no return. WG positions have Welsh Government support. All other positions use EA terrain. The estimator fills visual voids across adjacent cells using a multiscale harmonic continuation. It leaves valid source values unchanged. Values over water are for display only.
+
+OS OpenMap Local supplies the tidal water outline, foreshore and high and low water marks. These depict mapped extents at different tidal references. High water is solid and low water dashed. EA AIMS records cover the English jurisdiction. The 2022 Defra positions are shown at their published locations. The [OSM Wales extract](https://download.geofabrik.de/europe/united-kingdom/wales.html) supplements the existing English extracts. © OpenStreetMap contributors, ODbL 1.0. See [vector download checksums](docs/vector-sources.csv). A mapped line is not evidence of water depth, connectivity, discharge or bridge clearance.
+
+The [water display table](docs/estuary-water.csv) uses the union of mapped water polygons, intertidal masks and rasterised water paths. The checked positions are 1 m centres in polygons, plus cells traversed by lines. We evaluate actual terrain triangles at 2, 4, 10 and 20 m base spacing after local refinement. The table records supported centres, visual gaps, maximum absolute error, maximum cross-scale difference and the position of the largest error. The source offset uses the same indexing as groundSource. Where needed, waterRelief asks the terrain reader for the near-view subdivision. No separate flat water surface is introduced.
+
+## Terrain along watercourses in the original catchment
 
 ### Joining mapped lines
 
@@ -287,7 +299,7 @@ The existing bank refinement retains local one-metre triangulation across 4,020 
 
 ## Bath architecture
 
-The regional street lookup retains all 18,958 connected street entries. A further 25,264 named ways have individual targets within those entries. These use the midpoint of the longest in-area segment and the local EA composite terrain. Water and building records have priority for a shared source ID. Use a `street-w` prefix followed by the way number to request the street directly.
+The original catchment lookup retains all 18,958 connected street entries. A further 25,264 named ways have individual targets within those entries. These use the midpoint of the longest in-area segment and the local EA composite terrain. Water and building records have priority for a shared source ID. Use a `street-w` prefix followed by the way number to request the street directly.
 
 These assemblies follow the [public viewer conventions](https://github.com/CANOPY-WORLD/canopy-geometry-demo/tree/b0aabd4ae41ad6e38a31070108995a227b3dc651/london). Each reference below informed the interpretation of an exterior. Geometry is authored in metres. Each evidence record lists the underlying map groups, individual controls and the dates of both EA surface models. Tests intersect the assembled triangles at 1 m cell centres. Each pair uses the larger absolute error. The review limits are 1 m for the median and 25% above 2 m. The same surveys helped fit parts of the model, so these are consistency checks.
 
@@ -366,3 +378,10 @@ The [Council House listing](https://historicengland.org.uk/listing/the-list/list
 The national surface is P_10631 from 17 January 2019. At City Hall, 5,090 of the paired cells use P_10390 from 12 January 2016. Six use P_2241 from 2 March 2003, a 2 m survey sampled on the comparison grid. These six have a 0.220 m median absolute difference and none exceeds 2 m. Ten additional cells have only archive data and are excluded from paired results. The 3,867 pairs at Temple Gate all use the 2005 P_3362 survey and P_10631.
 
 The existing OS water polygon `os_42aa44f2461145238ee0edec881ae4d2` covers 1,210.57 m². It overlaps 1,066.69 m² of the 1,184.16 m² [OpenStreetMap outline](https://www.openstreetmap.org/way/209042615). Only the OS outline supplies the water surface. The pool curb, dry fountain fittings and graded approach follow the local geometry. Levels are not a water gauge.
+
+
+## Named streets in the estuary
+
+The lookup includes 1,136 more connected street entries and 2,988 additional OSM way IDs. The 20,094 entries therefore provide 47,210 individual way targets across the two areas. Each new target uses a point on the mapped line with a supported terrain pixel. The elevation at a target locates the camera. For a viaduct it does not measure the deck. We kept the existing way targets at the boundary. Same-named ways join at common mapped vertices. Independent groups with the same name remain available by source ID.
+
+The neighbourhood label layer has 4,653 additional anchors in 49 pages. It uses the supplied street ranks and a 125 m repetition interval in the original projection. The estuary supplement uses three adjacent English extracts and the Welsh extract recorded in [the receipts](docs/vector-sources.csv). It adds no inferred building-use classifications. The previous building overlay is preserved.

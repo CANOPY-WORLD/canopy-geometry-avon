@@ -1,0 +1,21 @@
+// ENU metres. OS OpenData, Environment Agency, Welsh Government, Defra and © OpenStreetMap contributors. See SOURCES.md.
+// Tidal water is a mapped extent. Intertidal ground is independently switchable. No datum is assumed for a tide stage.
+export default function build({group,box,extrude}){
+return group("realm_-28_13",[
+box("site",1000,1000,0.5,"#dfddc4").at(-31500,9500,-0.5),
+group("tidal",[
+extrude("tidal_os_1f54193008c44713ae0306e373133458_0",[[-31000,10000],[-31000,9000],[-32000,9000],[-32000,10000]],0.01,[],"#347e99"),
+]),
+group("foreshore",[
+extrude("foreshore_os_c17e2d031fcb4f0f994f76a3548f6bcc_0",[[-31907.2,9982.96],[-31906.62,9975.61],[-31907.74,9968.18],[-31910.92,9961.71],[-31915.51,9956.66],[-31921.92,9952.01],[-31946.76,9939.63],[-31957.75,9935.51],[-31969.93,9932.15],[-31986.6,9928.62],[-31998.41,9927.26],[-32000,9927.28],[-32000,10000],[-31910.12,10000],[-31910.07,9997.18]],0.01,[],"#acac87"),
+]),
+])
+}
+export const paths=[["tideedge_os_1121534f80354facb68f2aa984a6d41d_0",[[-31910.12,10000],[-31910.07,9997.18],[-31907.2,9982.96],[-31906.62,9975.61],[-31907.74,9968.18],[-31910.92,9961.71],[-31915.51,9956.66],[-31921.92,9952.01],[-31946.76,9939.63],[-31957.75,9935.51],[-31969.93,9932.15],[-31986.6,9928.62],[-31998.41,9927.26],[-32000,9927.28]]]];
+export const sites=[];
+export const sources={"os_c17e2d031fcb4f0f994f76a3548f6bcc":["Intertidal ground","Foreshore",0.0,0],"os_1f54193008c44713ae0306e373133458":["","TidalWater",0.0,0],"os_1121534f80354facb68f2aa984a6d41d":["Low Water Mark","Low Water Mark",0.75,0]};
+export const routes=[];
+export const borders=[];
+export const decks=[];
+export const edgeLight="yMjIyMjIxcjIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy8vFxcjIyMjIyMjLyMjIyMjIyMjIyMjIy8jIyMjIyMjLy8XFyMjIyMvFxcjIyMjIyMjIyMjIyMjIy8jIyMjLyM7LyMjIy8XIyMXIy8LFy8vLy8LIyMjLyMjLyMjIy8vIyMjFxcjLy8jLyMjIy8jIyMjIyMXFyMvIy8jIyMjIyMjFyMvIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjFyMjIyMjIyMjIyMvIy8vFyMjIyMjIxcjLyMvIyMXIy8XFyMXIy8jIy8jIyMjFyMjIyMjIy8LLy8XIyMjLyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMvIyMjIxcXLyMXOy8jIyMjIyMjIyMjIyMXFzsjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjFy8jIyM7LwsjIyMjFxcvIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMvIyMjFy8vLyMjFyMvIyMjIyMjIyMjIyMjIyMjIyMjIy8jFyMjIxcjIxcjIyMXIyMjIyMvLyMLIy8jLxcjFyMvFxcvLyMjIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy8jFyMjIyMvIxcvIwsjIyMjIwsvIy8LIyMjLyMXFyMjIyMvLy8XFyMvIyMjIyMjLyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMi9t8XFyMjLwsXIy8jFyMjLy8LFy8jFyMXIzsXFyMjIxcjIyMjLy8LIyMjIyMXIyM7IyMjLyMjIwsjOyMXIyMjLyMvIyMjIyMjIyMjIyMXIyMjIyMXFxcjFxcXOyMXIyMjIy8jIy8vIy8vOy8XCy8vIyMjLzsLIyMjLyMjIy8jFxcXFyMjIyMjIyMjIyMjIyMjIyMXIzsXIy8vFyM7FxcXFxcjFxcjIxcXFzsjFyM7IyMjCxcjLxcXLxcXIzsXFxcXIyMjIyMjIyMjIyMvIxcvIyMjFyMXIyMjIyMjIyMjIyMjIyMjFyMjIyMjIy8jFyMjIyMvFyMjIxcjFyMvIyMjIyMjIyMvFy8vLyMjIxcjIyMjIyMXLyMXLyMjFyMjIy8LIyMvIyMjIxcXFxcjOyMjIyMjIy8jFyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjLxcLLxcjLy8vIyMvOy8XIyMXFwr29wL23usC9vbq6vcC6ur26t8C6ur3FwsXIyMjIyMXFy8jFy8LLy8LIy8vLyMXLy8jIzs7Ly8vIxcLCyMvLwsjIy9DFxcjIy8i9wsjLyMLFy8jIxcvLzsjFy87Ly8vFyMXFyMvOyMLF0M7LxcXLy8vOy8XIxcDCy87IzsvIxcvLxcXIxcvFy8jCwMLIxcXFwMLIy87LyMLFyMjIzsvLyMXIyMjIyMW9tbfAwsjIy8jIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMvIyMjIyMjFyMjIyMjLyMXIxcjLyMXFy87IyMjFxcjIyMvIyMjIy8jIy8jIxcjFyMvIyMjIyMjIyMjFyMvLxcjFyMjLy8vIy8jIy8vLyMjIyMjIwsXIyMvIyMjIyMvFxcvIyMvFyMvIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMXLzsjIy8jIyMjIyMjIyMjIxcjIy8XCyMXFyMXIy8XFyMjIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMvIyMjIyMjIyMjIyMjIyMjIyMjIxcLIyMjIyMjIyMjIyMjFyMjIy8jIyMjIyMXIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy8jIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMvIyMvIxcXIxcjIyMjIyMjIyMvLxcjIy8jLyMXLy8XOyMXLyMjIyMjIyMjIyMjFxcjLxcXIyMjIyMjIyMjIyMjIyMjIyMjIy8vLy8jIws7OyMXIyMXFyMvFy8jFyMvFyMjFxcjFyMvIyMLIzsjFxcjIy8jFyMjLyMvIyMjLyMjIyMjIyMjIyMjIyMjIyMjIyMvIxcvIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMXIzsjIyMjIyMjIyMjIyMjIyMjIyMjIyMXIyMjIy8XIzsXIxcvIyMXLy8jIy8jIyMjIyMjFxcvLyMvLy8jIyMvIwsvFyMjIyMjIy8jFyMjIyMjIy8jIy8jO";
+export const parcels={};

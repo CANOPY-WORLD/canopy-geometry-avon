@@ -1,5 +1,5 @@
-import {setup,clear,update} from './focus.js?v=8abfb4e41aa4';
-import {approachMasks,cutApproach} from './passages.js?v=8abfb4e41aa4';
+import {setup,clear,update} from './focus.js?v=avon-estuary21';
+import {approachMasks,cutApproach} from './passages.js?v=avon-estuary21';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
@@ -10,6 +10,7 @@ const categories={
   eafish:['EA fish pass','#26654e'],eaoutlet:['EA outfall structure','#8c4f25'],
   facility:['Defra works position','#6a4c9f'],outfall:['Defra discharge point','#aa3352'],
   route:['OS flow link · surface unconfirmed','#365e79'],
+  foreshore:['Intertidal ground','#acac87'],tideedge:['Tidal boundary','#665d46'],
   wood:['Woodland','#78a482'],river:['River','#1c81aa'],pond:['Open water','#368db0'],
   canal:['Canal','#3688a8'],tidal:['Tidal water','#33829f'],stream:['Mapped water line','#238abc'],
   brook:['Watercourse','#2688b0'],drain:['Ditch or drain','#558da3'],centreline:['OS flow link','#103e66'],connector:['OSM connection · snapped','#733d87'],
@@ -20,7 +21,7 @@ const categories={
 const family={
   field:'parcels',grass:'parcels',pasture:'parcels',bush:'parcels',orchard:'parcels',neighbourhood:'parcels',industrial:'parcels',retail:'parcels',yard:'parcels',campus:'parcels',park:'parcels',allotment:'parcels',sports:'parcels',garden:'parcels',sand:'parcels',rock:'parcels',wetland:'parcels',quarry:'parcels',burial:'parcels',court:'parcels',parking:'streets',paving:'paths',runway:'streets',platform:'tracks',trail:'paths',walk:'paths',cycle:'paths',steps:'paths',sidestreet:'streets',access:'streets',road:'streets',artery:'streets',motorway:'streets',railbed:'tracks',rail:'tracks',
   trace:'trace',eachannel:'eachannel',eaculvert:'eaculvert',eabarrier:'eacontrol',eagate:'eacontrol',eafish:'eacontrol',eaoutlet:'eaoutlet',facility:'facility',outfall:'outfall',route:'route',wood:'wood',stream:'streams',brook:'streams',drain:'streams',centreline:'axis',connector:'axis',culvert:'culvert',
-  river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
+  foreshore:'foreshore',tideedge:'tideedge',river:'rivers',canal:'rivers',tidal:'rivers',pond:'ponds',bridge:'bridge',weir:'gates',lock:'gates',
   well:'supply',waterworks:'supply',pump:'pump',wastewater:'sewage',treatment:'sewage'};
 const levels=[[-8,169,203,192],[8,186,210,183],[27,198,214,174],[56,212,218,175],[90,222,219,176],[130,226,211,171],[175,224,201,165],[240,226,210,194],[330,239,230,215]];
 const tones=Array.from({length:721},(_,i)=>{
@@ -167,6 +168,11 @@ function render(canvas,d,window){
     g.strokeStyle=categories[k][1];
     g.lineWidth=Math.max(k==='centreline' ? .8 : w||1.7,(k==='centreline'?1.25:1.45)/s);
     if(k==='trace'){g.lineWidth=Math.max(1.15,1.9/s);g.setLineDash([Math.max(8,6/s),Math.max(2,2.5/s)])}
+    if(k==='tideedge'){
+      const low=values[1]==='Low Water Mark';
+      g.strokeStyle=low?'#14496a':'#634623';g.lineWidth=Math.max(.8,1.6/s);
+      if(low)g.setLineDash([5,3]);
+    }
     if(k==='culvert')g.setLineDash([5,4]);
     if(k==='eaculvert'){g.lineWidth=Math.max(2.5,2/s);g.setLineDash([Math.max(5,5/s),Math.max(3,3/s)])}
     if(k==='eachannel'){g.lineWidth=Math.max(.85,1.35/s);g.setLineDash([Math.max(7,5/s),Math.max(3,2/s)])}

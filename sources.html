@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Avon catchment · Data and methods</title>
 <style>
 *{box-sizing:border-box}html{font:16px/1.55 system-ui,sans-serif;color:#143c36;background:#f5f6ee}
@@ -23,6 +24,13 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <nav><a href="./#whole">← Avon catchment</a> &nbsp; / &nbsp; <a href="./#map">Tile map</a></nav>
 <h1>Terrain, water and buildings</h1>
 <p>Elevations are metres above Ordnance Datum Newlyn (ODN). Click a point in a 3D district to read the displayed terrain elevation and the sources beneath it. In the search box, enter a place, a grid ID, an OS identifier or an OpenStreetMap feature such as <a href="./#source-osm_w48174917"><code>w48174917</code></a>.</p>
+<section id="estuary">
+<h2>Avonmouth and the Severn</h2>
+<p>The <a href="./#place-estuary">241 estuary squares</a> have a separate coverage table. The Avon catchment is unchanged. The <a href="./#place-severn_m4">M4</a> and <a href="./#place-severn_m48">M48</a> routes are mapped plans here. Bridge elevations are not surveyed in this layer.</p>
+<p>At district scale, use <strong>Intertidal ground</strong> to distinguish the mapped foreshore from open water. Turn on <strong>High &amp; low water marks</strong> to compare the solid high-water line with the dashed low-water line. The coloured outline is draped over the display terrain. It gives no water level or water depth.</p>
+<p>Seventeen squares have source gaps on tidal water or the shore. Select a point for the source, or a warning when the surface has been interpolated. <a href="./docs/estuary.csv">Coverage and date checks</a> · <a href="./docs/estuary-dates.csv">Pairs of survey dates</a> · <a href="./docs/estuary-water.csv">Display checks</a></p>
+<p>Contains <a href="https://datamap.gov.wales/layers/geonode%3Awelsh_government_lidar_tile_catalogue_2020_2023">Welsh Government LiDAR</a> and comparisons with the <a href="https://datamap.gov.wales/layers/geonode%3Anrw_lidar_tile_catalogue_archive">NRW LiDAR archive</a>, available under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>. Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Welsh OpenStreetMap features © OpenStreetMap contributors, ODbL 1.0, from <a href="https://download.geofabrik.de/europe/united-kingdom/wales.html">Geofabrik Wales</a> on 20 December 2026.</p>
+</section>
 <section id="tiles">
 <label for="tile">Check the terrain source for a tile &nbsp;</label><select id="tile"><option>Opening catalogue…</option></select>
 <p id="sheet" aria-live="polite"></p>
@@ -42,7 +50,7 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <p>Building, street and planting data include © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a> Buildings 2026-11-18.0, including Microsoft ML Buildings, and OS OpenMap Local. The derived database is available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Contains OS data © Crown copyright and database right 2026.</p>
 <p><a href="https://www.arcgis.com/home/item.html?id=7a99218a4bf347ff948f0e5882406a8c">Trees</a> include Bristol City Council data under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Most tree symbols elsewhere are estimated canopy peaks. Switch off Inferred crowns to see only inventory and OpenStreetMap positions. Counts refer to modelled symbols.</p>
 <h2 id="water-terrain">Terrain along watercourses</h2>
-<p>Compare the four district views in the <a href="./docs/water-terrain.csv">terrain table for all 2,383 squares</a>. Each row reports how far the rendered surface departs from the EA composite at covered 1 m pixel centres. Cells without a sampled surface or line have a reason in the table. The figures describe the display. They cannot establish a river level, channel bed elevation or flow rate.</p>
+<p>Compare the four district views in the <a href="./docs/water-terrain.csv">terrain table for the 2,383 catchment squares</a>. Each row reports how far the rendered surface departs from the EA composite at covered 1 m pixel centres. Cells without a sampled surface or line have a reason in the table. The figures describe the display. They cannot establish a river level, channel bed elevation or flow rate.</p>
 <p>The <a href="./docs/stream-joins.csv">stream junction table</a> records 19 short sections of mapped OSM ways where the lines meet OS mapping. Look up an original ID such as <a href="./#source-osm_w518403004">osm_w518403004</a> in the viewer. The search locates the source feature. Use the table for the exact British National Grid position of the junction. Separate columns compare terrain survey dates and display precision.</p>
 <p><a href="./docs/water-edges.csv">Four crossing edges</a> have thinner illustrative sides at EA channel lines. Surveyed heights and the estimated road profiles are unchanged. The side depths and gaps in the table are drawing dimensions. They provide no measure of structural thickness or clearance.</p>
 <h2 id="aims">Channels and culverts</h2>
@@ -207,7 +215,7 @@ if(query){
 <tr><th scope="row">Context</th><td>Green polygons show woodland extent. Light reference areas come from the original EA operational catchment map and may differ from the project boundary. Search anchors are approximate.</td></tr>
 </table>
 <h2>Elevation data</h2>
-<p>The <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-digital-terrain-model-dtm-1m">EA 1 m composite DTM</a> provides the display surface. The <a href="https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info">National LiDAR Programme</a> and the <a href="https://dsp.environment.data.gov.uk/dataset/dbadf364-0192-4bcf-a223-f3d403f08682">time-stamped archive</a> support separate checks. The archive can include older transformations and different land uses. A composite and its input campaign do not constitute two independent observations.</p>
+<p>The <a href="https://www.data.gov.uk/dataset/01b3ee39-da3f-47b6-83da-dc98e73a461f/lidar-composite-digital-terrain-model-dtm-1m">EA 1 m composite DTM</a> provides the English display terrain and covers part of the west bank. The estuary uses Welsh Government terrain for the remaining available pixels. The <a href="https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme-licence-info">National LiDAR Programme</a> and the <a href="https://dsp.environment.data.gov.uk/dataset/dbadf364-0192-4bcf-a223-f3d403f08682">time-stamped archive</a> support separate checks. The archive can include older transformations and different land uses. A composite and its input campaign do not constitute two independent observations.</p>
 <p>© Environment Agency copyright and/or database right 2022. All rights reserved. Available under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
 <h2>Rivers, catchments and woodland</h2>
 <p><a href="https://www.ordnancesurvey.co.uk/products/os-open-rivers">OS Open Rivers</a> supplies network links and <a href="https://www.ordnancesurvey.co.uk/products/os-open-map-local">OS OpenMap Local</a> supplies water and woodland. Contains OS data © Crown copyright and database right 2026. <a href="https://www.ordnancesurvey.co.uk/products/open-data">OS OpenData</a> is available under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
@@ -230,12 +238,21 @@ try{
    const row=rows.get(list.value);
    const inspect=document.createElement('a');inspect.href='./#'+list.value;inspect.textContent='View '+list.value;
    sheet.append(inspect,document.createElement('br'));
+   if(Object.hasOwn(row,'visualOnly')){
+     const note=document.createElement('small');
+     note.dataset.estuary='true';
+     note.textContent='Estuary · adjacent input sheets can contribute at the edges. '+(row.visualOnly?row.visualOnly.toLocaleString('en-GB')+' tidal pixels interpolated for display only.':'All pixel centres have a DTM source.');
+     sheet.append(note,document.createElement('br'));
+   }
    for(const id of row.sheets){
      const [code,num]=id.split(':'),s=data.sources[code];
      if(!s)throw Error('Unknown source');
      const text=document.createElement('span'),file=document.createElement('a');
      const href=new URL(s.url);
-     if(href.origin!=='https://environment.data.gov.uk')throw Error('Unknown publisher');
+     const allowed=code.startsWith('WG_')
+       ? href.origin==='https://dmwproductionblob.blob.core.windows.net'&&href.pathname.startsWith('/lidar-zips/2020-22/dtm/')
+       : href.origin==='https://environment.data.gov.uk';
+     if(!allowed||href.username||href.password)throw Error('Unknown publisher');
      file.href=href;file.textContent=code.split('/')[0]+' · '+s.file;
      text.textContent=' · '+s.product+(s.start?' · '+s.start.slice(0,10)+' to '+s.end.slice(0,10):'')+(num?' · '+num+' fallback pixels':'');
      sheet.append(file,text,document.createElement('br'));

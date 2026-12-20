@@ -1,13 +1,13 @@
-import {mapDots} from './map-dots.js?v=8abfb4e41aa4';
+import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
-import {gazetteer,buildingID,isPassage} from './locate.js?v=8abfb4e41aa4';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-estuary21';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=8abfb4e41aa4';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=8abfb4e41aa4';
-import {bridgeEvidence} from './evidence.js?v=8abfb4e41aa4';
-import {initialRelief,prepare,verified} from './source.js?v=8abfb4e41aa4';
-import {prepareCatalogue} from './landmarks.js?v=8abfb4e41aa4';
-import {openCity} from './camera.js?v=8abfb4e41aa4';
+import {revealSourceLayer} from './drape.js?v=avon-estuary21';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
+import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
+import {initialRelief,prepare,verified} from './source.js?v=avon-estuary21';
+import {prepareCatalogue} from './landmarks.js?v=avon-estuary21';
+import {openCity} from './camera.js?v=avon-estuary21';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -65,6 +65,9 @@ async function findSource(text,update=true){
     pondNotice($('observed'),id,hydroDescriptor);
     traceNotice($('observed'),id,hydroDescriptor);
     flowNotice($('observed'),id,hydroDescriptor);
+    if(kind==='bridge' && !assessment?.length && cells.get(tile)?.button.dataset.inside==='false'){
+      const note=document.createElement('small');note.textContent='Mapped crossing plan. No deck elevation is asserted here.';$('observed').append(note);
+    }
     if(assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
     else if(sharedSpan){
       const note=document.createElement('small');
@@ -134,8 +137,8 @@ function draw({cells: records, rivers, landmarks}) {
     button.dataset.id = c.id; button.dataset.inside=String(c.inside);button.dataset.terrain=String(c.terrainDelivered);
     button.style.gridArea = (north - c.y) + ' / ' + (c.x - west + 1);
     const local = c.terrainDelivered;
-    button.style.setProperty('--tone', local ? '#185846' : c.inside ? '#abcab4' : '#d6d6ca');
-    const label = c.id + ' · ' + (local ? '3D terrain'+(c.groups?' · '+c.groups+' buildings':'') : c.inside ? 'Reference · pending terrain' : 'EA reference only · outside project');
+    button.style.setProperty('--tone', c.estuary ? '#25738c' : local ? '#185846' : c.inside ? '#abcab4' : '#d6d6ca');
+    const label = c.id + ' · ' + (local ? (c.estuary?'Estuary terrain':'3D terrain')+(c.groups?' · '+c.groups+' buildings':'') : c.inside ? 'Reference · pending terrain' : 'EA reference only · outside project');
     button.setAttribute('aria-label', label);
     button.tabIndex = -1;
     button.onfocus = () => describe(button);
@@ -158,7 +161,7 @@ function draw({cells: records, rivers, landmarks}) {
   nodes.append(river);
   // Callouts point to the indexed pivot. Pointer events stay on the cells.
   const places = [['bristol','Bristol','north'],['bath','Bath','south'],
-    ['chippenham','Chippenham','north'],['frome','Frome','south']];
+    ['chippenham','Chippenham','north'],['frome','Frome','south'],['severn_m4','Severn','north']];
   for (const [id, name, side] of places) {
     const loc = landmarks.find(item => item.id === id);
     if (!loc) continue;
@@ -175,12 +178,13 @@ function draw({cells: records, rivers, landmarks}) {
   cursor.button.tabIndex = 0;
   grid.replaceChildren(nodes);
   const projectCount=records.filter(c=>c.inside).length;
-  const terrainCount=records.filter(c=>c.terrainDelivered&&c.inside).length;
-  const outside=records.filter(c=>!c.inside).length;
+  const terrainCount=records.filter(c=>c.terrainDelivered).length;
+  const extension=records.filter(c=>c.estuary).length;
+  const outside=records.filter(c=>!c.inside&&!c.estuary).length;
   const total=$('total');
-  total.textContent=terrainCount.toLocaleString('en-GB')+' terrain tiles · '+projectCount.toLocaleString('en-GB')+' in project';
-  total.title=(projectCount-terrainCount).toLocaleString('en-GB')+' pending · '+outside+' reference only · '+records.length.toLocaleString('en-GB')+' indexed';
-  total.dataset.project=projectCount;total.dataset.terrain=terrainCount;total.dataset.reference=outside;
+  total.textContent=terrainCount.toLocaleString('en-GB')+' terrain tiles · '+projectCount.toLocaleString('en-GB')+' catchment · '+extension+' estuary';
+  total.title=(projectCount+extension-terrainCount).toLocaleString('en-GB')+' pending · '+outside+' reference only · '+records.length.toLocaleString('en-GB')+' indexed';
+  total.dataset.estuary=extension;total.dataset.project=projectCount;total.dataset.terrain=terrainCount;total.dataset.reference=outside;
   $('gridCounts').textContent=total.textContent+' · '+outside+' reference only';
 }
 
@@ -244,7 +248,7 @@ function setupSearch(meta,loadLandmarks) {
   const marks = new Map(meta.landmarks.map(m => [m.id,m]));
   const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g,'');
   const names = new Map(meta.landmarks.map(m => [normalize(m.name),m]));
-  for(const mark of meta.landmarks.filter(m=>m.local))for(const label of mark.alias||[])names.set(normalize(label),mark);
+  for(const mark of meta.landmarks.filter(m=>m.local||m.estuary))for(const label of mark.alias||[])names.set(normalize(label),mark);
 
   for (const mark of meta.landmarks) $('placesList').append(new Option(mark.tile, mark.name));
   let expanded;
