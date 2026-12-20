@@ -73,9 +73,15 @@ The [water and terrain table](docs/water-terrain.csv) compares the four display 
 
 These are checks of the displayed ground. The raster does not establish river level, channel depth or bridge clearance. The [methods](SOURCES.md#terrain-along-watercourses) explain the selection, the separate survey comparisons and [four illustrative crossing edges](docs/water-edges.csv).
 
+## Midford Brook Viaduct
+
+[Open the A36 viaduct](./#place-midford_viaduct) southeast of Bath. Look through the sixth of the eleven arches to find Midford Brook. The viaduct crosses a grid line. Its north and south approaches stay on the map when the stonework appears. Turn off **Landmark models** to see the original road plan, or click the viaduct for its survey comparison.
+
+The [road profile](docs/midford-profile.csv) has observations from both flights in all 124 sections. The larger absolute difference has a median of 0.014 m and a maximum of 0.173 m. The model uses some of the same data for fitting. Six east parapet controls still need review. On the span, 124 of the 227 outer cells exceed 2 m. [Methods and sources](SOURCES.md#midford-brook-viaduct) describe the interpolated water and the disagreement at the pier edges.
+
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings and [the Bristol works](#bristol-at-avonmouth). The original 15 places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.

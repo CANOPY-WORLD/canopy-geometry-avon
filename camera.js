@@ -1,12 +1,13 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
-import {loadCatalogue} from './landmarks.js?v=avon-works1';
-import {markEvidence} from './proof.js?v=avon-works1';
-import {passageNote} from './passages.js?v=avon-estuary21';
+import {loadCatalogue} from './landmarks.js?v=avon-midford1';
+import {markEvidence} from './proof.js?v=avon-midford1';
+import {passageNote} from './passages.js?v=avon-midford1';
+import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-port1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-surveys1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-midford1';
 import {verified, loadModule} from './source.js?v=avon-surveys1';
 import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
 import {createBlend} from './blend.js?v=avon-estuary21';
@@ -181,7 +182,9 @@ export async function openCity(meta, onView, choose) {
     if(payload.drape?.decks.length)addSpans(node,payload.drape.decks);
     if(payload.drape?.passages.length){
       for(const family of ['streets','paths','tracks']){
-        const rows=payload.drape.passages.filter(row=>row[6][2]===family);
+        const found=payload.drape.passages.filter(row=>row[6][2]===family);
+        const rows=family==='streets'?roadContacts(job,payload.parts[0],found):found;
+        if(rows!==found)node.userData.roadTies=rows.filter(r=>r[6][0]==='road contact').length;
         if(!rows.length)continue;
         addSpans(node,rows,family);
       }
@@ -596,9 +599,11 @@ export async function openCity(meta, onView, choose) {
         surface.crossingState=state;
         surface.crossingIDs=ready.flatMap(b=>b.plan);
         surface.crossingFill=ready.flatMap(b=>b.channel||[]);
+        surface.crossingApproaches=ready.flatMap(b=>b.approaches||[]);
         repaint(material);
       }
       canvas.dataset.raisedCrossings=[...activeCrossings].sort().join(',');
+      canvas.dataset.roadTies=loaded.get('land:b_2_-4')?.userData.roadTies||0;
       const chamber=canvas.dataset.landmarks.split(',').includes('netham_lock');
       const waterway=loaded.get('land:b_-15_6')?.children[0];
       const raisedRoads=$('layers').querySelector('[value="bridge"]').checked;

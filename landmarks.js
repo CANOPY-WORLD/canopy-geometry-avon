@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = '431a35a738fa9c9e0c01a4323ef7e513e00abf9932fac0f3da062fac6de805ca';
+const catalogueSha = 'c19e773438a13e0ad1245b1576d467c6519902b9bde64f0c02a41fc3f872b1ce';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);
@@ -52,6 +52,11 @@ export function registerCatalogue(meta, claims, catalogue) {
     const mark = {id,name,tile,geometryTiles,x,y,sha,bytes,local:true,file:{path:'landmarks/'+id+'/scene.js',bytes},
       z:m.focus[0],span:m.focus[1],inclination:m.focus[2],bearing:m.focus[3],category:m.category,alias:m.alias,proof:m.proof,condition:m.condition,
       spans:m.spans,spanCheck:m.spanCheck,bounds:m.bounds};
+    // A local viaduct may cover part of a longer mapped alignment.
+    // The renderer keeps its plan until this exact scene is installed.
+    if(!m.fromPlace && m.category==='bridge' && m.support && m.plan?.length){
+      Object.assign(mark,{kind:'bridge',plan:m.plan,channel:m.channel,approaches:m.approaches});
+    }
     if(m.fromPlace){
       Object.assign(previous,mark,{place:false,kind:'bridge',plan:m.plan,channel:m.channel});
     }else if (previous) {

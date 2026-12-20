@@ -1,5 +1,5 @@
 import {setup,clear,update} from './focus.js?v=avon-estuary21';
-import {approachMasks,cutApproach} from './passages.js?v=avon-estuary21';
+import {approachMasks,cutApproach} from './passages.js?v=avon-midford1';
 // The terrain and mapped water share a single surface. Draw from verified vectors
 // at the current scale, so there is no second mesh to float above a valley.
 const categories={
@@ -158,14 +158,20 @@ function render(canvas,d,window){
     }
   }
   for(const entry of travel)drawShape(entry);
+  // Keep the draped approaches on each bank when a shorter bridge replaces
+  // a longer plan. Use the same layer switch as the source road.
+  if(visible('motorway'))for(const [,ring,col] of d.crossingApproaches||[]){
+    g.beginPath();trace(ring,true);g.fillStyle=col;
+    g.globalAlpha=.93;g.fill('evenodd');g.globalAlpha=1;
+  }
   for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
-  // Some tidal polygons stop on either side of a mapped bridge deck.
+  // Some water polygons stop on either side of a mapped bridge deck.
   // Paint only the narrow inferred gaps, on the existing height field,
   // with the same layer switches as the neighbouring mapped water.
   for(const [layer,rings] of d.crossingFill||[]){
     if(!visible(layer))continue;
     g.beginPath();for(const ring of rings)trace(ring,true);
-    g.fillStyle=layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
+    g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
   }
   function line([id,points]){
     const k=kind(id);
@@ -275,9 +281,13 @@ export function identify(d,x,y,tolerance,span){
   const candidates=(d.crossingFill||[]).filter(([layer,[outer,...holes]])=>
     visible(layer)&&inside(x,y,outer)&&!holes.some(p=>inside(x,y,p)));
   const inferred=candidates.slice(-1).map(([layer,,refs])=>({
-    title:layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
-    provider:'Adjacent OS polygons · '+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
+    title:layer==='river'?'Inferred river under the viaduct':layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
+    provider:(layer==='river'?'OS and OpenStreetMap · ':'Adjacent OS polygons · ')+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
   }));
+  if(visible('motorway'))for(const [code,ring] of d.crossingApproaches||[]){
+    if(inside(x,y,ring))inferred.push({title:'Fitted road approach',provider:'OpenStreetMap · '+code,
+      style:'Mapped alignment with an inferred taper to the deck.',code:'fit_approach'});
+  }
   return inferred.concat([...matches].map(id=>{
     const k=kind(id),code=ref(id),[name,style,width,v]=d.sources[code];
     const [source,raw]=code.split('_');

@@ -1,0 +1,8 @@
+tile,id,source,layer,name,left,right,minOffset,maxOffset,area,length,behindPierArea,outsideLength,opening
+b_2_-4,brook_osm_w372405291_0,osm_w372405291,brook,Midford Brook,66.57818,66.99128,-4.56432,1.09397,0,5.67335,0,0,6
+b_2_-4,centreline_or_5384a760aba24a3bac04e3102277cea1_0,or_5384a760aba24a3bac04e3102277cea1,centreline,Midford Brook,66.93617,67.88164,-6.94,3.33,0,10.31343,0,0,6
+b_2_-4,eachannel_ea_370580_0,ea_370580,eachannel,Midford Brook,66.51325,67.93018,-6.94,3.33,0,10.36728,0,0,6
+b_2_-4,trace_fit_5384a760aba24a3bac04e3102277cea1_0,fit_5384a760aba24a3bac04e3102277cea1,trace,Midford Brook,66.97106,67.88423,-6.94,3.33,0,10.31848,0,0,6
+b_2_-4,river_os_7d4260eb19f1459abf962acd226b3b09_0,os_7d4260eb19f1459abf962acd226b3b09,river,Midford Brook,64.25182,71.04301,1.4785,3.33,12.2503,17.01991,3.0129,0,6
+b_2_-4,river_os_dfa7f9b7954247ee8f348705ed3eb8ad_0,os_dfa7f9b7954247ee8f348705ed3eb8ad,river,Midford Brook,65.11424,70.87243,-6.94,-4.9523,11.1934,15.32008,2.94892,0,6
+b_2_-4,river_osm_w1127838223_0,osm_w1127838223,river,,64.19733,71.20595,-0.09962,3.33,10.74589,21.51895,2.6435,0,6

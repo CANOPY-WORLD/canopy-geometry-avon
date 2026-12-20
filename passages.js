@@ -1,5 +1,6 @@
 // The mapped roads keep their feature IDs even where two ways share a surface.
 const relation={
+  'road contact':'Inferred road grade joined to the displayed terrain. The raised section crosses a cutting. At 1 m cell centres, 51 of 481 differences to the two surveys exceed 2 m.',
   'paired':'A national profile screened against an earlier surface.',
   partial:'Partial agreement between two surveys.',
   'one surface':'A fit to one surface. A separate pass did not confirm the full grade.',

@@ -1,0 +1,1302 @@
+{
+  "key": "midford_viaduct",
+  "sha": "7ca108eb0cdb20df26e81ccea2a79dea6a234df59c889aef6ed1d98a1e6b852d",
+  "units": "Metres, British National Grid and ODN",
+  "measurements": [
+    "Reported masonry length and opening in feet, converted to metres. Pitch fitted to 44 side returns.",
+    "Road profile fitted to the local surface. Copings, impost height, footings, transitions and all detailing are inferred.",
+    "Two epochs, 16 January 2016 and 10 December 2018 to 9 January 2019. The earlier 2005 observations are auxiliary.",
+    "Maximum of the two absolute residuals at each position. Some source data were also used for fitting. No independent accuracy claim.",
+    "No measured water stage or hydraulic clearance. Horizontal distances refer to the modelled opening."
+  ],
+  "plan": [
+    "osm_w238677950",
+    "way_w238677950"
+  ],
+  "adjacent": "pass_w4066014",
+  "length": {
+    "plan": 228.71754,
+    "elevated": 123.5,
+    "masonry": 106.0704
+  },
+  "masonry": {
+    "origin": [
+      378098.60937,
+      162080.02245
+    ],
+    "direction": [
+      -0.48449,
+      -0.8748
+    ],
+    "rotation": -118.97897,
+    "pitch": 8.26465,
+    "pitchBounds": [
+      8.25457,
+      8.27586
+    ],
+    "opening": 6.4008,
+    "pier": 1.86385,
+    "centres": [
+      24.84879,
+      33.11344,
+      41.37809,
+      49.64275,
+      57.9074,
+      66.17205,
+      74.4367,
+      82.70135,
+      90.966,
+      99.23066,
+      107.49531
+    ],
+    "first": 13.13685,
+    "last": 119.20725,
+    "maxResidual": 0.08713,
+    "medianAbs": 0.02717,
+    "hits": 44
+  },
+  "checks": {
+    "controls": [
+      {
+        "name": "carriageway1",
+        "kind": "carriageway",
+        "arch": 1,
+        "station": 24.84879,
+        "E": 378085.07451,
+        "N": 162059.11326,
+        "model": 36.35581,
+        "f2016": 36.365,
+        "f2018_19": 36.35,
+        "count": [
+          50,
+          27
+        ],
+        "paired": true,
+        "error": 0.00919
+      },
+      {
+        "name": "carriageway2",
+        "kind": "carriageway",
+        "arch": 2,
+        "station": 33.11344,
+        "E": 378081.07038,
+        "N": 162051.88337,
+        "model": 36.30531,
+        "f2016": 36.31,
+        "f2018_19": 36.3,
+        "count": [
+          44,
+          34
+        ],
+        "paired": true,
+        "error": 0.00531
+      },
+      {
+        "name": "carriageway3",
+        "kind": "carriageway",
+        "arch": 3,
+        "station": 41.37809,
+        "E": 378077.06625,
+        "N": 162044.65347,
+        "model": 36.27873,
+        "f2016": 36.28,
+        "f2018_19": 36.26,
+        "count": [
+          51,
+          32
+        ],
+        "paired": true,
+        "error": 0.01873
+      },
+      {
+        "name": "carriageway4",
+        "kind": "carriageway",
+        "arch": 4,
+        "station": 49.64275,
+        "E": 378073.06212,
+        "N": 162037.42357,
+        "model": 36.27,
+        "f2016": 36.26,
+        "f2018_19": 36.25,
+        "count": [
+          51,
+          33
+        ],
+        "paired": true,
+        "error": 0.02
+      },
+      {
+        "name": "carriageway5",
+        "kind": "carriageway",
+        "arch": 5,
+        "station": 57.9074,
+        "E": 378069.05799,
+        "N": 162030.19367,
+        "model": 36.27,
+        "f2016": 36.27,
+        "f2018_19": 36.25,
+        "count": [
+          51,
+          31
+        ],
+        "paired": true,
+        "error": 0.02
+      },
+      {
+        "name": "carriageway6",
+        "kind": "carriageway",
+        "arch": 6,
+        "station": 66.17205,
+        "E": 378065.05386,
+        "N": 162022.96378,
+        "model": 36.26775,
+        "f2016": 36.28,
+        "f2018_19": 36.27,
+        "count": [
+          45,
+          33
+        ],
+        "paired": true,
+        "error": 0.01225
+      },
+      {
+        "name": "carriageway7",
+        "kind": "carriageway",
+        "arch": 7,
+        "station": 74.4367,
+        "E": 378061.04973,
+        "N": 162015.73388,
+        "model": 36.26119,
+        "f2016": 36.265,
+        "f2018_19": 36.25,
+        "count": [
+          54,
+          35
+        ],
+        "paired": true,
+        "error": 0.01119
+      },
+      {
+        "name": "carriageway8",
+        "kind": "carriageway",
+        "arch": 8,
+        "station": 82.70135,
+        "E": 378057.0456,
+        "N": 162008.50399,
+        "model": 36.26,
+        "f2016": 36.27,
+        "f2018_19": 36.26,
+        "count": [
+          54,
+          31
+        ],
+        "paired": true,
+        "error": 0.01
+      },
+      {
+        "name": "carriageway9",
+        "kind": "carriageway",
+        "arch": 9,
+        "station": 90.966,
+        "E": 378053.04147,
+        "N": 162001.27409,
+        "model": 36.26034,
+        "f2016": 36.27,
+        "f2018_19": 36.26,
+        "count": [
+          52,
+          36
+        ],
+        "paired": true,
+        "error": 0.00966
+      },
+      {
+        "name": "carriageway10",
+        "kind": "carriageway",
+        "arch": 10,
+        "station": 99.23066,
+        "E": 378049.03734,
+        "N": 161994.04419,
+        "model": 36.26386,
+        "f2016": 36.265,
+        "f2018_19": 36.26,
+        "count": [
+          54,
+          37
+        ],
+        "paired": true,
+        "error": 0.00386
+      },
+      {
+        "name": "carriageway11",
+        "kind": "carriageway",
+        "arch": 11,
+        "station": 107.49531,
+        "E": 378045.03321,
+        "N": 161986.81429,
+        "model": 36.27963,
+        "f2016": 36.28,
+        "f2018_19": 36.27,
+        "count": [
+          55,
+          35
+        ],
+        "paired": true,
+        "error": 0.00963
+      },
+      {
+        "name": "westParapet1",
+        "kind": "westParapet",
+        "arch": 1,
+        "station": 24.84879,
+        "E": 378080.77313,
+        "N": 162061.4955,
+        "model": 37.67876,
+        "f2016": 37.655,
+        "f2018_19": 37.05,
+        "count": [
+          8,
+          4
+        ],
+        "paired": true,
+        "error": 0.62876
+      },
+      {
+        "name": "westParapet2",
+        "kind": "westParapet",
+        "arch": 2,
+        "station": 33.11344,
+        "E": 378076.769,
+        "N": 162054.2656,
+        "model": 37.62834,
+        "f2016": 37.45,
+        "f2018_19": 37.605,
+        "count": [
+          13,
+          4
+        ],
+        "paired": true,
+        "error": 0.17834
+      },
+      {
+        "name": "westParapet3",
+        "kind": "westParapet",
+        "arch": 3,
+        "station": 41.37809,
+        "E": 378072.76487,
+        "N": 162047.0357,
+        "model": 37.60174,
+        "f2016": 36.9,
+        "f2018_19": 37.54,
+        "count": [
+          10,
+          4
+        ],
+        "paired": true,
+        "error": 0.70174
+      },
+      {
+        "name": "westParapet4",
+        "kind": "westParapet",
+        "arch": 4,
+        "station": 49.64275,
+        "E": 378068.76074,
+        "N": 162039.8058,
+        "model": 37.593,
+        "f2016": 37.14,
+        "f2018_19": 37.54,
+        "count": [
+          12,
+          3
+        ],
+        "paired": true,
+        "error": 0.453
+      },
+      {
+        "name": "westParapet5",
+        "kind": "westParapet",
+        "arch": 5,
+        "station": 57.9074,
+        "E": 378064.75661,
+        "N": 162032.5759,
+        "model": 37.593,
+        "f2016": 37.045,
+        "f2018_19": 37.695,
+        "count": [
+          10,
+          4
+        ],
+        "paired": true,
+        "error": 0.548
+      },
+      {
+        "name": "westParapet6",
+        "kind": "westParapet",
+        "arch": 6,
+        "station": 66.17205,
+        "E": 378060.75248,
+        "N": 162025.34601,
+        "model": 37.59077,
+        "f2016": 37.755,
+        "f2018_19": 37.72,
+        "count": [
+          8,
+          5
+        ],
+        "paired": true,
+        "error": 0.16423
+      },
+      {
+        "name": "westParapet7",
+        "kind": "westParapet",
+        "arch": 7,
+        "station": 74.4367,
+        "E": 378056.74835,
+        "N": 162018.11611,
+        "model": 37.58415,
+        "f2016": 37.21,
+        "f2018_19": 37.545,
+        "count": [
+          12,
+          6
+        ],
+        "paired": true,
+        "error": 0.37415
+      },
+      {
+        "name": "westParapet8",
+        "kind": "westParapet",
+        "arch": 8,
+        "station": 82.70135,
+        "E": 378052.74422,
+        "N": 162010.88622,
+        "model": 37.583,
+        "f2016": 36.4,
+        "f2018_19": 37.44,
+        "count": [
+          7,
+          7
+        ],
+        "paired": true,
+        "error": 1.183
+      },
+      {
+        "name": "westParapet9",
+        "kind": "westParapet",
+        "arch": 9,
+        "station": 90.966,
+        "E": 378048.74009,
+        "N": 162003.65632,
+        "model": 37.58331,
+        "f2016": 36.39,
+        "f2018_19": 37.49,
+        "count": [
+          13,
+          2
+        ],
+        "paired": true,
+        "error": 1.19331
+      },
+      {
+        "name": "westParapet10",
+        "kind": "westParapet",
+        "arch": 10,
+        "station": 99.23066,
+        "E": 378044.73596,
+        "N": 161996.42642,
+        "model": 37.58685,
+        "f2016": 36.53,
+        "f2018_19": 37.58,
+        "count": [
+          15,
+          3
+        ],
+        "paired": true,
+        "error": 1.05685
+      },
+      {
+        "name": "westParapet11",
+        "kind": "westParapet",
+        "arch": 11,
+        "station": 107.49531,
+        "E": 378040.73183,
+        "N": 161989.19652,
+        "model": 37.60256,
+        "f2016": 36.485,
+        "f2018_19": 37.63,
+        "count": [
+          14,
+          3
+        ],
+        "paired": true,
+        "error": 1.11756
+      },
+      {
+        "name": "eastParapet1",
+        "kind": "eastParapet",
+        "arch": 1,
+        "station": 24.84879,
+        "E": 378089.20968,
+        "N": 162056.82309,
+        "model": 37.67876,
+        "f2016": 37.47,
+        "f2018_19": 34.51,
+        "count": [
+          7,
+          8
+        ],
+        "paired": true,
+        "error": 3.16876
+      },
+      {
+        "name": "eastParapet2",
+        "kind": "eastParapet",
+        "arch": 2,
+        "station": 33.11344,
+        "E": 378085.20555,
+        "N": 162049.59319,
+        "model": 37.62834,
+        "f2016": 35.85,
+        "f2018_19": 36.42,
+        "count": [
+          10,
+          9
+        ],
+        "paired": true,
+        "error": 1.77834
+      },
+      {
+        "name": "eastParapet3",
+        "kind": "eastParapet",
+        "arch": 3,
+        "station": 41.37809,
+        "E": 378081.20142,
+        "N": 162042.3633,
+        "model": 37.60174,
+        "f2016": 37.33,
+        "f2018_19": 36.39,
+        "count": [
+          9,
+          9
+        ],
+        "paired": true,
+        "error": 1.21174
+      },
+      {
+        "name": "eastParapet4",
+        "kind": "eastParapet",
+        "arch": 4,
+        "station": 49.64275,
+        "E": 378077.19729,
+        "N": 162035.13339,
+        "model": 37.593,
+        "f2016": 35.495,
+        "f2018_19": 36.44,
+        "count": [
+          12,
+          7
+        ],
+        "paired": true,
+        "error": 2.098
+      },
+      {
+        "name": "eastParapet5",
+        "kind": "eastParapet",
+        "arch": 5,
+        "station": 57.9074,
+        "E": 378073.19316,
+        "N": 162027.9035,
+        "model": 37.593,
+        "f2016": 37.52,
+        "f2018_19": 36.34,
+        "count": [
+          9,
+          11
+        ],
+        "paired": true,
+        "error": 1.253
+      },
+      {
+        "name": "eastParapet6",
+        "kind": "eastParapet",
+        "arch": 6,
+        "station": 66.17205,
+        "E": 378069.18903,
+        "N": 162020.6736,
+        "model": 37.59077,
+        "f2016": 34.78,
+        "f2018_19": 34.68,
+        "count": [
+          11,
+          9
+        ],
+        "paired": true,
+        "error": 2.91077
+      },
+      {
+        "name": "eastParapet7",
+        "kind": "eastParapet",
+        "arch": 7,
+        "station": 74.4367,
+        "E": 378065.1849,
+        "N": 162013.4437,
+        "model": 37.58415,
+        "f2016": 37.61,
+        "f2018_19": 35.48,
+        "count": [
+          9,
+          8
+        ],
+        "paired": true,
+        "error": 2.10415
+      },
+      {
+        "name": "eastParapet8",
+        "kind": "eastParapet",
+        "arch": 8,
+        "station": 82.70135,
+        "E": 378061.18077,
+        "N": 162006.21381,
+        "model": 37.583,
+        "f2016": 37.41,
+        "f2018_19": 36.35,
+        "count": [
+          9,
+          9
+        ],
+        "paired": true,
+        "error": 1.233
+      },
+      {
+        "name": "eastParapet9",
+        "kind": "eastParapet",
+        "arch": 9,
+        "station": 90.966,
+        "E": 378057.17664,
+        "N": 161998.98391,
+        "model": 37.58331,
+        "f2016": 34.57,
+        "f2018_19": 34.535,
+        "count": [
+          9,
+          12
+        ],
+        "paired": true,
+        "error": 3.04831
+      },
+      {
+        "name": "eastParapet10",
+        "kind": "eastParapet",
+        "arch": 10,
+        "station": 99.23066,
+        "E": 378053.17251,
+        "N": 161991.75401,
+        "model": 37.58685,
+        "f2016": 36.46,
+        "f2018_19": 29.81,
+        "count": [
+          11,
+          6
+        ],
+        "paired": true,
+        "error": 7.77685
+      },
+      {
+        "name": "eastParapet11",
+        "kind": "eastParapet",
+        "arch": 11,
+        "station": 107.49531,
+        "E": 378049.16838,
+        "N": 161984.52411,
+        "model": 37.60256,
+        "f2016": 37.7,
+        "f2018_19": 36.3,
+        "count": [
+          8,
+          5
+        ],
+        "paired": true,
+        "error": 1.30256
+      }
+    ],
+    "sections": [
+      {
+        "measure": "carriageway",
+        "tile": "all",
+        "total": 124,
+        "unpaired": 0,
+        "grid": "m sections",
+        "median": 0.014,
+        "medianAbs": 0.014,
+        "p95Abs": 0.04,
+        "maxAbs": 0.173,
+        "over2": 0,
+        "pct": 0,
+        "status": "within",
+        "samples": 124
+      },
+      {
+        "measure": "carriageway",
+        "tile": "b_2_-4",
+        "total": 86,
+        "unpaired": 0,
+        "grid": "m sections",
+        "median": 0.015,
+        "medianAbs": 0.015,
+        "p95Abs": 0.032,
+        "maxAbs": 0.067,
+        "over2": 0,
+        "pct": 0,
+        "status": "within",
+        "samples": 86
+      },
+      {
+        "measure": "carriageway",
+        "tile": "b_2_-5",
+        "total": 38,
+        "unpaired": 0,
+        "grid": "m sections",
+        "median": 0.012,
+        "medianAbs": 0.012,
+        "p95Abs": 0.068,
+        "maxAbs": 0.173,
+        "over2": 0,
+        "pct": 0,
+        "status": "within",
+        "samples": 38
+      },
+      {
+        "measure": "westFootway",
+        "tile": "all",
+        "total": 124,
+        "unpaired": 13,
+        "grid": "m sections",
+        "median": 0.058,
+        "medianAbs": 0.058,
+        "p95Abs": 5.672,
+        "maxAbs": 11.564,
+        "over2": 13,
+        "pct": 11.71171,
+        "status": "within",
+        "samples": 111
+      },
+      {
+        "measure": "westFootway",
+        "tile": "b_2_-4",
+        "total": 88,
+        "unpaired": 5,
+        "grid": "m sections",
+        "median": 0.061,
+        "medianAbs": 0.061,
+        "p95Abs": 5.689,
+        "maxAbs": 11.192,
+        "over2": 12,
+        "pct": 14.45783,
+        "status": "within",
+        "samples": 83
+      },
+      {
+        "measure": "westFootway",
+        "tile": "b_2_-5",
+        "total": 36,
+        "unpaired": 8,
+        "grid": "m sections",
+        "median": 0.022,
+        "medianAbs": 0.022,
+        "p95Abs": 0.989,
+        "maxAbs": 11.564,
+        "over2": 1,
+        "pct": 3.57143,
+        "status": "within",
+        "samples": 28
+      },
+      {
+        "measure": "eastFootway",
+        "tile": "all",
+        "total": 124,
+        "unpaired": 21,
+        "grid": "m sections",
+        "median": 0.061,
+        "medianAbs": 0.061,
+        "p95Abs": 0.187,
+        "maxAbs": 5.682,
+        "over2": 2,
+        "pct": 1.94175,
+        "status": "within",
+        "samples": 103
+      },
+      {
+        "measure": "eastFootway",
+        "tile": "b_2_-4",
+        "total": 84,
+        "unpaired": 9,
+        "grid": "m sections",
+        "median": 0.036,
+        "medianAbs": 0.036,
+        "p95Abs": 0.209,
+        "maxAbs": 5.682,
+        "over2": 2,
+        "pct": 2.66667,
+        "status": "within",
+        "samples": 75
+      },
+      {
+        "measure": "eastFootway",
+        "tile": "b_2_-5",
+        "total": 40,
+        "unpaired": 12,
+        "grid": "m sections",
+        "median": 0.099,
+        "medianAbs": 0.099,
+        "p95Abs": 0.174,
+        "maxAbs": 0.188,
+        "over2": 0,
+        "pct": 0,
+        "status": "within",
+        "samples": 28
+      },
+      {
+        "measure": "westParapet",
+        "tile": "all",
+        "total": 124,
+        "unpaired": 30,
+        "grid": "m sections",
+        "median": 1.154,
+        "medianAbs": 1.154,
+        "p95Abs": 8.303,
+        "maxAbs": 12.584,
+        "over2": 26,
+        "pct": 27.65957,
+        "status": "review",
+        "samples": 94
+      },
+      {
+        "measure": "westParapet",
+        "tile": "b_2_-4",
+        "total": 89,
+        "unpaired": 17,
+        "grid": "m sections",
+        "median": 1.154,
+        "medianAbs": 1.154,
+        "p95Abs": 8.707,
+        "maxAbs": 12.584,
+        "over2": 19,
+        "pct": 26.38889,
+        "status": "review",
+        "samples": 72
+      },
+      {
+        "measure": "westParapet",
+        "tile": "b_2_-5",
+        "total": 35,
+        "unpaired": 13,
+        "grid": "m sections",
+        "median": 1.163,
+        "medianAbs": 1.163,
+        "p95Abs": 7.551,
+        "maxAbs": 7.674,
+        "over2": 7,
+        "pct": 31.81818,
+        "status": "review",
+        "samples": 22
+      },
+      {
+        "measure": "eastParapet",
+        "tile": "all",
+        "total": 124,
+        "unpaired": 26,
+        "grid": "m sections",
+        "median": 2.631,
+        "medianAbs": 2.631,
+        "p95Abs": 12.386,
+        "maxAbs": 13.619,
+        "over2": 52,
+        "pct": 53.06122,
+        "status": "review",
+        "samples": 98
+      },
+      {
+        "measure": "eastParapet",
+        "tile": "b_2_-4",
+        "total": 84,
+        "unpaired": 10,
+        "grid": "m sections",
+        "median": 2.888,
+        "medianAbs": 2.888,
+        "p95Abs": 12.387,
+        "maxAbs": 13.619,
+        "over2": 42,
+        "pct": 56.75676,
+        "status": "review",
+        "samples": 74
+      },
+      {
+        "measure": "eastParapet",
+        "tile": "b_2_-5",
+        "total": 40,
+        "unpaired": 16,
+        "grid": "m sections",
+        "median": 1.277,
+        "medianAbs": 1.277,
+        "p95Abs": 11.693,
+        "maxAbs": 12.678,
+        "over2": 10,
+        "pct": 41.66667,
+        "status": "review",
+        "samples": 24
+      },
+      {
+        "measure": "upper",
+        "tile": "all",
+        "total": 1414,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.083,
+        "medianAbs": 0.083,
+        "p95Abs": 6.998,
+        "maxAbs": 14.752,
+        "over2": 191,
+        "pct": 13.50778,
+        "status": "within",
+        "samples": 1414
+      },
+      {
+        "measure": "roadPixels",
+        "tile": "all",
+        "total": 808,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.03,
+        "medianAbs": 0.03,
+        "p95Abs": 1.422,
+        "maxAbs": 9.536,
+        "over2": 17,
+        "pct": 2.10396,
+        "status": "within",
+        "samples": 808
+      },
+      {
+        "measure": "masonryEdges",
+        "tile": "all",
+        "total": 244,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 2.208,
+        "medianAbs": 2.208,
+        "p95Abs": 12.188,
+        "maxAbs": 14.752,
+        "over2": 126,
+        "pct": 51.63934,
+        "status": "review",
+        "samples": 244
+      },
+      {
+        "measure": "upper",
+        "tile": "b_2_-4",
+        "total": 954,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.069,
+        "medianAbs": 0.069,
+        "p95Abs": 7.183,
+        "maxAbs": 14.752,
+        "over2": 146,
+        "pct": 15.30398,
+        "status": "within",
+        "samples": 954
+      },
+      {
+        "measure": "roadPixels",
+        "tile": "b_2_-4",
+        "total": 545,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.028,
+        "medianAbs": 0.028,
+        "p95Abs": 1.508,
+        "maxAbs": 9.536,
+        "over2": 11,
+        "pct": 2.01835,
+        "status": "within",
+        "samples": 545
+      },
+      {
+        "measure": "masonryEdges",
+        "tile": "b_2_-4",
+        "total": 167,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 2.869,
+        "medianAbs": 2.869,
+        "p95Abs": 12.357,
+        "maxAbs": 14.752,
+        "over2": 98,
+        "pct": 58.68263,
+        "status": "review",
+        "samples": 167
+      },
+      {
+        "measure": "upper",
+        "tile": "b_2_-5",
+        "total": 460,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.13,
+        "medianAbs": 0.13,
+        "p95Abs": 5.848,
+        "maxAbs": 12.404,
+        "over2": 45,
+        "pct": 9.78261,
+        "status": "within",
+        "samples": 460
+      },
+      {
+        "measure": "roadPixels",
+        "tile": "b_2_-5",
+        "total": 263,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 0.042,
+        "medianAbs": 0.042,
+        "p95Abs": 1.393,
+        "maxAbs": 8.51,
+        "over2": 6,
+        "pct": 2.28137,
+        "status": "within",
+        "samples": 263
+      },
+      {
+        "measure": "masonryEdges",
+        "tile": "b_2_-5",
+        "total": 77,
+        "unpaired": 0,
+        "grid": "DSM centres",
+        "median": 1.325,
+        "medianAbs": 1.325,
+        "p95Abs": 9.584,
+        "maxAbs": 12.404,
+        "over2": 28,
+        "pct": 36.36364,
+        "status": "review",
+        "samples": 77
+      }
+    ],
+    "bounds": {
+      "span": {
+        "n": 1308,
+        "median": 0.073,
+        "medianAbs": 0.073,
+        "p95Abs": 7.205,
+        "maxAbs": 14.752,
+        "over2": 188,
+        "pct": 14.37309,
+        "status": "within",
+        "outer": {
+          "n": 227,
+          "median": 2.532,
+          "medianAbs": 2.532,
+          "p95Abs": 12.274,
+          "maxAbs": 14.752,
+          "over2": 124,
+          "pct": 54.62555,
+          "status": "review"
+        }
+      },
+      "ends": {
+        "n": 106,
+        "median": 0.159,
+        "medianAbs": 0.159,
+        "p95Abs": 1.365,
+        "maxAbs": 4.453,
+        "over2": 3,
+        "pct": 2.83019,
+        "status": "within",
+        "outer": {
+          "n": 17,
+          "median": 0.505,
+          "medianAbs": 0.505,
+          "p95Abs": 3.128,
+          "maxAbs": 4.453,
+          "over2": 2,
+          "pct": 11.76471,
+          "status": "within"
+        }
+      }
+    },
+    "threeDates": [
+      {
+        "tile": "all",
+        "total": 1414,
+        "median": 0.17,
+        "medianAbs": 0.17,
+        "p95Abs": 8.637,
+        "maxAbs": 14.752,
+        "over2": 255,
+        "pct": 18.03395,
+        "status": "within",
+        "samples": 1414
+      },
+      {
+        "tile": "b_2_-4",
+        "total": 954,
+        "median": 0.155,
+        "medianAbs": 0.155,
+        "p95Abs": 9.486,
+        "maxAbs": 14.752,
+        "over2": 193,
+        "pct": 20.23061,
+        "status": "within",
+        "samples": 954
+      },
+      {
+        "tile": "b_2_-5",
+        "total": 460,
+        "median": 0.196,
+        "medianAbs": 0.196,
+        "p95Abs": 7.362,
+        "maxAbs": 12.404,
+        "over2": 62,
+        "pct": 13.47826,
+        "status": "within",
+        "samples": 460
+      }
+    ],
+    "adjacent": {
+      "source": "pass_w4066014",
+      "before": {
+        "n": 481,
+        "median": 0.099,
+        "medianAbs": 0.099,
+        "p95Abs": 3.534,
+        "maxAbs": 13.66,
+        "over2": 53,
+        "pct": 11.01871,
+        "status": "within"
+      },
+      "fit": "Display profile at road and terrain intersections with 0.018 m ground offset",
+      "algorithm": "710924e66884275b985d572b257513b917476cd51f96a38f4c6e96e3654d1497"
+    },
+    "stream": {
+      "mapped": 34.18846,
+      "behind": 8.60486,
+      "added": 21.61672,
+      "addresses": 4,
+      "minPlan": 1.44227,
+      "positions": 1492,
+      "minDifference": 10.70123
+    },
+    "crest": [
+      {
+        "side": "west",
+        "width": 1,
+        "total": 124,
+        "median": 0.133,
+        "medianAbs": 0.133,
+        "p95Abs": 4.507,
+        "maxAbs": 12.584,
+        "over2": 8,
+        "pct": 8.51064,
+        "status": "within",
+        "samples": 94
+      },
+      {
+        "side": "west",
+        "width": 4,
+        "total": 31,
+        "median": 0.077,
+        "medianAbs": 0.077,
+        "p95Abs": 2.498,
+        "maxAbs": 6.911,
+        "over2": 3,
+        "pct": 9.67742,
+        "status": "within",
+        "samples": 31
+      },
+      {
+        "side": "east",
+        "width": 1,
+        "total": 124,
+        "median": 0.205,
+        "medianAbs": 0.205,
+        "p95Abs": 12.386,
+        "maxAbs": 12.809,
+        "over2": 28,
+        "pct": 28.57143,
+        "status": "review",
+        "samples": 98
+      },
+      {
+        "side": "east",
+        "width": 4,
+        "total": 31,
+        "median": 0.156,
+        "medianAbs": 0.156,
+        "p95Abs": 1.234,
+        "maxAbs": 1.399,
+        "over2": 0,
+        "pct": 0,
+        "status": "within",
+        "samples": 30
+      }
+    ],
+    "sides": [
+      {
+        "edge": "west",
+        "epoch": "2016",
+        "tile": "all",
+        "samples": 381,
+        "aboveDeck": 7,
+        "below35": 155,
+        "medianVertical": 1.625,
+        "above2Vertical": 180,
+        "median3d": 0.06793,
+        "above2_3d": 24,
+        "pct3d": 6.29921,
+        "overSearch": 24
+      },
+      {
+        "edge": "west",
+        "epoch": "2018-19",
+        "tile": "all",
+        "samples": 128,
+        "aboveDeck": 2,
+        "below35": 1,
+        "medianVertical": 0.13,
+        "above2Vertical": 3,
+        "median3d": 0.0435,
+        "above2_3d": 2,
+        "pct3d": 1.5625,
+        "overSearch": 2
+      },
+      {
+        "edge": "east",
+        "epoch": "2016",
+        "tile": "all",
+        "samples": 289,
+        "aboveDeck": 0,
+        "below35": 107,
+        "medianVertical": 0.821,
+        "above2Vertical": 110,
+        "median3d": 0.06558,
+        "above2_3d": 19,
+        "pct3d": 6.57439,
+        "overSearch": 19
+      },
+      {
+        "edge": "east",
+        "epoch": "2018-19",
+        "tile": "all",
+        "samples": 215,
+        "aboveDeck": 0,
+        "below35": 82,
+        "medianVertical": 1.252,
+        "above2Vertical": 82,
+        "median3d": 0.04,
+        "above2_3d": 17,
+        "pct3d": 7.90698,
+        "overSearch": 17
+      }
+    ],
+    "distanceNote": "All returns in the coping strip. Search censors distances over 2.01 m. Larger distances count as failures. Small distance to a different face does not validate a coping elevation.",
+    "ties": {
+      "uncovered": 0,
+      "originalTailChange": 0,
+      "endOfNeighbour": [
+        [
+          378094.591,
+          162082.02,
+          36.796
+        ],
+        [
+          378101.496,
+          162078.637,
+          36.796
+        ]
+      ],
+      "maxContact": 0.01298,
+      "positions": 207648,
+      "toeExposure": 0
+    }
+  },
+  "pointArchives": [
+    {
+      "url": "https://environment.data.gov.uk/tiles/collections/survey/lidar_point_cloud/2016/NaN/ST7560",
+      "sha256": "ce253026b30002ccabd257d45d92710ee9cbb394dc6531b2c91509a51c8a534d",
+      "bytes": 257348091,
+      "members": {
+        "ST7862_P_10393_20160116_20160116.laz": "d71947204c3c299d6bfd5e27856bd90744d7ea029bae6c5babbaa3a1a8f4e8f6",
+        "ST7860_P_10393_20160116_20160116.laz": "f839cf11020d7add393169ae5e2a20ffaabc52dffc025c6c04fb461e9b3ca978"
+      }
+    },
+    {
+      "url": "https://environment.data.gov.uk/tiles/collections/survey/national_lidar_programme_point_cloud/2019/1/ST7560",
+      "sha256": "f08f3772c4774a05edbb563b6f909510c713672ad7484ad33f191311983b1f78",
+      "bytes": 261348749,
+      "members": {
+        "ST7560_P_10652_20181210_20190109.laz": "33ca59ea429bde9d78829abedb7f1b21e6df64aa7207bf3b2103d7dfb70f8679"
+      }
+    }
+  ],
+  "documents": {
+    "north": {
+      "path": "docs/midford-north.csv",
+      "sha": "ca7a784360231d11482df9bf4f76a5bee88e1012c97b44d91db5190940456850",
+      "bytes": 735
+    },
+    "profile": {
+      "path": "docs/midford-profile.csv",
+      "sha": "c3307e8f98d2379e84f149e88000f58995e1bea0ab6ae43587599308f79282b3",
+      "bytes": 62367
+    },
+    "summary": {
+      "path": "docs/midford-summary.csv",
+      "sha": "8b5ae6e1a7671d27bdb73aa758a7608e603e71c5900891164a59211d80e6508d",
+      "bytes": 2007
+    },
+    "openings": {
+      "path": "docs/midford-openings.csv",
+      "sha": "e0ca274b08fb4c77b7a4c4acc6205fd6a2e10a21910d5ebd0a56afe3584403eb",
+      "bytes": 876
+    },
+    "rays": {
+      "path": "docs/midford-rays.csv",
+      "sha": "743e7e5a6091d1ee5496def8c5dd40bd8dc627230ece4351ca6b064cdbad1f4c",
+      "bytes": 1187
+    },
+    "vaults": {
+      "path": "docs/midford-vaults.csv",
+      "sha": "8b5dccfddc32a6717b2a1b383cb47cd6c9ec5236db78dcd07361995860152f77",
+      "bytes": 1256
+    },
+    "contact": {
+      "path": "docs/midford-contact.csv",
+      "sha": "beaad8de38238e7d9e6cc503d3c0cdeff45041c4f02b995485c03fed35b63eb9",
+      "bytes": 1097
+    },
+    "seats": {
+      "path": "docs/midford-seats.csv",
+      "sha": "f1b7fed8818e4c96450ea9a8ed546e42c82ab8b64203516ca23d862c3b6ab8c8",
+      "bytes": 2208
+    },
+    "surface": {
+      "path": "docs/midford-surface.csv",
+      "sha": "709ab1089dc6b8b3298600fb047f726fa8c131d83caf811786a5bf46ecea5652",
+      "bytes": 507
+    },
+    "tie": {
+      "path": "docs/midford-tie.csv",
+      "sha": "3d1dac6d62474107d9709a0785693258b59226150994dca1d157c62999241bb2",
+      "bytes": 3425
+    },
+    "crests": {
+      "path": "docs/midford-crests.csv",
+      "sha": "f40efbe90b3dabee5f474630040c486ec812dd2eb25b073c87c14ef8d86aac2f",
+      "bytes": 290
+    },
+    "flights": {
+      "path": "docs/midford-flights.csv",
+      "sha": "5e73cfb963b81ca04904d3e9da39423368114aa3fad90bbeb90a4789f471d4c6",
+      "bytes": 1894
+    }
+  }
+}

@@ -48,7 +48,7 @@ export async function markEvidence(mark,hit){
     }else add(panel,'b',section==='Saltford2014'?'Earlier basin surface · 2014':section?'Treatment structures':'Building exterior');
     add(panel,'small','Defra 2022 and 2024 · BATH STW · UKENSW_WXW_TP000005');
     add(panel,'small','Layers → Saltford 2014 compares two basin surfaces. Clear it to see the January 2019 terrain. Other structures keep their modelled positions.');
-  }else if(section)add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
+  }else if(section&&mark.id!=='midford_viaduct')add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
   const status=add(panel,'div','Opening survey evidence…');
   let d;
   try{
@@ -57,6 +57,24 @@ export async function markEvidence(mark,hit){
   }catch(e){status.textContent='Evidence unavailable. Select this landmark to retry.';return}
   if(!panel.isConnected)return;
   status.textContent=mark.condition;
+  if(mark.id==='midford_viaduct'){
+    const q=d.checks;
+    const overall=k=>q.sections.find(row=>row.tile==='all'&&row.measure===k);
+    const road=overall('carriageway'),top=overall('upper'),edges=q.bounds.span.outer;
+    const exceptions=q.controls.filter(r=>!r.paired||r.error>2);
+    add(panel,'b','A36 · eleven stone arches');
+    add(panel,'small','Midford Brook passes through opening 6. The water under the bridge is inferred. No water level or flow was measured.');
+    add(panel,'b','Carriageway');
+    add(panel,'small',road.samples+' of '+road.total+' sections checked twice · '+fixed(road.medianAbs,3)+' m median · '+fixed(road.maxAbs,3)+' m maximum.');
+    add(panel,'b','Upper surface and edges');
+    add(panel,'small',top.samples.toLocaleString('en-GB')+' cells including approaches · '+fixed(top.medianAbs,3)+' m median · '+fixed(top.pct,1)+'% over 2 m.');
+    add(panel,'small',edges.over2+' of '+edges.n+' outer cells on the span exceed 2 m. '+exceptions.length+' east parapet controls need review.');
+    add(panel,'small','EA LiDAR · 2016 and winter 2018–19. Each comparison uses the larger absolute difference. Fit and check share data. Fine stonework is inferred.');
+    for(const [title,path] of [['Openings and sources','sources.html#midford'],['Section checks (CSV)',d.documents.profile.path],['Evidence (JSON)',mark.proof.path]]){
+      const a=add(panel,'a',title);a.href=path;a.target='_blank';a.rel='noopener';
+    }
+    return;
+  }
   if(mark.plan){
     const q=d.checks,road=q.road,r=road.paired,f=q.surface.paired;
     const exception=q.controls.filter(c=>!c.paired||c.error>2);
