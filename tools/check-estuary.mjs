@@ -100,7 +100,7 @@ for(const c of cells.values()){
       return n;
     }
     const wg=coverage('wg',1),gap=coverage('visual',2),ea=num(row.ea_dtm_m2);
-    assert.equal(wg,num(row.welsh_fill_m2));assert.equal(gap,num(row.display_only_m2));
+    assert.equal(wg,num(row.welsh_fill_m2)+num(row.welsh_overlap_m2));assert.equal(gap,num(row.display_only_m2));
     assert.equal(ea+wg+gap,1000000);assert.equal(gap,doc.visualOnly);
     if(wg)assert(doc.sheets.some(k=>k.startsWith('WG_')));
     if(ea)assert(doc.sheets.some(k=>!k.startsWith('WG_')));
@@ -138,7 +138,7 @@ for(const c of cells.values()){
   counter.waterFragments+=count;maxNodes=Math.max(nodes,maxNodes);
 }
 assert(maxNodes<=50000&&maxRealm<=8*1024*1024);
-assert.deepEqual(counter,{tiles:241,extraOverlays:21,originalJoins:36,internalJoins:435,ea:231688855,welsh:2940979,visual:6370166,gapSquares:17,dryLandStations:200329,paired:191920,aboveTwoMetres:700,waterSamples:109832257,requestedRefinements:294657,waterFragments:7878});
+assert.deepEqual(counter,{tiles:241,extraOverlays:21,originalJoins:36,internalJoins:435,ea:231679899,welsh:2949935,visual:6370166,gapSquares:17,dryLandStations:200329,paired:191920,aboveTwoMetres:700,waterSamples:109832257,requestedRefinements:294759,waterFragments:7878});
 assert.deepEqual(categories,{'no dry station':84,within:154,review:1,limited:1,'no pair':1});
 assert.equal(uniqueWater.size,4968);assert.equal(lines.size,174);assert.equal(reports.size,11);
 // Compare exported channel tips on both sides of every common edge. OS marks

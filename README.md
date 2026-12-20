@@ -46,8 +46,9 @@ Each paired comparison uses the larger absolute difference. The first comparison
 
 | Estuary terrain source | 1 m pixel centres |
 | --- | ---: |
-| EA composite | 231,688,855 |
+| EA composite | 231,679,899 |
 | Welsh Government DTM where the EA raster has no value | 2,940,979 |
+| Welsh Government DTM selected in the Denny Island overlap | 8,956 |
 | Interpolated over mapped foreshore | 820,174 |
 | Interpolated over open tidal water | 5,549,992 |
 
@@ -59,6 +60,8 @@ All 125,192,974 land and 2,111,978 inland-water centres have a DTM value. The 6,
 - [Water checks](docs/estuary-water.csv) cover 109,832,257 distinct source-backed pixel centres across four display resolutions. The worst absolute difference at a centre has a 95th percentile of 0.160 m and a maximum below 0.451 m. The comparison excludes interpolated tidal pixels.
 - Across the 471 shared edges involving the new area, 751 water-line joins share both an ID and a coordinate. A further 33 OS tidal marks match by mark type and coordinate across different IDs. On the 190 km northing one high-water segment follows the edge for 8 cm. Differences in foreshore interval length (220.81 m across two edges) and water extent (0.08 m) match the uncut OS sheets. Drove Rhyne uses a common vertex within 3 cm of its original line. At Olveston Mill Rhine the source line runs to the mapped bank across the tile edge.
 - Together the two regions index 35,690 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
+
+On [Denny Island](./#place-denny_island), the 25 m check covers just four island points. A [full land comparison](docs/denny.csv) found that the 2005–06 and 2022 ground models differ by over 2 m at 1,650 of 2,128 pixels. The map now uses the 2022 terrain on the island and adjoining shore. The [source notes](SOURCES.md#denny-island) explain the selection. Both the original warning and the 25 m results remain visible.
 
 The street search now covers 47,210 named way IDs. Try [Avonmouth Way West](./#street-w106059950) and switch on **Street names** to see the additional [neighbourhood anchors](SOURCES.md#named-streets-in-the-estuary).
 
@@ -305,6 +308,7 @@ Run these from the repository root with a recent Node.js that supports ES module
 node tools/check.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-estuary.mjs
+node tools/check-denny.mjs
 node tools/check-severn.mjs
 node tools/check-context.mjs
 node tools/check-layout.mjs

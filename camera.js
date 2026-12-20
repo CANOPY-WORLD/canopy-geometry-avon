@@ -7,12 +7,12 @@ import {inspectHouse} from './buildings.js?v=avon-port1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
-import {verified, loadModule} from './source.js?v=avon-reports1';
+import {verified, loadModule} from './source.js?v=avon-denny1';
 import {createBlend} from './blend.js?v=avon-estuary21';
-import {createSheets} from './sheets.js?v=avon-port1';
-import {overview} from './overview.js?v=avon-port1';
+import {createSheets} from './sheets.js?v=avon-denny1';
+import {overview} from './overview.js?v=avon-denny1';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-port1';
+import {drawPins} from './overview.js?v=avon-denny1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -355,6 +355,7 @@ export async function openCity(meta, onView, choose) {
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
     const cell=cells.get(tileID),audit=cell?.survey;
+    const denny=tileID==='b_-31_14'||tileID==='b_-31_15';
     if(cell?.estuary){
       const i=Math.max(0,Math.min(999,Math.floor(x-d.e)));
       const j=Math.max(0,Math.min(999,Math.floor(y-d.n)));
@@ -370,6 +371,13 @@ export async function openCity(meta, onView, choose) {
       note.className=gap?'surveyGap':'surveyOrigin';note.dataset.source=gap?'visual-only':supplier;
       note.textContent=gap?'No DTM return in this pixel. Interpolated for display only.':supplier+' · source at this pixel';
       targetBox.append(note);
+      if(denny&&within(cell.groundSource?.wg)){
+        const caution=document.createElement('small');
+        caution.className='surveyGap';
+        caution.dataset.terrain='denny';
+        caution.textContent='Denny Island · 1 April 2022 terrain. Earlier ground estimates disagree.';
+        targetBox.append(caution);
+      }
       if(gap)$('elevation').textContent='Tidal survey gap · display only';
       const water=document.createElement('small');
       water.textContent='Estuary extension. No measured depth or tide stage is provided.';
@@ -396,6 +404,13 @@ export async function openCity(meta, onView, choose) {
         }
       }else if(cell?.estuary&&!audit.groundStations)add('No dry land at the 25 m test spacing.');
       else add('There is no common 25 m sample from two eligible surveys for this square.');
+      if(denny){
+        add('Denny Island spans two squares. Across all 2,128 land pixels the 2005–06 and 2022 ground models differ by a median of 5.14 m. Present heights are uncertain.');
+        const evidence=document.createElement('a');
+        evidence.href='docs/denny.csv';evidence.download='denny-terrain.csv';
+        evidence.textContent='Denny Island comparisons (CSV)';
+        item.append(evidence,document.createElement('br'));
+      }
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }

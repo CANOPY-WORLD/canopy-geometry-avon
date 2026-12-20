@@ -9,7 +9,7 @@ const hashes = {
   'viewer/engine.js':'7357d8617c693b08a56b5ab67d03ae5f90b2d4254b907039c764c5d34ea818e0',
   'viewer/finishes.js':'d423a2c5ca02a13a54600e9446db93a8bb05948c71d64454fd254378e2de535b',
   'assemble.js':'355015bb3aa473a5ce6dd04cb1461979e8202b112ca6b4f722c667f46b91da75',
-  'status.json':'970db163198ac370687e74cdd7bbd79f4b621e578f93f8fd867e52c15490f780',
+  'status.json':'1a6835128a1da293bc85a2d6267380cb3675d63a0400772e534733cdec73cadd',
   'coverage.json':'4b5f341022b7be9b82b7ab242d5f02ca0388b253159a295df84a877cc4b18df0'
 };
 
@@ -40,7 +40,7 @@ async function unpack(bytes, size) {
 // each result once. A failure leaves the normal checked request available.
 // The overview DTM is requested on every route. Its descriptor is checked
 // against status.json in tools/check-terrain.mjs before release.
-export const initialRelief={"path":"overview.dtm.gz","bytes":2324868,"sha":"17268ff314110d6ae0a9304d76dfcef56846b471b951b184de95235e0db43031","binary":true,"gzip":true,"tiles":2624,"step_m":50};
+export const initialRelief={"path":"overview.dtm.gz","bytes":2324868,"sha":"801628260002860795906ecd9e4ebb8ed12c4d7e58d4105691e80ddcafc0002e","binary":true,"gzip":true,"tiles":2624,"step_m":50};
 const pending=new Map();
 export function prepare(path, expected=hashes[path]) {
   const id=JSON.stringify([path,expected]);
