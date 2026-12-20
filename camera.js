@@ -1,22 +1,23 @@
+import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
 import {openings,brookNote} from './openings.js?v=avon-lanes2';
 import {section as brookSection} from './brook-cut.js?v=avon-lanes2';
 import {design} from './design.mjs';
-import {mapContext} from './context.mjs?v=avon-estuary21';
+import {mapContext} from './context.mjs?v=avon-atlas-e51129ece9-v02';
 import {loadCatalogue} from './landmarks.js?v=avon-midford1';
-import {markEvidence} from './proof.js?v=avon-midford1';
+import {markEvidence} from './proof.js?v=avon-atlas-e51129ece9-v02';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
-import {inspectHouse} from './buildings.js?v=avon-port1';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
+import {inspectHouse} from './buildings.js?v=avon-atlas-e51129ece9-v02';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-lanes2';
-import {verified, loadModule} from './source.js?v=avon-surveys1';
+import {verified, loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
 import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
 import {createBlend} from './blend.js?v=avon-estuary21';
-import {createSheets} from './sheets.js?v=avon-denny1';
-import {overview} from './overview.js?v=avon-surveys1';
+import {createSheets} from './sheets.js?v=avon-atlas-e51129ece9-v02';
+import {overview} from './overview.js?v=avon-atlas-e51129ece9-v02';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-surveys1';
+import {drawPins} from './overview.js?v=avon-atlas-e51129ece9-v02';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -224,9 +225,12 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-lanes2',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-atlas-e51129ece9-v02',import.meta.url),{type:'module'});
         slot.runs = 0;
-        slot.worker.onmessage = e => complete(slot,e.data);
+        slot.worker.onmessage = ({data}) => {
+          if(data.atlasNotice)atlasNotice(data.atlasNotice);
+          else complete(slot,data);
+        };
         slot.worker.onerror = e => {
           slot.worker.terminate();
           slot.worker = null;

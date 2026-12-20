@@ -1,3 +1,4 @@
+import {verified} from './source.js?v=avon-atlas-e51129ece9-v02';
 // ENU map coordinates in metres. The display scene may rotate north to -Z.
 const palette = ['#d93539','#239963','#2860cc','#e2a039'];
 export function northAngle(right, up) {
@@ -17,15 +18,8 @@ export function pagesInView(corners, pages) {
 }
 
 async function unpack(id, hash) {
-  const response = await fetch('./context/'+id+'.gz?v='+hash.slice(0,12),{signal:AbortSignal.timeout(20000)});
-  if(!response.ok) throw Error(id);
-  let bytes = await response.arrayBuffer();
-  if(new Uint8Array(bytes)[0]===31){
-    bytes = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  }
-  const digest = await crypto.subtle.digest('SHA-256',bytes);
-  if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash) throw Error(id);
-  const [roads,footprints] = JSON.parse(new TextDecoder().decode(bytes));
+  const text=await verified({path:'context/'+id+'.gz',gzip:true},hash);
+  const [roads,footprints]=JSON.parse(text);
   const [i,j] = id.split('_').map(Number);
   const paths = palette.map(()=>new Path2D());
   for(const [kind,...xy] of footprints){
@@ -82,8 +76,7 @@ export function mapContext(T,camera,target,draw,height,worldAxes) {
     if(!pages){
       if(pending.has('index')||failed.has('index')) return;
       pending.add('index');
-      fetch('./context/index.json?v=c1514171b197',{signal:AbortSignal.timeout(20000)})
-        .then(r=>r.json()).then(data=>{pages=data.pages;if(!pages)throw Error('Index');})
+      verified({path:'context/index.json'}).then(JSON.parse).then(data=>{pages=data.pages;if(!pages)throw Error('Index');})
         .catch(()=>failed.add('index')).finally(()=>{pending.delete('index');draw();});
       return;
     }

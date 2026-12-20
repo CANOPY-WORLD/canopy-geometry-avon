@@ -1,3 +1,5 @@
+import {verified} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
 // Map a 4 x 4 group of kilometre cells to its intermediate ground texture.
 export function sheetKeys(cells) {
   return new Set(cells.map(c => Math.floor(c.x/4)+'_'+Math.floor(c.y/4)));
@@ -6,6 +8,17 @@ export function sheetKeys(cells) {
 export function createSheets(T, scene, draw) {
   let field;
   const loader = new T.TextureLoader();
+  async function texture(key) {
+    const path='districts/'+key+'.webp';
+    const data=await verified({path,binary:true});
+    const url=URL.createObjectURL(new Blob([data],{type:'image/webp'}));
+    try { return await loader.loadAsync(url); }
+    catch(error) {
+      atlasNotice({name:path,level:3,text:'Avon atlas · Map sheet '+key+' could not be decoded.'});
+      throw error;
+    }
+    finally { URL.revokeObjectURL(url); }
+  }
   const cache = new Map();
   let needed = new Set();
   let pending = 0;
@@ -17,7 +30,7 @@ export function createSheets(T, scene, draw) {
       if (cache.has(key)) continue;
       pending++;
       cache.set(key,null);
-      loader.load('./districts/'+key+'.webp?v='+(key==='-8_3'?'avon-denny1':'avon-port1'), map => {
+      texture(key).then(map => {
         pending--;
         if (needed.has(key)) {
           map.colorSpace = T.SRGBColorSpace;
@@ -39,7 +52,7 @@ export function createSheets(T, scene, draw) {
         }
         pump();
         draw();
-      },undefined,() => {
+      },() => {
         pending--;
         // Keep the city texture visible if this optional sheet is unavailable.
         cache.set(key,false);

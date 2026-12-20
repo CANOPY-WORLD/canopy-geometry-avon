@@ -242,3 +242,7 @@ h1{font:normal 26px Georgia,serif;letter-spacing:-.7px;padding-left:18px;margin:
 #probe .markEvidence a{color:#165a4a}
 
 #saltfordChoice{padding-left:14px;color:#594d29}#saltfordChoice:has(input:disabled){opacity:.6}
+
+#atlasNotice{position:fixed;z-index:12;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:min(36rem,92vw);padding:.62rem 1rem;border-radius:9px;background:#153f34;color:white;font:500 13px/1.45 system-ui;text-align:center;overflow-wrap:anywhere;pointer-events:none;box-shadow:0 3px 14px #14352730}
+#atlasNotice[data-level="2"]{background:#754407}
+#atlasNotice[data-level="3"]{background:#862e25}

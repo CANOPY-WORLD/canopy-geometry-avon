@@ -1,3 +1,4 @@
+import {inAvonAtlas,avonFile} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
 // Use the reviewed release of BoHan Ye's London Geometry Atlas, including
 // the Three.js engine derived from the original CANOPY district viewer.
 const revision = '02f66f964a0a897f13719cf4c1454fad32a659db';
@@ -56,11 +57,12 @@ export async function verified(path, expected = hashes[path]) {
     const job=pending.get(id);
     if(job){pending.delete(id);return job}
   }
-  // A same-origin descriptor includes a byte count. Atlas paths stay strings.
+  // The three London engine files keep their original pinned hosts.
   if (typeof path === 'string' && !['viewer/engine.js','viewer/finishes.js','assemble.js'].includes(path))
     path = {path};
   const local = typeof path !== 'string';
   const name = local ? path.path : path;
+  if(local && inAvonAtlas(name))return avonFile(path,expected,unpack,verified);
   let reason;
   for (const host of local ? [new URL('./',import.meta.url).href] : hosts) {
     try {
