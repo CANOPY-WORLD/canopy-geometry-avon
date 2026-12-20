@@ -6,13 +6,14 @@ import {passageNote} from './passages.js?v=avon-estuary21';
 import {inspectHouse} from './buildings.js?v=avon-port1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
-import {verified, loadModule} from './source.js?v=avon-denny1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-surveys1';
+import {verified, loadModule} from './source.js?v=avon-surveys1';
+import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
 import {createBlend} from './blend.js?v=avon-estuary21';
 import {createSheets} from './sheets.js?v=avon-denny1';
-import {overview} from './overview.js?v=avon-denny1';
+import {overview} from './overview.js?v=avon-surveys1';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-denny1';
+import {drawPins} from './overview.js?v=avon-surveys1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -383,6 +384,7 @@ export async function openCity(meta, onView, choose) {
       water.textContent='Estuary extension. No measured depth or tide stage is provided.';
       targetBox.append(water);
     }
+    showWaterCheck(targetBox,cell,x-d.e,y-d.n,meta.surveySheets,verified);
     if(audit){
       const item=document.createElement('details'),summary=document.createElement('summary');
       item.className='survey-check';item.dataset.tile=tileID;
@@ -411,6 +413,7 @@ export async function openCity(meta, onView, choose) {
         evidence.textContent='Denny Island comparisons (CSV)';
         item.append(evidence,document.createElement('br'));
       }
+      terrainNotes(item,cell);
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }
@@ -426,7 +429,7 @@ export async function openCity(meta, onView, choose) {
         state.textContent='Disused crossing. Access is unconfirmed.';targetBox.append(state);
       }
     }
-    for(const {title,provider,style,code} of matches){
+    for(const {title,provider,style,code,fragment} of matches){
       if(code.startsWith('defra_')){
         renderReport(targetBox,code,meta.hydro.reported);
         continue;
@@ -438,6 +441,7 @@ export async function openCity(meta, onView, choose) {
       pondNotice(block,code,meta.hydro);
       traceNotice(block,code,meta.hydro);
       flowNotice(block,code,meta.hydro);
+      fragmentNotice(block,cell,fragment);
     }
     $('probe').hidden=false;
     if(!$('layers').hidden)$('showLayers').click();

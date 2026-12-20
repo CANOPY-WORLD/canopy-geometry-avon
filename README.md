@@ -84,6 +84,17 @@ The catalogue contains the original 15 places, three Severn crossings and [the B
 
 The [latest three edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
+## Inspecting water and ground surveys
+
+Select a river, stream or pond in a detailed view. Open **Water pixel** to see the two survey dates and the difference in mapped ground elevation for that 1 m position. A missing comparison is labelled. Open the square’s terrain check for wider coverage and **This mapped section needs review** for a local exception. A painted line can extend beyond the sampled positions.
+
+- Inside the catchment, 16,753,501 of 23,144,515 sampled water locations have two terrain dates. The median absolute difference is 0.22 m. [41 squares](docs/water-surveys.csv) and [969 individual sections](docs/water-review.csv) need review. A short section can disagree even when its square passes.
+- Across Cam Brook, Wellow Brook, Midford Brook and The Cam, 338,887 positions have two dates. The median is 0.18 m. The [layer table](docs/water-classes.csv) keeps this group separate. Eighteen short sections need review.
+- Ground elevations can reflect a bank, a bridge, the ground over a culvert or a different tide. Water level, bed elevation, flow and clearance cannot be read from this comparison.
+- [Ground checks](docs/ground-checks.csv) compare four mesh resolutions at 12,299 field observations in 80 squares. The 211 near-view differences above 2 m all belong to one 2006 survey at [Beachley](./sources.html#beachley). The model keeps the airborne elevations and identifies the conflict.
+
+The [methods and coverage](SOURCES.md#water-locations-on-two-dates) explain what a comparison can establish, how the files are selected, and why point returns are listed separately.
+
 ## Water infrastructure
 
 ### Wastewater reports in 2022 and 2024
@@ -309,6 +320,7 @@ node tools/check.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-estuary.mjs
 node tools/check-denny.mjs
+node tools/check-surveys.mjs
 node tools/check-severn.mjs
 node tools/check-context.mjs
 node tools/check-layout.mjs

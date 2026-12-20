@@ -64,6 +64,51 @@ One M4 square, b_-24_19, exceeds the 25% screen. The grid comparison flags 3,477
 
 After validating the catalogue, the viewer checks terrain and plan digests on all affected tiles. Only a successfully compiled module can suppress its corresponding plan fragments. Toggling the module off restores those fragments. Mapped records and building visibility claims stay intact. Where the OS tidal or foreshore polygon stops at the deck, a display patch follows the terrain inside the deck outline. It requires support from the same mapped class on both sides of the centreline at offsets of 17 to 27 m. The probe exposes the contributing source IDs. Existing river polygons keep their own colour. This inferred continuation changes neither source elevations nor the water index. It cannot establish flood levels, bathymetry or navigational clearance.
 
+## Water locations on two dates
+
+The area check and the water check use the same pair selection and require at least 180 days between the flight windows. The national survey is sometimes the earlier survey. Each pixel belongs to its 1 km square, including along a shared edge. The [water table](docs/water-surveys.csv) counts a 1 m position once across overlapping features. Polygons use pixel centres and lines use touched pixels. A thin feature can have no position in the check. A location on a coloured stroke may be outside the source line.
+
+| Scope | Water positions | Paired | Median absolute difference | Over 2 m |
+| --- | ---: | ---: | ---: | ---: |
+| Whole squares | 24,753,613 | 18,147,089 | 0.20 m | 871,589 |
+| Inside the boundary | 23,144,515 | 16,753,501 | 0.22 m | 828,968 |
+| Inside the first-stage squares and boundary | 5,605,494 | 5,124,191 | 0.26 m | 238,558 |
+| Cam Brook, Wellow Brook, The Cam and Midford Brook inside the boundary | 338,887 | 338,887 | 0.18 m | 705 |
+
+The inside count excludes 1,609,098 positions outside the boundary. Of the inside pairs, 7,028 have a dated archive record without a project identifier. A further attribute marks coarser data. At 561,467 paired locations, the archive grid has 2 m spacing. Adjacent 1 m locations can share an observation. The [layer counts](docs/water-classes.csv) may overlap. The four named brooks use the existing focal mask and are part of the total.
+
+**Limits apply separately at each scale.** A median absolute difference above 1 m or more than one quarter of differences above 2 m calls for review. In 2,383 squares the water test gives 1,806 within limits, 41 for review, 250 without a pair, and 286 with no water sample inside the boundary. The ground test elsewhere on this page covers every eligible terrain position.
+
+The same test applied to all 45,538 clipped feature sections gives 37,807 within limits, 969 [for review](docs/water-review.csv), 4,889 without a pair, 1,843 sampled only outside and 30 with no sampled pixel. Local exceptions occur in 405 squares, including 364 whose aggregate water comparison is within limits. Of the exceptions, 406 have fewer than 25 pairs, and 402 exceed only the median limit. The selected section ID, position and square have different meanings. Identifiers may recur where sources cross square edges.
+
+The 18 exceptions on the named brooks occupy 260 distinct paired pixels in 14 squares. There are 155 differences above 2 m within these 260. Eleven sections are on Cam Brook, six on Wellow Brook, and one on The Cam. The 18 exclude adjacent sections that pass. Where a mapped flow line, culvert or bridge overlaps a bank, an elevation comparison cannot be used to calculate a bed, channel invert or hydraulic gradient. The water test changes no elevations.
+
+The viewer loads one checked file on demand per 5 km sheet containing sampled locations. Files contain sparse runs of **classes and date references**. The low three bits store missing, at most 1 m, over 1 through 2 m, over 2 through 4 m, and above 4 m. The next bit marks a position outside the catchment. Remaining bits address dated sources. A missing run is outside the sampled mask. The loader checks length and SHA-256 before reading a file. Run `node tools/check-surveys.mjs` from the site directory to exercise all 24,753,613 lookups and reconcile the tables.
+
+## Independent ground observations
+
+The [Environment Agency Ground Truth archive](https://environment.data.gov.uk/dataset/16b4d492-0c0d-410b-9732-65eebcc3d9f9) supplies 12,299 observations at 12,288 distinct horizontal positions on the modelled terrain. Retain repeated visits. The dates range from 2002 through 2019. Values are compared at the supplied British National Grid coordinates by barycentric interpolation over the rendered triangles for each resolution. The records include historical geoid conventions. They may also have been used in production checks. They sample selected locations and provide no general accuracy guarantee.
+
+| Area | Observations | Near mesh median absolute difference | 95th percentile | Over 2 m |
+| --- | ---: | ---: | ---: | ---: |
+| Inside the catchment | 9,009 | 0.042 m | 0.141 m | 0 |
+| Outside the boundary in the original squares | 936 | 0.072 m | 0.293 m | 0 |
+| Extension | 2,354 | 0.053 m | 2.554 m | 211 |
+
+All four views flag the same 211 observations at Beachley. The [five flight comparisons](docs/beachley.csv) use bilinear interpolation between DTM pixel centres at the ground coordinates. Near-mesh differences against these inputs reach at most 0.16 m. The 9 January 2006 observations sit 2.557 m above the near mesh at the median. This conflict remains open. The [80-square table](docs/ground-checks.csv) gives signed and absolute statistics in metres. Signed values are mesh minus field measurement. The 2018 and 2006 groups occupy different positions in the same square.
+
+In b_-22_21 the same two EA surveys used on the 25 m sample have data at all 2,871 mapped land positions. The [complete check](docs/land-checks.csv) gives a median difference of 0.06 m and a maximum of 0.50 m. This supplement leaves the four-station result unchanged. In b_-9_24 four additional point cloud footprints touch the boundary without overlapping its interior. See the [ground source register](docs/ground-sources.csv).
+
+## What is available where the second ground model is missing
+
+Of 308 squares without a pair inside the boundary, the catalogue search turned up no additional footprint in 260. Eleven have comparisons only outside, eleven have a second national listing but no second national pixel inside, and one has 7.35 m² of nominal archive overlap without valid pixels. The other 25 had classified point cloud candidates. Two squares in the national group also had point candidates.
+
+[EA time-stamped point clouds](https://www.data.gov.uk/dataset/977a4ca4-1759-4f26-baa7-b566bd7ca7bf/lidar-time-stamped-point-cloud) are a separate check. Across [28 files](docs/return-sources.csv) for 27 candidate squares, take non-withheld, non-synthetic class 2 points in the catchment and group by metre cell and survey. Compare the cell median to the national DTM at the same address. Both project identity and the 180-day rule are checked. Manual editing of a DTM can change the relation to classified ground. Earlier transformations and geoids are retained in the [results](docs/ground-returns.csv). The 29 rows include partial and empty overlaps.
+
+Sixteen squares have local support across 17 survey and square combinations. Of 1,064,608 comparisons, 65 exceed 2 m. An address with two archive dates contributes once on each date. This check leaves the original 308 without a second DTM. No inference is made for unobserved locations.
+
+© Environment Agency copyright and/or database right 2015 (ground surveys) and 2019 (time-stamped point clouds). All rights reserved. Available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The original water and terrain attributions apply to the derived checks.
+
 ## Terrain along watercourses in the original catchment
 
 ### Joining mapped lines
