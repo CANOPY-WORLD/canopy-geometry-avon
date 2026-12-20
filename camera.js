@@ -1,13 +1,13 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
 import {loadCatalogue} from './landmarks.js?v=avon-port1';
-import {markEvidence} from './proof.js?v=avon-severn1';
+import {markEvidence} from './proof.js?v=avon-reports1';
 import {passageNote} from './passages.js?v=avon-estuary21';
 import {inspectHouse} from './buildings.js?v=avon-port1';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-reports1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
-import {verified, loadModule} from './source.js?v=avon-port1';
+import {verified, loadModule} from './source.js?v=avon-reports1';
 import {createBlend} from './blend.js?v=avon-estuary21';
 import {createSheets} from './sheets.js?v=avon-port1';
 import {overview} from './overview.js?v=avon-port1';
@@ -419,6 +419,7 @@ export async function openCity(meta, onView, choose) {
       const block=document.createElement('div'),citation=document.createElement('small');
       block.textContent=title+(style?' · '+style.replaceAll('_',' '):'');
       citation.textContent=provider;block.append(citation);targetBox.append(block);
+      if(Object.hasOwn(meta.hydro.reported.byOutline,code))renderReport(block,code,meta.hydro.reported);
       pondNotice(block,code,meta.hydro);
       traceNotice(block,code,meta.hydro);
       flowNotice(block,code,meta.hydro);

@@ -22,7 +22,7 @@ export async function markEvidence(mark,hit){
       add(panel,'b','Saltford bridge and footwalk');
       add(panel,'small','Built after both flights · height inferred. The single span follows the mapped road and footway. Use Bridges to hide it.');
     }else add(panel,'b',section==='Saltford2014'?'Earlier basin surface · 2014':section?'Treatment structures':'Building exterior');
-    add(panel,'small','Defra 2022 · BATH STW · UKENSW_WXW_TP000005');
+    add(panel,'small','Defra 2022 and 2024 · BATH STW · UKENSW_WXW_TP000005');
     add(panel,'small','Layers → Saltford 2014 compares two basin surfaces. Clear it to see the January 2019 terrain. Other structures keep their modelled positions.');
   }else if(section)add(panel,'b',section.replace(/([a-z])([A-Z])/g,'$1 $2')+' · modelled water');
   const status=add(panel,'div','Opening survey evidence…');

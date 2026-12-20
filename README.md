@@ -58,7 +58,7 @@ All 125,192,974 land and 2,111,978 inland-water centres have a DTM value. The 6,
 - At the closest view, the median difference from the 234,629,834 available, 2 cm quantised input heights is 0.015 m, the 95th percentile is 0.065 m and the maximum is 0.250 m. These figures assess display precision.
 - [Water checks](docs/estuary-water.csv) cover 109,832,257 distinct source-backed pixel centres across four display resolutions. The worst absolute difference at a centre has a 95th percentile of 0.160 m and a maximum below 0.451 m. The comparison excludes interpolated tidal pixels.
 - Across the 471 shared edges involving the new area, 751 water-line joins share both an ID and a coordinate. A further 33 OS tidal marks match by mark type and coordinate across different IDs. On the 190 km northing one high-water segment follows the edge for 8 cm. Differences in foreshore interval length (220.81 m across two edges) and water extent (0.08 m) match the uncut OS sheets. Drove Rhyne uses a common vertex within 3 cm of its original line. At Olveston Mill Rhine the source line runs to the mapped bank across the tile edge.
-- Together the two regions index 35,689 water and infrastructure objects, including 1,403 OS network links. Defra records 37 works positions and 38 discharge points in the combined view. These are dated reporting locations, with no measured emissions or flow.
+- Together the two regions index 35,690 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
 
 The street search now covers 47,210 named way IDs. Try [Avonmouth Way West](./#street-w106059950) and switch on **Street names** to see the additional [neighbourhood anchors](SOURCES.md#named-streets-in-the-estuary).
 
@@ -82,6 +82,14 @@ The 15 detailed places cover 95,589 paired metre cells. Twelve meet both height 
 The [latest three edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Water infrastructure
+
+### Wastewater reports in 2022 and 2024
+
+Try [Almondsbury works](./#source-defra_UKENSW_WXW_TP000001) and follow its link to [the discharge point](./#source-defra_UKENSW_DP000085). They lie on opposite sides of the original tile selection. Both are outside the drainage boundary. The works point is in a square that intersects the catchment. It was missing when the discharge point was added in the adjacent estuary square.
+
+Use a plant or discharge code in search, then follow the link between the two records. The [38 pairs](docs/report-pairs.csv) contain 32 pairs inside the catchment and six shown for context. The [two sets of coordinates](docs/report-coordinates.csv) agree at 0.01 m output precision. A matching published position says nothing about current operation, survey accuracy, flow or a pollution event.
+
+Open the outline comparison at a works point to inspect the nearest OpenStreetMap wastewater area. Fifteen points fall within an area, 14 are outside by up to 25 m and nine are farther away. The largest separation is 616.49 m. [Potterne](./#source-defra_UKENSW_WXW_TP000066) has two overlapping outlines at equal distance. The comparison keeps both identifiers and leaves the reporting location fixed.
 
 Open [Saltford Water Recycling Centre](./#place-saltford_works) or [Netham Lock and Weir](./#place-netham_lock), then select a structure for its source and height checks. Use **Layers** to compare the river, wastewater, lock, bridge and waterworks groups. Clear **Landmarks** to see the original terrain with the ordinary buildings. Loading errors leave those originals in place.
 
@@ -250,7 +258,7 @@ All 520 original terrain files remain byte-identical. In these cells the origina
 
 - Of 1,699 crossing estimates, 522 remain plan symbols because of terrain conflicts or unclear separation. The national DSM flags 421 comparisons outside the height thresholds. At least one time-separated surface pair has sufficient common samples for 1,166 crossings, of which 448 have an out-of-range result. The discrete return check has enough samples at 1,227 estimates and flags 318 of those. It may use the same flight as the national raster. The [comparison records](crossing-checks.json) retain disagreements and limited observations. Selecting a crossing by ID opens its checks.
 - The EA channel inventory has 379 culvert records and 833 open channels. The other EA layers contain 132 controls or fish passes, and 204 outfall structures. Search by asset ID, for example [ea_39915](./#source-ea_39915). Each inventory is separate. An EA outfall structure alone does not identify wastewater.
-- The separate Defra layer has 32 reported works positions and 32 discharge points from 31 December 2022. Try [Bath works](./#source-defra_UKENSW_WXW_TP000005) and [the Wellow Brook record](./#source-defra_UKENSW_DP000152). Expand the nearby OS links on a discharge record to inspect alternative mapped axes. Connected links follow common source nodes visible in the release. The reported coordinates stay independent of the mapped site outlines. No flow, pollutant or present-day condition can be inferred from these positions alone.
+- Inside the catchment, the two Article 15 reports list the same 32 reported works positions and 32 discharge points. Try [Bath works](./#source-defra_UKENSW_WXW_TP000005) and [the Wellow Brook record](./#source-defra_UKENSW_DP000152). Expand the nearby OS links on a discharge record to inspect alternative mapped axes. Connected links follow common source nodes visible in the release. The reported coordinates stay independent of the mapped site outlines. No flow, pollutant or present-day condition can be inferred from these positions alone.
 
 ### Terrain with a large change between surveys
 
@@ -286,6 +294,7 @@ node tools/check-severn.mjs
 node tools/check-context.mjs
 node tools/check-layout.mjs
 node tools/check-evidence.mjs
+node tools/check-reports.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
 python3 tools/check_buildings.py

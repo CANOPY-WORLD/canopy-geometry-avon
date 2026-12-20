@@ -3,11 +3,11 @@ let renderDots;
 import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-estuary21';
 let searchAvon;
 import {revealSourceLayer} from './drape.js?v=avon-severn1';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-reports1';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {initialRelief,prepare,verified} from './source.js?v=avon-port1';
+import {initialRelief,prepare,verified} from './source.js?v=avon-reports1';
 import {prepareCatalogue} from './landmarks.js?v=avon-port1';
-import {openCity} from './camera.js?v=avon-port1';
+import {openCity} from './camera.js?v=avon-reports1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -53,7 +53,7 @@ async function findSource(text,update=true){
     if(update)setRoute('source-'+id);
     $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;
     const value=document.createElement('small');
-    value.textContent=id+(version?' v'+version:'')+' · '+style;
+    value.textContent=id.startsWith('defra_')?'Defra · Article 15':id+(version?' v'+version:'')+' · '+style;
     const xy=document.createElement('small');
     xy.textContent='BNG E '+(380000+x).toFixed(1)+' · N '+(170000+y).toFixed(1)+' m';
     $('observed').replaceChildren(value,xy);
@@ -62,6 +62,7 @@ async function findSource(text,update=true){
       details.textContent='EA AIMS · '+id.slice(3)+(kind==='eaoutlet'?' · A mapped outfall alone does not identify sewage discharge.':kind==='eaculvert'?' · Ground above a mapped culvert. No pipe depth is inferred.':' · Mapped asset location.');
       $('observed').append(details);
     }
+    $('probe').scrollTop=0;
     renderReport($('observed'),id,hydroDescriptor.reported);
     pondNotice($('observed'),id,hydroDescriptor);
     traceNotice($('observed'),id,hydroDescriptor);

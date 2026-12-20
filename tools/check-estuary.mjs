@@ -29,7 +29,7 @@ const cells=new Map(status.cells.map(c=>[c.id,c]));
 const water=JSON.parse(gunzipSync(read('water-index.json.gz'))),links=json('flow.json');
 assert.equal(Object.keys(water).length,status.hydro.count);
 assert.equal(Object.keys(links).length,status.hydro.flow.links);
-assert.equal(Object.keys(status.hydro.reported.records).length,75);
+assert.equal(Object.keys(status.hydro.reported.records).length,76);
 assert.equal(Object.keys(status.hydro.pondChecks).length,102);
 assert.equal(status.active,2624);assert.equal(status.indexed,2635);assert.equal(cells.size,2635);
 assert.equal(status.project,2383);assert.equal(status.referenceOnly,11);

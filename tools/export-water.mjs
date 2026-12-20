@@ -22,8 +22,9 @@ for(const cell of cells){
     if((layer==='wood'&&!woodland)||(osm&&!source.startsWith('osm_')&&!source.startsWith('fit_')))return;
     const [name,style,width,version]=mod.sources[source];
     const provider=source.startsWith('fit_')?'Inferred brook centre':source.startsWith('ea_')?'EA AIMS':source.startsWith('defra_')?'Defra':source.startsWith('osm_')?'OpenStreetMap':source.startsWith('or_')?'OS Open Rivers':'OS OpenMap Local';
-    const credit=provider==='Inferred brook centre'?'Contains OS data © Crown copyright and database right 2026 and © Environment Agency copyright and/or database right 2026, OGL v3.0. © OpenStreetMap contributors, ODbL 1.0':provider==='EA AIMS'?'© Environment Agency copyright and/or database right 2026, OGL v3.0':provider==='Defra'?'Defra, Wastewater Treatment in England, 31 December 2022, CC BY':provider==='OpenStreetMap'?'© OpenStreetMap contributors, ODbL 1.0':'Contains OS data © Crown copyright and database right 2026, OGL v3.0';
+    const credit=provider==='Inferred brook centre'?'Contains OS data © Crown copyright and database right 2026 and © Environment Agency copyright and/or database right 2026, OGL v3.0. © OpenStreetMap contributors, ODbL 1.0':provider==='EA AIMS'?'© Environment Agency copyright and/or database right 2026, OGL v3.0':provider==='Defra'?'Defra, Wastewater Treatment in England, 31 December 2022 and 31 December 2024, CC BY':provider==='OpenStreetMap'?'© OpenStreetMap contributors, ODbL 1.0':'Contains OS data © Crown copyright and database right 2026, OGL v3.0';
     values.push({tile:cell.id,id,source,provider,credit,layer,name,style,version:version||undefined,
+      reporting:provider==='Defra'?hydro.reported.records[source]:undefined,
       displayWidthMetres:width||undefined,network:flow[source],inference:hydro.traces[source],crs:'EPSG:27700',geometry:{type,coordinates}});
   }
   mod.default({group:()=>null,box:()=>({at:()=>null}),
