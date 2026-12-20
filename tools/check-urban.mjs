@@ -108,7 +108,7 @@ for(const [shard,record]of Object.entries(meta.search.houses)){
     ids++;if(other)aliases++;
   }
 }
-assert.equal(ids,597541);assert.equal(aliases,101);
+assert.equal(ids,628531);assert.equal(aliases,101);
 assert.deepEqual(confirmed,roads);
 assert.deepEqual(new Set(Object.keys(targets)),roads);
 assert.equal(new Set([...roads].map(i=>i.split('_')[1])).size,2778);

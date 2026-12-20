@@ -1,18 +1,18 @@
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-estuary21';
-import {loadCatalogue} from './landmarks.js?v=avon-severn1';
+import {loadCatalogue} from './landmarks.js?v=avon-port1';
 import {markEvidence} from './proof.js?v=avon-severn1';
 import {passageNote} from './passages.js?v=avon-estuary21';
-import {inspectHouse} from './buildings.js?v=avon-estuary21';
+import {inspectHouse} from './buildings.js?v=avon-port1';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-estuary21';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-severn1';
-import {verified, loadModule} from './source.js?v=avon-estuary21';
+import {verified, loadModule} from './source.js?v=avon-port1';
 import {createBlend} from './blend.js?v=avon-estuary21';
-import {createSheets} from './sheets.js?v=avon-estuary21';
-import {overview} from './overview.js?v=avon-estuary21';
+import {createSheets} from './sheets.js?v=avon-port1';
+import {overview} from './overview.js?v=avon-port1';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-estuary21';
+import {drawPins} from './overview.js?v=avon-port1';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -218,7 +218,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-estuary21',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-port1',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = e => complete(slot,e.data);
         slot.worker.onerror = e => {

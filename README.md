@@ -16,7 +16,23 @@ Pan with the left mouse button, orbit with the right button and zoom with the wh
 
 The 241 additional terrain squares extend the view to both banks of the Severn. The original 2,383 catchment squares and the 2,221.7175 km² study boundary stay fixed. The viewer has 2,624 terrain squares, plus 11 reference links. A separate [estuary ledger](docs/estuary.csv) accounts for every additional square. Do not add the square footprints to a drainage area.
 
-At district scale, switch intertidal ground and high and low water marks separately in **Layers**. The 246 crossing records retain their mapped plans. Search for **M4**, **M48** or **Wye Bridge** to load the detailed spans. Select the bridge to see its survey record. The plans return if the model is off or cannot load. Building counts and architectural checks below refer to the original catchment.
+At district scale, switch intertidal ground and high and low water marks separately in **Layers**. The 246 crossing records retain their mapped plans. Search for **M4**, **M48** or **Wye Bridge** to load the detailed spans. Select the bridge to see its survey record. The plans return if the model is off or cannot load.
+
+### Buildings on both banks
+
+Try [a flat roof at Avonmouth](./#building-osm_w812855287), [a Portishead house](./#building-osm_w633047404) or [a house on the Welsh bank](./#building-osm_w1456920833). Click the roof and expand **LiDAR evidence** to see the provider, date range, spacing and sample counts for each survey. Use **Layers → Buildings** to inspect the terrain underneath.
+
+| Area | Terrain squares | Squares with building centres | Groups | Profiles | Courtyards |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Catchment | 2,383 | 2,315 | 595,370 | 597,248 | 485 |
+| Estuary | 241 | 140 | 30,981 | 30,995 | 10 |
+| Combined | 2,624 | 2,455 | 626,351 | 628,243 | 495 |
+
+The [estuary table](docs/port-buildings.csv) includes every square, including the 101 with no retained centre. A footprint crossing a grid edge stays whole. Neighbours can therefore show a building whose centre sits in another square. Of the new profiles, 71 extend into a narrow ground margin beyond its outer edge.
+
+Only 670 estuary roof tops directly use a two-survey interior elevation. Other top levels are estimates. The comparison covers 28,742 profiles with at least five interior grid samples on each date. For each profile we take the larger absolute difference between the model top and the two surveyed 95th percentiles. The median is 0.333 m. A total of 3,621 profiles (12.60%) exceed 2 m on at least one date. Of the 140 occupied squares, 108 pass both limits, 30 need review and two have insufficient samples.
+
+[Compare the flights and fitting method](SOURCES.md#estuary-buildings) or inspect [the steep industrial site](./#building-osm_w1024923849). The floor reference at this site differs from the terrain by up to 6.44 m along the walls. The [25 local differences above 2 m](docs/port-grade-review.csv) are marked in the viewer. The architectural details, including windows, materials and roof fittings, are modelled.
 
 ### Two routes across the estuary
 
@@ -160,6 +176,8 @@ The figures use the larger absolute error across two EA surface models at each p
 
 ## Buildings, roads and planting
 
+The figures in this section cover the original catchment. For both banks, see [the estuary building table](#buildings-on-both-banks).
+
 [Explore Clifton](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_village) · [The Circus](https://canopy-world.github.io/canopy-geometry-avon/#street-w49549786) · [Pulteney street](https://canopy-world.github.io/canopy-geometry-avon/#street-w4279571) · [One Bristol building by its earlier ID](https://canopy-world.github.io/canopy-geometry-avon/#building-osm_w336738641)
 
 Search by street, place, 1 km square, water feature or building ID. If different streets have the same name, choose the tile and OSM way number from the results. Zoom to a roof, click it and expand **EA LiDAR evidence**. This shows the retained observations, the method used to set the top and the tile check. Turn off **Buildings** to read terrain beneath the model. In Layers, the two tree controls separate recorded positions from modelled rows and canopy peaks.
@@ -185,19 +203,19 @@ The [Bristol coverage table](docs/bristol-coverage.csv) counts the part of each 
 
 ### Editable source and packed site
 
-The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/de0786caf7b18ad4a593015eac7537b697634f7a/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
+The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/8afd9536e99ab36d9e06c5879b7f891c8640e317/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
 
 Run the local checks below on a fresh checkout. To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
 
 ```sh
-git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/source/avon-roof-surveys
+git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/buildings/avon-estuary-01
 python3 tools/pack_buildings.py --compare-source
 python3 tools/pack_buildings.py
 ```
 
 ## Grid and boundary
 
-The project footprint covers 2,221.7175 km². The largest part covers 2,221.7125 km². Two 50 × 50 m squares touch at corners and remain included. Each of the 2,383 project cells has positive intersection area. Of the original 2,328 preview cells, 2,317 intersect the project. The selection adds 66 cells that account for 45.226875 km² inside the boundary. Retaining eleven reference-only addresses brings the full catalogue to 2,394 entries.
+The project footprint covers 2,221.7175 km². The largest part covers 2,221.7125 km². Two 50 × 50 m squares touch at corners and remain included. Each of the 2,383 project cells has positive intersection area. Of the original 2,328 preview cells, 2,317 intersect the project. The selection adds 66 cells that account for 45.226875 km² inside the boundary. Retaining eleven reference-only addresses brought the original catalogue to 2,394 entries. The 241 estuary squares bring the current catalogue to 2,635.
 
 The [first stage list](docs/phase1.csv) gives all 520 squares and their grid bounds. Of these, 501 were in the preview and 19 are additions. The [boundary comparison](docs/boundary-diff.csv) lists the 66 added squares and 11 retained addresses. In [status.json](status.json), `inside` tests positive area against the project boundary and `terrainDelivered` records actual terrain and realm availability. The index also retains `preview` and `inPhaseOne` independently of delivery.
 
@@ -264,10 +282,14 @@ Run these from the repository root with a recent Node.js that supports ES module
 node tools/check.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-estuary.mjs
+node tools/check-severn.mjs
+node tools/check-context.mjs
+node tools/check-layout.mjs
 node tools/check-evidence.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
 python3 tools/check_buildings.py
+python3 tools/check_port.py
 python3 tools/pack_buildings.py --check
 node tools/export-water.mjs --osm > ../avon-osm.ndjson
 python3 -m http.server 8080 --bind 127.0.0.1

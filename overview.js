@@ -1,5 +1,5 @@
 import {readRelief} from './relief.js?v=avon-estuary21';
-import {verified} from './source.js?v=avon-estuary21';
+import {verified} from './source.js?v=avon-port1';
 
 let grid, selection, divisions, field;
 const pins = new Map();
@@ -7,7 +7,7 @@ const pins = new Map();
 export async function overview(T, small, meta) {
   const [chart,texture,raw]=await Promise.all([
     verified('coverage.json'),
-    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=avon-estuary21':'./overview.webp?v=avon-estuary21'),
+    new T.TextureLoader().loadAsync(small?'./overview-small.webp?v=avon-port1':'./overview.webp?v=avon-port1'),
     verified(meta.relief,meta.relief.sha)
   ]);
   field=readRelief(raw,meta);

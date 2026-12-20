@@ -1,7 +1,7 @@
-import {verified,loadModule} from './source.js?v=avon-estuary21';
+import {verified,loadModule} from './source.js?v=avon-port1';
 
-const index={path:'buildings.json',bytes:711197};
-const digest='27325f73f777038c52693e015d26841331bf16be837ad9e61475fffb5d6dc1a3';
+const index={path:'buildings.json',bytes:755549};
+const digest='833ac9055e37710f0e42ae4c54e9e5efad0f644b9fb9563474ab3e18d056945b';
 let catalogue,last;
 export async function record(original) {
   if (!catalogue) catalogue = verified(index,digest).then(JSON.parse).catch(error=>{catalogue=null;throw error});
@@ -66,7 +66,9 @@ export async function inspectHouse(cell,point,panel,title) {
     const {g,h,row}=selection,o=h.opt;
     const [uid,version,origin,level,observed,method,fixture,A,B,common,within,registered,zone,flags]=proof.samples[row];
     title.textContent=o.top.toFixed(2)+' m ODN · '+o.roof+' roof';
-    line(flags.includes('diagonal-remnant')?'Roof inferred from the adjacent slope':words[level]||level,'b');
+    const single=cell.estuary&&(level==='A'||level==='B');
+    if(single)line('Height estimate from survey '+level,'b');
+    else line(flags.includes('diagonal-remnant')?'Roof inferred from the adjacent slope':words[level]||level,'b');
     if(best>.004||ties)line('Nearest plan at a shared wall or projecting roof. Check the ID.');
     line(sources[origin]+' · '+(uid||g.id.slice(4))+(version?' · v'+version:''));
     line(cell.id+' · '+g.id+' / '+h.id);
@@ -90,21 +92,31 @@ export async function inspectHouse(cell,point,panel,title) {
     }
     if(!flags.includes('parallel-pitches')&&flags.includes('roof-partition'))line('One part of the mapped footprint. The internal boundary is estimated from changes in roof level.');
     if(level==='points-section')line('The two gridded surfaces cannot resolve this narrow top. See the point comparison in the source notes.');
-    if(flags.includes('disagree'))line('The upper levels differ by more than 4 m between surveys.');
+    if(flags.includes('disagree')&&!(cell.estuary&&flags.includes('incompatible-dates')))line('The upper levels differ by more than 4 m between surveys.');
     if(flags.includes('bridge-occlusion'))line('The survey surfaces include an overhead span. Its returns cannot establish the roof height.'+(flags.includes('exposed-samples')?' Estimate uses exposed returns on either side of a survey sheet boundary.':' A single storey is assumed with clearance beneath the span.'));
     if(flags.includes('bridge-floor'))line('Shop floor follows the inferred grade on Pulteney Bridge.');
-    if(flags.includes('low-return'))line('Many samples in at least one flight are near ground. The building may have changed.');
-    if(flags.includes('steep'))line('Local relief differs from the fitted floor by more than 2 m.');
-    if(flags.includes('sparse'))line('Too few paired roof pixels for the district check.');
+    if(flags.includes('low-return')&&!(cell.estuary&&flags.includes('low-both')))line('Many samples in at least one flight are near ground. The building may have changed.');
+    if(cell.estuary){
+      const mismatch=cell.slopeReview?.[g.id.slice(4)+'/'+h.id];
+      if(mismatch>2)line('Slope review · the floor reference differs from the ground by up to '+mismatch.toFixed(2)+' m along the walls.');
+      if(flags.includes('wall-plane'))line('The modelled floor grade was fitted to the wall perimeter at four terrain resolutions.');
+      if(flags.includes('low-both'))line('Both surveyed upper levels are close to the ground. The mapped building may be more recent.');
+      if(flags.includes('incompatible-dates'))line('The two upper levels differ by over 4 m. A single top cannot be within 2 m of both.');
+      if(flags.includes('no-comparison'))line('Too few interior returns for a two-date comparison.');
+      if(flags.includes('block-offset'))line('Estimated roof offset checked on separate 4 m blocks of both surveys.');
+    }else if(flags.includes('steep'))line('Local relief differs from the fitted floor by more than 2 m.');
+    if(!cell.estuary&&flags.includes('sparse'))line('Too few paired roof pixels for the district check.');
     if(flags.includes('change'))line('The two fitted surfaces differ by over 2 m.');
     if(flags.includes('relief'))line('This top was raised for the modelled ground.');
     const record=document.createElement('details');
-    record.className='survey-check';line('EA LiDAR evidence','summary',record);
-    for(const measurement of [A,B]){
+    record.className='survey-check';line(cell.estuary?'LiDAR evidence':'EA LiDAR evidence','summary',record);
+    for(const [label,measurement] of [['A',A],['B',B]]){
       if(!measurement){line('No valid roof sample in this survey.','small',record);continue}
       const [flight,n,inset,z,h,mad,q,peak,loss,calibration,share]=measurement;
       const [tile,kind,project,day,end,spacing]=proof.flights[flight];
-      line(day+(day===end?'':' to '+end)+' · '+tile+' · '+spacing+' m · '+project,'small',record);
+      const supplier=kind==='WG'?'Welsh Government':kind==='NRW'?'Natural Resources Wales':'Environment Agency';
+      line((cell.estuary?label+' · '+supplier+' · ':'')+day+(day===end?'':' to '+end)+' · '+tile+' · '+spacing+' m · '+project,'small',record);
+      if(cell.estuary&&spacing>1)line('The 1 m sample grid reuses coarser survey pixels. Counts refer to grid positions.','small',record);
       line(n+' samples, '+inset+' in the 2 m interior · '+(z==null?'no interior elevation':z.toFixed(2)+' m ODN inside')+(peak==null?'':' · '+peak.toFixed(2)+' m fitted peak'),'small',record);
       if(share<1)line('Multiple surveys contribute. Dominant flight shown.','small',record);
     }
@@ -113,7 +125,7 @@ export async function inspectHouse(cell,point,panel,title) {
       const [count,mid,over,review,direct]=cell.roofCheck;
       if(count)line('Tile check · '+count+' profiles, median '+mid.toFixed(2)+' m, '+over.toFixed(1)+'% over 2 m. '+(review?'Review this tile. ':'')+'Direct tops in this set · '+direct+'.','small',record);
       else line('No profile in this tile has enough comparable returns.','small',record);
-      const link=document.createElement('a');link.href='./sources.html#city';link.textContent='Methods and tile results';link.target='_blank';link.rel='noopener';record.append(link);
+      const link=document.createElement('a');link.href=cell.estuary?'./sources.html#port-buildings':'./sources.html#city';link.textContent='Methods and tile results';link.target='_blank';link.rel='noopener';record.append(link);
     }
     box.append(record);
     line('Roof form, materials, bays and equipment are modelled.'+(fixture==='paired-return'?' Two flights suggest a raised feature. Its function is inferred.':''));
