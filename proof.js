@@ -1,3 +1,4 @@
+import {showSaltford} from './saltford.js?v=avon-saltford-v08';
 import {verified} from './source.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 const $=id=>document.getElementById(id);
@@ -100,6 +101,10 @@ export async function markEvidence(mark,hit){
       add(panel,'small','Earlier crossing profile for comparison');
       panel.append(bridgeEvidence(check,b));
     }
+  }
+  if(mark.id==='saltford_works'){
+    await showSaltford(panel,d,hit);
+    if(!panel.isConnected)return;
   }
   const all=d.checks.allTerrainCells.worse;
   add(panel,'b','EA LiDAR · '+(all.status==='review'?'surface needs review':all.status==='within'?'paired comparison':'limited coverage'));

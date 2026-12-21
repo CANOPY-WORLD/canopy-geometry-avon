@@ -1,3 +1,4 @@
+import {basinLocation} from './saltford.js?v=avon-saltford-v08';
 import {mappedWaterID} from './intermittent.js?v=avon-tides-v03';
 import {seasonalNotice} from './survey.js?v=avon-tides-v03';
 import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-tides-v03';
@@ -9,8 +10,8 @@ import {revealSourceLayer} from './drape.js?v=avon-tides-v03';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
-import {prepareCatalogue} from './landmarks.js?v=avon-meads-v02';
-import {openCity} from './camera.js?v=avon-meads-v02';
+import {prepareCatalogue} from './landmarks.js?v=avon-saltford-v08';
+import {openCity} from './camera.js?v=avon-saltford-v08';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -41,6 +42,21 @@ async function findSource(text,update=true){
     const index=await catalogue;
     const id=[key,'or_'+key,'os_'+key,mappedWaterID(key)].find(candidate=>candidate&&Object.hasOwn(index,candidate));
     if(!id){
+      const basin=basinLocation(key);
+      if(basin){
+        const tile='b_-7_2',kind='treatment';
+        revealSourceLayer(kind);
+        input.value='';input.setCustomValidity('');input.blur();
+        choose(tile,false,{...basin,id:'record_'+key,kind,tile,place:true,source:key,span:104});
+        if(update)setRoute('source-'+key);
+        $('elevation').textContent='Saltford · '+basin.name;
+        const summary=document.createElement('small'),note=document.createElement('small');
+        summary.textContent=key+' · BNG E '+(380000+basin.x).toFixed(1)+' · N '+(170000+basin.y).toFixed(1)+' m';
+        note.textContent='Select the rim or the inferred 2014 surface for evidence. Use Landmark models and Saltford 2014 to see both.';
+        $('observed').replaceChildren(summary,note);
+        $('probe').scrollTop=0;$('probe').hidden=false;
+        return true;
+      }
       if(await searchAvon.building(key,update))return true;
       if(key.startsWith('osm_w')&&await searchAvon.street(key.slice(4),update,true))return true;
       if(!update)showWhole();

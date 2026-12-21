@@ -128,14 +128,14 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,601 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,616 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
 - At [Bath Abbey](./#place-bath_abbey), look for the recessed end windows, the pierced stonework above the north clock and the small pitched roof beside the south transept. Across the same 2,054 cells as the preceding model, the median error fell from 0.328 m to 0.230 m. The count over 2 m rose from 591 to 606. The Abbey remains under review.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [four detailed roof edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [five detailed roof edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Inspecting water and ground surveys
 
@@ -191,12 +191,22 @@ While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terra
 
 | [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 26,230 | 0.283 m | 23.98% |
+| Full scene | 26,245 | 0.281 m | 23.91% |
 | Fixed basin structures | 16,985 | 0.252 m | 1.61% |
-| Building exteriors | 4,845 | 0.718 m | 41.88% |
+| Building exteriors | 4,860 | 0.608 m | 41.44% |
 | Western addition alone | 1,284 | 7.199 m | 100% |
-| Other buildings | 3,561 | 0.173 m | 20.92% |
+| Other buildings | 3,576 | 0.148 m | 20.41% |
 | Later bridge and approaches | 1,397 | 2.978 m | 76.02% |
+
+Select a building, basin rim, bridge or earlier surface to inspect [65 separate checks](docs/saltford-parts.csv). With all layers enabled, the highest visible part owns each metre centre exactly once. Of the 38 basin structures, 33 meet both height thresholds on their paired samples. Five of these 33 have pairs for less than half of their visible metre centres. Two more basins with this coverage gap exceed the error thresholds. The panel shows the paired fraction before any expanded notes. Ten of 24 building groups meet both. The bridge and the two earlier surfaces need review. The site-wide result includes them all. A mismatch in the geometry or instance order disables the individual check.
+
+Select **Building 5** near the north side or **Building 16** near the southeast corner. Expand **Roof section and two survey dates** to compare the main slopes. The ridges use fits to the December 2014 and January 2019 surveys. Building 5 also has a cross gable and a high feature. Building 16 has a lower wing. Exact eaves positions, openings and finishes are inferred.
+
+At the same 242 positions across both roofs, differences above 2 m fell from 63 to 42. The eaves add 15 positions, six above 2 m. With those included, Building 5 has 22 differences above 2 m in 139 pairs and Building 16 has 26 in 118 pairs. These results do not resolve discrepancies at the western addition, bridge or earlier surfaces.
+
+Find the [west basin](./#source-osm_w860506530) or the [east basin](./#source-osm_w860506531) by its mapped ID. These two anchors supplement the water search. Neither adds a water measurement. Of 3,003 exposed squares on the inferred planes, 1,514 have a December 2014 first-return median within 0.50 m of the fitted plane, 101 have a larger difference and 1,388 lack a retained return that year. The separate surface comparison pairs January 2019 with 2014 in 2,610 squares and with 2005 in the other 393.
+
+Select either of those basins and expand **Cross-arm direction on two dates**. The 3D arms retain the January 2019 alignments when switching surfaces. The west arm has different fitted axes on the two dates, about 44.5° apart. The east difference is about 1.3°. These static observations do not establish operating state or current position. Of 38 perimeter reference heights, four are fitted and 34 are inferred.
 
 ### Netham
 
@@ -398,6 +408,7 @@ node tools/check-works.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
 node tools/check-station.mjs
+node tools/check-saltford.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check
