@@ -1,3 +1,4 @@
+import {heightRoute,showHeights} from './height-view.js?v=avon-heights-d1';
 import {soilRoute,soilActive,soilSquare} from './soil-view.js?v=avon-soils-v21';
 import {reachKey,reachFor,reachLabels,reachCard,nearbyChecks} from './reach-view.js?v=avon-soils-v21';
 import {lineKey,bankLine,lineLabels,lineCard,revealLines,comparisonsFor} from './bank-lines.js?v=avon-lines-v20';
@@ -15,8 +16,8 @@ import {revealSourceLayer} from './drape.js?v=avon-soils-v21';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
-import {prepareCatalogue} from './landmarks.js?v=avon-clifton-c3';
-import {openCity} from './camera.js?v=avon-soils-v21';
+import {prepareCatalogue} from './landmarks.js?v=avon-heights-d1';
+import {openCity} from './camera.js?v=avon-heights-d1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -466,6 +467,14 @@ function route() {
   if(id.startsWith('street-')||id.startsWith('building-')){
     const lookup=id.startsWith('street-')?searchAvon.street:searchAvon.building;
     return lookup(id,false).then(ok=>{if(!ok)showWhole()});
+  }
+  const sample=heightRoute(id);
+  if(sample){
+    const mark=placesByID.get(sample.key);
+    if(mark?.local&&mark.proof){
+      choose(mark.tile,false,mark);
+      return showHeights(mark,sample.point);
+    }
   }
   if(id.startsWith('place-')){
     const place=placesByID.get(id.slice(6));

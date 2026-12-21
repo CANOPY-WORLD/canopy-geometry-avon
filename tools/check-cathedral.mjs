@@ -37,7 +37,7 @@ assert.equal(read(mark.proof.path).length,mark.proof.bytes);
 assert.deepEqual(mark.geometryTiles,['b_-18_6']);
 assert.deepEqual(mark.hide.map(q=>q.group),['bld_osm_w48937931','bld_osm_w929874980']);
 assert.deepEqual([mark.check.peak,mark.check.surface,mark.margin],['review','within','narrow']);
-assert.equal(mark.parts,26500);
+assert.equal(mark.parts,26508);
 
 const pre=a.precedingGrid;
 const dates=['2016-01-12','2019-01-17'];
@@ -139,5 +139,5 @@ assert.deepEqual([+surface.paired,+surface.over_2m,+surface.parts,+surface.teste
 const total=(list,k)=>list.reduce((s,r)=>s+ +r[k],0);
 assert.deepEqual(['previous_points','entered','left','paired','over_2m','surveys_gt4m'].map(k=>total(regional,k)),[95559,516,69,96006,17940,7600]);
 assert.equal(total(regional,'previous_points')+total(regional,'entered')-total(regional,'left'),total(regional,'paired'));
-assert.deepEqual(['first','over_2m','near_0_5m','near_open','near_open_steep'].map(k=>total(rows('proximity'),k)),[296219,45428,25967,13731,11770]);
+assert.deepEqual(['first','over_2m','near_0_5m','near_open','near_open_steep'].map(k=>total(rows('proximity'),k)),[296219,45398,25980,13847,11821]);
 console.log('Bristol Cathedral · 22 fixed controls, 44 dated readings, 3,040 elevated centres covered. Nine paired peaks require review.');

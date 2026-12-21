@@ -1,0 +1,31 @@
+#probe:has(.heightReview){width:min(352px,calc(100vw - 36px));max-height:clamp(210px,calc(100dvh - 405px),545px);scrollbar-gutter:stable}
+#probe .heightReview{font-size:12px;color:#25493e;line-height:1.4;margin-top:7px}
+#probe :is(.heightReview a,.markEvidence .heightJump){display:block;color:#135b4c;text-decoration:underline;text-underline-offset:2px;font-weight:600;padding:5px 0}
+#probe .heightReview .heightBack{border-top:1px solid #ceddd5;margin-top:9px}
+#probe .heightReview .heightTotals,#probe .heightReview .heightPick{display:flex;align-items:center;gap:6px;margin:6px 0}
+#probe .heightReview .heightTotals{justify-content:space-between;flex-wrap:wrap}
+#probe .heightReview p{margin:8px 0;line-height:1.45;font-size:12px}
+#probe .heightReview strong{font-size:12px;padding:0}
+#probe .heightReview :is(button,select){color:#154d3e;border:1px solid #b5ccc0;background:white;min-height:33px;border-radius:6px;padding:2px 8px;font:inherit}
+#probe .heightReview select{width:0;min-width:0;flex:1}
+#probe .heightReview button{min-width:36px;font-size:18px;cursor:pointer}
+#probe .heightReview button:hover{background:#e1eee7}
+#probe .heightReview :focus-visible{outline:2px solid #1d7465;outline-offset:2px}
+#probe .heightReview .heightRead{background:#e8f1e9;padding:7px 9px;border-radius:6px 6px 0 0;line-height:1.55;font-variant-numeric:tabular-nums}
+#probe .heightReview .heightPlan{display:block;position:static;width:100%;height:auto;aspect-ratio:296/149;cursor:crosshair;background:#edf1eb;border-radius:0 0 6px 6px;touch-action:manipulation}
+#probe .heightReview .heightPosition{margin:4px 0 9px;font-variant-numeric:tabular-nums;text-align:center}
+#probe .heightReview .heightLegend{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px;font-size:11px;margin:6px 0}
+#probe .heightLegend span{display:flex;align-items:baseline;gap:4px}
+#probe .heightLegend span:before{content:'';width:8px;height:8px;border-radius:2px;flex:0 0 auto;background:var(--key)}
+#probe .heightReview small{margin:6px 0;font-size:12px;line-height:1.42;color:#355247}
+#probe .heightReview summary{cursor:pointer;font-weight:650}
+@media(max-width:790px),(max-height:630px){
+  #probe:has(.heightReview){right:10px;bottom:88px;max-height:clamp(166px,calc(46dvh - 58px),318px);width:min(334px,calc(100vw - 24px));padding:10px}
+  #probe .heightReview select{font-size:16px}
+  #atlasFrame:has(#probe:not([hidden]) .heightReview) #mapContext,
+  #atlasFrame:has(#probe:not([hidden]) .heightReview) + #chooser:not(.expanded){visibility:hidden}
+  #probe .heightReview .heightRead{padding:4px 8px;line-height:1.45}
+  #probe .heightReview .heightPlan{width:min(100%,220px);margin:0 auto}
+  #probe .heightReview .heightTotals{margin:3px 0}
+  #probe .heightReview .heightPick{margin:4px 0}
+}

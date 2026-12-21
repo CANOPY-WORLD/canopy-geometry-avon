@@ -12,8 +12,8 @@ import {openings,brookNote} from './openings.js?v=avon-soils-v21';
 import {section as brookSection} from './brook-cut.js?v=avon-soils-v21';
 import {design} from './design.mjs?v=avon-clifton-c3';
 import {mapContext} from './context.mjs?v=avon-tides-v03';
-import {loadCatalogue} from './landmarks.js?v=avon-clifton-c3';
-import {markEvidence} from './proof.js?v=avon-clifton-c3';
+import {loadCatalogue} from './landmarks.js?v=avon-heights-d1';
+import {markEvidence} from './proof.js?v=avon-heights-d1';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-tides-v03';
@@ -305,7 +305,10 @@ export async function openCity(meta, onView, choose) {
     if(!keep&&(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile')))$('probe').hidden=true;
     draw();
   };
-  $('closeProbe').onclick=()=>$('probe').hidden=true;
+  $('closeProbe').onclick=()=>{
+    $('probe').hidden=true;
+    $('sampleLocator').hidden=true;
+  };
   $('topView').onclick=()=>{
     stopZoom();
     camera.position.set(0,-.01,1).normalize().multiplyScalar(14000).add(target);
@@ -756,7 +759,7 @@ export async function openCity(meta, onView, choose) {
       const eastBank=loaded.get('land:b_-20_7');
       if(eastBank){
         const matched=eastBank.userData.detailsSha==='0ad7a0ecec664f28b98c7d8ba7178a87b14a97896fa0ff809f38df4bdb6c7c86'&&
-          loaded.get('clifton_suspension_bridge')?.userData.mark?.sha==='473a6f855fcf2e277cb17ed8825bc9c12e0b7c0467337cb5651a63ce6e10db23';
+          loaded.get('clifton_suspension_bridge')?.userData.mark?.sha==='fa81a620eda3c95c0b04420e8fb20c6edfd0cb5a18c9a1a8697e58242ebcaa81';
         eastBank.userData.coverCanopies=matched?cliftonCanopies:undefined;
       }
       updateProposal(view);
@@ -771,8 +774,11 @@ export async function openCity(meta, onView, choose) {
       const pair=anchor?.dataset.locator.split(',').map(Number);
       const surface=pair&&!view.regional&&fieldAt(...pair);
       locator.hidden=true;
-      if(surface){
-        const [x,y]=pair,z=datum(surface,x,y);
+      const tested=anchor?.dataset.heightKey;
+      const active=tested&&loaded.get(tested);
+      const matched=active?.visible&&active.userData.mark?.sha===anchor.dataset.edition;
+      if(surface&&(!tested||matched)){
+        const [x,y]=pair,z=tested?Number(anchor.dataset.modelZ):datum(surface,x,y);
         const point=new T.Vector3(x,y,z).project(camera);
         if(Math.abs(point.x)<=1&&Math.abs(point.y)<=1){
           locator.style.transform='translate('+((point.x+1)*width*.5)+'px,'+((1-point.y)*height*.5)+'px)';
@@ -983,6 +989,31 @@ export async function openCity(meta, onView, choose) {
     changed();
   });
   controls.addEventListener('end',() => changed(true));
+  // Nudge a selected point into view only on a new choice. Leave orbit and pan alone.
+  window.addEventListener('height-centre',()=>{
+    const panel=$('probe'),card=panel.querySelector('.heightReview[data-locator]');
+    if(!initialized||panel.hidden||!card||card.dataset.heightKey!==landmark?.id||view?.regional)return;
+    const [e,n]=card.dataset.locator.split(',').map(Number),z=Number(card.dataset.modelZ);
+    if(![e,n,z].every(Number.isFinite))return;
+    const p=new T.Vector3(e,n,z).project(camera);
+    const frame=canvas.getBoundingClientRect(),rect=panel.getBoundingClientRect();
+    const x=(p.x+1)*width/2,y=(1-p.y)*height/2;
+    const narrow=width<=790||innerHeight<=630;
+    const right=narrow?width-78:rect.left-frame.left-22;
+    const bottom=narrow?rect.top-frame.top-22:height-100;
+    const top=narrow?74:130;
+    const map=$('chooser').getBoundingClientRect();
+    const left=!narrow&&y>map.top-frame.top-22?map.right-frame.left+22:20;
+    if(right<=left||bottom<=top||x>=left&&x<=right&&y>=top&&y<=bottom)return;
+    const dx=x<left||x>right?x-(right+left)*.5:0;
+    const margin=Math.min(46,(bottom-top)*.5);
+    const dy=y<top?top+margin-y:y>bottom?bottom-margin-y:0;
+    const east=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
+    const offset=new T.Vector3(-east.y,east.x,0).multiplyScalar(dy/Math.cos(controls.getPolarAngle()));
+    offset.addScaledVector(east,dx).multiplyScalar(1/camera.zoom);
+    target.add(offset);camera.position.add(offset);
+    controls.update();changed(true);
+  });
   window.addEventListener('surface-ready',draw);
   let down;
   canvas.addEventListener('pointerdown',e => {

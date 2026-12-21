@@ -1,0 +1,6 @@
+key,centres,paired,missing,median_abs,over2,previous_over2,previous_median,within,dates,nearby,edge,persistent,consistent,changed,improved,worsened,grid,controls,usable,peak_over2,peak
+cabot_tower,39,39,0,4.8,26,26,4.8,13,21,3,2,0,0,10,0,0,review,8,3,3,review
+bath_abbey,2084,2084,0,0.24653,617,617,0.24653,1467,283,106,174,54,7,0,0,0,review,18,18,12,review
+bristol_cathedral,3386,3380,6,0.08635,683,683,0.09219,2697,269,130,141,143,38,58,0,0,within,22,19,9,review
+ss_great_britain,2051,1990,61,0.393,374,378,0.39686,1616,81,101,121,71,11,9,5,1,within,21,14,6,review
+clifton_suspension_bridge,3850,3830,20,1.79494,1871,1867,1.77892,1959,1374,123,307,67,3,470,1,5,review,2,2,0,within

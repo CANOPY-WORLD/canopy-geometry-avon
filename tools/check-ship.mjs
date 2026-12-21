@@ -37,7 +37,7 @@ assert.equal(read(mark.proof.path).length,mark.proof.bytes);
 assert.deepEqual(mark.geometryTiles,['b_-19_6']);
 assert.deepEqual(mark.hide.map(q=>q.group),['bld_osm_w48859354']);
 assert.deepEqual([mark.check.peak,mark.check.surface,mark.margin],['review','within','narrow']);
-assert.equal(mark.parts,12893);
+assert.equal(mark.parts,12914);
 const build=(await import('../landmarks/ss_great_britain/scene.js')).default;
 const cmd=kind=>(name,...args)=>({kind,name,args,at(...pose){this.pose=pose;return this},annotate(){return this}});
 const root=build(Object.fromEntries(['group','box','post','wall','hip_roof','pattern','extrude'].map(k=>[k,cmd(k)])));
@@ -58,7 +58,7 @@ const pre=a.precedingGrid;
 const dates=['2016-01-12','2019-01-17','2021-09-21','2024-04-22'];
 assert.notEqual(pre.beforeScene,a.geometryRevision.originalScene);
 assert.equal(pre.currentScene,mark.sha);
-assert.deepEqual([pre.before.n,pre.before.over2,pre.fixed.over2,pre.lost,pre.entered],[2001,397,389,12,1]);
+assert.deepEqual([pre.before.n,pre.before.over2,pre.fixed.over2,pre.lost,pre.entered],[2001,397,385,12,1]);
 assert.equal(pre.before.n+pre.entered-pre.lost,grid.n);
 assert.deepEqual([pre.current.n,pre.current.over2],[grid.n,grid.over2]);
 assert.equal(pre.commonAfter.over2+pre.lost,pre.fixed.over2);
@@ -139,7 +139,11 @@ for(const r of dated){
     assert.equal(+near.over_2m,q.new.over2);
     const pair=a.surfaceProximity.dates.filter(x=>x.period===r.period);
     assert.equal(pair.length,2);
-    assert(+pair[1].union_over2>+pair[0].union_over2);
+    // The deck cover changes some dates in opposite directions. Check each count against the fixed union.
+    const expected={'2016-01-12':[100,96],'2019-01-17':[40,40],'2021-09-21':[65,67],'2024-04-22':[169,170]};
+    assert.deepEqual(pair.map(p=>Number(p.union_over2)),expected[r.period]);
+    assert(+pair[1].over_2m<+pair[0].over_2m);
+    assert(+pair[1].near_median_m<+pair[0].near_median_m);
     assert.equal(+pair[1].past_2m_3d,+near.past_2m_3d);
   }
 }
@@ -156,7 +160,7 @@ for(const r of regional){
   assert.equal(+r.worsened,+r.shared_worsened+Number(r.left_within_2m));
   assert.equal(+r.fixed_over_2m,+r.previous_over_2m-Number(r.improved)+Number(r.worsened));
 }
-assert.deepEqual(['left','left_within_2m','left_over_2m','worsened','shared_worsened'].map(k=>total(regional,k)),[69,6,63,199,193]);
+assert.deepEqual(['left','left_within_2m','left_over_2m','worsened','shared_worsened'].map(k=>total(regional,k)),[69,6,63,205,199]);
 assert.equal(+surface.shared_worsened,pre.worsened);
 assert.equal(+surface.left_within_2m,pre.lost-pre.before.over2+pre.commonBefore.over2);
 assert.equal(+surface.worsened,pre.worsened+Number(surface.left_within_2m));

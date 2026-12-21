@@ -45,8 +45,8 @@
         0,
         31.67201
       ],
-      "sha": "473a6f855fcf2e277cb17ed8825bc9c12e0b7c0467337cb5651a63ce6e10db23",
-      "bytes": 3753914,
+      "sha": "fa81a620eda3c95c0b04420e8fb20c6edfd0cb5a18c9a1a8697e58242ebcaa81",
+      "bytes": 3753922,
       "hide": [
         {
           "tile": "b_-20_7",
@@ -85,8 +85,8 @@
       ],
       "proof": {
         "path": "landmarks/clifton_suspension_bridge/evidence.json",
-        "bytes": 39293,
-        "sha": "81a8c119e5a5c42004bff4b33fa0ebd80d838ec8a7ecfa63c154a36d62a60044"
+        "bytes": 40310,
+        "sha": "2770955ef84d2bae05357e2249862ec318065226626e2fa85737bfa7a2d20c7a"
       },
       "check": {
         "peak": "within",
@@ -290,8 +290,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 41721,
-        "sha": "42e73c3967d7f4819b86b313b006b302c1b35678773f9d9d8afa63dae2c0c521"
+        "bytes": 42717,
+        "sha": "278aee558ed1f13571c7ca15dceb73bbc8cf7cf645d4dd6b0367ef352afbf9bc"
       },
       "check": {
         "peak": "review",
@@ -823,8 +823,8 @@
         0,
         4.127
       ],
-      "sha": "0894593026c51602cb795168a483115e16f71f6cf1043db2f651446ccb070823",
-      "bytes": 4935155,
+      "sha": "0342abbdeb3404cfea312bf5c01d2373ecc5956a044518cc880e0f3dfe58da8e",
+      "bytes": 4936451,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -857,8 +857,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 73810,
-        "sha": "cf9a3289620ef2e0b0885e7afaf79f17e1c27b7cb21b2b8cfb276c9ead9ae239"
+        "bytes": 74915,
+        "sha": "a2ee8700837638d9caf1e01a0179b6dc468c3f0304cc849e42137dc957456988"
       },
       "check": {
         "peak": "review",
@@ -874,7 +874,7 @@
         2711.34922,
         59.921
       ],
-      "parts": 26500
+      "parts": 26508
     },
     {
       "key": "wills_memorial_building",
@@ -951,8 +951,8 @@
         0,
         36.088
       ],
-      "sha": "0ec134a236c077332402072ed5b251c2c8e2b5e3e2eb10877fc69873c0131a3c",
-      "bytes": 1103257,
+      "sha": "6394bd6979f33a1d39d2636b7e0a1db904804a94a743d89acffe118712e42aad",
+      "bytes": 1103223,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -978,8 +978,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/cabot_tower/evidence.json",
-        "bytes": 27797,
-        "sha": "7f1e94fc11fc7116ce51c28b44b8148f1603ddd6321cba329419559b8ce1846d"
+        "bytes": 29078,
+        "sha": "0b0c5171194f7c6f80e0955760984d924f209a6ee3e4de9ed145ede763dc779f"
       },
       "check": {
         "peak": "review",
@@ -1101,8 +1101,8 @@
         0,
         -26.15
       ],
-      "sha": "aa82fdc755e5d1b2e81f6030b8eb1f84fdb6ab185e817147fc31630e2be2020c",
-      "bytes": 1522787,
+      "sha": "e86f53f8b31f27a537351d14bb4084fdc019d5c99c1b90db57688bc90dc0dbcd",
+      "bytes": 1526551,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -1131,8 +1131,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/ss_great_britain/evidence.json",
-        "bytes": 66904,
-        "sha": "1b6e6d05b0e73b82ae83507feee1edf3ac20ba9caffb9599630b3d2544251ce5"
+        "bytes": 67977,
+        "sha": "7635442da44327649e469e468a2c187c8ebf462927c79d9c80d2fedd56ecf2e7"
       },
       "check": {
         "peak": "review",
@@ -1148,7 +1148,7 @@
         2447.99412,
         45.169
       ],
-      "parts": 12893
+      "parts": 12914
     },
     {
       "key": "saltford_works",

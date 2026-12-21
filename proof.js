@@ -1,3 +1,4 @@
+import {reviewLink} from './height-view.js?v=avon-heights-d1';
 import {showSaltford} from './saltford.js?v=avon-saltford-v08';
 import {verified} from './source.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
@@ -58,6 +59,7 @@ export async function markEvidence(mark,hit){
   }catch(e){status.textContent='Evidence unavailable. Select this landmark to retry.';return}
   if(!panel.isConnected)return;
   status.textContent=mark.condition;
+  reviewLink(panel,mark,d,hit);
   if(mark.id==='midford_viaduct'){
     const q=d.checks;
     const overall=k=>q.sections.find(row=>row.tile==='all'&&row.measure===k);

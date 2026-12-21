@@ -165,7 +165,15 @@ The catalogue contains the original 15 places, three Severn crossings, [the Bris
 - At [SS Great Britain](./#place-ss_great_britain), look for the glazed stern and the round skylight ahead of the wheel. Open **Layers** and toggle **Ship platform · April 2024** to compare the high surface beside the ship with the earlier quay. The [four flights](SOURCES.md#ss-great-britain) disagree here. **Rivers, canals & tidal water** controls the thin film on the dry dock.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [eight detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [eight detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the earlier scenes identified by their hashes in the table. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+
+### Where the landmark heights disagree
+
+[Cabot Tower](./#height-cabot_tower) · [Bath Abbey](./#height-bath_abbey) · [Bristol Cathedral](./#height-bristol_cathedral) · [SS Great Britain](./#height-ss_great_britain) · [Clifton Suspension Bridge](./#height-clifton_suspension_bridge)
+
+Choose a square in the plan to see the model top and the two survey differences. The pin follows the selected square in 3D. Choose **Now within** or **Now outside** where available, then step through the changes with the arrows. The plan faces north even when you turn the model.
+
+The [five-site comparison](docs/height-review.csv) holds the same 11,410 centres as revision `2b63ecaa`. Both surveys cover 11,323 of them. At the ship, five centres moved within 2 m on both dates and one moved outside. At Clifton the opposite happened. The footways agree more closely with the adjacent road in four flights, but the bridge has four more exceptions overall. No site changed its pass or review status. See the [survey notes](SOURCES.md#five-places-on-the-same-grid) before using these heights.
 
 ## Inspecting water and ground surveys
 
@@ -266,7 +274,7 @@ The [landmark catalogue](landmarks.json) locates each editable assembly in the s
 
 | Bridge | Evidence and limitations |
 | --- | --- |
-| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The bridge as a whole fails. Of 3,830 paired positions, 1,867 exceed 2 m. The median error is 1.779 m. The two surveys disagree by over 4 m at 1,374 of those positions. Another 20 lack a 2019 observation. |
+| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The bridge as a whole fails. Of 3,830 paired positions, 1,871 exceed 2 m. The median error is 1.795 m. The two surveys disagree by over 4 m at 1,374 of those positions. Another 20 lack a 2019 observation. |
 | [Pulteney](landmarks/pulteney_bridge/evidence.json) | Of 1,160 paired surface locations, 11.12% differ by more than 2 m. The eastern terrace and narrow adjoining roof require review. |
 
 See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
@@ -277,11 +285,11 @@ Search for each name below. The landmark switch also shows the original building
 
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
-| [Bristol Cathedral](./#place-bristol_cathedral) | 3,380 | 0.092 m | 20.21% | 1.858 m |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,380 | 0.086 m | 20.21% | 1.858 m |
 | [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,951 | 0.195 m | 9.45% | 0.293 m |
-| [SS Great Britain](./#place-ss_great_britain) | 1,990 | 0.397 m | 18.99% | 0.778 m |
+| [SS Great Britain](./#place-ss_great_britain) | 1,990 | 0.393 m | 18.79% | 0.778 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
