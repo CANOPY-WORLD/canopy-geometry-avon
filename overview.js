@@ -1,5 +1,6 @@
+import {attachSoil} from './soil-view.js?v=avon-soils-v21';
 import {readRelief} from './relief.js?v=avon-estuary21';
-import {verified} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {verified} from './source.js?v=avon-tides-v03';
 
 let grid, selection, divisions, field;
 const pins = new Map();
@@ -34,6 +35,7 @@ export async function overview(T, small, meta) {
   texture.colorSpace=T.SRGBColorSpace;
   texture.anisotropy=4;
   const cover=new T.MeshBasicMaterial({map:texture,side:T.DoubleSide});
+  attachSoil(T,cover,meta.extent);
   for(const key of field.sheets.keys()){
     const patch=new T.Mesh(field.geometry(T,key),cover);
     patch.name='regional:'+key;ground.add(patch);

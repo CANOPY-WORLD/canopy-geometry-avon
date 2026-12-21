@@ -1,0 +1,34 @@
+#mapContext #soilKey{padding:8px 10px;border:1px solid #16463324;border-radius:9px;background:#fffffcf7;box-shadow:0 3px 12px #153f341a;width:min(275px,calc(100vw - 114px));max-height:36dvh;overflow:auto}
+#mapContext #soilKey[hidden]{display:none}
+#soilKey summary,.soilReadout summary{color:#155747;font:600 12px/1.4 system-ui;cursor:pointer}
+#soilKey small{display:block;font-size:11px;margin:5px 0 0;line-height:1.36}
+#soilStatus[data-state=unavailable]{color:#8d370a}
+#soilLegend{display:grid;grid-template-columns:.9fr 1.35fr;gap:5px 6px;margin:8px 0 5px;font:11px/1.28 system-ui}
+#soilLegend>span,.soilSample{display:flex;align-items:center;gap:5px}
+#soilLegend i,.soilSample i,.soilPart i{flex:none;display:block;border-radius:3px;width:11px;height:11px;box-shadow:inset 0 0 0 1px #0002}
+#soilKey a,#probe .soilReadout a,#layers .soilInfo a{color:#155747;text-underline-offset:2px;text-decoration:underline}
+#probe:has(.soilReadout){max-height:min(58dvh,550px);width:min(346px,calc(100vw - 30px));overscroll-behavior:contain}
+#probe .soilReadout{margin:8px 0;display:grid;gap:5px;color:#193d32;font:13px/1.38 system-ui;min-width:0;font-variant-numeric:tabular-nums}
+#probe .soilReadout small{font:12px/1.36 system-ui}
+.soilSample{font-size:14px;font-weight:600}
+.soilBands{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px}
+.soilPart{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:4px;font-size:12px}
+.soilReadout details[open]{padding-bottom:4px}
+.soilDownloads,.soilLinks{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px}
+#probe .soilDownloads select,#probe .soilDownloads button{font:600 12px system-ui;color:#154536;background:#f8faf8;border-radius:6px;border:1px solid #cad7cf;padding:5px;min-height:32px;max-width:100%}
+#probe .soilDownloads button{background:#155747;color:white;padding:6px 11px}
+#probe .soilDownloads button:disabled{background:#73887f}
+.soilLinks{gap:7px 12px;font:600 12px system-ui}
+#mapContext:has(#designPanel:not([hidden])) #soilKey{display:none}
+@media(max-width:800px){
+ #region #mapContext>div:first-child{display:flex;gap:3px;flex-wrap:wrap;max-width:calc(100vw - 74px)}
+ #mapContext>div:first-child button{padding:7px 6px}
+ #region #atlasFrame:has(#probe:not([hidden])) #soilKey,#region #atlasFrame:has(#layers:not([hidden])) #soilKey{display:none}
+ #region #mapContext #soilKey{width:min(265px,calc(100vw - 74px))}
+}
+@media(max-width:480px){#probe:has(.soilReadout){max-height:50dvh}#region #mapContext #soilKey{max-height:29dvh}}
+@media(max-width:360px){#soilLegend{grid-template-columns:1fr}}
+
+#sampleLocator{position:absolute;left:0;top:0;width:15px;height:15px;margin:-7.5px;border:2px solid white;border-radius:50%;outline:1.5px solid #293c37;box-shadow:0 2px 4px #213a3940;pointer-events:none;background:transparent}
+#sampleLocator:before{position:absolute;content:'';width:3px;height:3px;top:4px;left:4px;background:white;outline:1px solid #293c37;border-radius:50%}
+#sampleLocator[hidden],#atlasFrame:has(#probe[hidden]) #sampleLocator,#atlasFrame:not(:has(#observed [data-locator])) #sampleLocator{display:none}

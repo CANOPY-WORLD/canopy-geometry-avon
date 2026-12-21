@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avon catchment · CANOPY Geometry</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./map.css?v=avon-atlas-e51129ece9-v02">
+<link rel="stylesheet" href="./height-view.css?v=avon-heights-d1">
+<link rel="stylesheet" href="./map.css?v=avon-clifton-c3">
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview.webp?v=avon-port1" media="(min-width: 700px)">
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview-small.webp?v=avon-port1" media="(max-width: 699px)">
 <link rel="stylesheet" href="./context.css">
+<link rel="stylesheet" href="./soil.css?v=avon-soils-v21">
+<link rel="stylesheet" href="./reach.css?v=avon-soils-v21">
+<link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <link rel="stylesheet" href="./design.css">
+<link rel="stylesheet" href="./bridge-water.css?v=avon-lines-v20">
 </head>
 <body id="region">
 <div id="atlasNotice" role="status" aria-live="polite" hidden></div>
@@ -21,10 +26,19 @@
 </header>
 <main id="atlasFrame" aria-label="Avon catchment in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <span hidden id="sampleLocator" aria-hidden="true"></span>
  <canvas id="streetOverlay" hidden aria-hidden="true"></canvas>
  <section id="mapContext" aria-label="Neighbourhood layers">
    <div><button id="streetNames" aria-pressed="false">Street names</button>
-   <button id="buildingTypes" aria-pressed="false">Building types</button></div>
+   <button id="buildingTypes" aria-pressed="false">Building types</button>
+   <button type="button" id="soils" aria-controls="soilKey" aria-pressed="false">Soils</button></div>
+   <details id="soilKey" hidden>
+     <summary>Soils · LandIS</summary>
+     <div id="soilLegend"></div>
+     <small id="soilStatus" role="status"></small>
+     <small>1:250,000 survey · Colours group map units. U marks an urban estimate.</small>
+     <small><a href="./sources.html#soils" target="_blank" rel="noopener">Source &amp; grids</a> · <a href="docs/soil-areas.csv" download>Tile areas</a> · <a href="#soil-b_-8_-9">Cam Brook</a></small>
+   </details>
    <div id="contextKey" hidden><span>Listed</span><span>Flats</span><span>Office</span><span>House</span></div>
    <small id="contextNote" role="status" hidden></small>
  </section>
@@ -48,6 +62,7 @@
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
  </div>
  <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Avon catchment…</span> <button id="retry" hidden>Retry</button></div>
+ <div id="camFlag" role="status" hidden></div>
  <div id="pins"></div>
 <div id="surveyPanel">
  <button type="button" id="showLayers" aria-expanded="false" aria-controls="layers">Layers</button>
@@ -56,6 +71,8 @@
   <small id="gridCounts"></small>
   <label><input type="checkbox" id="borderLayer" value="border" checked> EA reference subcatchments</label>
   <label><input type="checkbox" id="gridLayer" value="grid"> 1 km grid</label>
+  <label><input type="checkbox" id="soilLayer" value="soil"> Soils · National Soil Map</label>
+  <small class="soilInfo">Select a square to save its grid. <a href="./sources.html#soils" target="_blank" rel="noopener">LandIS attribution</a></small>
   <small id="layerHint">Zoom into a district to inspect the ground.</small>
   <label><input type="checkbox" id="marksLayer" value="landmarks" checked> Landmark models &amp; evidence</label>
   <label><input type="checkbox" id="housesLayer" value="buildings" checked> Buildings &amp; roof evidence</label>
@@ -65,18 +82,33 @@
   <label><input type="checkbox" value="tracks" checked> Railways &amp; platforms</label>
   <label><input type="checkbox" value="rivers"   checked> Rivers, canals &amp; tidal water</label>
   <label><input type="checkbox" value="foreshore" checked> Intertidal ground</label>
+  <label><input type="checkbox" value="banks" checked> Inferred banks at bridges</label>
   <label><input type="checkbox" value="tideedge"> High &amp; low water marks</label>
-  <small>Shown at district scale. Survey dates vary. Tidal outlines give no water depth.</small>
+  <small>Dots mark <a href="./sources.html#tidal-banks" target="_blank" rel="noopener">inferred banks</a> at Clifton and Avonmouth and <a href="./sources.html#brook-banks" target="_blank" rel="noopener">seven brook joins</a>. No tide or depth is measured.</small>
   <label><input type="checkbox" value="streams" checked> Streams &amp; drains</label>
+  <label><input type="checkbox" value="banklines"><i class="bankDash"></i> Compare OSM bank lines</label>
+  <small>Rust dashes mark <a href="./sources.html#bank-lines" target="_blank" rel="noopener">28 near-bank lines</a> on Cam and Wellow brooks. Use with Rivers and Streams on.</small>
   <label><input type="checkbox" value="ponds" checked> Lakes, ponds &amp; baths</label>
+  <small>Short blue dashes mark intermittent water. <a href="./sources.html#terrain-input" target="_blank" rel="noopener">Survey checks</a></small>
   <label><input type="checkbox" value="axis"> OS flow centrelines</label>
   <label><input type="checkbox" value="trace"><i class="traceLine"></i> Inferred brook centres</label>
   <label><input type="checkbox" value="route" checked> Flow links without mapped water</label>
   <label><input type="checkbox" value="culvert" checked> OSM covered reaches</label>
   <label><input type="checkbox" value="gates" checked> Weirs &amp; locks</label>
   <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
+  <label id="shipChoice" style="display:none"><input type="checkbox" id="shipApril" value="ship2024" checked> Ship platform · April 2024</label>
+  <label><input type="checkbox" id="roadProfiles" value="profiles" checked> Fitted road profiles</label>
+  <small>Two <a href="./sources.html#cam-roads" target="_blank" rel="noopener">Cam Brook crossings</a>. Turn off to restore the original road heights.</small>
   <label><input type="checkbox" id="brookLayer" value="cutaways" checked> Brook cutaways</label>
   <small>Five channel cuts and three raised strips on Cam and Wellow Brooks. Turn off for the original view. <a href="./sources.html#brook-openings" target="_blank" rel="noopener">Locations</a></small>
+  <label><input type="checkbox" id="camFits" value="camFits"> Cam Brook · 3D estimates</label>
+  <small>Two footbridges and a former railway at close range. Includes a 2016 ground fit at the wooden footway. <a href="./sources.html#cam-estimates" target="_blank" rel="noopener">Evidence</a></small>
+  <small><a href="#source-reach_r13">Camerton Hill</a> · <a href="#source-reach_r09">Wellow culvert</a> · <a href="./sources.html#reach-checks" target="_blank" rel="noopener">18 flagged reaches</a></small>
+  <div id="camRow" hidden>
+   <label for="camView">Camerton railway · terrain</label>
+   <select id="camView"><option value="0">Original</option><option value="2016">2016 fit</option><option value="2005">2005 fit</option></select>
+   <small>Only inside the dashed line. Maps show the crossing in plan. <a href="./sources.html#cam-ground" target="_blank" rel="noopener">Survey dates</a></small>
+  </div>
   <label><input type="checkbox" value="sewage" checked> Wastewater treatment</label>
   <label id="saltfordChoice" style="display:none"><input type="checkbox" value="saltford2014" id="saltfordEarlier" checked> Saltford 2014 · two basins</label>
   <label><input type="checkbox" value="supply" checked> Waterworks, wells &amp; springs</label>
@@ -131,5 +163,5 @@
   <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=avon-atlas-e51129ece9-v02"></script>
+<script type="module" src="./map.js?v=avon-heights-d1"></script>
 </body></html>

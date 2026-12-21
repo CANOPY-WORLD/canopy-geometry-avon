@@ -1,4 +1,4 @@
-import {pairTree,exclusions} from './trees.mjs';
+import {pairTree,exclusions} from './trees.mjs?v=avon-clifton-c3';
 import {gardenSizes,roomSizes,item,starter,plant,fits,extents,history} from './layout.mjs';
 
 const label={exclude:'Hide existing tree',tree:'Tree',grove:'4 trees',wood:'16 trees',bed:'Flower bed',path:'Path',bench:'Bench',

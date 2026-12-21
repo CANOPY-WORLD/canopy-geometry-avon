@@ -1,21 +1,30 @@
-import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-lanes2';
+import {heightRoute,showHeights} from './height-view.js?v=avon-heights-d1';
+import {soilRoute,soilActive,soilSquare} from './soil-view.js?v=avon-soils-v21';
+import {reachKey,reachFor,reachLabels,reachCard,nearbyChecks} from './reach-view.js?v=avon-soils-v21';
+import {lineKey,bankLine,lineLabels,lineCard,revealLines,comparisonsFor} from './bank-lines.js?v=avon-lines-v20';
+import {roadKey,roadFit,roadLabels,roadCard} from './road-fits.js?v=avon-profiles-v17';
+import {bridgeJoin,joinKey,joinLabels,joinCard} from './bridge-water.js?v=avon-banks-v16';
+import {basinLocation} from './saltford.js?v=avon-saltford-v08';
+import {mappedWaterID} from './intermittent.js?v=avon-tides-v03';
+import {seasonalNotice} from './survey.js?v=avon-lines-v20';
+import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-soils-v21';
 import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
-import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-atlas-e51129ece9-v02';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-tides-v03';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-lanes2';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
+import {revealSourceLayer} from './drape.js?v=avon-soils-v21';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {initialRelief,prepare,verified} from './source.js?v=avon-atlas-e51129ece9-v02';
-import {prepareCatalogue} from './landmarks.js?v=avon-midford1';
-import {openCity} from './camera.js?v=avon-atlas-e51129ece9-v02';
+import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
+import {prepareCatalogue} from './landmarks.js?v=avon-heights-d1';
+import {openCity} from './camera.js?v=avon-heights-d1';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
 // The catalogue is downloaded only for an identifier query.
 let catalogue, hydroDescriptor;
 function sourceKey(text) {
-  const near=brookID(text);
+  const near=reachKey(text)||brookID(text)||joinKey(text)||roadKey(text)||lineKey(text);
   if(near)return near;
   const s=text.trim().toLowerCase().replace(/\s+v\d+$/,'')
     .replace(/^os openmap local /,'os_').replace(/^os open rivers /,'or_')
@@ -37,24 +46,41 @@ async function findSource(text,update=true){
   try {
     if(!catalogue)catalogue=verified(hydroDescriptor,hydroDescriptor.sha).then(JSON.parse);
     const index=await catalogue;
-    const id=[key,'or_'+key,'os_'+key].find(candidate=>Object.hasOwn(index,candidate));
+    const row=bankLine(key),reach=reachFor(key);
+    const id=[reach?.way,row?.way,key,'or_'+key,'os_'+key,mappedWaterID(key)].find(candidate=>candidate&&Object.hasOwn(index,candidate));
     if(!id){
+      const basin=basinLocation(key);
+      if(basin){
+        const tile='b_-7_2',kind='treatment';
+        revealSourceLayer(kind);
+        input.value='';input.setCustomValidity('');input.blur();
+        choose(tile,false,{...basin,id:'record_'+key,kind,tile,place:true,source:key,span:104});
+        if(update)setRoute('source-'+key);
+        $('elevation').textContent='Saltford · '+basin.name;
+        const summary=document.createElement('small'),note=document.createElement('small');
+        summary.textContent=key+' · BNG E '+(380000+basin.x).toFixed(1)+' · N '+(170000+basin.y).toFixed(1)+' m';
+        note.textContent='Select the rim or the inferred 2014 surface for evidence. Use Landmark models and Saltford 2014 to see both.';
+        $('observed').replaceChildren(summary,note);
+        $('probe').scrollTop=0;$('probe').hidden=false;
+        return true;
+      }
       if(await searchAvon.building(key,update))return true;
       if(key.startsWith('osm_w')&&await searchAvon.street(key.slice(4),update,true))return true;
       if(!update)showWhole();
       problem('No indexed water record, street anchor or building for this ID.');return true;
     }
     const [mx,my,z,kind,label,style,version,assessment]=index[id];
-    const section=brookFor(id),[x,y]=section?.xy||[mx,my];
+    const section=reach||row||bridgeJoin(id)||brookFor(id)||roadFit(id),[x,y]=section?.xy||[mx,my];
     revealSourceLayer(kind);
+    revealLines(row,id);
     const tile='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
     input.value='';input.setCustomValidity('');input.blur();
     const sharedSpan=['osm_w673437079','osm_w912985733','osm_w85523488','osm_w85525221'].includes(id);
     const name=sharedSpan||id==='osm_w85523487'?'Avonmouth Bridge · M5':label||kind;
     const crossing=kind==='bridge'&&[...placesByID.values()].find(m=>m.plan?.includes(id));
-    const spot={id:'record_'+id,name,x,y,z:crossing?crossing.z:z,tile,kind,source:id,place:true,span:(section||id==='osm_w29882361')?104:kind==='wastewater'?770:310};
+    const spot={id:'record_'+(row||reach?key:id),name:reach?reach.brook+' · '+reach.label:name,x,y,z:reach?reach.height:row?row.ground:crossing?crossing.z:z,tile,kind,source:id,place:true,span:row?Math.max(74,row.length*1.9):(section||id==='osm_w29882361')?104:kind==='wastewater'?770:310};
     choose(tile,false,spot);
-    if(update)setRoute('source-'+id);
+    if(update)setRoute('source-'+(row||reach?key:id));
     $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;
     const value=document.createElement('small');
     value.textContent=id.startsWith('defra_')?'Defra · Article 15':id+(version?' v'+version:'')+' · '+style;
@@ -67,8 +93,18 @@ async function findSource(text,update=true){
       $('observed').append(details);
     }
     $('probe').scrollTop=0;
+    if(reach){
+      $('elevation').textContent=reach.brook+' · '+reach.ref;
+      value.textContent=reach.fragment;
+      reachCard($('observed'),reach,xy);
+      $('layers').hidden=true;
+      $('showLayers').setAttribute('aria-expanded','false');
+      $('probe').hidden=false;
+      return true;
+    }
     renderReport($('observed'),id,hydroDescriptor.reported);
     pondNotice($('observed'),id,hydroDescriptor);
+    seasonalNotice($('observed'),id);
     traceNotice($('observed'),id,hydroDescriptor);
     flowNotice($('observed'),id,hydroDescriptor);
     if(kind==='bridge' && !assessment?.length && cells.get(tile)?.button.dataset.inside==='false'){
@@ -82,7 +118,11 @@ async function findSource(text,update=true){
         $('observed').append(link);
       }
     }
-    if(!brookNote($('observed'),id)&&assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
+    nearbyChecks($('observed'),id);
+    if(row)lineCard($('observed'),row.key);
+    else comparisonsFor($('observed'),id);
+    joinCard($('observed'),id);
+    if(!roadCard($('observed'),id)&&!brookNote($('observed'),id)&&assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
     else if(sharedSpan){
       const note=document.createElement('small');
       note.textContent='Shared span · osm_w85523487';
@@ -251,10 +291,11 @@ function choose(id, update = true, landmark) {
   selected.classList.add('selected');
   selected.setAttribute('aria-current', 'location');
   $('tileID').value = id;
-  if (update) setRoute(landmark?'place-'+landmark.id:id);
+  if (update) setRoute(landmark?'place-'+landmark.id:soilActive()?'soil-'+id:id);
   expand(false);
   describe(cell.button);
   selectTile(id, landmark);
+  if(!landmark&&soilActive())soilSquare(id);
 }
 
 function setupSearch(meta,loadLandmarks) {
@@ -303,7 +344,11 @@ function setupSearch(meta,loadLandmarks) {
     $('observed').replaceChildren(line);
     $('probe').hidden=false;
   },issue);
+  reachLabels($('placesList'));reachLabels($('placeMap'));
   brookLabels($('placesList'));brookLabels($('placeMap'));
+  joinLabels($('placesList'));joinLabels($('placeMap'));
+  roadLabels($('placesList'));roadLabels($('placeMap'));
+  lineLabels($('placesList'));lineLabels($('placeMap'));
   searchAvon.suggest(input,$('placesList'));
   searchAvon.suggest($('tileID'),$('placeMap'));
   function visit(mark) {
@@ -316,7 +361,7 @@ function setupSearch(meta,loadLandmarks) {
     button.onclick = () => visit(marks.get(button.dataset.spot));
   input.oninput = () => input.setCustomValidity('');
   input.onchange = async () => {
-    if(brookID(input.value)){await findSource(input.value);return}
+    if(reachKey(input.value)||brookID(input.value)||joinKey(input.value)||roadKey(input.value)){await findSource(input.value);return}
     await expandSearch();
     if(/ · w[0-9]+$/.test(input.value)){await searchAvon.street(input.value);return}
     visit(names.get(normalize(input.value)));
@@ -391,12 +436,45 @@ function showWhole() {
 
 function route() {
   const id = location.hash.slice(1);
+  const point=/^soil-at-([0-9]{6})-([0-9]{6})$/.exec(id);
+  if(point){
+    const e=Number(point[1])+.5,n=Number(point[2])+.5;
+    const tile='b_'+(Math.floor(e/1000)-376)+'_'+(Math.floor(n/1000)-166);
+    if(cells.has(tile)){
+      soilRoute();
+      $('layers').hidden=true;$('showLayers').setAttribute('aria-expanded','false');
+      choose(tile,false,{id,place:true,x:e-380000,y:n-170000,span:205,inclination:.08});
+      soilSquare(tile,[e,n]);
+      return;
+    }
+  }
+  const fit=/^estimate-(osm_w(?:1082556578|40391248|111761202))(?:-(2016|2005))?$/.exec(id);
+  if(fit&&(!fit[2]||fit[1]==='osm_w1082556578')){
+    $('camFits').checked=true;
+    if(fit[1]==='osm_w1082556578')$('camView').value=fit[2]||'0';
+    $('layers').querySelector('[value=bridge]').checked=true;
+    $('camFits').dispatchEvent(new Event('change',{bubbles:true}));
+    return findSource(fit[1],false);
+  }
+  if(id==='soil'||id.startsWith('soil-b_')&&cells.has(id.slice(5))){
+    soilRoute();
+    $('layers').hidden=true;$('showLayers').setAttribute('aria-expanded','false');
+    return id==='soil'?showWhole():choose(id.slice(5),false);
+  }
   if (!id || id === 'whole') return showWhole();
   if(id.startsWith('source-')&&sourceKey(id.slice(7)))return findSource(id.slice(7),false);
   if(isPassage(id))return searchAvon.street(id,false).then(ok=>{if(!ok)showWhole()});
   if(id.startsWith('street-')||id.startsWith('building-')){
     const lookup=id.startsWith('street-')?searchAvon.street:searchAvon.building;
     return lookup(id,false).then(ok=>{if(!ok)showWhole()});
+  }
+  const sample=heightRoute(id);
+  if(sample){
+    const mark=placesByID.get(sample.key);
+    if(mark?.local&&mark.proof){
+      choose(mark.tile,false,mark);
+      return showHeights(mark,sample.point);
+    }
   }
   if(id.startsWith('place-')){
     const place=placesByID.get(id.slice(6));
@@ -449,9 +527,9 @@ async function start() {
       else if(!await searchAvon.street(term))$('mapStatus').textContent='No matching tile, place, building or street.';
     }
     $('goTile').onclick=findTile;
-    mapInput.onchange=()=>{if(brookID(mapInput.value)||/ · w[0-9]+$/.test(mapInput.value)||meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
+    mapInput.onchange=()=>{if(reachKey(mapInput.value)||brookID(mapInput.value)||joinKey(mapInput.value)||roadKey(mapInput.value)||/ · w[0-9]+$/.test(mapInput.value)||meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
     $('whole').onclick = () => {
-      setRoute('whole');
+      setRoute(soilActive()?'soil':'whole');
       showWhole();
     };
     route();

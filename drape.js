@@ -1,3 +1,8 @@
+import {paintSoil} from './soil-view.js?v=avon-soils-v21';
+import {lineMode,paintAlignment} from './bank-lines.js?v=avon-lines-v20';
+import {paintJoins,joinRecord} from './bridge-water.js?v=avon-banks-v16';
+import {bankResult,drawBanks} from './tidal-banks.js?v=avon-tides-v03';
+import {intermittent,paintIntermittent} from './intermittent.js?v=avon-tides-v03';
 import {setup,clear,update} from './focus.js?v=avon-estuary21';
 import {approachMasks,cutApproach} from './passages.js?v=avon-midford1';
 // The terrain and mapped water share a single surface. Draw from verified vectors
@@ -42,10 +47,12 @@ export function revealSourceLayer(kind){
 }
 const names={};
 function visible(k){return names[k]??true}
-let pondChecks={};
+let pondChecks={},compareLines=false;
+function strokeMode(d,id){return lineMode(d,id,visible('river'),visible('brook'),compareLines)}
 export function updateLayers(hydro){
   if(hydro?.pondChecks)pondChecks=hydro.pondChecks;
   for(const k in categories)names[k]=enabled(k);
+  compareLines=document.querySelector('#layers [value="banklines"]')?.checked===true;
 }
 function pixels(d){
   const cn=document.createElement('canvas');
@@ -131,6 +138,8 @@ function render(canvas,d,window){
         g.moveTo(d.e-1,q-d.e+1);g.lineTo(d.e+1001,q-d.e-1001);
       }
       g.stroke();g.restore();
+    }else if(k==='pond'&&Object.hasOwn(intermittent,key)){
+      paintIntermittent(g,ring);
     }else if(layer==='parcels'){
       g.globalAlpha=.68;g.fill('evenodd');g.globalAlpha=1;
     }else if(layer==='streets'||layer==='paths'||layer==='tracks'){
@@ -152,6 +161,7 @@ function render(canvas,d,window){
     else if(k!=='bridge')other.push(entry);
   }
   for(const entry of other)if(kind(entry[0])==='wood')drawShape(entry);
+  paintSoil(g,d);
   // Clip polygons can end precisely on a tile edge. Stroke only genuine sides.
   if(visible('road')&&visible('walk')&&s>=1.02){
     g.strokeStyle='#d4c6b2';g.lineWidth=2.75;
@@ -176,6 +186,8 @@ function render(canvas,d,window){
     g.globalAlpha=.93;g.fill('evenodd');g.globalAlpha=1;
   }
   for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
+  // Individual survey marks are drawn later, on top of the bank symbols.
+  if(d.banks?.length&&showBanks())drawBanks(g,d.banks);
   // Some water polygons stop on either side of a mapped bridge deck.
   // Paint only the narrow inferred gaps, on the existing height field,
   // with the same layer switches as the neighbouring mapped water.
@@ -184,11 +196,17 @@ function render(canvas,d,window){
     g.beginPath();for(const ring of rings)trace(ring,true);
     g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
   }
+  if(d.brookBanks?.length&&showJoins())paintJoins(g,d.brookBanks,s);
   // The blue strip is the illustrative EA centre, including the unmapped
   // bank-to-bank break. Draw it on the active relief before the axes.
   if(d.brook&&visible('brook')){
     g.beginPath();trace(d.brook.line,false);
     g.strokeStyle='#247e9f';g.lineWidth=1.55;g.stroke();
+  }
+  if(d.camOutline){
+    g.save();g.beginPath();trace(d.camOutline,true);
+    g.strokeStyle='#ffe38a';g.lineWidth=Math.max(.18,1.75/s);
+    g.setLineDash([Math.max(.67,4/s),Math.max(.38,2/s)]);g.stroke();g.restore();
   }
   function line([id,points]){
     const k=kind(id);
@@ -199,6 +217,11 @@ function render(canvas,d,window){
     if(!values||!categories[k])throw Error('Uncatalogued layer '+id);
     const w=values[2];
     g.beginPath();trace(points,false);
+    if(k==='brook'){
+      const mode=strokeMode(d,id);
+      if(mode==='off')return;
+      if(mode==='compare'){paintAlignment(g,d.bankLines[id],s);return}
+    }
     g.strokeStyle=categories[k][1];
     g.lineWidth=Math.max(k==='centreline' ? .8 : w||1.7,(k==='centreline'?1.25:1.45)/s);
     if(k==='trace'){g.lineWidth=Math.max(1.15,1.9/s);g.setLineDash([Math.max(8,6/s),Math.max(2,2.5/s)])}
@@ -212,6 +235,14 @@ function render(canvas,d,window){
     if(k==='eachannel'){g.lineWidth=Math.max(.85,1.35/s);g.setLineDash([Math.max(7,5/s),Math.max(3,2/s)])}
     if(k==='eabarrier')g.lineWidth=Math.max(2.8,2.2/s);
     if(k==='route'){if(visible('centreline'))return;g.setLineDash([Math.max(3,4/s),Math.max(2,2.5/s)]);}
+    if(k==='bridge'&&d.camYear&&ref(id)==='osm_w1082556578'){
+      // Leave the ground visible. This is the mapped axis without a deck or surveyed width.
+      g.save();g.lineCap='butt';
+      g.lineWidth=Math.max(.84,3.5/s);g.strokeStyle='#644d39';g.stroke();
+      g.lineWidth=Math.max(.42,1.9/s);g.strokeStyle='#fff0ce';
+      g.setLineDash([Math.max(.9,5/s),Math.max(.55,2.5/s)]);g.stroke();g.restore();
+      return;
+    }
     if(k==='bridge'){
       g.strokeStyle='#7b6048';g.lineWidth+=1.2;g.stroke();g.lineWidth-=1.2;g.strokeStyle='#efd8ae';
     }
@@ -291,10 +322,24 @@ function inside(x,y,p){
   }
   return hit;
 }
+function showJoins(){
+  return visible('river')&&document.querySelector('#layers [value="banks"]')?.checked===true;
+}
+function showBanks(){
+  return visible('foreshore')&&document.querySelector('#layers [value="banks"]')?.checked===true;
+}
+// A survey-mask pixel may also occur when the comparison stroke is hidden.
+export function nearAlignment(d,x,y){
+  if(!d.bankLines||!Object.keys(d.bankLines).length)return;
+  for(const [id,pts]of d.paths){
+    const row=d.bankLines[id];
+    if(row&&pointDistance(x,y,pts)<=d.sources[ref(id)][2]*.5+Math.SQRT1_2)return row.key;
+  }
+}
 export function identify(d,x,y,tolerance,span){
   const matches=new Set();
   for(const [id,a,b] of d.sites)if(visible(kind(id))&&Math.hypot(a-x,b-y)<=tolerance+(['facility','outfall'].includes(kind(id))?5:2.5))matches.add(id);
-  for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
+  for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='brook'&&strokeMode(d,id)==='off')&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
   for(const [id,ring,holes] of d.shapes)if(visible(kind(id))&&inside(x,y,ring)&&!holes.some(p=>inside(x,y,p)))matches.add(id);
   if(span&&visible('bridge')&&!Array.from(matches).some(id=>ref(id)===span))matches.add('bridge_'+span+'_pick');
   const candidates=(d.crossingFill||[]).filter(([layer,[outer,...holes]])=>
@@ -303,6 +348,12 @@ export function identify(d,x,y,tolerance,span){
     title:layer==='river'?'Inferred river under the viaduct':layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
     provider:(layer==='river'?'OS and OpenStreetMap · ':'Adjacent OS polygons · ')+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
   }));
+  if(d.brookBanks?.length&&showJoins())for(const row of d.brookBanks){
+    if(inside(x,y,row.ring))inferred.push(joinRecord(row));
+  }
+  if(d.banks?.length&&showBanks())for(const p of d.banks){
+    if(inside(x,y,p.ring))inferred.push(bankResult(p));
+  }
   if(visible('motorway'))for(const [code,ring] of d.crossingApproaches||[]){
     if(inside(x,y,ring))inferred.push({title:'Fitted road approach',provider:'OpenStreetMap · '+code,
       style:'Mapped alignment with an inferred taper to the deck.',code:'fit_approach'});
@@ -312,6 +363,8 @@ export function identify(d,x,y,tolerance,span){
     const [source,raw]=code.split('_');
     const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
     const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+    const lineKey=k==='brook'?d.bankLines?.[id]?.key:null;
+    if(lineKey)return {title:name+' · near-bank OSM line',provider,style,code,fragment:id,lineKey};
     return {title,provider,style,code,fragment:id};
   }));
 }

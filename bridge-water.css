@@ -1,0 +1,18 @@
+#probe :is([data-bridge-water],[data-road-profile],[data-bank-line]){padding:8px 10px;background:#eef5f1;border-left:3px solid #448687;border-radius:5px}
+#probe :is([data-bridge-water],[data-road-profile],[data-bank-line]) small{line-height:1.38;margin:3px 0}
+#probe :is([data-bridge-water],[data-road-profile],[data-bank-line]) [role=status]{color:#105a57;font-weight:600}
+#probe :is([data-bridge-water],[data-road-profile],[data-bank-line]) a{font-size:12px;color:#145b61;text-decoration:underline}
+#probe .joinButtons{display:flex;gap:6px;margin:7px 0}
+#probe .joinButtons button{cursor:pointer;border:1px solid #afc9c2;background:white;color:#19564c;flex:1;padding:7px 4px;font:600 12px/1.3 system-ui;min-height:34px;border-radius:6px}
+#probe .joinButtons button[aria-pressed=true]{background:#17594f;color:white;border-color:#17594f}
+#probe:has(:is([data-bridge-water],[data-road-profile],[data-bank-line])){max-height:min(54dvh,600px);overscroll-behavior:contain}
+@media(max-width:680px){
+ #atlasFrame #probe:has(:is([data-bridge-water],[data-road-profile],[data-bank-line])){right:10px;width:calc(100vw - 20px);bottom:42px;max-height:min(33dvh,calc(50dvh - 83px));padding:10px 13px}
+ #atlasFrame:has(#probe:not([hidden]) :is([data-bridge-water],[data-road-profile],[data-bank-line])) + #chooser:not(.expanded){visibility:hidden}
+ #atlasFrame:has(#probe:not([hidden]) :is([data-bridge-water],[data-road-profile],[data-bank-line])) #cityCanvas[data-state=ready] ~ #cameraStatus{visibility:hidden}
+ #atlasFrame:has(#probe:not([hidden]) :is([data-bridge-water],[data-road-profile],[data-bank-line])) #cameraStatus:has(#retry:not([hidden])){z-index:7}
+}
+#layers .bankDash{display:inline-block;width:1.4em;margin-right:4px;vertical-align:middle;border-top:2px dashed #923c16}
+#probe [data-bank-line]{background:#fff5e8;border-left-color:#b46131}
+#observed details summary{cursor:pointer;color:#19564c;font-size:13px}
+#observed details a{color:#80401c;font-size:12px;line-height:1.8}

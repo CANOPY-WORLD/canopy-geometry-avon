@@ -1,3 +1,8 @@
+import {installCamSpans} from './cam-spans.js?v=avon-soils-v21';
+import {lineParts} from './bank-lines.js?v=avon-lines-v20';
+import {fitRoads} from './road-fits.js?v=avon-profiles-v17';
+import {joinPatches} from './bridge-water.js?v=avon-banks-v16';
+import {bankPatches} from './tidal-banks.js?v=avon-tides-v03';
 // A named child of the landmark's main assembly can follow an existing regional water layer.
 // Both parts use the pinned public assembler. Installation happens only after the whole job succeeds.
 export function landmarkSections(build,job,runtime){
@@ -28,12 +33,13 @@ export function landmarkSections(build,job,runtime){
 }
 
 import {seat} from './seating.js?v=avon-estuary21';
-import {district} from './blocks.js?v=avon-atlas-e51129ece9-v02';
-import {buildingJob} from './buildings.js?v=avon-atlas-e51129ece9-v02';
+import {district} from './blocks.js?v=avon-tides-v03';
+import {buildingJob} from './buildings.js?v=avon-tides-v03';
 import {houses} from './houses.js?v=avon-estuary21';
-import {fitBrook} from './brook-cut.js?v=avon-lanes2';
+import {fitCamHistory} from './cam-history.js?v=avon-soils-v21';
+import {fitBrook} from './brook-cut.js?v=avon-soils-v21';
 import {terrainSource} from './terrain.js?v=avon-estuary21';
-import {verified, moduleURL, loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {verified, moduleURL, loadModule} from './source.js?v=avon-tides-v03';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -70,12 +76,27 @@ async function run({data:job}) {
         result.drape.shapes.push(...coast.shapes);
         result.drape.paths.push(...coast.paths);
         Object.assign(result.drape.sources,coast.sources);
+        result.drape.banks=bankPatches(job,coast);
       }
       // The source terrain and plan stay intact if the optional patch is unavailable.
       if(job.brook){
         try{fitBrook(result,job)}
         catch(err){console.warn('Retained survey terrain for '+job.key,err)}
       }
+      if(job.camYear){
+        try{fitCamHistory(result,job)}
+        catch(err){console.warn('Survey comparison unavailable for '+job.key,err)}
+      }
+      if(job.camFits){
+        try{installCamSpans(result,job)}
+        catch(err){console.warn('Retained mapped crossing for '+job.key,err)}
+      }
+      if(job.roadFit){
+        try{fitRoads(result,job)}
+        catch(err){console.warn('Retained original road for '+job.key,err)}
+      }
+      result.drape.brookBanks=joinPatches(job,result.drape);
+      result.drape.bankLines=lineParts(job,result.drape);
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);

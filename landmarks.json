@@ -45,8 +45,8 @@
         0,
         31.67201
       ],
-      "sha": "c2285876d6695c394b4dbb6c0fec07c34419873fd0212026faf5a556bfd72ab2",
-      "bytes": 1481341,
+      "sha": "fa81a620eda3c95c0b04420e8fb20c6edfd0cb5a18c9a1a8697e58242ebcaa81",
+      "bytes": 3753922,
       "hide": [
         {
           "tile": "b_-20_7",
@@ -85,8 +85,8 @@
       ],
       "proof": {
         "path": "landmarks/clifton_suspension_bridge/evidence.json",
-        "bytes": 12693,
-        "sha": "1d95d5b39b763015f6936cda0351c496546b85dde83f90e44bad95ec63d1f113"
+        "bytes": 40310,
+        "sha": "2770955ef84d2bae05357e2249862ec318065226626e2fa85737bfa7a2d20c7a"
       },
       "check": {
         "peak": "within",
@@ -97,12 +97,12 @@
       "bounds": [
         -23671.00853,
         2983.10393,
-        43.4,
+        43.44,
         -23388.81556,
         3161.13722,
         106.624
       ],
-      "parts": 12399,
+      "parts": 26719,
       "spanCheck": [
         "review",
         216,
@@ -263,8 +263,8 @@
         0,
         7.31
       ],
-      "sha": "328d6ba8897f871c6857c1d7ae42b0b7112d46efc3af287737fd065ab523f7d1",
-      "bytes": 2372722,
+      "sha": "2e489324d23a5a639d537eae1fce38191b7e95272656cacd4b0285a32bd75ea0",
+      "bytes": 2753175,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -290,8 +290,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 39542,
-        "sha": "02dc3e3c7f1f1bf70b348fcf253a58e45219440dfcfc859b1bfbaabddc927cda"
+        "bytes": 42717,
+        "sha": "278aee558ed1f13571c7ca15dceb73bbc8cf7cf645d4dd6b0367ef352afbf9bc"
       },
       "check": {
         "peak": "review",
@@ -303,11 +303,11 @@
         -4911.72407,
         -5252.34595,
         20.411,
-        -4841.61127,
+        -4839.715,
         -5208.35288,
         73.688
       ],
-      "parts": 16456
+      "parts": 18757
     },
     {
       "key": "roman_baths",
@@ -823,8 +823,8 @@
         0,
         4.127
       ],
-      "sha": "1b7103b316d04fe5a9b92834fe9bc55ef62d5f00bc8b724e6318e4b5c08d7866",
-      "bytes": 4028252,
+      "sha": "0342abbdeb3404cfea312bf5c01d2373ecc5956a044518cc880e0f3dfe58da8e",
+      "bytes": 4936451,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -857,8 +857,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 53584,
-        "sha": "e2b184b19bc3132fa7e1905a0616aac131e310ba3dc13f58f3f1bc6cf409f128"
+        "bytes": 74915,
+        "sha": "a2ee8700837638d9caf1e01a0179b6dc468c3f0304cc849e42137dc957456988"
       },
       "check": {
         "peak": "review",
@@ -871,10 +871,10 @@
         2645.07881,
         13.051,
         -21591.0828,
-        2711.13284,
+        2711.34922,
         59.921
       ],
-      "parts": 22594
+      "parts": 26508
     },
     {
       "key": "wills_memorial_building",
@@ -951,8 +951,8 @@
         0,
         36.088
       ],
-      "sha": "7e6d102feeb21d2ed362a1b87f6bd286749bebcfbd92cfa2f63f549032cd61aa",
-      "bytes": 875181,
+      "sha": "6394bd6979f33a1d39d2636b7e0a1db904804a94a743d89acffe118712e42aad",
+      "bytes": 1103223,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -978,8 +978,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/cabot_tower/evidence.json",
-        "bytes": 19403,
-        "sha": "90c41ee31892d7f4e3a743217c1d4578b3ac4a596d31d42356d8eba7b64cb641"
+        "bytes": 29078,
+        "sha": "0b0c5171194f7c6f80e0955760984d924f209a6ee3e4de9ed145ede763dc779f"
       },
       "check": {
         "peak": "review",
@@ -995,7 +995,7 @@
         2962.71919,
         111.565
       ],
-      "parts": 7181
+      "parts": 8193
     },
     {
       "key": "bristol_temple_meads",
@@ -1010,8 +1010,8 @@
         0,
         0
       ],
-      "sha": "d160744fb12c3df91c3ce39ba90227403a0a6c731578c74af9395a42df20099d",
-      "bytes": 3414054,
+      "sha": "ff6e09fa74ac29c34113ae100d2592347c10e990ea564f7e53e865b2ad37a509",
+      "bytes": 3664357,
       "hide": [
         {
           "tile": "b_-17_6",
@@ -1069,8 +1069,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_temple_meads/evidence.json",
-        "bytes": 36531,
-        "sha": "15a9fe08f866e27dd1ca41b59ec6f7505cf0e1f3f3f166d2d1b40d60bcce177a"
+        "bytes": 37973,
+        "sha": "b4b772ef0969dc5480f0fca669778eab1fa558df070c5f31888e3cc6dbaa0094"
       },
       "check": {
         "peak": "within",
@@ -1086,7 +1086,7 @@
         2549.67,
         40.016
       ],
-      "parts": 29361
+      "parts": 31030
     },
     {
       "key": "ss_great_britain",
@@ -1101,8 +1101,8 @@
         0,
         -26.15
       ],
-      "sha": "21bc522d5fa558da6bdebe0e0f2bc4f433fd9afdf5d92ad759da4d25f5cbedd2",
-      "bytes": 1353129,
+      "sha": "e86f53f8b31f27a537351d14bb4084fdc019d5c99c1b90db57688bc90dc0dbcd",
+      "bytes": 1526551,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -1131,8 +1131,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/ss_great_britain/evidence.json",
-        "bytes": 38817,
-        "sha": "aee57ccb4c88ff6cc3220b282c2a1d45bf6c57b0ed1c0f05206c4b29a9b00c3d"
+        "bytes": 67977,
+        "sha": "7635442da44327649e469e468a2c187c8ebf462927c79d9c80d2fedd56ecf2e7"
       },
       "check": {
         "peak": "review",
@@ -1144,11 +1144,11 @@
         -22233.8937,
         2392.23043,
         5.73,
-        -22136.16485,
+        -22136.19915,
         2447.99412,
         45.169
       ],
-      "parts": 11501
+      "parts": 12914
     },
     {
       "key": "saltford_works",
@@ -1163,8 +1163,8 @@
         0,
         0
       ],
-      "sha": "d958f1072d7d8f29e759f0d0112a4a2dc987b7e990721bf2249708d021485939",
-      "bytes": 894550,
+      "sha": "821cbae077f5e42c43f46bb2be3a97ab1637b0d8078a7b134a0b68b54d3586af",
+      "bytes": 899914,
       "hide": [
         {
           "tile": "b_-7_2",
@@ -1308,8 +1308,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/saltford_works/evidence.json",
-        "bytes": 82505,
-        "sha": "ba03c8dd2b689d9652f8438ebeb4d3da5cef09af7778d54b4eabacfa6015242f"
+        "bytes": 132529,
+        "sha": "35f79cc7b287e3f2e50650376221419ad9d80be396afaa5570ad16139ca4ae3f"
       },
       "check": {
         "peak": "within",
@@ -1325,7 +1325,7 @@
         -1273.76047,
         31.96
       ],
-      "parts": 6015
+      "parts": 6063
     },
     {
       "key": "netham_lock",

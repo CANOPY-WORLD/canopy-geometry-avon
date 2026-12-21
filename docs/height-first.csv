@@ -1,0 +1,14 @@
+key,day,role,hits,absolute,over2,close3d,nearDespiteMiss,past2in3d,withinCells,withinDated,datedHits,datedOver2
+cabot_tower,2016-01-12,compared,199,3.631,116,197,114,0,181,181,172,96
+cabot_tower,2019-01-17,compared,55,1.03,19,53,17,0,58,58,52,19
+bath_abbey,2018-12-10 to 2019-01-09,compared,5919,0.08533,1368,5865,1334,0,5861,5861,5786,1295
+bristol_cathedral,2016-01-12,compared,4193,0.05307,523,4137,491,0,4179,4176,4105,476
+bristol_cathedral,2019-01-17,compared,4284,0.05427,376,4194,336,0,4254,4252,4178,324
+ss_great_britain,2016-01-12,compared,2720,0.363,507,2399,259,90,2713,2713,2664,497
+ss_great_britain,2019-01-17,compared,4696,0.14605,499,4403,385,26,4705,4695,4585,480
+ss_great_britain,2021-09-21,supplement,4090,0.25259,717,3620,454,54,4105,0,0,0
+ss_great_britain,2024-04-22,supplement,2690,0.24987,480,2292,191,164,2697,0,0,0
+clifton_suspension_bridge,2016-01-12,supplement,7272,0.3558,3079,5259,1089,1920,7228,0,0,0
+clifton_suspension_bridge,2019-01-17,compared,6551,0.125,1915,5313,753,1105,6535,6526,6357,1827
+clifton_suspension_bridge,2021-09-21,compared,7962,0.24346,1871,6856,809,950,7915,7915,7711,1761
+clifton_suspension_bridge,2024-04-22,supplement,10228,0.22568,3419,8469,1715,1603,10147,0,0,0

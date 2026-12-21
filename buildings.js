@@ -1,4 +1,4 @@
-import {verified,loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {verified,loadModule} from './source.js?v=avon-tides-v03';
 
 const index={path:'buildings.json',bytes:755549};
 const digest='833ac9055e37710f0e42ae4c54e9e5efad0f644b9fb9563474ab3e18d056945b';

@@ -2,6 +2,34 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+### Soil grids and stream surveys
+
+Turn on **Soils** or [open the catchment soil map](./#soil). Select a square for its class areas and grid downloads. Click the ground to see the class at the nearest 1 m cell centre. [Camerton Hill](./#soil-at-368112-157833) and the [edge near the docks](./#soil-b_-26_12) illustrate the difference between a mapped unit and missing coverage.
+
+The [soil guide](sources.html#soils) explains the survey scale, the [symbol key](docs/soil-key.csv), [area shares](docs/soil-areas.csv) and LandIS attribution. To extract a British National Grid ASCII raster with Node from the viewer root, run `node tools/export-soil.mjs b_-8_-9 10 symbol > cam.asc`. Choose 1, 10 or 50 metres and `musid`, `symbol` or `cover`. Assign EPSG:27700 when importing it. Run `node tools/check-soil.mjs --full` for all grid cells. The soil files are self-contained.
+
+Search for **Reach 13** or use the [18 site links](sources.html#reach-checks) to compare ground surveys and look up soil at the same location. At the [wooden bridge](./#source-osm_w40391248) switch on **3D estimate** to inspect the fitted span. Each of the [three estimates](sources.html#cam-estimates) needs review. Run `node tools/check-reaches.mjs` with the matching atlas.
+
+### Two road profiles on Cam Brook
+
+Open [Bridge Place Road](./#source-osm_w76504747) or the [road at grid square b_-5_-7](./#source-osm_w40367760). Search for **Road profile · Bridge Place Road**. Switch between **Fitted** and **Original** to compare the modelled road surface at the same point. The two profiles share a switch in Layers. The mapped road plans, ground and water do not change.
+
+These are estimates from LiDAR returns and the displayed terrain. Both need review across their full width. The [profile checks](SOURCES.md#two-fitted-cam-brook-road-profiles) include the complete comparison with both dates. Run `node tools/check-road-fits.mjs` with the matching atlas to check the changed faces.
+
+### Water beneath bridges on Cam and Wellow Brooks
+
+Open [Sheepwash Bridge](./#source-osm_w101568535) or [Stoneage Lane](./#source-osm_w189103953). Search for **Banks · Mill Road** to reach another example. In the information panel turn off **All bridges** to look beneath the deck. Pale dots distinguish an inferred water outline. Switch off **Inferred banks** for the original outline, then turn both controls back on. They affect the same layers as the main map. Stoneage Lane requires the close view with Brook cutaways enabled.
+
+The [seven joins](sources.html#brook-banks) span 32.82 m along EA open channels. The underlying geometry, watercourse lines, bridge elevations and source IDs are unchanged. The [crossing register](docs/bridge-water.csv) includes the reasons for leaving 29 of the 36 crossings alone. Run `node tools/check-bridge-water.mjs` with the matching atlas to check the outlines and layer conditions.
+
+### Tidal banks in Bristol
+
+The [southern meander](./#b_-16_5) now follows the OS foreshore and both water marks south of northing 172000. Four small [viewer-side files](docs/tidal-marks.csv) restore 40 fragments across four squares, including a 0.02 m² sliver. The original 21 local overlays and all 241 estuary plans still come from the pinned atlas.
+
+Switch on **High & low water marks** to compare the banks under [Clifton Suspension Bridge](./#place-water_clifton_suspension_bridge) and [Avonmouth Bridge](./#b_-25_10). Dotted ground shows the inferred continuation of the foreshore. Turn off **Inferred banks at bridges** to see the source polygons alone. The open channel and the terrain elevations are unchanged. At Clifton, 392 of 1,024 heights differ by more than 2 m between the two surveys. Treat this as an uncertain surface.
+
+See the [geometry and survey checks](sources.html#tidal-banks). Run `node tools/check-tidal.mjs` with the matching data checkout to verify new sources, support files, picking and layer visibility.
+
 ## Matching atlas data
 
 This viewer reads its display tiles from the [Avon catchment geometry atlas](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a) at revision `e51129ece99bc1df49d00e913afe09b1c4a6b19a`. The primary Pages endpoint and the commit-specific backup must pass the same decoded length and SHA-256 checks. The overview, landmarks and lookup indices stay with the viewer. Source credits and limitations appear in [SOURCES.md](SOURCES.md).
@@ -82,7 +110,7 @@ All 125,192,974 land and 2,111,978 inland-water centres have a DTM value. The 6,
 - At the closest view, the median difference from the 234,629,834 available, 2 cm quantised input heights is 0.015 m, the 95th percentile is 0.065 m and the maximum is 0.250 m. These figures assess display precision.
 - [Water checks](docs/estuary-water.csv) cover 109,832,257 distinct source-backed pixel centres across four display resolutions. The worst absolute difference at a centre has a 95th percentile of 0.160 m and a maximum below 0.451 m. The comparison excludes interpolated tidal pixels.
 - Across the 471 shared edges involving the new area, 751 water-line joins share both an ID and a coordinate. A further 33 OS tidal marks match by mark type and coordinate across different IDs. On the 190 km northing one high-water segment follows the edge for 8 cm. Differences in foreshore interval length (220.81 m across two edges) and water extent (0.08 m) match the uncut OS sheets. Drove Rhyne uses a common vertex within 3 cm of its original line. At Olveston Mill Rhine the source line runs to the mapped bank across the tile edge.
-- Together the two regions index 35,690 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
+- Together the two regions index 35,703 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
 
 On [Denny Island](./#place-denny_island), the 25 m check covers just four island points. A [full land comparison](docs/denny.csv) found that the 2005–06 and 2022 ground models differ by over 2 m at 1,650 of 2,128 pixels. The map now uses the 2022 terrain on the island and adjoining shore. The [source notes](SOURCES.md#denny-island) explain the selection. Both the original warning and the 25 m results remain visible.
 
@@ -112,6 +140,14 @@ At these three sites **Brook cutaways** raises a footway or a road above the exi
 
 All three need review. Of the 243 surface comparisons across the strips and approaches, 139 differ by over 2 m in 2016 or 2019. [Check the three sites](sources.html#brook-strips) and [compare surface and return measurements](SOURCES.md#three-upper-strips).
 
+## Ground at the former railway
+
+[Camerton railway](./#source-osm_w1082556578) · [Camerton steps](./#source-osm_w111761202) · [Wooden footway](./#source-osm_w40391248)
+
+Select EA or OS and move along the river with the distance slider. The three profiles compare March 2005, January 2016 and the original near mesh. At the former railway, 60 of 97 EA positions differ from the 2016 terrain by over 2 m. The original surface closely follows the January 2019 terrain. No paired position on this line differs by over 2 m between 2005 and 2016.
+
+At close range use the year buttons on the railway card or **Layers → Camerton railway**. The two fitted views change a short strip of ground inside the mapped river. A gold outline marks the fit. A thin cream line follows the mapped railway axis. Its width is for legibility. Choose **Original** to restore the default terrain. The other two crossings keep their original terrain. All three bridge heights remain unconfirmed. Steep transitions at the outline are a consequence of blending two surfaces. See the [profile comparisons](sources.html#cam-ground) and [checks for each view](docs/cam-views.csv).
+
 ## Midford Brook Viaduct
 
 [Open the A36 viaduct](./#place-midford_viaduct) southeast of Bath. Look through the sixth of the eleven arches to find Midford Brook. The viaduct crosses a grid line. Its north and south approaches stay on the map when the stonework appears. Turn off **Landmark models** to see the original road plan, or click the viaduct for its survey comparison.
@@ -120,14 +156,24 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 96,006 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
-- At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
-- At [Bath Abbey](./#place-bath_abbey), look for the recessed end windows, the pierced stonework above the north clock and the small pitched roof beside the south transept. Across the same 2,054 cells as the preceding model, the median error fell from 0.328 m to 0.230 m. The count over 2 m rose from 591 to 606. The Abbey remains under review.
+- At [Bristol Cathedral](./#place-bristol_cathedral), look along College Green for the clock, four-light windows and pierced stone rail. Compare the south transept roof with the taller crossing using **Ground and roof edges**. Nine of 19 paired peak checks still exceed 2 m.
+- At [Bath Abbey](./#place-bath_abbey), look along the two projecting choir aisles from the east. Open the ground and roof checks for the remaining gaps. The extensions cover 13 of 39 missing high cells in the original plan. The number of errors above 2 m fell from 609 to 608 at the original 2,059 locations. Nine of the 25 additional locations exceed 2 m. The full surface and 12 of the 18 height controls still need review.
+- At [Cabot Tower](./#place-cabot_tower), look for the four iron arches above the upper railing. The 3D distance check for the fittings is separate from the two-date surface. All 26 of the 39 cells that exceeded 2 m still require review.
+- At [SS Great Britain](./#place-ss_great_britain), look for the glazed stern and the round skylight ahead of the wheel. Open **Layers** and toggle **Ship platform · April 2024** to compare the high surface beside the ship with the earlier quay. The [four flights](SOURCES.md#ss-great-britain) disagree here. **Rivers, canals & tidal water** controls the thin film on the dry dock.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [latest three edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [eight detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the earlier scenes identified by their hashes in the table. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+
+### Where the landmark heights disagree
+
+[Cabot Tower](./#height-cabot_tower) · [Bath Abbey](./#height-bath_abbey) · [Bristol Cathedral](./#height-bristol_cathedral) · [SS Great Britain](./#height-ss_great_britain) · [Clifton Suspension Bridge](./#height-clifton_suspension_bridge)
+
+Choose a square in the plan to see the model top and the two survey differences. The pin follows the selected square in 3D. Choose **Now within** or **Now outside** where available, then step through the changes with the arrows. The plan faces north even when you turn the model.
+
+The [five-site comparison](docs/height-review.csv) holds the same 11,410 centres as revision `2b63ecaa`. Both surveys cover 11,323 of them. At the ship, five centres moved within 2 m on both dates and one moved outside. At Clifton the opposite happened. The footways agree more closely with the adjacent road in four flights, but the bridge has four more exceptions overall. No site changed its pass or review status. See the [survey notes](SOURCES.md#five-places-on-the-same-grid) before using these heights.
 
 ## Inspecting water and ground surveys
 
@@ -139,6 +185,14 @@ Select a river, stream or pond in a detailed view. Open **Water pixel** to see t
 - [Ground checks](docs/ground-checks.csv) compare four mesh resolutions at 12,299 field observations in 80 squares. The 211 near-view differences above 2 m all belong to one 2006 survey at [Beachley](./sources.html#beachley). The model keeps the airborne elevations and identifies the conflict.
 
 The [methods and coverage](SOURCES.md#water-locations-on-two-dates) explain what a comparison can establish, how the files are selected, and why point returns are listed separately.
+
+### Reading intermittent water and terrain differences
+
+Short blue dashes mark [57 intermittent water areas](docs/intermittent.csv) in detailed views. The mapped edge stays in place when the symbol changes. Select an area to see the source. A match to an OS outline is an inference. The marks give no date for a flood or dry period. Try [an inferred match near Chippenham](./#source-osm_w1184477842) and open the water layer to inspect its outline. Both the OS ID and its linked OSM ID lead to the mapped area.
+
+In **b_15_8** near Chippenham, for example, the two survey grids agree within 2 m at all 4,785 paired water positions. Compare each with the composite terrain used by the model and 1,432 differ from at least one grid by over 2 m. Select a pond and compare **Water pixel** with **Check the terrain used for this section**. The first compares the two surveys. The second compares the composite with both surveys.
+
+The original 969 sections for review remain. The [composite check](docs/terrain-input.csv) adds 11 sections in eight squares. At 3,005 individual positions the composite differs from both surveys by over 2 m. The inspector flags these positions separately. [Methods, map sources and limits](sources.html#terrain-input). Check the published records offline with `node tools/check-water-inputs.mjs`.
 
 ## Water infrastructure
 
@@ -175,12 +229,22 @@ While viewing Saltford, clear **Saltford 2014** to reveal the January 2019 terra
 
 | [Saltford evidence](landmarks/saltford_works/evidence.json) | Paired 1 m cells | Median difference | Above 2 m |
 | --- | ---: | ---: | ---: |
-| Full scene | 26,230 | 0.283 m | 23.98% |
+| Full scene | 26,245 | 0.281 m | 23.91% |
 | Fixed basin structures | 16,985 | 0.252 m | 1.61% |
-| Building exteriors | 4,845 | 0.718 m | 41.88% |
+| Building exteriors | 4,860 | 0.608 m | 41.44% |
 | Western addition alone | 1,284 | 7.199 m | 100% |
-| Other buildings | 3,561 | 0.173 m | 20.92% |
+| Other buildings | 3,576 | 0.148 m | 20.41% |
 | Later bridge and approaches | 1,397 | 2.978 m | 76.02% |
+
+Select a building, basin rim, bridge or earlier surface to inspect [65 separate checks](docs/saltford-parts.csv). With all layers enabled, the highest visible part owns each metre centre exactly once. Of the 38 basin structures, 33 meet both height thresholds on their paired samples. Five of these 33 have pairs for less than half of their visible metre centres. Two more basins with this coverage gap exceed the error thresholds. The panel shows the paired fraction before any expanded notes. Ten of 24 building groups meet both. The bridge and the two earlier surfaces need review. The site-wide result includes them all. A mismatch in the geometry or instance order disables the individual check.
+
+Select **Building 5** near the north side or **Building 16** near the southeast corner. Expand **Roof section and two survey dates** to compare the main slopes. The ridges use fits to the December 2014 and January 2019 surveys. Building 5 also has a cross gable and a high feature. Building 16 has a lower wing. Exact eaves positions, openings and finishes are inferred.
+
+At the same 242 positions across both roofs, differences above 2 m fell from 63 to 42. The eaves add 15 positions, six above 2 m. With those included, Building 5 has 22 differences above 2 m in 139 pairs and Building 16 has 26 in 118 pairs. These results do not resolve discrepancies at the western addition, bridge or earlier surfaces.
+
+Find the [west basin](./#source-osm_w860506530) or the [east basin](./#source-osm_w860506531) by its mapped ID. These two anchors supplement the water search. Neither adds a water measurement. Of 3,003 exposed squares on the inferred planes, 1,514 have a December 2014 first-return median within 0.50 m of the fitted plane, 101 have a larger difference and 1,388 lack a retained return that year. The separate surface comparison pairs January 2019 with 2014 in 2,610 squares and with 2005 in the other 393.
+
+Select either of those basins and expand **Cross-arm direction on two dates**. The 3D arms retain the January 2019 alignments when switching surfaces. The west arm has different fitted axes on the two dates, about 44.5° apart. The east difference is about 1.3°. These static observations do not establish operating state or current position. Of 38 perimeter reference heights, four are fitted and 34 are inferred.
 
 ### Netham
 
@@ -202,11 +266,15 @@ The full scene compares the top visible triangle at each paired location. The se
 
 Select [Clifton Suspension Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_suspension_bridge) or [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-pulteney_bridge) from search or the expanded map. Click a model for EA survey dates, results at individual locations and a link to the earlier crossing profile. Switch **Landmark models & evidence** off to inspect the original buildings and spans. **Weirs & locks** independently controls the three mapped bands at Pulteney.
 
+At Clifton, click the deck or a tower and open **Across the gorge · four flights**. Pick a survey date. Move the slider, use the arrow keys or tap the plot to inspect a five-metre interval from Leigh Woods towards Clifton. The curves show the fitted road and chain above the terrain. The coloured lines below them mark the horizontal extent of mapped water and inferred banks. Each column divides the first returns into those below 76 m, those between 79 and 82 m and the remainder. Changing the date updates the counts while the model stays fixed. The verified bridge hides three inferred tree symbols inside the Clifton abutment. Switch off landmark models to restore them. Heights refer to Ordnance Datum Newlyn. No measured tide or navigational clearance is available here.
+
+The tower tests, road strip and whole bridge answer different questions. Compare the two control areas with the broader test, which retains ground and river returns. In January 2019, 412 of the 929 central cells have first returns both below 76 m and in the road band. In September 2021 the count is 106. Choosing points by height can make the deck look much more accurate than the full comparison.
+
 The [landmark catalogue](landmarks.json) locates each editable assembly in the same grid as the ordinary buildings. Its pose is embedded in the scene. A tile version mismatch cancels the claims for the entire landmark. The viewer keeps the ordinary buildings and crossing geometry visible until the replacement loads, and restores them on exit or failure.
 
 | Bridge | Evidence and limitations |
 | --- | --- |
-| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The full bridge surface fails the height check. Returns under the deck and between thin elements are included. |
+| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The bridge as a whole fails. Of 3,830 paired positions, 1,871 exceed 2 m. The median error is 1.795 m. The two surveys disagree by over 4 m at 1,374 of those positions. Another 20 lack a 2019 observation. |
 | [Pulteney](landmarks/pulteney_bridge/evidence.json) | Of 1,160 paired surface locations, 11.12% differ by more than 2 m. The eastern terrace and narrow adjoining roof require review. |
 
 See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.
@@ -217,15 +285,21 @@ Search for each name below. The landmark switch also shows the original building
 
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
-| [Bristol Cathedral](./#place-bristol_cathedral) | 3,348 | 0.089 m | 19.41% | 1.858 m |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,380 | 0.086 m | 20.21% | 1.858 m |
 | [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
-| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
-| [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
+| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,951 | 0.195 m | 9.45% | 0.293 m |
+| [SS Great Britain](./#place-ss_great_britain) | 1,990 | 0.393 m | 18.79% | 0.778 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
-The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills passes by a small margin when all missing positions count as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+The larger error of two dates counts at every paired position. The last column compares a declared reference height with the measured 95th percentile in each area. Select a landmark and expand **height checks** to see the reference height, the grid sampled from the actual model, and the observations from each survey. A narrow spire can rise above the sampled grid maximum. **Cabot Tower needs review on both tests.** Wills passes by a small margin when all missing positions count as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+
+### Temple Meads roofs
+
+Open [Bristol Temple Meads](./#place-bristol_temple_meads) and look along the tracks. Six pitched strips follow the platforms. The flat roof east of the main shed begins beyond the lower ridge. Look across the north end for the step between the two roof levels. [Station evidence](landmarks/bristol_temple_meads/evidence.json) distinguishes fitted surfaces from interpreted details.
+
+At the same 26,939 metre cells, 486 moved within 2 m of both surveys and 28 moved outside that limit. The west eaves add 12 cells, six of them outside tolerance. The 2005 and 2019 measurements disagree by more than 4 m at 470 positions. All remain in the comparison.
 
 ### Temple Gate
 
@@ -249,7 +323,7 @@ Choose a location in search or on the expanded map. The **Landmark models & evid
 
 | Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
 | --- | ---: | ---: | ---: | --- |
-| [Bath Abbey](./#place-bath_abbey) | 2,059 | 0.234 m | 29.58% | The complete surface and 12 of 18 paired controls need review. |
+| [Bath Abbey](./#place-bath_abbey) | 2,084 | 0.247 m | 29.61% | The complete surface and 12 of 18 paired controls need review. |
 | [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,598 | 0.537 m | 21.32% | Pool levels and the York Street arch underside are estimates. |
 | [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
 | [The Circus](./#place-the_circus) | 6,397 | 0.346 m | 15.40% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
@@ -375,6 +449,12 @@ node tools/check-reports.mjs
 node tools/check-works.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
+node tools/check-station.mjs
+node tools/check-saltford.mjs
+node tools/check-abbey.mjs
+node tools/check-cabot.mjs
+node tools/check-cathedral.mjs
+node tools/check-ship.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check

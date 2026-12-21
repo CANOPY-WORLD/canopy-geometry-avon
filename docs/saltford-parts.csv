@@ -1,0 +1,66 @@
+id,part,name,basis,cells,paired,primary2014,fallback2005,median_m,over2,percent,result,dates_over4,cells_with_2014_first,within_half_2014,cells_with_2019_first,within_half_2019
+os_1a95388db04b4c47b31c903ed4179ca6,buildings,Building 3,fitted,30,30,30,0,0.073,4,13.33333,within,0,22,18,26,25
+os_a85747cf698c4709a18e814bc86b2f14,buildings,Building 5,fitted,139,139,139,0,0.15215,22,15.82734,within,0,120,94,134,112
+os_ec3e08efb6e34428b33cb7a4ed3daa9f,buildings,Building 7,fitted,64,64,64,0,0.303,8,12.5,within,0,59,51,47,41
+osm_w1176471812,buildings,Building 16,fitted,118,118,118,0,0.08988,26,22.0339,within,7,102,82,117,99
+osm_w1176471813,buildings,Building 17,fitted,41,41,41,0,0.287,8,19.5122,within,0,33,26,41,32
+osm_w1176471815,buildings,Low gabled range,fitted,94,94,94,0,0.17462,16,17.02128,within,2,87,74,78,67
+osm_w1176471816,buildings,Building 19,inferred,108,108,108,0,1.68,25,23.14815,review,0,92,14,89,19
+osm_w127724694,buildings,Office roofs,fitted,2307,2307,2307,0,0.09608,364,15.77807,within,23,2117,1813,2284,1993
+osm_w860506551,buildings,Tall central roof,fitted,271,271,271,0,0.53509,79,29.15129,review,23,246,150,199,121
+osm_w1529156759,extension,Later western building,inferred,1284,1284,1284,0,7.19906,1284,100.0,review,0,1087,0,1245,0
+os_15194af7ccd14e1aa3debb3ed40d18d6,buildings,Building 2,inferred,30,30,30,0,3.049,22,73.33333,review,16,27,0,29,0
+os_313c3f3cdb6345dcb271e4d513d5d9ab,buildings,Building 4,inferred,38,38,38,0,7.279,32,84.21053,review,26,31,0,31,0
+os_b47eacdbca844d14bebff1caddfc1e3d,buildings,Building 6,inferred,45,45,45,0,6.966,41,91.11111,review,34,33,1,36,0
+osm_w1176471802,buildings,Building 8,inferred,15,15,15,0,1.273,5,33.33333,review,3,14,10,14,9
+osm_w1176471803,buildings,Building 9,fitted,30,30,30,0,0.1025,9,30.0,review,0,27,17,29,18
+osm_w1176471806,buildings,Building 10,fitted,12,12,12,0,1.827,5,41.66667,review,0,12,4,12,9
+osm_w1176471808,buildings,Building 12,fitted,21,21,21,0,0.272,0,0.0,within,0,21,18,21,18
+osm_w1176471810,buildings,Building 14,inferred,16,16,16,0,2.678,9,56.25,review,0,15,2,16,3
+osm_w1176471811,buildings,Building 15,fitted,18,18,18,0,0.621,6,33.33333,review,0,17,10,18,14
+osm_w1529156749,buildings,Building 21,inferred,42,42,42,0,2.468,33,78.57143,review,0,37,7,29,10
+ov_65ef79251cca4f3f87fd7e1bdf318461,buildings,Building 24,inferred,35,35,35,0,1.233,13,37.14286,review,3,30,13,35,21
+os_0da41e58497e4bcca3d9236aff25c6ec,buildings,Building 1,fitted,77,77,77,0,0.251,0,0.0,within,0,63,54,74,61
+osm_w1176471807,buildings,Building 11,fitted,18,18,18,0,0.223,1,5.55556,within,0,18,13,18,12
+osm_w1176471809,buildings,Building 13,fitted,7,7,7,0,0.295,2,28.57143,review,0,7,5,7,4
+osm_w860506530,fixed,Circular structure 21,fitted rim,136,136,126,10,2.187,74,54.41176,review,17,90,23,119,85
+osm_w860506531,fixed,Circular structure 22,fitted rim,108,108,104,4,3.707,75,69.44444,review,21,94,45,104,54
+osm_w860506533,fixed,Circular structure 23,inferred rim,242,110,110,0,0.657,2,1.81818,within,0,98,35,90,28
+osm_w860506534,fixed,Circular structure 24,inferred rim,240,111,111,0,0.475,1,0.9009,within,0,98,51,79,43
+osm_w860506535,fixed,Circular structure 25,inferred rim,240,154,154,0,0.897,1,0.64935,within,0,93,16,103,14
+osm_w860506536,fixed,Circular structure 26,inferred rim,243,183,183,0,0.467,2,1.0929,within,0,148,71,93,71
+osm_w860506537,fixed,Circular structure 27,inferred rim,239,112,112,0,0.39,2,1.78571,within,0,142,87,82,62
+osm_w860506538,fixed,Circular structure 28,inferred rim,240,102,102,0,0.515,1,0.98039,within,0,136,51,81,41
+osm_w860506539,fixed,Circular structure 29,fitted rim,624,81,81,0,1.237,13,16.04938,review,0,135,30,93,47
+osm_w860506540,fixed,Circular structure 30,fitted rim,624,90,89,1,1.457,19,21.11111,review,0,142,33,115,53
+osm_w860506541,fixed,Circular structure 31,inferred rim,134,66,66,0,0.9615,8,12.12121,within,8,64,11,42,13
+osm_w860506542,fixed,Circular structure 32,inferred rim,132,102,102,0,0.88,0,0.0,within,0,64,24,44,22
+osm_w860506543,fixed,Circular structure 33,inferred rim,133,109,109,0,0.94196,3,2.75229,within,0,57,24,47,22
+osm_w860506544,fixed,Circular structure 34,inferred rim,134,111,111,0,0.734,1,0.9009,within,0,71,31,49,24
+osm_w860506545,fixed,Circular structure 35,inferred rim,134,102,102,0,0.77074,0,0.0,within,0,62,26,49,29
+osm_w860506546,fixed,Circular structure 36,inferred rim,134,134,134,0,0.934,0,0.0,within,0,65,24,66,28
+osm_w860506547,fixed,Circular structure 37,inferred rim,133,133,133,0,0.954,1,0.75188,within,0,62,24,58,24
+osm_w860506548,fixed,Circular structure 38,inferred rim,135,127,127,0,1.00313,0,0.0,review,0,65,24,50,23
+osm_w860506510,fixed,Circular structure 1,inferred rim,748,748,748,0,0.23784,0,0.0,within,0,672,666,665,658
+osm_w860506511,fixed,Circular structure 2,inferred rim,744,744,744,0,0.28397,0,0.0,within,0,653,645,681,675
+osm_w860506512,fixed,Circular structure 3,inferred rim,744,744,744,0,0.22228,4,0.53763,within,0,684,671,657,651
+osm_w860506513,fixed,Circular structure 4,inferred rim,749,749,749,0,0.26338,0,0.0,within,0,668,662,680,674
+osm_w860506514,fixed,Circular structure 5,inferred rim,746,746,746,0,0.281,0,0.0,within,0,652,639,676,668
+osm_w860506515,fixed,Circular structure 6,inferred rim,745,745,745,0,0.24634,0,0.0,within,0,667,662,683,677
+osm_w860506516,fixed,Circular structure 7,inferred rim,746,746,746,0,0.31296,0,0.0,within,0,633,626,697,692
+osm_w860506517,fixed,Circular structure 8,inferred rim,745,745,745,0,0.25315,0,0.0,within,0,638,629,695,687
+osm_w860506518,fixed,Circular structure 9,inferred rim,744,744,744,0,0.38531,5,0.67204,within,0,656,630,644,630
+osm_w860506519,fixed,Circular structure 10,inferred rim,746,746,746,0,0.19029,8,1.07239,within,0,655,642,701,696
+osm_w860506520,fixed,Circular structure 11,inferred rim,749,749,749,0,0.28882,7,0.93458,within,0,657,639,602,592
+osm_w860506521,fixed,Circular structure 12,inferred rim,734,734,734,0,0.2581,8,1.08992,within,0,648,629,700,689
+osm_w860506522,fixed,Circular structure 13,inferred rim,748,748,748,0,0.24856,0,0.0,within,0,654,645,597,590
+osm_w860506523,fixed,Circular structure 14,inferred rim,747,747,747,0,0.29118,5,0.66934,within,0,665,652,673,668
+osm_w860506524,fixed,Circular structure 15,inferred rim,747,747,747,0,0.23436,6,0.80321,within,0,697,684,597,592
+osm_w860506525,fixed,Circular structure 16,inferred rim,747,747,747,0,0.19532,14,1.87416,within,3,641,632,630,623
+osm_w860506526,fixed,Circular structure 17,inferred rim,746,746,746,0,0.14222,0,0.0,within,0,638,635,639,635
+osm_w860506527,fixed,Circular structure 18,inferred rim,749,749,749,0,0.20117,14,1.86916,within,14,662,653,616,603
+osm_w860506528,fixed,Circular structure 19,inferred rim,744,744,744,0,0.13854,0,0.0,within,0,706,704,692,690
+osm_w860506529,fixed,Circular structure 20,inferred rim,746,746,746,0,0.185,0,0.0,within,0,658,651,607,604
+osm_w860506530,archive,West basin · earlier surface,inferred plane from December 2014 returns,1487,1487,1330,157,7.57,1446,97.24277,review,1256,693,610,1209,34
+osm_w860506531,archive,East basin · earlier surface,inferred plane from December 2014 returns,1516,1516,1280,236,8.02,1478,97.4934,review,1227,922,904,1486,27
+SaltfordBridge,bridge,Bridge and footwalk,inferred,1569,1397,1397,0,2.97808,1062,76.02004,review,214,1191,58,1219,57

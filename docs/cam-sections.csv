@@ -1,0 +1,12 @@
+way,tile,name,mode,n,median,above,max,earlyMed,earlyOver,single2016,single2019,incompatible,aboveAndMixed,aboveAndNear,aboveAndGroundNear,intersects,shared
+osm_w1082556578,b_-8_-9,Camerton & Limpley Stoke Railway,optional estimate,38,8.19745,32,12.57361,2.81485,22,19,31,22,14,20,16,R14,3
+osm_w111761202,b_-8_-9,Footbridge 111761202,optional estimate,16,1.99,8,8.407,0.85927,4,1,7,6,6,8,1,,0
+osm_w1453656521,b_-7_-12,Frome Road footway,upper only,45,1.91672,22,16.4215,1.44726,17,0,22,17,18,19,9,,0
+osm_w189103937,b_-9_-9,Mill Lane,cutaway,82,0.49666,24,14.33318,0.17058,3,0,24,20,13,19,17,R11 R12,4
+osm_w189103953,b_-7_-8,Stoneage Lane,upper only,88,0.30275,27,9.7334,0.08761,4,0,27,22,18,27,17,,0
+osm_w222348665,b_-11_-9,Goosard Lane,cutaway,36,11.36808,33,14.40194,0.20554,11,7,33,33,26,29,29,R10,7
+osm_w236061946,b_-8_-9,Camerton Hill,cutaway,80,0.06765,5,6.97319,0.10145,0,0,5,2,4,5,5,R13,7
+osm_w39442774,b_-6_-8,Withyditch Lane,upper only,110,9.95265,90,23.55034,0.13831,18,8,90,83,74,77,32,,0
+osm_w40391248,b_-3_-7,Footbridge 40391248,optional estimate,35,3.1109,21,10.88143,0.14715,2,0,21,16,17,20,18,,0
+osm_w518403477,b_-14_-9,A37 over Cam Brook,cutaway,86,0.05093,0,1.96847,0.10466,0,0,0,0,0,0,0,R02,9
+osm_w79552544,b_-5_-11,Wellow Brook road crossing,cutaway,63,0.56437,18,8.82988,0.38431,9,5,17,11,9,12,11,R15,5

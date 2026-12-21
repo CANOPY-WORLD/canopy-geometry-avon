@@ -1,23 +1,32 @@
+import {soilActive,startSoil,soilPoint,planSoil} from './soil-view.js?v=avon-soils-v21';
+import {camFitTiles,woodHeight} from './cam-spans.js?v=avon-soils-v21';
+import {nearbyChecks,syncSpans} from './reach-view.js?v=avon-soils-v21';
+import {syncLines,lineCard,linePeers} from './bank-lines.js?v=avon-lines-v20';
+import {roadFits,roadFit,roadCard,syncRoads} from './road-fits.js?v=avon-profiles-v17';
+import {joinCard,syncJoins} from './bridge-water.js?v=avon-banks-v16';
+import {camStatus,railId} from './cam-profiles.js?v=avon-soils-v21';
+import {camTile,camWeight} from './cam-history.js?v=avon-soils-v21';
+import {bankNote} from './tidal-banks.js?v=avon-tides-v03';
 import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
-import {openings,brookNote} from './openings.js?v=avon-lanes2';
-import {section as brookSection} from './brook-cut.js?v=avon-lanes2';
-import {design} from './design.mjs';
-import {mapContext} from './context.mjs?v=avon-atlas-e51129ece9-v02';
-import {loadCatalogue} from './landmarks.js?v=avon-midford1';
-import {markEvidence} from './proof.js?v=avon-atlas-e51129ece9-v02';
+import {openings,brookNote} from './openings.js?v=avon-soils-v21';
+import {section as brookSection} from './brook-cut.js?v=avon-soils-v21';
+import {design} from './design.mjs?v=avon-clifton-c3';
+import {mapContext} from './context.mjs?v=avon-tides-v03';
+import {loadCatalogue} from './landmarks.js?v=avon-heights-d1';
+import {markEvidence} from './proof.js?v=avon-heights-d1';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
-import {inspectHouse} from './buildings.js?v=avon-atlas-e51129ece9-v02';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
+import {inspectHouse} from './buildings.js?v=avon-tides-v03';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-lanes2';
-import {verified, loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
-import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain,nearAlignment} from './drape.js?v=avon-soils-v21';
+import {verified, loadModule} from './source.js?v=avon-tides-v03';
+import {terrainNotes,showWaterCheck,fragmentNotice,seasonalNotice} from './survey.js?v=avon-lines-v20';
 import {createBlend} from './blend.js?v=avon-estuary21';
-import {createSheets} from './sheets.js?v=avon-atlas-e51129ece9-v02';
-import {overview} from './overview.js?v=avon-atlas-e51129ece9-v02';
+import {createSheets} from './sheets.js?v=avon-tides-v03';
+import {overview} from './overview.js?v=avon-soils-v21';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-atlas-e51129ece9-v02';
+import {drawPins} from './overview.js?v=avon-soils-v21';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -73,6 +82,8 @@ export async function openCity(meta, onView, choose) {
   }
 
   const deckClaims=new Map();
+  // Only these three inferred crowns intersect the east abutment.
+  const cliftonCanopies=[[62.5,-357.5],[58.5,-385.5],[47.5,-368.5]];
   const crossingsByTile=new Map();
   let current;
   async function loadLandmarks(){
@@ -125,6 +136,7 @@ export async function openCity(meta, onView, choose) {
   }
   function sectionShown(part) {
     const visible=$('layers').querySelector('[value="'+part.markLayer+'"]').checked;
+    if(part.section==='Ship2024')return visible&&$('shipApril').checked;
     return visible&&(part.section!=='Saltford2014'||$('saltfordEarlier').checked);
   }
   function install(job, payload) {
@@ -136,6 +148,7 @@ export async function openCity(meta, onView, choose) {
       node.userData.mark=job;
     }
     node.userData.street=payload.street;
+    if(payload.street)node.userData.detailsSha=job.details?.sha;
     if(payload.profiles){
       node.userData.profiles=payload.profiles;
       node.userData.precise=payload.precise;
@@ -209,6 +222,7 @@ export async function openCity(meta, onView, choose) {
         if (data.error) throw Error(data.error);
         install(job,data);
       } catch (error) {
+        canvas.dataset.lastTileIssue=job.key+' · '+String(error?.message||error).slice(0,190);
         failed.add(job.key);
         console.warn(job.key,error);
       }
@@ -225,7 +239,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-atlas-e51129ece9-v02',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-soils-v21',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = ({data}) => {
           if(data.atlasNotice)atlasNotice(data.atlasNotice);
@@ -269,8 +283,11 @@ export async function openCity(meta, onView, choose) {
     $('showLayers').setAttribute('aria-expanded',String(!p.hidden));
     if(!p.hidden)$('probe').hidden=true;
   };
-  $('layers').onchange=()=>{
+  $('layers').onchange=e=>{
     updateLayers();
+    // A direct source link can switch on a layer before the first camera bounds exist.
+    // Selection schedules the first plan with these settings.
+    if(!view)return;
     plan();
     for(const node of loaded.values())for(const mesh of node.children){
       if(mesh.userData.markLayer)mesh.visible=sectionShown(mesh.userData);
@@ -281,10 +298,17 @@ export async function openCity(meta, onView, choose) {
         mesh.visible=$('layers').querySelector('[value="bridge"]').checked&&(!layer||$('layers').querySelector('[value="'+layer+'"]').checked);
       }
     }
-    $('probe').hidden=true;
+    const keep=e?.detail?.camFit&&$('observed').querySelector('[data-candidate]')&&!$('observed').querySelector('[data-picked-cam]')||
+      e?.detail?.bridgeWater&&$('observed').querySelector('[data-bridge-water]')||
+      e?.detail?.showRoadFit&&$('observed').querySelector('[data-road-profile]')||
+      e?.detail?.bankLines&&$('observed').querySelector('[data-bank-line]');
+    if(!keep&&(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile')))$('probe').hidden=true;
     draw();
   };
-  $('closeProbe').onclick=()=>$('probe').hidden=true;
+  $('closeProbe').onclick=()=>{
+    $('probe').hidden=true;
+    $('sampleLocator').hidden=true;
+  };
   $('topView').onclick=()=>{
     stopZoom();
     camera.position.set(0,-.01,1).normalize().multiplyScalar(14000).add(target);
@@ -364,16 +388,33 @@ export async function openCity(meta, onView, choose) {
       targetBox.append(note);
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
+    soilPoint(targetBox,x,y);
     const cell=cells.get(tileID),audit=cell?.survey;
+    const waterJoin=matches.find(m=>m.code.startsWith('fit_water_'));
+    if(waterJoin||span)joinCard(targetBox,waterJoin?.code||span);
+    if(span)roadCard(targetBox,span,[x,y]);
     const brook=openings[tileID];
     const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
-    if(brook?.companion?.parts.includes(span)){
+    const onCam=tileID===camTile&&camWeight(x-d.e-500,y-d.n-500)>0;
+    if(onCam){
+      info.dataset.camEast=String(x);info.dataset.camNorth=String(y);
+      $('elevation').textContent=h.toFixed(2)+' m ODN · '+(d.camYear?d.camYear+' fitted ground':'original ground');
+      brookNote(targetBox,railId,false);
+    }else if(brook?.companion?.parts.includes(span)){
       brookNote(targetBox,brook.companion.id,!!d.brook);
     }else if(inspectBrook&&inspectBrook.r<4.6&&(!span||span===brook.id)){
       if(inspectBrook.r<2.7)$('elevation').textContent=h.toFixed(2)+(brook.steps?' m ODN · original ground':' m ODN · inferred cutaway');
       brookNote(targetBox,brook.id,true);
     }else if(brook&&(span===brook.id||matches.some(m=>m.code===brook.id)))brookNote(targetBox,brook.id,!!d.brook);
     else for(const m of matches)if(m.code.startsWith('osm_')&&brookNote(targetBox,m.code,false))break;
+    if(targetBox.querySelector('[data-candidate]'))info.dataset.pickedCam='true';
+    if(d.camWood&&woodHeight(x-d.e-500,y-d.n-500).weight>0){
+      $('elevation').textContent=h.toFixed(2)+' m ODN · 2016 ground fit';
+      if(!targetBox.querySelector('[data-candidate]'))brookNote(targetBox,'osm_w40391248',false);
+      info.dataset.pickedCam='true';
+    }
+    if(span)nearbyChecks(targetBox,span);
+    else for(const match of matches)if(match.fragment)nearbyChecks(targetBox,match.code,match.fragment);
     const denny=tileID==='b_-31_14'||tileID==='b_-31_15';
     if(cell?.estuary){
       const i=Math.max(0,Math.min(999,Math.floor(x-d.e)));
@@ -402,7 +443,7 @@ export async function openCity(meta, onView, choose) {
       water.textContent='Estuary extension. No measured depth or tide stage is provided.';
       targetBox.append(water);
     }
-    showWaterCheck(targetBox,cell,x-d.e,y-d.n,meta.surveySheets,verified);
+    showWaterCheck(targetBox,cell,x-d.e,y-d.n,meta.surveySheets,verified,nearAlignment(d,x,y));
     if(audit){
       const item=document.createElement('details'),summary=document.createElement('summary');
       item.className='survey-check';item.dataset.tile=tileID;
@@ -413,7 +454,9 @@ export async function openCity(meta, onView, choose) {
       if(cell?.estuary){
         add('Dry-land stations only. The two surfaces have separate survey dates. Coastal heights can vary.');
         if(audit.support==='limited')add('Sparse paired observations. Tile-wide accuracy remains uncertain.');
-      }else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      }else if(d.camWood)add('The optional ground fit near the wooden footway is excluded from tile-wide checks.');
+      else if(onCam)add('Tile-wide checks use the EA 2022 bare-ground composite. Local fits use the dates on the chart.');
+      else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
       if(audit.n){
         add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
         if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
@@ -435,7 +478,7 @@ export async function openCity(meta, onView, choose) {
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }
-    if(span){
+    if(span&&!roadFit(span)){
       const note=document.createElement('div');
       note.textContent='Inferred deck · approx. '+deckHeight.toFixed(1)+' m ODN';
       targetBox.append(note);
@@ -447,7 +490,7 @@ export async function openCity(meta, onView, choose) {
         state.textContent='Disused crossing. Access is unconfirmed.';targetBox.append(state);
       }
     }
-    for(const {title,provider,style,code,fragment} of matches){
+    for(const {title,provider,style,code,fragment,lineKey} of matches){
       if(code.startsWith('defra_')){
         renderReport(targetBox,code,meta.hydro.reported);
         continue;
@@ -457,11 +500,15 @@ export async function openCity(meta, onView, choose) {
       citation.textContent=provider;block.append(citation);targetBox.append(block);
       if(Object.hasOwn(meta.hydro.reported.byOutline,code))renderReport(block,code,meta.hydro.reported);
       pondNotice(block,code,meta.hydro);
+      seasonalNotice(block,code);
+      bankNote(block,code);
       traceNotice(block,code,meta.hydro);
       flowNotice(block,code,meta.hydro);
       fragmentNotice(block,cell,fragment);
+      if(lineKey)lineCard(targetBox,lineKey);
     }
     $('probe').hidden=false;
+    if(soilActive()||waterJoin||span||matches.some(r=>r.lineKey)){$('probe').scrollTop=0;draw()}
     if(!$('layers').hidden)$('showLayers').click();
   });
 
@@ -485,6 +532,10 @@ export async function openCity(meta, onView, choose) {
       }).finally(() => { opening = null; draw(); });
   }
 
+  function nearCamRail(){
+    return !view.regional&&view.span<1450&&Math.hypot(target.x+11528.578,target.y+12109.163)<Math.max(92,view.span*.72);
+  }
+
   function plan() {
     const queue = [];
     const visible = visibleCells(meta.cells,view.corners);
@@ -504,7 +555,9 @@ export async function openCity(meta, onView, choose) {
       }
     }
     canvas.dataset.terrain=visible.filter(c=>c.terrain).length;
-    sheets.update(view.span < view.far && view.span > view.limit*.48 ? visible.filter(c=>c.terrain) : []);
+    planSoil(view.regional,view.span<1450?visible.filter(c=>c.inside&&
+      Math.hypot(c.x*1000-3500-target.x,c.y*1000-3500-target.y)<1500).map(c=>c.id):[]);
+    sheets.update(!soilActive() && view.span < view.far && view.span > view.limit*.48 ? visible.filter(c=>c.terrain) : []);
     if (!failed.has('overview')) loadCity();
     if (view.regional) {
       if (city) {
@@ -540,10 +593,13 @@ export async function openCity(meta, onView, choose) {
       const nearby=c.details&&view.span<=1800&&d<1750;
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
+      const camFits=spacing===2&&$('camFits').checked&&camFitTiles.has(c.id);
       const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
-      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':''),d,{
-        brook,
-        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,
+      const camYear=c.id===camTile&&spacing===2&&nearCamRail()?Number($('camView').value):0;
+      const grade=$('roadProfiles').checked?roadFits[c.id]?.id:null;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(camFits?'camfits':'')+(brook?'brook':'')+(camYear?'cam'+camYear:'')+(grade?'fitted-road':''),d,{
+        brook,camYear,camFits,roadFit:grade,linePeers:linePeers(c.id,cells),
+        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,banks:c.banks,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
 
@@ -645,6 +701,17 @@ export async function openCity(meta, onView, choose) {
       $('saltfordEarlier').disabled=!waste;
       if(saltford)canvas.dataset.saltford=waste?($('saltfordEarlier').checked?'2014':'terrain'):'off';
       else delete canvas.dataset.saltford;
+      const ship=loaded.get('ss_great_britain');
+      $('shipChoice').style.display=ship?'':'none';
+      $('shipApril').disabled=!$('layers').querySelector('[value="bridge"]').checked;
+      if(ship){
+        const shown=name=>ship.children.some(o=>o.userData.section===name&&o.visible);
+        canvas.dataset.shipPlatform=shown('Ship2024')?'2024':'quay';
+        canvas.dataset.shipWater=shown('GlassSea')?'film':'glass';
+      }else{
+        delete canvas.dataset.shipPlatform;
+        delete canvas.dataset.shipWater;
+      }
       canvas.dataset.fallbacks=[...new Set([...loaded.values()].flatMap(g=>g.children.filter(m=>m.userData.replacement&&m.visible).map(m=>m.userData.replacement)))].sort().join(',');
       canvas.dataset.unsettled=[...wanted.values()].filter(j=>loaded.get(j.key)?.userData.mode!==j.mode&&!failed.has(j.key)).length;
       canvas.dataset.replaced=[...loaded.values()].reduce((count,g)=>count+g.children.filter(o=>o.userData.replacement&&!o.visible&&loaded.has(o.userData.replacement)).length,0);
@@ -689,8 +756,35 @@ export async function openCity(meta, onView, choose) {
       // sightline preserves every projected coordinate while keeping the
       // coarse interpolation behind the loaded near terrain.
       camera.getWorldDirection(backdrop.position).multiplyScalar(920);
+      const eastBank=loaded.get('land:b_-20_7');
+      if(eastBank){
+        const matched=eastBank.userData.detailsSha==='0ad7a0ecec664f28b98c7d8ba7178a87b14a97896fa0ff809f38df4bdb6c7c86'&&
+          loaded.get('clifton_suspension_bridge')?.userData.mark?.sha==='fa81a620eda3c95c0b04420e8fb20c6edfd0cb5a18c9a1a8697e58242ebcaa81';
+        eastBank.userData.coverCanopies=matched?cliftonCanopies:undefined;
+      }
       updateProposal(view);
+      const covered=eastBank?.userData.coveredCanopies||0;
+      if(covered){
+        canvas.dataset.cliftonCanopies=String(covered);
+        if($('canopyLayer').checked)canvas.dataset.trees=String(trees-covered);
+      }else delete canvas.dataset.cliftonCanopies;
       context.update(view);
+      const locator=$('sampleLocator');
+      const anchor=$('probe').hidden?null:$('observed').querySelector('[data-locator]');
+      const pair=anchor?.dataset.locator.split(',').map(Number);
+      const surface=pair&&!view.regional&&fieldAt(...pair);
+      locator.hidden=true;
+      const tested=anchor?.dataset.heightKey;
+      const active=tested&&loaded.get(tested);
+      const matched=active?.visible&&active.userData.mark?.sha===anchor.dataset.edition;
+      if(surface&&(!tested||matched)){
+        const [x,y]=pair,z=tested?Number(anchor.dataset.modelZ):datum(surface,x,y);
+        const point=new T.Vector3(x,y,z).project(camera);
+        if(Math.abs(point.x)<=1&&Math.abs(point.y)<=1){
+          locator.style.transform='translate('+((point.x+1)*width*.5)+'px,'+((1-point.y)*height*.5)+'px)';
+          locator.hidden=false;
+        }
+      }
       blend(scene,overviewScene,displayCamera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;
       const ready = !timer && !motion && (view.regional ? !!city && sharp : !!city && complete===wanted.size);
@@ -698,7 +792,32 @@ export async function openCity(meta, onView, choose) {
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
         view.regional ? (city ? (sharp ? meta.active.toLocaleString('en-GB')+' terrain tiles · Overview' : 'Refining map…') : 'Opening overview…') :
         ready ? (cells.get(focus)?.estuary?'Estuary · outside the catchment':cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
+      const railway=loaded.get('land:'+camTile)?.children[0];
+      const rail=railway?.material?.userData?.drape;
+      camStatus(canvas,rail,nearCamRail(),ready,failed.size);
+      syncJoins(canvas,loaded,ready);
+      syncSpans(canvas,loaded,ready);
+      syncRoads(canvas,loaded,ready);
+      syncLines(canvas,loaded,ready);
+      if(!$('probe').hidden){
+        const sample=$('observed').querySelector('[data-cam-east]');
+        if(sample){
+          const key=nearCamRail()&&rail?.spacing===2?String(rail.camYear||0):'outside';
+          if(sample.dataset.camMesh!==key){
+            sample.dataset.camMesh=key;
+            let point;
+            if(key!=='outside'){
+              const {camEast,camNorth}=sample.dataset;
+              const down=new T.Raycaster(new T.Vector3(+camEast,750,-camNorth),new T.Vector3(0,-1,0));
+              point=pickTerrain(T,down,[railway])?.point;
+            }
+            $('elevation').textContent=point?point.y.toFixed(2)+' m ODN · '+(rail.camYear?rail.camYear+' fitted ground':'original ground'):'Return to the railway for this height';
+          }
+        }
+      }
       $('retry').hidden = !failed.size;
+      if(!failed.size)delete canvas.dataset.lastTileIssue;
+      $('retry').title=failed.size?[...failed].join(', '):'';
     });
   }
 
@@ -750,7 +869,7 @@ export async function openCity(meta, onView, choose) {
     view = {corners,span:Math.max(w,h),regional,limit,far:width < 700 ? 9000 : 13500};
     canvas.dataset.mode = regional ? 'overview' : 'district';
     $('layerHint').textContent=regional?'Zoom into a 3D tile for buildings and water layers.':'Click a roof for its height evidence or the ground for source IDs.';
-    for(const input of $('layers').querySelectorAll('input'))input.disabled=regional&&!['grid','border'].includes(input.value);
+    for(const input of $('layers').querySelectorAll('input'))input.disabled=regional&&!['grid','border','soil'].includes(input.value);
     if(regional)$('probe').hidden=true;
     $('whole').setAttribute('aria-pressed',String(fitting));
     onView(corners,w,h);
@@ -788,7 +907,7 @@ export async function openCity(meta, onView, choose) {
     landmark = mark;
     const delta = new T.Vector3(mark?.x ?? c.x*1000-3500,mark?.y ?? c.y*1000-3500,mark?.z ?? c.z ?? 0).sub(target);
     target.add(delta);
-    const districtZoom = Math.max(Math.min(height/2200,width/2250),
+    const districtZoom = soilActive() ? Math.min(width,height)/1340 : Math.max(Math.min(height/2200,width/2250),
       Math.max(width,height/Math.cos(.55))/(width < 700 ? 4600 : 6300));
     if (reset || mark || !initialized || view?.regional) {
       const elevation=mark?.inclination??(mark?.local?(mark.category==='bridge'?1.03:.88):.55);
@@ -870,6 +989,31 @@ export async function openCity(meta, onView, choose) {
     changed();
   });
   controls.addEventListener('end',() => changed(true));
+  // Nudge a selected point into view only on a new choice. Leave orbit and pan alone.
+  window.addEventListener('height-centre',()=>{
+    const panel=$('probe'),card=panel.querySelector('.heightReview[data-locator]');
+    if(!initialized||panel.hidden||!card||card.dataset.heightKey!==landmark?.id||view?.regional)return;
+    const [e,n]=card.dataset.locator.split(',').map(Number),z=Number(card.dataset.modelZ);
+    if(![e,n,z].every(Number.isFinite))return;
+    const p=new T.Vector3(e,n,z).project(camera);
+    const frame=canvas.getBoundingClientRect(),rect=panel.getBoundingClientRect();
+    const x=(p.x+1)*width/2,y=(1-p.y)*height/2;
+    const narrow=width<=790||innerHeight<=630;
+    const right=narrow?width-78:rect.left-frame.left-22;
+    const bottom=narrow?rect.top-frame.top-22:height-100;
+    const top=narrow?74:130;
+    const map=$('chooser').getBoundingClientRect();
+    const left=!narrow&&y>map.top-frame.top-22?map.right-frame.left+22:20;
+    if(right<=left||bottom<=top||x>=left&&x<=right&&y>=top&&y<=bottom)return;
+    const dx=x<left||x>right?x-(right+left)*.5:0;
+    const margin=Math.min(46,(bottom-top)*.5);
+    const dy=y<top?top+margin-y:y>bottom?bottom-margin-y:0;
+    const east=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
+    const offset=new T.Vector3(-east.y,east.x,0).multiplyScalar(dy/Math.cos(controls.getPolarAngle()));
+    offset.addScaledVector(east,dx).multiplyScalar(1/camera.zoom);
+    target.add(offset);camera.position.add(offset);
+    controls.update();changed(true);
+  });
   window.addEventListener('surface-ready',draw);
   let down;
   canvas.addEventListener('pointerdown',e => {
@@ -917,6 +1061,12 @@ export async function openCity(meta, onView, choose) {
     camera.position.add(delta);
     target.add(delta);
     controls.update();
+  });
+  startSoil(replan=>{
+    if(!view)return;
+    if(replan)plan();
+    for(const [id,node]of loaded)if(id.startsWith('land:'))repaint(node.children[0].material);
+    draw();
   });
   $('gridLayer').onchange = $('borderLayer').onchange = draw;
   resize();

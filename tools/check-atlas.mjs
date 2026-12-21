@@ -34,7 +34,12 @@ for(const c of status.cells){
   add(c.realm,c.realmBytes,c.realmSha);
   add(c.terrain,c.terrainBytes,c.terrainSha);
   add(c.details,c.detailsSize,c.detailsSha);
-  item(c.coast);
+  // Four small river-bend supplements are served with the viewer.
+  if(c.coast?.path==='tidal/'+c.x+'_'+c.y+'.json'){
+    assert(c.y===5 && c.x>=-18 && c.x<=-15 && c.inside);
+    const b=read(c.coast.path);
+    assert.equal(b.length,c.coast.bytes);assert.equal(sha(b),c.coast.sha);
+  }else item(c.coast);
   item(c.atlas);
   if(!c.file)continue;
   const b=houses[c.id];
