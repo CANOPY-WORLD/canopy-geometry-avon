@@ -26,25 +26,35 @@ export function maskTree(tree){
   return ()=>changes.forEach(restore=>restore());
 }
 
+// Apply reversible masks to both design edits and fixed model conflicts.
+// Positions are in the tile frame for inferred symbols, and world ENU for edits.
 export function exclusions(){
   const applied=new WeakMap();
   return (node,items)=>{
-    const old=applied.get(node);
-    if(old?.items===items)return;
+    const fixed=node.userData?.coverCanopies,old=applied.get(node);
+    if(old?.items===items&&old?.fixed===fixed)return;
     old?.restore.forEach(fn=>fn());
-    const restore=[];
-    for(const o of items){
-      if(o.kind!=='exclude')continue;
+    const restore=[],seen=new Map();
+    function hide(x,y,inferred){
       for(const mesh of node.children){
-        if(!mesh.userData.crown)continue;
+        if(!mesh.userData.crown||(inferred&&mesh.userData.street!=='canopy'))continue;
         const a=mesh.instanceMatrix.array;
         for(let i=0;i<mesh.count;i+=3){
-          if(Math.abs(node.position.x+a[i*16+12]-o.x)>.01||Math.abs(node.position.y+a[i*16+13]-o.y)>.01)continue;
+          if(Math.abs(a[i*16+12]-x)>.01||Math.abs(a[i*16+13]-y)>.01)continue;
+          if(seen.get(mesh)?.has(i))continue;
           const tree=pairTree(node,mesh,i);
-          if(tree)restore.push(maskTree(tree));
+          if(!tree)continue;
+          if(!seen.has(mesh))seen.set(mesh,new Set());
+          seen.get(mesh).add(i);
+          restore.push(maskTree(tree));
         }
       }
     }
-    applied.set(node,{items,restore});
+    if(fixed)for(const [x,y]of fixed)hide(x,y,true);
+    if(fixed||old?.fixed)node.userData.coveredCanopies=restore.length;
+    for(const o of items){
+      if(o.kind==='exclude')hide(o.x-node.position.x,o.y-node.position.y,false);
+    }
+    applied.set(node,{items,restore,fixed});
   };
 }

@@ -7,10 +7,10 @@ import {bankNote} from './tidal-banks.js?v=avon-tides-v03';
 import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
 import {openings,brookNote} from './openings.js?v=avon-cam-v15';
 import {section as brookSection} from './brook-cut.js?v=avon-cam-v15';
-import {design} from './design.mjs';
+import {design} from './design.mjs?v=avon-clifton-c3';
 import {mapContext} from './context.mjs?v=avon-tides-v03';
-import {loadCatalogue} from './landmarks.js?v=avon-ship-s1';
-import {markEvidence} from './proof.js?v=avon-ship-s1';
+import {loadCatalogue} from './landmarks.js?v=avon-clifton-c3';
+import {markEvidence} from './proof.js?v=avon-clifton-c3';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-tides-v03';
@@ -79,6 +79,8 @@ export async function openCity(meta, onView, choose) {
   }
 
   const deckClaims=new Map();
+  // Only these three inferred crowns intersect the east abutment.
+  const cliftonCanopies=[[62.5,-357.5],[58.5,-385.5],[47.5,-368.5]];
   const crossingsByTile=new Map();
   let current;
   async function loadLandmarks(){
@@ -143,6 +145,7 @@ export async function openCity(meta, onView, choose) {
       node.userData.mark=job;
     }
     node.userData.street=payload.street;
+    if(payload.street)node.userData.detailsSha=job.details?.sha;
     if(payload.profiles){
       node.userData.profiles=payload.profiles;
       node.userData.precise=payload.precise;
@@ -732,7 +735,18 @@ export async function openCity(meta, onView, choose) {
       // sightline preserves every projected coordinate while keeping the
       // coarse interpolation behind the loaded near terrain.
       camera.getWorldDirection(backdrop.position).multiplyScalar(920);
+      const eastBank=loaded.get('land:b_-20_7');
+      if(eastBank){
+        const matched=eastBank.userData.detailsSha==='0ad7a0ecec664f28b98c7d8ba7178a87b14a97896fa0ff809f38df4bdb6c7c86'&&
+          loaded.get('clifton_suspension_bridge')?.userData.mark?.sha==='473a6f855fcf2e277cb17ed8825bc9c12e0b7c0467337cb5651a63ce6e10db23';
+        eastBank.userData.coverCanopies=matched?cliftonCanopies:undefined;
+      }
       updateProposal(view);
+      const covered=eastBank?.userData.coveredCanopies||0;
+      if(covered){
+        canvas.dataset.cliftonCanopies=String(covered);
+        if($('canopyLayer').checked)canvas.dataset.trees=String(trees-covered);
+      }else delete canvas.dataset.cliftonCanopies;
       context.update(view);
       blend(scene,overviewScene,displayCamera,opacity,backdrop);
       const complete = [...wanted.values()].filter(j => loaded.get(j.key)?.userData.mode===j.mode).length;

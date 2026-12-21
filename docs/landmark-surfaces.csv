@@ -1,5 +1,5 @@
 key,previous_points,previous_over_2m,paired,median_m,over_2m,over_2m_pct,grid,controls,control_median_m,controls_over_2m,control_test,left,entered,improved,worsened,fixed_over_2m,union_points,union_over_2m,union_pct,surveys_gt4m,parts,triangles,components,tested_xy,source_bytes,shared_worsened,left_within_2m,left_over_2m
-clifton_suspension_bridge,3486,1784,3486,2.23406,1784,51.17613,review,2,0.288,0,within,0,0,2,2,1784,3486,1784,51.17613,1314,12399,163556,1,57672,1481341,2,0,0
+clifton_suspension_bridge,3486,1784,3830,1.77892,1867,48.74674,review,2,0.288,0,within,8,352,38,6,1752,3838,1875,48.85357,1374,26719,400996,1,168652,3753914,6,0,8
 pulteney_bridge,1160,129,1160,0.18525,129,11.12069,within,25,0.183,1,within,0,0,0,0,129,1160,129,11.12069,27,6270,120216,1,44466,706496,0,0,0
 bath_abbey,2054,592,2084,0.24653,617,29.60653,review,18,2.64473,12,review,4,34,29,42,605,2088,621,29.74138,283,18757,436896,1,181145,2753175,42,0,4
 roman_baths,2602,559,2598,0.53681,554,21.3241,within,14,0.415,1,within,6,2,0,0,559,2604,560,21.50538,140,10213,244312,1,84711,1305919,0,0,6

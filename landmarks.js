@@ -1,5 +1,5 @@
 // The overview needs neither the catalogue nor any of the local scene files.
-const catalogueSha = '272f2ee7c017586a635d7310c8ab49c8d5b2ab3fc51dc312658f503df9cc5d72';
+const catalogueSha = '4985b541688cf637220b00a5952058e2cedd5b4b6b3491f972ab8fe6209cf6b3';
 
 export async function readLocal(file, sha, size) {
   const url = new URL(file, import.meta.url);

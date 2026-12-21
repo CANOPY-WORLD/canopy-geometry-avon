@@ -45,8 +45,8 @@
         0,
         31.67201
       ],
-      "sha": "c2285876d6695c394b4dbb6c0fec07c34419873fd0212026faf5a556bfd72ab2",
-      "bytes": 1481341,
+      "sha": "473a6f855fcf2e277cb17ed8825bc9c12e0b7c0467337cb5651a63ce6e10db23",
+      "bytes": 3753914,
       "hide": [
         {
           "tile": "b_-20_7",
@@ -85,8 +85,8 @@
       ],
       "proof": {
         "path": "landmarks/clifton_suspension_bridge/evidence.json",
-        "bytes": 12693,
-        "sha": "1d95d5b39b763015f6936cda0351c496546b85dde83f90e44bad95ec63d1f113"
+        "bytes": 39293,
+        "sha": "81a8c119e5a5c42004bff4b33fa0ebd80d838ec8a7ecfa63c154a36d62a60044"
       },
       "check": {
         "peak": "within",
@@ -97,12 +97,12 @@
       "bounds": [
         -23671.00853,
         2983.10393,
-        43.4,
+        43.44,
         -23388.81556,
         3161.13722,
         106.624
       ],
-      "parts": 12399,
+      "parts": 26719,
       "spanCheck": [
         "review",
         216,

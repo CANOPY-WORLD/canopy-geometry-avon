@@ -148,7 +148,7 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,662 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 96,006 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), look along College Green for the clock, four-light windows and pierced stone rail. Compare the south transept roof with the taller crossing using **Ground and roof edges**. Nine of 19 paired peak checks still exceed 2 m.
@@ -157,7 +157,7 @@ The catalogue contains the original 15 places, three Severn crossings, [the Bris
 - At [SS Great Britain](./#place-ss_great_britain), look for the glazed stern and the round skylight ahead of the wheel. Open **Layers** and toggle **Ship platform · April 2024** to compare the high surface beside the ship with the earlier quay. The [four flights](SOURCES.md#ss-great-britain) disagree here. **Rivers, canals & tidal water** controls the thin film on the dry dock.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [seven detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [eight detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Inspecting water and ground surveys
 
@@ -250,11 +250,15 @@ The full scene compares the top visible triangle at each paired location. The se
 
 Select [Clifton Suspension Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-clifton_suspension_bridge) or [Pulteney Bridge](https://canopy-world.github.io/canopy-geometry-avon/#place-pulteney_bridge) from search or the expanded map. Click a model for EA survey dates, results at individual locations and a link to the earlier crossing profile. Switch **Landmark models & evidence** off to inspect the original buildings and spans. **Weirs & locks** independently controls the three mapped bands at Pulteney.
 
+At Clifton, click the deck or a tower and open **Across the gorge · four flights**. Pick a survey date. Move the slider, use the arrow keys or tap the plot to inspect a five-metre interval from Leigh Woods towards Clifton. The curves show the fitted road and chain above the terrain. The coloured lines below them mark the horizontal extent of mapped water and inferred banks. Each column divides the first returns into those below 76 m, those between 79 and 82 m and the remainder. Changing the date updates the counts while the model stays fixed. The verified bridge hides three inferred tree symbols inside the Clifton abutment. Switch off landmark models to restore them. Heights refer to Ordnance Datum Newlyn. No measured tide or navigational clearance is available here.
+
+The tower tests, road strip and whole bridge answer different questions. Compare the two control areas with the broader test, which retains ground and river returns. In January 2019, 412 of the 929 central cells have first returns both below 76 m and in the road band. In September 2021 the count is 106. Choosing points by height can make the deck look much more accurate than the full comparison.
+
 The [landmark catalogue](landmarks.json) locates each editable assembly in the same grid as the ordinary buildings. Its pose is embedded in the scene. A tile version mismatch cancels the claims for the entire landmark. The viewer keeps the ordinary buildings and crossing geometry visible until the replacement loads, and restores them on exit or failure.
 
 | Bridge | Evidence and limitations |
 | --- | --- |
-| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The full bridge surface fails the height check. Returns under the deck and between thin elements are included. |
+| [Clifton](landmarks/clifton_suspension_bridge/evidence.json) | Both masonry tower heights agree with the two survey peaks to within 0.31 m. The bridge as a whole fails. Of 3,830 paired positions, 1,867 exceed 2 m. The median error is 1.779 m. The two surveys disagree by over 4 m at 1,374 of those positions. Another 20 lack a 2019 observation. |
 | [Pulteney](landmarks/pulteney_bridge/evidence.json) | Of 1,160 paired surface locations, 11.12% differ by more than 2 m. The eastern terrace and narrow adjoining roof require review. |
 
 See [methods and attribution](SOURCES.md#landmark-geometry). The models illustrate shape and position. They cannot determine navigational clearance, structural condition or flood levels.

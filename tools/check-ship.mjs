@@ -150,13 +150,13 @@ const regional=rows('surfaces');
 const surface=one(select(regional));
 assert.deepEqual([+surface.paired,+surface.over_2m,+surface.parts,+surface.tested_xy],[grid.n,grid.over2,mark.parts,a.terrainContacts.projectedVertices]);
 const total=(list,k)=>list.reduce((s,r)=>s+ +r[k],0);
-assert.equal(total(rows('edits'),'control_regions'),177);
+assert.equal(total(rows('edits'),'control_regions'),179);
 for(const r of regional){
   assert.equal(+r.left,+r.left_within_2m+Number(r.left_over_2m));
   assert.equal(+r.worsened,+r.shared_worsened+Number(r.left_within_2m));
   assert.equal(+r.fixed_over_2m,+r.previous_over_2m-Number(r.improved)+Number(r.worsened));
 }
-assert.deepEqual(['left','left_within_2m','left_over_2m','worsened','shared_worsened'].map(k=>total(regional,k)),[61,6,55,195,189]);
+assert.deepEqual(['left','left_within_2m','left_over_2m','worsened','shared_worsened'].map(k=>total(regional,k)),[69,6,63,199,193]);
 assert.equal(+surface.shared_worsened,pre.worsened);
 assert.equal(+surface.left_within_2m,pre.lost-pre.before.over2+pre.commonBefore.over2);
 assert.equal(+surface.worsened,pre.worsened+Number(surface.left_within_2m));
