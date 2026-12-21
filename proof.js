@@ -221,14 +221,24 @@ export async function markEvidence(mark,hit){
   }
   const checks=document.createElement('details');
   add(checks,'summary',d.checks.controls.length+' height checks');
+  const sampled=q=>Number.isFinite(q.model?.p95)&&Number.isFinite(q.model.maximum)&&q.model.samples>0;
+  if(d.checks.controls.some(sampled)){
+    add(checks,'small','Heights in metres ODN. P95 is the height at the 95th percentile in each area. The reference is the feature height used for the original check. Narrow tips can be missed by the grid.');
+  }
   for(const q of d.checks.controls){
-    add(checks,'b',q.label+' · '+fixed(q.top)+' m ODN');
-    add(checks,'small',q.method+' · '+q.kind);
+    if(sampled(q)){
+      add(checks,'b',q.label).dataset.control=q.label;
+      add(checks,'small','Reference '+fixed(q.top)+' m · '+q.method+' · '+q.kind);
+      add(checks,'small','Model grid · P95 '+fixed(q.model.p95)+' m · max '+fixed(q.model.maximum)+' m · n='+q.model.samples);
+    }else{
+      add(checks,'b',q.label+' · '+fixed(q.top)+' m ODN');
+      add(checks,'small',q.method+' · '+q.kind);
+    }
     const screen=q.surface.worse;
     add(checks,'small','Surface · '+summary(screen)+(screen.status==='review'?' · review':screen.status==='limited'?' · sparse':''));
     for(const [key,b] of Object.entries(q.peak)){
       const ids=Object.keys(b.surveys).map(id=>d.surveys[id].start+' '+d.surveys[id].project);
-      const note=b.n?fixed(b.p95)+' m P95 · Δ '+fixed(b.peakMinusP95)+' m · n='+b.n+(b.n<5?' · sparse':''):'no samples';
+      const note=b.n?fixed(b.p95)+' m P95 · '+(sampled(q)?'reference minus survey ':'Δ ')+fixed(b.peakMinusP95)+' m · n='+b.n+(b.n<5?' · sparse':''):'no samples';
       add(checks,'small',(ids.join(', ')||key)+' · '+note);
     }
   }
@@ -238,6 +248,6 @@ export async function markEvidence(mark,hit){
   for(const [id,name,url]of d.references){
     const a=add(about,'a',name);a.href=url;a.target='_blank';a.rel='noreferrer';a.title=id;
   }
-  const data=add(about,'a','Download checks (JSON)');data.href=mark.proof.path;data.download=mark.id+'.json';
+  const data=add(about,'a','Download checks (JSON)');data.href=mark.proof.path+'?v='+mark.proof.sha.slice(0,12);data.download=mark.id+'.json';
   panel.append(about);
 }

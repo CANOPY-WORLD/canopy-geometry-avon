@@ -128,14 +128,14 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,589 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,601 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
 - At [Bath Abbey](./#place-bath_abbey), look for the recessed end windows, the pierced stonework above the north clock and the small pitched roof beside the south transept. Across the same 2,054 cells as the preceding model, the median error fell from 0.328 m to 0.230 m. The count over 2 m rose from 591 to 606. The Abbey remains under review.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [latest three edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [four detailed roof edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Inspecting water and ground surveys
 
@@ -236,12 +236,18 @@ Search for each name below. The landmark switch also shows the original building
 | [Bristol Cathedral](./#place-bristol_cathedral) | 3,348 | 0.089 m | 19.41% | 1.858 m |
 | [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
-| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,939 | 0.256 m | 11.13% | 0.293 m |
+| [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,951 | 0.195 m | 9.45% | 0.293 m |
 | [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
-The larger error of two dates counts at every paired position. The last column compares the model with 95th-percentile observations over control areas. **Cabot Tower needs review on both tests.** Wills passes by a small margin when all missing positions count as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+The larger error of two dates counts at every paired position. The last column compares a declared reference height with the measured 95th percentile in each area. Select a landmark and expand **height checks** to see the reference height, the grid sampled from the actual model, and the observations from each survey. A narrow spire can rise above the sampled grid maximum. **Cabot Tower needs review on both tests.** Wills passes by a small margin when all missing positions count as failures. The cathedral and ship need review on their controls. See [the source notes](SOURCES.md) for the survey dates, open structures and fitted or inferred details. Station clearances and water levels in this model are illustrative.
+
+### Temple Meads roofs
+
+Open [Bristol Temple Meads](./#place-bristol_temple_meads) and look along the tracks. Six pitched strips follow the platforms. The flat roof east of the main shed begins beyond the lower ridge. Look across the north end for the step between the two roof levels. [Station evidence](landmarks/bristol_temple_meads/evidence.json) distinguishes fitted surfaces from interpreted details.
+
+At the same 26,939 metre cells, 486 moved within 2 m of both surveys and 28 moved outside that limit. The west eaves add 12 cells, six of them outside tolerance. The 2005 and 2019 measurements disagree by more than 4 m at 470 positions. All remain in the comparison.
 
 ### Temple Gate
 
@@ -391,6 +397,7 @@ node tools/check-reports.mjs
 node tools/check-works.mjs
 node tools/check-urban.mjs
 node tools/check-landmarks.mjs
+node tools/check-station.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check
