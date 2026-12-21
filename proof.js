@@ -141,6 +141,14 @@ export async function markEvidence(mark,hit){
       add(panel,'small','Use Wastewater treatment for basins and tanks. The Landmarks switch also controls the buildings.');
     }
     add(b,'summary',a.title);
+    if(mark.id==='cabot_tower' && a.lighting){
+      const lamps=a.lighting, y=lamps.sides.sideY;
+      add(b,'b','Four iron arches');
+      add(b,'small','Five first returns from two flights suggest '+fixed(y.cap_m,2)+' m ODN for the taller pair. The other pair, lamp shapes and stone rail openings are inferred.');
+      add(b,'small','Of '+lamps.total+' selected returns, '+lamps.closer+' are closer to a model surface and '+lamps.further+' is further away. The median distance fell from '+fixed(lamps.medianBefore,2)+' to '+fixed(lamps.medianAfter,2)+' m. These are local 3D distances.');
+      add(b,'b','Height still needs review');
+      add(b,'small','The two surveys differ by over 4 m at '+a.interSurveyOverFour+' of 39 centres. Two more high cells in the earlier footprint have no model at the centre.');
+    }
     if(mark.id==='bath_abbey' && a.eastAisles){
       const {south,north}=a.eastAisles, p=a.planChange;
       add(b,'b','East chapels');

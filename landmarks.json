@@ -951,8 +951,8 @@
         0,
         36.088
       ],
-      "sha": "7e6d102feeb21d2ed362a1b87f6bd286749bebcfbd92cfa2f63f549032cd61aa",
-      "bytes": 875181,
+      "sha": "0ec134a236c077332402072ed5b251c2c8e2b5e3e2eb10877fc69873c0131a3c",
+      "bytes": 1103257,
       "hide": [
         {
           "tile": "b_-19_6",
@@ -978,8 +978,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/cabot_tower/evidence.json",
-        "bytes": 19403,
-        "sha": "90c41ee31892d7f4e3a743217c1d4578b3ac4a596d31d42356d8eba7b64cb641"
+        "bytes": 27797,
+        "sha": "7f1e94fc11fc7116ce51c28b44b8148f1603ddd6321cba329419559b8ce1846d"
       },
       "check": {
         "peak": "review",
@@ -995,7 +995,7 @@
         2962.71919,
         111.565
       ],
-      "parts": 7181
+      "parts": 8193
     },
     {
       "key": "bristol_temple_meads",
