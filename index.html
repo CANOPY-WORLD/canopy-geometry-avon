@@ -9,6 +9,7 @@
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview.webp?v=avon-port1" media="(min-width: 700px)">
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview-small.webp?v=avon-port1" media="(max-width: 699px)">
 <link rel="stylesheet" href="./context.css">
+<link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <link rel="stylesheet" href="./design.css">
 </head>
 <body id="region">
@@ -48,6 +49,7 @@
   <button id="resetView" title="Recenter on the selected tile" aria-label="Reset view">◎</button>
  </div>
  <div id="cameraStatus"><b id="extent"></b> <span id="progress" role="status">Opening Avon catchment…</span> <button id="retry" hidden>Retry</button></div>
+ <div id="camFlag" role="status" hidden></div>
  <div id="pins"></div>
 <div id="surveyPanel">
  <button type="button" id="showLayers" aria-expanded="false" aria-controls="layers">Layers</button>
@@ -79,6 +81,11 @@
   <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
   <label><input type="checkbox" id="brookLayer" value="cutaways" checked> Brook cutaways</label>
   <small>Five channel cuts and three raised strips on Cam and Wellow Brooks. Turn off for the original view. <a href="./sources.html#brook-openings" target="_blank" rel="noopener">Locations</a></small>
+  <div id="camRow" hidden>
+   <label for="camView">Camerton railway · terrain</label>
+   <select id="camView"><option value="0">Original</option><option value="2016">2016 fit</option><option value="2005">2005 fit</option></select>
+   <small>Only inside the dashed line. Maps show the crossing in plan. <a href="./sources.html#cam-ground" target="_blank" rel="noopener">Survey dates</a></small>
+  </div>
   <label><input type="checkbox" value="sewage" checked> Wastewater treatment</label>
   <label id="saltfordChoice" style="display:none"><input type="checkbox" value="saltford2014" id="saltfordEarlier" checked> Saltford 2014 · two basins</label>
   <label><input type="checkbox" value="supply" checked> Waterworks, wells &amp; springs</label>
@@ -133,5 +140,5 @@
   <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=avon-cabot-v10"></script>
+<script type="module" src="./map.js?v=avon-cam-v15"></script>
 </body></html>

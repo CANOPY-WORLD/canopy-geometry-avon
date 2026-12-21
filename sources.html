@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Avon catchment · Data and methods</title>
+<link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <style>
 *{box-sizing:border-box}html{font:16px/1.55 system-ui,sans-serif;color:#143c36;background:#f5f6ee}
 body{margin:0}main{max-width:915px;margin:auto;padding:30px clamp(20px,6vw,72px) 80px;background:#fffefa}
@@ -89,8 +90,24 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <p><a href="docs/brook-choices.csv">All eleven locations</a> · <a href="docs/brook-stations.csv">Road centres</a> · <a href="docs/brook-checks.csv">Survey comparisons</a> · <a href="docs/brook-returns.csv">Point returns</a> · <a href="docs/brook-totals.csv">Totals</a> · <a href="docs/brook-flights.csv">Flights</a> · <a href="docs/brook-mesh.csv">Mesh checks</a> · <a href="SOURCES.md">Methods</a></p>
 <h2 id="cam-plans">Three Cam Brook crossings shown in plan</h2>
 <p>The <a href="./#source-osm_w111761202">footway</a> joins <a href="./#source-osm_w111761204">steps</a> at OSM node 1272488637. Both ways carry a bridge tag. The EA axis crosses the steps 0.65 m from that junction. The OSM stream crosses the footway. Following the two ways gives a separation of 3.47 m. The earlier 3.45 m comparison refers to the footway alone.</p>
-<p>At the <a href="./#source-osm_w40391248">footway with a wooden surface</a>, the two stream crossings are only 0.47 m apart. Within 1 m along the path either side of the EA crossing, 4 of 12 returns in 2016 and 3 of 6 in 2019 differ from a trial profile by over 2 m. At the <a href="./#source-osm_w1082556578">disused railway</a>, the stream crossings are 4.78 m apart. The returns can include vegetation. No reliable deck level or clearance can be derived at the three crossings.</p>
+<p>At the <a href="./#source-osm_w40391248">footway with a wooden surface</a>, the EA and OpenStreetMap lines cross the path 0.47 m apart. Within 1 m along the path either side of the EA crossing, 4 of 12 returns in 2016 and 3 of 6 in 2019 differ from a trial profile by over 2 m. At the <a href="./#source-osm_w1082556578">disused railway</a>, the EA and OpenStreetMap lines cross the railway 4.78 m apart. The returns can include vegetation. No reliable deck level or clearance can be derived at the three crossings.</p>
 <p><a href="docs/cam-plans.csv" download>Trial profiles and return counts</a> · <a href="docs/lanes-flights.csv" download>Flight dates and checksums</a></p>
+<h2 id="cam-ground">How the ground changes between surveys</h2>
+<p>Compare the original close view with the 2005 and 2016 ground surveys. The original meets the 2019 terrain within 0.15 m along this section of the EA line at the former railway. The older ground profiles are several metres lower at the crossing. The cause is unresolved.</p>
+<p>Choose the EA channel or OS Open Rivers. The distance runs from −12 to +12 metres along each source line. Zero is the crossing on that line. OS means Ordnance Survey. The OpenStreetMap (OSM) stream is a third line. At the railway, EA and OS cross 0.99 m apart along the track. EA and OSM cross 4.78 m apart. Step along in 0.25 m intervals or click a graph. Readings are interpolated and the 2005 surface has gaps near the wooden footway.</p>
+<div id="camCharts"></div>
+<p>The railway link opens a local comparison in the 3D viewer. At close range choose 2005 or 2016. Only a short strip of the mapped river changes. The ground returns to the original surface at its edges and can be steep there. The survey fits cannot establish the height of the deck, the bed or the water surface. All three crossings retain their plan representation. A narrow cream line marks the railway axis in the fitted views. Its width has no survey meaning.</p>
+<p><a href="docs/cam-views.csv" download>Comparisons by date and line</a> · <a href="docs/cam-axes.csv" download>Nine intersections</a> · <a href="SOURCES.md">Sources and method</a></p>
+<script type="module">
+import {camRecords,renderCamProfile} from './cam-profiles.js?v=avon-cam-v15';
+const group=document.getElementById('camCharts');
+for(const entry of Object.values(camRecords)){
+  const cell=document.createElement('article'),link=document.createElement('a');
+  link.href='./#source-'+entry.id;link.textContent=entry.label;
+  cell.append(link);group.append(cell);
+  renderCamProfile(cell,entry,false);
+}
+</script>
 <h2 id="brook-strips">Three more crossings with unchanged ground</h2>
 <p>Use <strong>Brook cutaways</strong> at close range. These three strips use the original ground underneath. The stream line follows the EA channel between two mapped banks. Switch off the option to compare the OSM line and the original road surface. All three upper fits need review.</p>
 <table><thead><tr><th scope="col">Crossing</th><th scope="col">Fitted top</th><th scope="col">Over 2 m on span</th><th scope="col">With approaches</th></tr></thead>

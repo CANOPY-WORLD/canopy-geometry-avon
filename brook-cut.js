@@ -88,20 +88,23 @@ function candidates(source,run,spec){
 // Split both sides of every edge, including the outer transition ring.
 // Only the vertical component of a point can change. All new interior points
 // start from their barycentric position on the actual near-mesh triangles.
-export function cutaway(source,run,spec){
+// Dated strips use the same subdivision and conforming rim. They may move
+// vertices in either direction and leave the number of decks unchanged.
+export function cutaway(source,run,spec,history=null){
+  const atPoint=history||((x,y)=>section(spec.axis,x,y));
   const ix=source.index,p=source.position,uv=source.uv;
   const near=candidates(source,run,spec),tests=new Map(),selected=new Set(),edges=new Map();
   if(p.length/3>=1048576||run.length!==31501)throw Error('Unexpected near mesh');
   const xyz=i=>[p[3*i],p[3*i+1],p[3*i+2]];
   function test(i){
-    if(!tests.has(i))tests.set(i,section(spec.axis,p[3*i],p[3*i+1]));
+    if(!tests.has(i))tests.set(i,atPoint(p[3*i],p[3*i+1]));
     return tests.get(i);
   }
-  const parts=[],n=8,extra=[],st=[],patch=new Map();
+  const parts=[],n=history?16:8,extra=[],st=[],patch=new Map();
   const raw=p.slice();
   const add=(x,y,h,adjust)=>{
-    const s=adjust&&section(spec.axis,x,y);
-    const z=s?h-s.weight*Math.max(0,h-s.z):h;
+    const s=adjust&&atPoint(x,y);
+    const z=s?h-s.weight*(history?h-s.z:Math.max(0,h-s.z)):h;
     const i=raw.length/3+extra.length/3;
     extra.push(x,y,z);st.push((x+500)/1000,(y+500)/1000);
     return i;
@@ -122,11 +125,11 @@ export function cutaway(source,run,spec){
   }
   for(const [i,a,b,c]of near){
     parts.push([xyz(a),xyz(b),xyz(c)]);
-    if(![a,b,c].map(test).some(s=>s.r<4.6))continue;
+    if(![a,b,c].map(test).some(s=>s.r<(history?2.8:4.6)))continue;
     selected.add(i);divide(a,b);divide(b,c);divide(c,a);
   }
   for(const [i,s]of tests){
-    if(s.weight<=0||p[3*i+2]<=s.z)continue;
+    if(s.weight<=0||(!history&&p[3*i+2]<=s.z))continue;
     raw[3*i+2]=p[3*i+2]-s.weight*(p[3*i+2]-s.z);
   }
   for(const [i,a,b,c]of near){
@@ -148,7 +151,9 @@ export function cutaway(source,run,spec){
     }else{
       const sides=[[a,b],[b,c],[c,a]];
       if(!sides.some(([u,v])=>edges.has(edge(u,v))))continue;
-      const mid=l=>(p[3*a+l]+p[3*b+l]+p[3*c+l])/3;
+      // Use a dyadic interior point for the fine section so rim vertices
+      // retain exact horizontal positions in the Float32 coordinate array.
+      const mid=l=>history?(2*p[3*a+l]+p[3*b+l]+p[3*c+l])*.25:(p[3*a+l]+p[3*b+l]+p[3*c+l])/3;
       const h=add(mid(0),mid(1),mid(2),false);
       for(const [u,v]of sides){
         if(!edges.has(edge(u,v)))faces.push(u,v,h);
@@ -172,7 +177,7 @@ export function cutaway(source,run,spec){
     const z=new Float32Array(x.length+y.length);z.set(x);z.set(y,x.length);return z;
   }
   return {mesh:{...source,position:join(raw,extra),uv:join(uv,st),index},runs,
-    bridge:deck(spec,parts),selected:selected.size,extra:count/3};
+    bridge:history?null:deck(spec,parts),selected:selected.size,extra:count/3};
 }
 // Where upper returns agree but the buried stream bed is ambiguous, keep the
 // complete terrain mesh. Raise only a road strip with two tapered approaches.

@@ -120,6 +120,14 @@ At these three sites **Brook cutaways** raises a footway or a road above the exi
 
 All three need review. Of the 243 surface comparisons across the strips and approaches, 139 differ by over 2 m in 2016 or 2019. [Check the three sites](sources.html#brook-strips) and [compare surface and return measurements](SOURCES.md#three-upper-strips).
 
+## Ground at the former railway
+
+[Camerton railway](./#source-osm_w1082556578) · [Camerton steps](./#source-osm_w111761202) · [Wooden footway](./#source-osm_w40391248)
+
+Select EA or OS and move along the river with the distance slider. The three profiles compare March 2005, January 2016 and the original near mesh. At the former railway, 60 of 97 EA positions differ from the 2016 terrain by over 2 m. The original surface closely follows the January 2019 terrain. No paired position on this line differs by over 2 m between 2005 and 2016.
+
+At close range use the year buttons on the railway card or **Layers → Camerton railway**. The two fitted views change a short strip of ground inside the mapped river. A gold outline marks the fit. A thin cream line follows the mapped railway axis. Its width is for legibility. Choose **Original** to restore the default terrain. The other two crossings keep their original terrain. All three bridge heights remain unconfirmed. Steep transitions at the outline are a consequence of blending two surfaces. See the [profile comparisons](sources.html#cam-ground) and [checks for each view](docs/cam-views.csv).
+
 ## Midford Brook Viaduct
 
 [Open the A36 viaduct](./#place-midford_viaduct) southeast of Bath. Look through the sixth of the eleven arches to find Midford Brook. The viaduct crosses a grid line. Its north and south approaches stay on the map when the stonework appears. Turn off **Landmark models** to see the original road plan, or click the viaduct for its survey comparison.

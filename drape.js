@@ -196,6 +196,11 @@ function render(canvas,d,window){
     g.beginPath();trace(d.brook.line,false);
     g.strokeStyle='#247e9f';g.lineWidth=1.55;g.stroke();
   }
+  if(d.camOutline){
+    g.save();g.beginPath();trace(d.camOutline,true);
+    g.strokeStyle='#ffe38a';g.lineWidth=Math.max(.18,1.75/s);
+    g.setLineDash([Math.max(.67,4/s),Math.max(.38,2/s)]);g.stroke();g.restore();
+  }
   function line([id,points]){
     const k=kind(id);
     // Only suppress the individual gap segment between the same two bank
@@ -218,6 +223,14 @@ function render(canvas,d,window){
     if(k==='eachannel'){g.lineWidth=Math.max(.85,1.35/s);g.setLineDash([Math.max(7,5/s),Math.max(3,2/s)])}
     if(k==='eabarrier')g.lineWidth=Math.max(2.8,2.2/s);
     if(k==='route'){if(visible('centreline'))return;g.setLineDash([Math.max(3,4/s),Math.max(2,2.5/s)]);}
+    if(k==='bridge'&&d.camYear&&ref(id)==='osm_w1082556578'){
+      // Leave the ground visible. This is the mapped axis without a deck or surveyed width.
+      g.save();g.lineCap='butt';
+      g.lineWidth=Math.max(.84,3.5/s);g.strokeStyle='#644d39';g.stroke();
+      g.lineWidth=Math.max(.42,1.9/s);g.strokeStyle='#fff0ce';
+      g.setLineDash([Math.max(.9,5/s),Math.max(.55,2.5/s)]);g.stroke();g.restore();
+      return;
+    }
     if(k==='bridge'){
       g.strokeStyle='#7b6048';g.lineWidth+=1.2;g.stroke();g.lineWidth-=1.2;g.strokeStyle='#efd8ae';
     }

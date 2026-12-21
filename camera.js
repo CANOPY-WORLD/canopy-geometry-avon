@@ -1,7 +1,9 @@
+import {camStatus,railId} from './cam-profiles.js?v=avon-cam-v15';
+import {camTile,camWeight} from './cam-history.js?v=avon-cam-v15';
 import {bankNote} from './tidal-banks.js?v=avon-tides-v03';
 import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
-import {openings,brookNote} from './openings.js?v=avon-tides-v03';
-import {section as brookSection} from './brook-cut.js?v=avon-lanes2';
+import {openings,brookNote} from './openings.js?v=avon-cam-v15';
+import {section as brookSection} from './brook-cut.js?v=avon-cam-v15';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-tides-v03';
 import {loadCatalogue} from './landmarks.js?v=avon-cabot-v10';
@@ -11,7 +13,7 @@ import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-tides-v03';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-tides-v03';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-cam-v15';
 import {verified, loadModule} from './source.js?v=avon-tides-v03';
 import {terrainNotes,showWaterCheck,fragmentNotice,seasonalNotice} from './survey.js?v=avon-tides-v03';
 import {createBlend} from './blend.js?v=avon-estuary21';
@@ -226,7 +228,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-tides-v03',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-cam-v15',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = ({data}) => {
           if(data.atlasNotice)atlasNotice(data.atlasNotice);
@@ -270,7 +272,7 @@ export async function openCity(meta, onView, choose) {
     $('showLayers').setAttribute('aria-expanded',String(!p.hidden));
     if(!p.hidden)$('probe').hidden=true;
   };
-  $('layers').onchange=()=>{
+  $('layers').onchange=e=>{
     updateLayers();
     plan();
     for(const node of loaded.values())for(const mesh of node.children){
@@ -282,7 +284,7 @@ export async function openCity(meta, onView, choose) {
         mesh.visible=$('layers').querySelector('[value="bridge"]').checked&&(!layer||$('layers').querySelector('[value="'+layer+'"]').checked);
       }
     }
-    $('probe').hidden=true;
+    if(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile'))$('probe').hidden=true;
     draw();
   };
   $('closeProbe').onclick=()=>$('probe').hidden=true;
@@ -368,7 +370,12 @@ export async function openCity(meta, onView, choose) {
     const cell=cells.get(tileID),audit=cell?.survey;
     const brook=openings[tileID];
     const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
-    if(brook?.companion?.parts.includes(span)){
+    const onCam=tileID===camTile&&camWeight(x-d.e-500,y-d.n-500)>0;
+    if(onCam){
+      info.dataset.camEast=String(x);info.dataset.camNorth=String(y);
+      $('elevation').textContent=h.toFixed(2)+' m ODN · '+(d.camYear?d.camYear+' fitted ground':'original ground');
+      brookNote(targetBox,railId,false);
+    }else if(brook?.companion?.parts.includes(span)){
       brookNote(targetBox,brook.companion.id,!!d.brook);
     }else if(inspectBrook&&inspectBrook.r<4.6&&(!span||span===brook.id)){
       if(inspectBrook.r<2.7)$('elevation').textContent=h.toFixed(2)+(brook.steps?' m ODN · original ground':' m ODN · inferred cutaway');
@@ -414,7 +421,8 @@ export async function openCity(meta, onView, choose) {
       if(cell?.estuary){
         add('Dry-land stations only. The two surfaces have separate survey dates. Coastal heights can vary.');
         if(audit.support==='limited')add('Sparse paired observations. Tile-wide accuracy remains uncertain.');
-      }else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
+      }else if(onCam)add('Tile-wide checks use the EA 2022 bare-ground composite. Local fits use the dates on the chart.');
+      else add('Display estimate from the EA 2022 bare-ground composite. Survey comparisons are tile-wide.');
       if(audit.n){
         add(audit.n.toLocaleString('en-GB')+' grid samples · '+audit.median.toFixed(2)+' m median absolute difference · '+audit.pct.toFixed(2)+'% over 2 m');
         if(audit.dateOnly)add(audit.dateOnly+' pairs rely on dates without both project identifiers.');
@@ -488,6 +496,10 @@ export async function openCity(meta, onView, choose) {
       }).finally(() => { opening = null; draw(); });
   }
 
+  function nearCamRail(){
+    return !view.regional&&view.span<1450&&Math.hypot(target.x+11528.578,target.y+12109.163)<Math.max(92,view.span*.72);
+  }
+
   function plan() {
     const queue = [];
     const visible = visibleCells(meta.cells,view.corners);
@@ -544,8 +556,9 @@ export async function openCity(meta, onView, choose) {
       const fineStreet=nearby&&view.span<=970;
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
       const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
-      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':''),d,{
-        brook,
+      const camYear=c.id===camTile&&spacing===2&&nearCamRail()?Number($('camView').value):0;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':'')+(camYear?'cam'+camYear:''),d,{
+        brook,camYear,
         surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,banks:c.banks,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
@@ -701,6 +714,25 @@ export async function openCity(meta, onView, choose) {
       $('progress').textContent = failed.size ? failed.size+' unavailable' :
         view.regional ? (city ? (sharp ? meta.active.toLocaleString('en-GB')+' terrain tiles · Overview' : 'Refining map…') : 'Opening overview…') :
         ready ? (cells.get(focus)?.estuary?'Estuary · outside the catchment':cells.get(focus)?.inside===false?'EA reference only · outside project':Number(canvas.dataset.terrain)?canvas.dataset.terrain+' terrain tiles in view':cells.has(focus)&&!cells.get(focus).terrainDelivered?'Project tile · terrain pending':'No terrain in view') : 'Loading '+complete+' / '+wanted.size;
+      const railway=loaded.get('land:'+camTile)?.children[0];
+      const rail=railway?.material?.userData?.drape;
+      camStatus(canvas,rail,nearCamRail(),ready,failed.size);
+      if(!$('probe').hidden){
+        const sample=$('observed').querySelector('[data-cam-east]');
+        if(sample){
+          const key=nearCamRail()&&rail?.spacing===2?String(rail.camYear||0):'outside';
+          if(sample.dataset.camMesh!==key){
+            sample.dataset.camMesh=key;
+            let point;
+            if(key!=='outside'){
+              const {camEast,camNorth}=sample.dataset;
+              const down=new T.Raycaster(new T.Vector3(+camEast,750,-camNorth),new T.Vector3(0,-1,0));
+              point=pickTerrain(T,down,[railway])?.point;
+            }
+            $('elevation').textContent=point?point.y.toFixed(2)+' m ODN · '+(rail.camYear?rail.camYear+' fitted ground':'original ground'):'Return to the railway for this height';
+          }
+        }
+      }
       $('retry').hidden = !failed.size;
     });
   }

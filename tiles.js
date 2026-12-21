@@ -32,7 +32,8 @@ import {seat} from './seating.js?v=avon-estuary21';
 import {district} from './blocks.js?v=avon-tides-v03';
 import {buildingJob} from './buildings.js?v=avon-tides-v03';
 import {houses} from './houses.js?v=avon-estuary21';
-import {fitBrook} from './brook-cut.js?v=avon-lanes2';
+import {fitCamHistory} from './cam-history.js?v=avon-cam-v15';
+import {fitBrook} from './brook-cut.js?v=avon-cam-v15';
 import {terrainSource} from './terrain.js?v=avon-estuary21';
 import {verified, moduleURL, loadModule} from './source.js?v=avon-tides-v03';
 
@@ -77,6 +78,10 @@ async function run({data:job}) {
       if(job.brook){
         try{fitBrook(result,job)}
         catch(err){console.warn('Retained survey terrain for '+job.key,err)}
+      }
+      if(job.camYear){
+        try{fitCamHistory(result,job)}
+        catch(err){console.warn('Survey comparison unavailable for '+job.key,err)}
       }
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
