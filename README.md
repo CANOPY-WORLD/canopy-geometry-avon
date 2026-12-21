@@ -2,6 +2,14 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+### Soil grids and stream surveys
+
+Turn on **Soils** or [open the catchment soil map](./#soil). Select a square for its class areas and grid downloads. Click the ground to see the class at the nearest 1 m cell centre. [Camerton Hill](./#soil-at-368112-157833) and the [edge near the docks](./#soil-b_-26_12) illustrate the difference between a mapped unit and missing coverage.
+
+The [soil guide](sources.html#soils) explains the survey scale, the [symbol key](docs/soil-key.csv), [area shares](docs/soil-areas.csv) and LandIS attribution. To extract a British National Grid ASCII raster with Node from the viewer root, run `node tools/export-soil.mjs b_-8_-9 10 symbol > cam.asc`. Choose 1, 10 or 50 metres and `musid`, `symbol` or `cover`. Assign EPSG:27700 when importing it. Run `node tools/check-soil.mjs --full` for all grid cells. The soil files are self-contained.
+
+Search for **Reach 13** or use the [18 site links](sources.html#reach-checks) to compare ground surveys and look up soil at the same location. At the [wooden bridge](./#source-osm_w40391248) switch on **3D estimate** to inspect the fitted span. Each of the [three estimates](sources.html#cam-estimates) needs review. Run `node tools/check-reaches.mjs` with the matching atlas.
+
 ### Two road profiles on Cam Brook
 
 Open [Bridge Place Road](./#source-osm_w76504747) or the [road at grid square b_-5_-7](./#source-osm_w40367760). Search for **Road profile · Bridge Place Road**. Switch between **Fitted** and **Original** to compare the modelled road surface at the same point. The two profiles share a switch in Layers. The mapped road plans, ground and water do not change.

@@ -182,7 +182,7 @@ export function cutaway(source,run,spec,history=null){
 // Where upper returns agree but the buried stream bed is ambiguous, keep the
 // complete terrain mesh. Raise only a road strip with two tapered approaches.
 // Each station gives distance, lateral offset, 2016 upper fit and join weight.
-function lane(q,source,d){
+export function lane(q,source,d){
   const [[x,y],[a,b]]=q.banks,L=Math.hypot(a-x,b-y),dx=(a-x)/L,dy=(b-y)/L,w=q.width*.5;
   const around=(s,t)=>[x+dx*s-dy*t+500+d.e,y+dy*s+dx*t+500+d.n];
   const shape=[...q.steps.map(([s,t])=>around(s,t-w)),...q.steps.map(([s,t])=>around(s,t+w)).reverse()];

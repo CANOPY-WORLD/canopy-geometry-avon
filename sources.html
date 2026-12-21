@@ -25,6 +25,59 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <nav><a href="./#whole">← Avon catchment</a> &nbsp; / &nbsp; <a href="./#map">Tile map</a></nav>
 <h1>Terrain, water and buildings</h1>
 <p>Elevations are metres above Ordnance Datum Newlyn (ODN). Click a point in a 3D district to read the displayed terrain elevation and the sources beneath it. In the search box, enter a place, a grid ID, an OS identifier or an OpenStreetMap feature such as <a href="./#source-osm_w48174917"><code>w48174917</code></a>.</p>
+<section id="soils">
+<h2>Soils across the Avon catchment</h2>
+<p><a href="./#soil">Open the soil map</a> and select a square. The biggest label shows the largest share of the catchment area within that square. Expand the list for all classes. Tap the ground to inspect one cell. At <a href="./#soil-at-368112-157833">Camerton Hill</a> the point falls in Hodnet, even though Evesham 1 covers the largest area of that square.</p>
+<p>The original map is at 1:250,000 scale. Its 52 associations use 75 case-sensitive symbols here. Keep the <b>U</b> prefix for a mapped urban estimate. A lake in this survey can have a different outline from the water layer. Grey means the soil map has no classification. The extension down the estuary lies outside this soil extract.</p>
+<h3>Using the grids</h3>
+<p>Each download is a 1 km square in British National Grid metres (EPSG:27700). Choose the spacing, field and <b>Save ASC</b>. All three spacings use the class at the cell centre. The 1 m version follows the terrain grid and retains the original survey detail. It adds no new field observations.</p>
+<ul>
+<li><b>MUSID</b> identifies a map unit. Keep it in a 32-bit field. Identifiers reach 81,403.</li>
+<li><b>Symbol code</b> uses the <a href="docs/soil-key.csv" download>symbol key</a> to preserve the original MAP_SYMBOL, including upper and lower case.</li>
+<li><b>Cover %</b> measures how much of a cell lies inside the catchment. Zero is valid. For both class grids zero means no assignment. At 10 m and 50 m a partially covered cell can have its centre outside.</li>
+</ul>
+<p>For areas use the <a href="docs/soil-areas.csv" download>polygon shares by square</a>. They include 1.7522 km² without a soil class inside the 2,221.7175 km² boundary. The <a href="./#soil-b_-26_12">small edge of the catchment near the docks</a> has no classification. A missing class cannot tell us whether that ground is wet.</p>
+<h3>Source and attribution</h3>
+<p>Data originated from the Cranfield University, Land Information System LandIS® Portal [National Soil Map of England and Wales, NATMAP Vector, opening announced 13 April 2026, Avon catchment extract dated 17 December 2026] as Public Data [2026], subject to the Open Licence.</p>
+<p><a href="https://portal.landis.org.uk/">LandIS</a> · <a href="https://cranfield-portal.maps.arcgis.com/sharing/rest/content/items/91f00fd749314faa8356f9e41b65ff8c/data">Open Licence, clauses 3.1–3.2</a> · <a href="https://defraenvironment.blog.gov.uk/2026/04/13/unlocking-the-national-soil-map-free-and-unrestricted-access-to-england-and-waless-most-comprehensive-soil-data/">Defra release</a> · <a href="https://www.landis.org.uk/data/nmvector.cfm">NATMAP Vector</a> · <a href="https://assets.publishing.service.gov.uk/media/5a7c4d12ed915d3d0e87b732/se1-063-tr-e-e.pdf#page=18">Major soil groups</a>. The extract date refers to the regional file. The original survey edition was not recorded. The colours use broad soil groups. They do not measure infiltration or runoff.</p>
+</section>
+<section id="reach-checks">
+<h2>Where the stream surveys differ</h2>
+<p>Choose a stream to inspect the terrain at the largest discrepancy. The chart shows differences relative to 16 January 2016. The horizontal order follows the mapped line. Distance between successive cells varies. Use the slider or select a point on the chart to move the marker. The link in the panel follows the selected 1 m cell. Links in the table open the largest difference.</p>
+<p>These 18 flagged fragments touch 260 different cell centres in 14 squares. There are 293 entries because some fragments share cells. The two terrain heights differ by more than 2 m at 155 distinct locations. All 50 differences above 4 m are at <a href="./#source-reach_r10">Goosard Lane</a> and <a href="./#source-reach_r13">Camerton Hill</a>. A return from a bridge or bank can put the upper surface above the inferred channel.</p>
+<div style="overflow:auto"><table><thead><tr><th>Fragment</th><th>Paired</th><th>Over 2 m</th><th>Median |Δ|, m</th><th>Peak</th></tr></thead><tbody>
+<tr><td><a href="./#source-reach_r01">R01 · The Cam</a></td><td>8</td><td>0</td><td>1.38</td><td><a href="./#soil-at-361276-157500">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r02">R02 · Cam Brook</a></td><td>9</td><td>9</td><td>2.94</td><td><a href="./#soil-at-362574-157382">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r03">R03 · Cam Brook</a></td><td>38</td><td>13</td><td>0.92</td><td><a href="./#soil-at-363364-157523">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r04">R04 · Cam Brook</a></td><td>3</td><td>0</td><td>1.20</td><td><a href="./#soil-at-364053-157220">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r05">R05 · Wellow Brook</a></td><td>14</td><td>0</td><td>1.07</td><td><a href="./#soil-at-364634-154490">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r06">R06 · Wellow Brook</a></td><td>5</td><td>0</td><td>1.48</td><td><a href="./#soil-at-365763-154769">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r07">R07 · Wellow Brook</a></td><td>5</td><td>0</td><td>1.22</td><td><a href="./#soil-at-367592-154880">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r08">R08 · Wellow Brook</a></td><td>49</td><td>42</td><td>3.62</td><td><a href="./#soil-at-368882-154944">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r09">R09 · Wellow Brook</a></td><td>59</td><td>41</td><td>3.52</td><td><a href="./#soil-at-368882-154944">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r10">R10 · Cam Brook</a></td><td>26</td><td>24</td><td>5.58</td><td><a href="./#soil-at-365435-157680">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r11">R11 · Cam Brook</a></td><td>6</td><td>4</td><td>2.23</td><td><a href="./#soil-at-367081-157767">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r12">R12 · Cam Brook</a></td><td>1</td><td>0</td><td>1.80</td><td><a href="./#soil-at-367079-157769">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r13">R13 · Cam Brook</a></td><td>38</td><td>36</td><td>6.10</td><td><a href="./#soil-at-368112-157833">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r14">R14 · Cam Brook</a></td><td>11</td><td>7</td><td>2.50</td><td><a href="./#soil-at-368475-157894">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r15">R15 · Wellow Brook</a></td><td>7</td><td>7</td><td>2.36</td><td><a href="./#soil-at-371388-155878">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r16">R16 · Cam Brook</a></td><td>3</td><td>0</td><td>1.06</td><td><a href="./#soil-at-372842-159599">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r17">R17 · Cam Brook</a></td><td>6</td><td>0</td><td>1.05</td><td><a href="./#soil-at-372841-159595">Soil</a></td></tr>
+<tr><td><a href="./#source-reach_r18">R18 · Cam Brook</a></td><td>5</td><td>0</td><td>1.16</td><td><a href="./#soil-at-376084-160553">Soil</a></td></tr>
+</tbody></table></div>
+<p>The later survey is 17 January 2019, except R18 on 10 December 2018. The extra comparison uses March 2005 or December 2010 where available. See the <a href="docs/reach-checks.csv">dates and counts</a>. The records compare terrain models, with no measurement of the channel bed or water level.</p>
+</section>
+<section id="cam-estimates">
+<h2>Testing the three Cam Brook crossings</h2>
+<p>The ordinary view keeps the mapped plans. In a close view, turn on <b>3D estimate</b> to compare narrow trial spans. The links below open with estimates on. Switch off the estimates to restore the mapped positions and the ground at the wooden footway. The railway terrain selector is independent.</p>
+<ul>
+<li><a href="./#estimate-osm_w40391248">Wooden footway</a>. Last returns inside the narrow strip agree closely on both dates. Its ends and width remain uncertain. The fitted ground uses the 2016 profile. The banks stay separate where the deck may meet the bank.</li>
+<li><a href="./#estimate-osm_w111761202">Footbridge and steps</a>. A sloping connection represents the steps. The landing position is approximate.</li>
+<li><a href="./#estimate-osm_w1082556578">Former railway</a>. The later ground intersects the span. Compare the <a href="./#estimate-osm_w1082556578-2016">2016</a> and <a href="./#estimate-osm_w1082556578-2005">2005</a> ground fits on the EA alignment. The OpenStreetMap stream runs further east.</li>
+</ul>
+<p>At the EA intersections the trial strips run 1.35 m, 2.11 m and 0.90 m to the side of the mapped ways respectively. They use 2019 returns and both dates were inspected. Across the full widths 61 of 89 centres differ by more than 2 m from at least one surface model. The two surface heights themselves are over 4 m apart at 44 of them. Treat all three as estimates. These checks give no measured clearance, deck thickness or channel capacity.</p>
+<p><a href="docs/cam-sections.csv">Full widths</a> · <a href="docs/cam-bands.csv">Return strips</a> · <a href="docs/cam-intersections.csv">Crossings along the fitted lines</a> · <a href="#cam-plans">Original plans</a>.</p>
+</section>
 <section id="bank-lines">
 <h2>When two lines follow one riverbank</h2>
 <p>At <a href="./#source-line-l080">Bridge Place Road</a>, a 25 m OpenStreetMap line sits beside the Cam Brook water area. The original way runs back inside that area at both ends. Ground under the line was about 0.99 m higher than the inner edge reference in 2016 and 0.89 m higher in 2019. These are terrain differences. A second channel remains possible.</p>
@@ -122,7 +175,7 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <p>The two heights are metres ODN at the EA channel crossing. They do not measure clearance or water level. Each count covers the entire road width and uses the larger absolute difference from the 2016 and 2019 surfaces. At close range, the blue line through each opening shows a possible passage where mapped water may be interrupted.</p>
 <p>Across the five roads, 80 of 347 pixel comparisons and 20 of 77 centre sections differ by over 2 m. In 48 of those 80 pixels the 2019 point cloud records both a low return near the road and a high return above it. We keep both observations. Three others have raised strips on unchanged ground. The final three remain plans because of conflicting heights or limited returns.</p>
 <p><a href="docs/brook-choices.csv">All eleven locations</a> · <a href="docs/brook-stations.csv">Road centres</a> · <a href="docs/brook-checks.csv">Survey comparisons</a> · <a href="docs/brook-returns.csv">Point returns</a> · <a href="docs/brook-totals.csv">Totals</a> · <a href="docs/brook-flights.csv">Flights</a> · <a href="docs/brook-mesh.csv">Mesh checks</a> · <a href="SOURCES.md">Methods</a></p>
-<h2 id="cam-plans">Three Cam Brook crossings shown in plan</h2>
+<h2 id="cam-plans">Original plans for the three Cam Brook crossings</h2>
 <p>The <a href="./#source-osm_w111761202">footway</a> joins <a href="./#source-osm_w111761204">steps</a> at OSM node 1272488637. Both ways carry a bridge tag. The EA axis crosses the steps 0.65 m from that junction. The OSM stream crosses the footway. Following the two ways gives a separation of 3.47 m. The earlier 3.45 m comparison refers to the footway alone.</p>
 <p>At the <a href="./#source-osm_w40391248">footway with a wooden surface</a>, the EA and OpenStreetMap lines cross the path 0.47 m apart. Within 1 m along the path either side of the EA crossing, 4 of 12 returns in 2016 and 3 of 6 in 2019 differ from a trial profile by over 2 m. At the <a href="./#source-osm_w1082556578">disused railway</a>, the EA and OpenStreetMap lines cross the railway 4.78 m apart. The returns can include vegetation. No reliable deck level or clearance can be derived at the three crossings.</p>
 <p><a href="docs/cam-plans.csv" download>Trial profiles and return counts</a> · <a href="docs/lanes-flights.csv" download>Flight dates and checksums</a></p>
@@ -133,7 +186,7 @@ small{color:#52665d;overflow-wrap:anywhere}#crossings article{padding:.65em 1.15
 <p>The railway link opens a local comparison in the 3D viewer. At close range choose 2005 or 2016. Only a short strip of the mapped river changes. The ground returns to the original surface at its edges and can be steep there. The survey fits cannot establish the height of the deck, the bed or the water surface. All three crossings retain their plan representation. A narrow cream line marks the railway axis in the fitted views. Its width has no survey meaning.</p>
 <p><a href="docs/cam-views.csv" download>Comparisons by date and line</a> · <a href="docs/cam-axes.csv" download>Nine intersections</a> · <a href="SOURCES.md">Sources and method</a></p>
 <script type="module">
-import {camRecords,renderCamProfile} from './cam-profiles.js?v=avon-cam-v15';
+import {camRecords,renderCamProfile} from './cam-profiles.js?v=avon-soils-v21';
 const group=document.getElementById('camCharts');
 for(const entry of Object.values(camRecords)){
   const cell=document.createElement('article'),link=document.createElement('a');
@@ -205,7 +258,12 @@ if(query){
     link.href='./#source-'+encodeURIComponent(query);link.textContent='View '+query;
     const raised=["osm_w1453656521","osm_w189103953","osm_w29882361","osm_w39442774"].includes(query);
     const brook=["osm_w189103937","osm_w222348665","osm_w236061946","osm_w518403477","osm_w79552544"].includes(query);
-    caption.append(link,raised?' · inferred upper strip on unchanged ground':brook?' · original plan with a separate optional brook cutaway':report.display==='span'?' · inferred deck profile':' · plan only, estimate excluded from 3D');
+    const trial=['osm_w1082556578','osm_w40391248','osm_w111761202','osm_w111761204'].includes(query);
+    caption.append(link,trial?' · plan with an optional estimated span':raised?' · inferred upper strip on unchanged ground':brook?' · original plan with a separate optional brook cutaway':report.display==='span'?' · inferred deck profile':' · plan only, estimate excluded from 3D');
+    if(trial){
+      const alt=document.createElement('a');alt.href='#cam-estimates';alt.textContent='Compare the estimates';
+      caption.append(' · ',alt);
+    }
     if(brook||raised){
       const alt=document.createElement('a');alt.href=raised?'#brook-strips':'#brook-openings';alt.textContent='Compare the two views';
       caption.append(' · ',alt);

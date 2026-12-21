@@ -1,3 +1,4 @@
+import {paintSoil} from './soil-view.js?v=avon-soils-v21';
 import {lineMode,paintAlignment} from './bank-lines.js?v=avon-lines-v20';
 import {paintJoins,joinRecord} from './bridge-water.js?v=avon-banks-v16';
 import {bankResult,drawBanks} from './tidal-banks.js?v=avon-tides-v03';
@@ -160,6 +161,7 @@ function render(canvas,d,window){
     else if(k!=='bridge')other.push(entry);
   }
   for(const entry of other)if(kind(entry[0])==='wood')drawShape(entry);
+  paintSoil(g,d);
   // Clip polygons can end precisely on a tile edge. Stroke only genuine sides.
   if(visible('road')&&visible('walk')&&s>=1.02){
     g.strokeStyle='#d4c6b2';g.lineWidth=2.75;

@@ -120,7 +120,7 @@ export function renderCamProfile(host,entry,live=true){
     explain.textContent=p.view[2]+' of '+p.view[0]+' positions differ by over 2 m between the original mesh and 2016 ground. 2005 and 2016 differ by over 2 m at '+p.pairs[2]+' of '+p.pairs[0]+'.';
     axes.textContent=(axis?'OS Open Rivers':'EA channel')+' · E '+p.bng[0].toFixed(2)+', N '+p.bng[1].toFixed(2)+' m. Spacing 0.25 m. Interpolated ground heights, no depth or clearance.';
     if(mode)axes.textContent+=' Dashed blue shows the fitted ground profile.';
-    if(live&&mode)axes.textContent+=' The cream line on the map is the former railway in plan.';
+    if(live&&mode)axes.textContent+=' With 3D estimates off, the cream line marks the railway in plan.';
   }
   if(isRail&&live){
     section.addEventListener('cam-render',e=>apply(e.detail.year,e.detail.note));

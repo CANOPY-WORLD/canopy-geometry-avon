@@ -9,6 +9,8 @@
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview.webp?v=avon-port1" media="(min-width: 700px)">
 <link rel="preload" as="image" crossorigin="anonymous" href="./overview-small.webp?v=avon-port1" media="(max-width: 699px)">
 <link rel="stylesheet" href="./context.css">
+<link rel="stylesheet" href="./soil.css?v=avon-soils-v21">
+<link rel="stylesheet" href="./reach.css?v=avon-soils-v21">
 <link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <link rel="stylesheet" href="./design.css">
 <link rel="stylesheet" href="./bridge-water.css?v=avon-lines-v20">
@@ -23,10 +25,19 @@
 </header>
 <main id="atlasFrame" aria-label="Avon catchment in 3D">
  <canvas id="cityCanvas" aria-label="Drag to pan, right-drag to orbit and scroll to zoom"></canvas>
+ <span hidden id="sampleLocator" aria-hidden="true"></span>
  <canvas id="streetOverlay" hidden aria-hidden="true"></canvas>
  <section id="mapContext" aria-label="Neighbourhood layers">
    <div><button id="streetNames" aria-pressed="false">Street names</button>
-   <button id="buildingTypes" aria-pressed="false">Building types</button></div>
+   <button id="buildingTypes" aria-pressed="false">Building types</button>
+   <button type="button" id="soils" aria-controls="soilKey" aria-pressed="false">Soils</button></div>
+   <details id="soilKey" hidden>
+     <summary>Soils · LandIS</summary>
+     <div id="soilLegend"></div>
+     <small id="soilStatus" role="status"></small>
+     <small>1:250,000 survey · Colours group map units. U marks an urban estimate.</small>
+     <small><a href="./sources.html#soils" target="_blank" rel="noopener">Source &amp; grids</a> · <a href="docs/soil-areas.csv" download>Tile areas</a> · <a href="#soil-b_-8_-9">Cam Brook</a></small>
+   </details>
    <div id="contextKey" hidden><span>Listed</span><span>Flats</span><span>Office</span><span>House</span></div>
    <small id="contextNote" role="status" hidden></small>
  </section>
@@ -59,6 +70,8 @@
   <small id="gridCounts"></small>
   <label><input type="checkbox" id="borderLayer" value="border" checked> EA reference subcatchments</label>
   <label><input type="checkbox" id="gridLayer" value="grid"> 1 km grid</label>
+  <label><input type="checkbox" id="soilLayer" value="soil"> Soils · National Soil Map</label>
+  <small class="soilInfo">Select a square to save its grid. <a href="./sources.html#soils" target="_blank" rel="noopener">LandIS attribution</a></small>
   <small id="layerHint">Zoom into a district to inspect the ground.</small>
   <label><input type="checkbox" id="marksLayer" value="landmarks" checked> Landmark models &amp; evidence</label>
   <label><input type="checkbox" id="housesLayer" value="buildings" checked> Buildings &amp; roof evidence</label>
@@ -87,6 +100,9 @@
   <small>Two <a href="./sources.html#cam-roads" target="_blank" rel="noopener">Cam Brook crossings</a>. Turn off to restore the original road heights.</small>
   <label><input type="checkbox" id="brookLayer" value="cutaways" checked> Brook cutaways</label>
   <small>Five channel cuts and three raised strips on Cam and Wellow Brooks. Turn off for the original view. <a href="./sources.html#brook-openings" target="_blank" rel="noopener">Locations</a></small>
+  <label><input type="checkbox" id="camFits" value="camFits"> Cam Brook · 3D estimates</label>
+  <small>Two footbridges and a former railway at close range. Includes a 2016 ground fit at the wooden footway. <a href="./sources.html#cam-estimates" target="_blank" rel="noopener">Evidence</a></small>
+  <small><a href="#source-reach_r13">Camerton Hill</a> · <a href="#source-reach_r09">Wellow culvert</a> · <a href="./sources.html#reach-checks" target="_blank" rel="noopener">18 flagged reaches</a></small>
   <div id="camRow" hidden>
    <label for="camView">Camerton railway · terrain</label>
    <select id="camView"><option value="0">Original</option><option value="2016">2016 fit</option><option value="2005">2005 fit</option></select>
@@ -146,5 +162,5 @@
   <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=avon-clifton-c3"></script>
+<script type="module" src="./map.js?v=avon-soils-v21"></script>
 </body></html>

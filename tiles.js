@@ -1,3 +1,4 @@
+import {installCamSpans} from './cam-spans.js?v=avon-soils-v21';
 import {lineParts} from './bank-lines.js?v=avon-lines-v20';
 import {fitRoads} from './road-fits.js?v=avon-profiles-v17';
 import {joinPatches} from './bridge-water.js?v=avon-banks-v16';
@@ -35,8 +36,8 @@ import {seat} from './seating.js?v=avon-estuary21';
 import {district} from './blocks.js?v=avon-tides-v03';
 import {buildingJob} from './buildings.js?v=avon-tides-v03';
 import {houses} from './houses.js?v=avon-estuary21';
-import {fitCamHistory} from './cam-history.js?v=avon-cam-v15';
-import {fitBrook} from './brook-cut.js?v=avon-cam-v15';
+import {fitCamHistory} from './cam-history.js?v=avon-soils-v21';
+import {fitBrook} from './brook-cut.js?v=avon-soils-v21';
 import {terrainSource} from './terrain.js?v=avon-estuary21';
 import {verified, moduleURL, loadModule} from './source.js?v=avon-tides-v03';
 
@@ -85,6 +86,10 @@ async function run({data:job}) {
       if(job.camYear){
         try{fitCamHistory(result,job)}
         catch(err){console.warn('Survey comparison unavailable for '+job.key,err)}
+      }
+      if(job.camFits){
+        try{installCamSpans(result,job)}
+        catch(err){console.warn('Retained mapped crossing for '+job.key,err)}
       }
       if(job.roadFit){
         try{fitRoads(result,job)}

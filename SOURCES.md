@@ -4,6 +4,24 @@ For local exports and checks, [prepare the pinned data directories](README.md#ma
 
 The [terrain catalogue](terrain.json) lists the EA and Welsh Government download URLs, source file names and SHA-256 checksums. The [vector receipts](docs/vector-sources.csv) record the edition fetched from each rolling download address. The same data re-packaged in a ZIP can have a different archive checksum. For the composite, `samplesSha256` covers the 5000 × 5000 decoded one-metre samples ordered north to south, west to east, stored as little-endian signed 16-bit integers in units of 0.02 m with −32768 for missing data.
 
+## National Soil Map and catchment grids
+
+Data originated from the Cranfield University, Land Information System LandIS® Portal [National Soil Map of England and Wales, NATMAP Vector, opening announced 13 April 2026, Avon catchment extract dated 17 December 2026] as Public Data [2026], subject to the Open Licence.
+
+[Cranfield LandIS](<https://portal.landis.org.uk/>) · [Open Licence, 1 March 2026, clauses 3.1–3.2](<https://cranfield-portal.maps.arcgis.com/sharing/rest/content/items/91f00fd749314faa8356f9e41b65ff8c/data>) · [Defra release](<https://defraenvironment.blog.gov.uk/2026/04/13/unlocking-the-national-soil-map-free-and-unrestricted-access-to-england-and-waless-most-comprehensive-soil-data/>) · [NATMAP Vector](<https://www.landis.org.uk/data/nmvector.cfm>). The regional extract date records the source file in use. Its underlying survey edition is unspecified. Only map-unit and symbol classifications, areas, the name key and the catchment mask are represented here. The [major groups](<https://assets.publishing.service.gov.uk/media/5a7c4d12ed915d3d0e87b732/se1-063-tr-e-e.pdf#page=18>) follow the first digit of the map symbol after an optional urban U. Lake has a separate display class.
+
+Use the [soil grids](sources.html#soils) within the 2,383 original squares. All three spacings preserve the 1:250,000 source scale. The 1 m raster aligns with the terrain. No soil properties are inferred outside the catchment. The downloads contain no hydraulic parameters. Do not replace unknown cells by a lake, nearest soil or interpolated class number.
+
+The verified index in `soil-data.js` addresses gzip files by SHA-256 of decoded bytes. For each tile and spacing the descriptor gives a file number, starting word and word count. Read little-endian unsigned 32-bit words. Bits 10–31 hold the exclusive stop in a north-first, row-major tile. Bits 7–9 store catchment coverage in quarters. Bits 0–6 store the [symbol code](docs/soil-key.csv), with 0 unassigned. Rows go west to east and start at the north edge. For b_x_y, the southwest corner is (376000 + 1000x, 166000 + 1000y) m. Point lookups include west and south edges. The [area table](docs/soil-areas.csv) uses polygon intersections before centre sampling. Area percentages use the part of the square inside the catchment.
+
+## Stream survey differences and trial spans
+
+The [reach table](sources.html#reach-checks) uses both a per-fragment count and a distinct-location count. R08 and R09 share 31 positions, R11 and R12 share one, and R16 and R17 share one. The 2005 or 2010 comparison covers 246 of 260 unique centres. The [per-fragment checks](docs/reach-checks.csv) retain all flags, including those from median differences. There are 155 distinct differences above 2 m and 50 above 4 m. The latter split into 21 at Goosard Lane and 29 at Camerton Hill. For source dates see nationalDate, archiveDate and thirdDate. Before and cut compare rendered triangles with the 2016 surface. The extra points drawn on the chart are differences from 2016 in metres.
+
+For the [three optional spans](sources.html#cam-estimates) the [return checks](docs/cam-bands.csv) compare the original line, offset strip and adjacent controls using all and last returns. Trial levels use a narrow central band of later returns. The older flight was inspected too. Neither comparison is an independent validation. [Positions](docs/cam-intersections.csv) use EPSG:27700 and trial levels are metres ODN. The widths, depths, approaches and interpretation of the lower passage remain estimates. The source terrain, water outlines and mapped positions stay intact.
+
+The [width checks](docs/cam-sections.csv) include the eight previous strips. Each row uses the worse absolute residual against the two EA surface models per paired 1 m centre. The three new strips exceed 2 m at 32/38 (railway), 8/16 (steps) and 21/35 (wooden bridge). The field incompatible counts pairs more than 4 m apart. A closer echo within a mixed cell does not cancel a failure. The original bridge and channel positions appear below for comparison.
+
 ## Cam and Wellow road crossings
 
 At the five [selected crossings](docs/brook-choices.csv), the EA open-channel axis meets the road within 0.5 m of the mapped stream intersection. The composite terrain at the EA axis exceeds the 2016 ground by at least 1.5 m. For a road to qualify, the 2016 fit, the 2005 surface and 2019 class-2 checks each need at least 75% coverage of the centre strip, a median absolute residual of at most 0.30 m and no more than 25% over 2 m. The 2019 upper surface remains a separate test. The six other plans retain their original ground. Three have a separate upper strip. The earlier catchment crossing tables describe the original view.
@@ -83,6 +101,8 @@ The optional 3D fits apply to [OSM way 1082556578](https://www.openstreetmap.org
 The fitted strip has no effect outside the 2 m view. The original terrain, bank polygons, street plans, tree positions, source geometry and atlas stay in place. The fits reuse the surface observations, so their errors quantify reproduction. With the 2016 fit, 61 of 97 positions on the EA line and 54 of 97 on the OS line differ from the 2019 ground by over 2 m. Differences between date products can include classification and interpolation. No water levels, depths, flow paths, bridge soffits or clearances are derived.
 
 ### Three Cam Brook crossings in plan
+
+These are the original plan positions. [The fitted spans](sources.html#cam-estimates) are a separate, optional comparison.
 
 The [footway and steps](sources.html#cam-plans) meet at one source node. The EA channel intersects the steps at E 368214.46, N 157829.91 in British National Grid metres. Distances of 0.65 m from the junction and 3.47 m along the pair of ways use the OSM coordinates projected with OSTN15. The [original footway checks](docs/brook-choices.csv) retain the closest point to the footway alone. Separately, the [return comparisons](docs/cam-plans.csv) use the line actually delivered for each of the three plan features. The 111761202 strip excludes its adjoining steps.
 
