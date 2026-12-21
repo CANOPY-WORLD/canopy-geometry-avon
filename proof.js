@@ -141,6 +141,18 @@ export async function markEvidence(mark,hit){
       add(panel,'small','Use Wastewater treatment for basins and tanks. The Landmarks switch also controls the buildings.');
     }
     add(b,'summary',a.title);
+    if(mark.id==='bristol_cathedral' && a.heightControls){
+      const ctrl=a.heightControls.controls.find(q=>q.key==='C08');
+      const dated=a.heightControls.surveys.filter(r=>r.key==='C08');
+      const plan=a.planChange, grid=a.precedingGrid;
+      add(b,'b','South transept and crossing');
+      for(const r of dated){
+        add(b,'small',r.date+' · 1 m surface P95 '+fixed(r.grid95,2)+' m · first returns P95 '+fixed(r.p95,2)+' m');
+      }
+      add(b,'small',ctrl.gridOver2+' of '+ctrl.gridN+' paired centres differ by more than 2 m. At '+ctrl.directHits+' first-return positions the largest vertical error is '+fixed(ctrl.directMax,2)+' m. The two samples differ near the crossing tower.');
+      add(b,'b','Footprint and height');
+      add(b,'small','The model now covers all '+plan.tall.toLocaleString('en-GB')+' elevated centres in the mapped plan. At the previous '+grid.before.n.toLocaleString('en-GB')+' paired positions, errors above 2 m rose from '+grid.before.over2+' to '+grid.fixed.over2+', counting missing hits. Nine peak checks still need review.');
+    }
     if(mark.id==='cabot_tower' && a.lighting){
       const lamps=a.lighting, y=lamps.sides.sideY;
       add(b,'b','Four iron arches');

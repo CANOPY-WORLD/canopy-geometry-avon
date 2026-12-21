@@ -148,10 +148,10 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,641 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,673 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
-- At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
+- At [Bristol Cathedral](./#place-bristol_cathedral), look along College Green for the clock, four-light windows and pierced stone rail. Compare the south transept roof with the taller crossing using **Ground and roof edges**. Nine of 19 paired peak checks still exceed 2 m.
 - At [Bath Abbey](./#place-bath_abbey), look along the two projecting choir aisles from the east. Open the ground and roof checks for the remaining gaps. The extensions cover 13 of 39 missing high cells in the original plan. The number of errors above 2 m fell from 609 to 608 at the original 2,059 locations. Nine of the 25 additional locations exceed 2 m. The full surface and 12 of the 18 height controls still need review.
 - At [Cabot Tower](./#place-cabot_tower), look for the four iron arches above the upper railing. The 3D distance check for the fittings is separate from the two-date surface. All 26 of the 39 cells that exceeded 2 m still require review.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
@@ -264,7 +264,7 @@ Search for each name below. The landmark switch also shows the original building
 
 | Place | Paired 1 m cells | Median absolute difference | Above 2 m | Control median |
 | --- | ---: | ---: | ---: | ---: |
-| [Bristol Cathedral](./#place-bristol_cathedral) | 3,348 | 0.089 m | 19.41% | 1.858 m |
+| [Bristol Cathedral](./#place-bristol_cathedral) | 3,380 | 0.092 m | 20.21% | 1.858 m |
 | [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,951 | 0.195 m | 9.45% | 0.293 m |
@@ -432,6 +432,7 @@ node tools/check-station.mjs
 node tools/check-saltford.mjs
 node tools/check-abbey.mjs
 node tools/check-cabot.mjs
+node tools/check-cathedral.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check

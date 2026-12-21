@@ -823,8 +823,8 @@
         0,
         4.127
       ],
-      "sha": "1b7103b316d04fe5a9b92834fe9bc55ef62d5f00bc8b724e6318e4b5c08d7866",
-      "bytes": 4028252,
+      "sha": "0894593026c51602cb795168a483115e16f71f6cf1043db2f651446ccb070823",
+      "bytes": 4935155,
       "hide": [
         {
           "tile": "b_-18_6",
@@ -857,8 +857,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bristol_cathedral/evidence.json",
-        "bytes": 53584,
-        "sha": "e2b184b19bc3132fa7e1905a0616aac131e310ba3dc13f58f3f1bc6cf409f128"
+        "bytes": 73810,
+        "sha": "cf9a3289620ef2e0b0885e7afaf79f17e1c27b7cb21b2b8cfb276c9ead9ae239"
       },
       "check": {
         "peak": "review",
@@ -871,10 +871,10 @@
         2645.07881,
         13.051,
         -21591.0828,
-        2711.13284,
+        2711.34922,
         59.921
       ],
-      "parts": 22594
+      "parts": 26500
     },
     {
       "key": "wills_memorial_building",
