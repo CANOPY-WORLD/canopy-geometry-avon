@@ -110,7 +110,7 @@ export function terrainNotes(panel,cell) {
   }
 }
 
-export function showWaterCheck(parent,cell,x,y,sheets,verified) {
+export function showWaterCheck(parent,cell,x,y,sheets,verified,nearLine) {
   if(!cell)return;
   if(cell.id==='b_-21_24'&&x>=45&&x<126&&y>=827&&y<897){
     const local=line(parent,'Beachley · ground surveys disagree here. Open the terrain check for dates.','surveyGap');
@@ -132,8 +132,12 @@ export function showWaterCheck(parent,cell,x,y,sheets,verified) {
     const title=document.createElement('summary');
     slot.dataset.water=String(band);slot.dataset.scope=outside?'outside':'catchment';
     slot.dataset.result=band===1?'unpaired':band>3?'review':'paired';
-    title.textContent='Water pixel · '+messages[band]+(outside?' · outside boundary':'');
+    title.textContent=(nearLine?'Mapped line vicinity':'Water pixel')+' · '+messages[band]+(outside?' · outside boundary':'');
     slot.append(title);
+    if(nearLine){
+      line(slot,'Near '+nearLine+'. The terrain check includes mapped alignments even when hidden. This pixel does not confirm water on the ground.');
+      link(slot,'sources.html#bank-lines','Why the lines differ');
+    }
     if(!outside&&dates&&inputConflict(cell.id,address)){
       slot.dataset.composite='review';
       title.textContent+=' · Check composite terrain';
@@ -146,8 +150,8 @@ export function showWaterCheck(parent,cell,x,y,sheets,verified) {
       line(slot,'National · '+dateRange(a,b)+' · '+project);
       line(slot,'Archive · '+dateRange(c,d)+' · '+(archive||'by date only')+' · '+metres+' m grid');
       line(slot,member);
-    }else line(slot,'No eligible second terrain date at this mapped water position.');
-    line(slot,'The check uses a 1 m pixel on a mapped water feature. Survey heights can change with tides or earthworks. Water depth and bed elevation are unknown.');
+    }else line(slot,'No eligible second terrain date at this mapped position.');
+    line(slot,'The check uses a 1 m pixel in the water survey mask. Survey heights can change with tides or earthworks. Water depth and bed elevation are unknown.');
     link(slot,'sources.html#water-surveys','How this location was checked');
     slot.hidden=false;
   }).catch(()=>{

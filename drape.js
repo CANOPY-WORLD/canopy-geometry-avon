@@ -1,3 +1,4 @@
+import {lineMode,paintAlignment} from './bank-lines.js?v=avon-lines-v20';
 import {paintJoins,joinRecord} from './bridge-water.js?v=avon-banks-v16';
 import {bankResult,drawBanks} from './tidal-banks.js?v=avon-tides-v03';
 import {intermittent,paintIntermittent} from './intermittent.js?v=avon-tides-v03';
@@ -45,10 +46,12 @@ export function revealSourceLayer(kind){
 }
 const names={};
 function visible(k){return names[k]??true}
-let pondChecks={};
+let pondChecks={},compareLines=false;
+function strokeMode(d,id){return lineMode(d,id,visible('river'),visible('brook'),compareLines)}
 export function updateLayers(hydro){
   if(hydro?.pondChecks)pondChecks=hydro.pondChecks;
   for(const k in categories)names[k]=enabled(k);
+  compareLines=document.querySelector('#layers [value="banklines"]')?.checked===true;
 }
 function pixels(d){
   const cn=document.createElement('canvas');
@@ -212,6 +215,11 @@ function render(canvas,d,window){
     if(!values||!categories[k])throw Error('Uncatalogued layer '+id);
     const w=values[2];
     g.beginPath();trace(points,false);
+    if(k==='brook'){
+      const mode=strokeMode(d,id);
+      if(mode==='off')return;
+      if(mode==='compare'){paintAlignment(g,d.bankLines[id],s);return}
+    }
     g.strokeStyle=categories[k][1];
     g.lineWidth=Math.max(k==='centreline' ? .8 : w||1.7,(k==='centreline'?1.25:1.45)/s);
     if(k==='trace'){g.lineWidth=Math.max(1.15,1.9/s);g.setLineDash([Math.max(8,6/s),Math.max(2,2.5/s)])}
@@ -318,10 +326,18 @@ function showJoins(){
 function showBanks(){
   return visible('foreshore')&&document.querySelector('#layers [value="banks"]')?.checked===true;
 }
+// A survey-mask pixel may also occur when the comparison stroke is hidden.
+export function nearAlignment(d,x,y){
+  if(!d.bankLines||!Object.keys(d.bankLines).length)return;
+  for(const [id,pts]of d.paths){
+    const row=d.bankLines[id];
+    if(row&&pointDistance(x,y,pts)<=d.sources[ref(id)][2]*.5+Math.SQRT1_2)return row.key;
+  }
+}
 export function identify(d,x,y,tolerance,span){
   const matches=new Set();
   for(const [id,a,b] of d.sites)if(visible(kind(id))&&Math.hypot(a-x,b-y)<=tolerance+(['facility','outfall'].includes(kind(id))?5:2.5))matches.add(id);
-  for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
+  for(const [id,pts] of d.paths)if(visible(kind(id))&&!(kind(id)==='brook'&&strokeMode(d,id)==='off')&&!(kind(id)==='route'&&visible('centreline'))&&pointDistance(x,y,pts)<=tolerance+d.sources[ref(id)][2]*.5)matches.add(id);
   for(const [id,ring,holes] of d.shapes)if(visible(kind(id))&&inside(x,y,ring)&&!holes.some(p=>inside(x,y,p)))matches.add(id);
   if(span&&visible('bridge')&&!Array.from(matches).some(id=>ref(id)===span))matches.add('bridge_'+span+'_pick');
   const candidates=(d.crossingFill||[]).filter(([layer,[outer,...holes]])=>
@@ -345,6 +361,8 @@ export function identify(d,x,y,tolerance,span){
     const [source,raw]=code.split('_');
     const title=(name?name+' · ':'')+(code==='osm_w177011614'?'Glazed dry dock':categories[k][0]);
     const provider=source==='fit'?'Inferred from OS mapped banks · '+code:source==='ea'?'EA AIMS '+raw:source==='defra'?'Defra · '+code.slice(6):['osm','way','area'].includes(source)?'OSM '+raw+' v'+v:(source==='or'?'OS Open Rivers ':'OS OpenMap Local ')+raw.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+    const lineKey=k==='brook'?d.bankLines?.[id]?.key:null;
+    if(lineKey)return {title:name+' · near-bank OSM line',provider,style,code,fragment:id,lineKey};
     return {title,provider,style,code,fragment:id};
   }));
 }

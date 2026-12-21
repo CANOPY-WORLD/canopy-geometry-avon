@@ -1,26 +1,27 @@
+import {lineKey,bankLine,lineLabels,lineCard,revealLines,comparisonsFor} from './bank-lines.js?v=avon-lines-v20';
 import {roadKey,roadFit,roadLabels,roadCard} from './road-fits.js?v=avon-profiles-v17';
 import {bridgeJoin,joinKey,joinLabels,joinCard} from './bridge-water.js?v=avon-banks-v16';
 import {basinLocation} from './saltford.js?v=avon-saltford-v08';
 import {mappedWaterID} from './intermittent.js?v=avon-tides-v03';
-import {seasonalNotice} from './survey.js?v=avon-tides-v03';
+import {seasonalNotice} from './survey.js?v=avon-lines-v20';
 import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-cam-v15';
 import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
 import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-tides-v03';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-banks-v16';
+import {revealSourceLayer} from './drape.js?v=avon-lines-v20';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
 import {prepareCatalogue} from './landmarks.js?v=avon-cabot-v10';
-import {openCity} from './camera.js?v=avon-profiles-v17';
+import {openCity} from './camera.js?v=avon-lines-v20';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
 // The catalogue is downloaded only for an identifier query.
 let catalogue, hydroDescriptor;
 function sourceKey(text) {
-  const near=brookID(text)||joinKey(text)||roadKey(text);
+  const near=brookID(text)||joinKey(text)||roadKey(text)||lineKey(text);
   if(near)return near;
   const s=text.trim().toLowerCase().replace(/\s+v\d+$/,'')
     .replace(/^os openmap local /,'os_').replace(/^os open rivers /,'or_')
@@ -42,7 +43,8 @@ async function findSource(text,update=true){
   try {
     if(!catalogue)catalogue=verified(hydroDescriptor,hydroDescriptor.sha).then(JSON.parse);
     const index=await catalogue;
-    const id=[key,'or_'+key,'os_'+key,mappedWaterID(key)].find(candidate=>candidate&&Object.hasOwn(index,candidate));
+    const row=bankLine(key);
+    const id=[row?.way,key,'or_'+key,'os_'+key,mappedWaterID(key)].find(candidate=>candidate&&Object.hasOwn(index,candidate));
     if(!id){
       const basin=basinLocation(key);
       if(basin){
@@ -65,16 +67,17 @@ async function findSource(text,update=true){
       problem('No indexed water record, street anchor or building for this ID.');return true;
     }
     const [mx,my,z,kind,label,style,version,assessment]=index[id];
-    const section=bridgeJoin(id)||brookFor(id)||roadFit(id),[x,y]=section?.xy||[mx,my];
+    const section=row||bridgeJoin(id)||brookFor(id)||roadFit(id),[x,y]=section?.xy||[mx,my];
     revealSourceLayer(kind);
+    revealLines(row,id);
     const tile='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
     input.value='';input.setCustomValidity('');input.blur();
     const sharedSpan=['osm_w673437079','osm_w912985733','osm_w85523488','osm_w85525221'].includes(id);
     const name=sharedSpan||id==='osm_w85523487'?'Avonmouth Bridge · M5':label||kind;
     const crossing=kind==='bridge'&&[...placesByID.values()].find(m=>m.plan?.includes(id));
-    const spot={id:'record_'+id,name,x,y,z:crossing?crossing.z:z,tile,kind,source:id,place:true,span:(section||id==='osm_w29882361')?104:kind==='wastewater'?770:310};
+    const spot={id:'record_'+(row?key:id),name,x,y,z:row?row.ground:crossing?crossing.z:z,tile,kind,source:id,place:true,span:row?Math.max(74,row.length*1.9):(section||id==='osm_w29882361')?104:kind==='wastewater'?770:310};
     choose(tile,false,spot);
-    if(update)setRoute('source-'+id);
+    if(update)setRoute('source-'+(row?key:id));
     $('elevation').textContent=id.startsWith('ea_')?((label?label+' · ':'')+style):name===kind?kind:name+' · '+kind;
     const value=document.createElement('small');
     value.textContent=id.startsWith('defra_')?'Defra · Article 15':id+(version?' v'+version:'')+' · '+style;
@@ -103,6 +106,8 @@ async function findSource(text,update=true){
         $('observed').append(link);
       }
     }
+    if(row)lineCard($('observed'),row.key);
+    else comparisonsFor($('observed'),id);
     joinCard($('observed'),id);
     if(!roadCard($('observed'),id)&&!brookNote($('observed'),id)&&assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
     else if(sharedSpan){
@@ -328,6 +333,7 @@ function setupSearch(meta,loadLandmarks) {
   brookLabels($('placesList'));brookLabels($('placeMap'));
   joinLabels($('placesList'));joinLabels($('placeMap'));
   roadLabels($('placesList'));roadLabels($('placeMap'));
+  lineLabels($('placesList'));lineLabels($('placeMap'));
   searchAvon.suggest(input,$('placesList'));
   searchAvon.suggest($('tileID'),$('placeMap'));
   function visit(mark) {

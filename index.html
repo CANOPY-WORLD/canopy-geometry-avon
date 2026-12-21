@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./context.css">
 <link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <link rel="stylesheet" href="./design.css">
-<link rel="stylesheet" href="./bridge-water.css?v=avon-profiles-v17">
+<link rel="stylesheet" href="./bridge-water.css?v=avon-lines-v20">
 </head>
 <body id="region">
 <div id="atlasNotice" role="status" aria-live="polite" hidden></div>
@@ -72,6 +72,8 @@
   <label><input type="checkbox" value="tideedge"> High &amp; low water marks</label>
   <small>Dots mark <a href="./sources.html#tidal-banks" target="_blank" rel="noopener">inferred banks</a> at Clifton and Avonmouth and <a href="./sources.html#brook-banks" target="_blank" rel="noopener">seven brook joins</a>. No tide or depth is measured.</small>
   <label><input type="checkbox" value="streams" checked> Streams &amp; drains</label>
+  <label><input type="checkbox" value="banklines"><i class="bankDash"></i> Compare OSM bank lines</label>
+  <small>Rust dashes mark <a href="./sources.html#bank-lines" target="_blank" rel="noopener">28 near-bank lines</a> on Cam and Wellow brooks. Use with Rivers and Streams on.</small>
   <label><input type="checkbox" value="ponds" checked> Lakes, ponds &amp; baths</label>
   <small>Short blue dashes mark intermittent water. <a href="./sources.html#terrain-input" target="_blank" rel="noopener">Survey checks</a></small>
   <label><input type="checkbox" value="axis"> OS flow centrelines</label>
@@ -143,5 +145,5 @@
   <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=avon-profiles-v17"></script>
+<script type="module" src="./map.js?v=avon-lines-v20"></script>
 </body></html>

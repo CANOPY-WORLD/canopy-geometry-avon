@@ -1,3 +1,4 @@
+import {lineParts} from './bank-lines.js?v=avon-lines-v20';
 import {fitRoads} from './road-fits.js?v=avon-profiles-v17';
 import {joinPatches} from './bridge-water.js?v=avon-banks-v16';
 import {bankPatches} from './tidal-banks.js?v=avon-tides-v03';
@@ -90,6 +91,7 @@ async function run({data:job}) {
         catch(err){console.warn('Retained original road for '+job.key,err)}
       }
       result.drape.brookBanks=joinPatches(job,result.drape);
+      result.drape.bankLines=lineParts(job,result.drape);
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);
