@@ -1,3 +1,4 @@
+import {paintJoins,joinRecord} from './bridge-water.js?v=avon-banks-v16';
 import {bankResult,drawBanks} from './tidal-banks.js?v=avon-tides-v03';
 import {intermittent,paintIntermittent} from './intermittent.js?v=avon-tides-v03';
 import {setup,clear,update} from './focus.js?v=avon-estuary21';
@@ -190,6 +191,7 @@ function render(canvas,d,window){
     g.beginPath();for(const ring of rings)trace(ring,true);
     g.fillStyle=layer==='river'?'#1c81aa':layer==='foreshore'?'#acac87':'#347e99';g.fill('evenodd');
   }
+  if(d.brookBanks?.length&&showJoins())paintJoins(g,d.brookBanks,s);
   // The blue strip is the illustrative EA centre, including the unmapped
   // bank-to-bank break. Draw it on the active relief before the axes.
   if(d.brook&&visible('brook')){
@@ -310,6 +312,9 @@ function inside(x,y,p){
   }
   return hit;
 }
+function showJoins(){
+  return visible('river')&&document.querySelector('#layers [value="banks"]')?.checked===true;
+}
 function showBanks(){
   return visible('foreshore')&&document.querySelector('#layers [value="banks"]')?.checked===true;
 }
@@ -325,6 +330,9 @@ export function identify(d,x,y,tolerance,span){
     title:layer==='river'?'Inferred river under the viaduct':layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
     provider:(layer==='river'?'OS and OpenStreetMap · ':'Adjacent OS polygons · ')+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
   }));
+  if(d.brookBanks?.length&&showJoins())for(const row of d.brookBanks){
+    if(inside(x,y,row.ring))inferred.push(joinRecord(row));
+  }
   if(d.banks?.length&&showBanks())for(const p of d.banks){
     if(inside(x,y,p.ring))inferred.push(bankResult(p));
   }

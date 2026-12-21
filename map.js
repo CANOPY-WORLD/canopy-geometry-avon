@@ -1,3 +1,4 @@
+import {bridgeJoin,joinKey,joinLabels,joinCard} from './bridge-water.js?v=avon-banks-v16';
 import {basinLocation} from './saltford.js?v=avon-saltford-v08';
 import {mappedWaterID} from './intermittent.js?v=avon-tides-v03';
 import {seasonalNotice} from './survey.js?v=avon-tides-v03';
@@ -6,19 +7,19 @@ import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
 import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-tides-v03';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-cam-v15';
+import {revealSourceLayer} from './drape.js?v=avon-banks-v16';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
 import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
 import {prepareCatalogue} from './landmarks.js?v=avon-cabot-v10';
-import {openCity} from './camera.js?v=avon-cam-v15';
+import {openCity} from './camera.js?v=avon-banks-v16';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
 // The catalogue is downloaded only for an identifier query.
 let catalogue, hydroDescriptor;
 function sourceKey(text) {
-  const near=brookID(text);
+  const near=brookID(text)||joinKey(text);
   if(near)return near;
   const s=text.trim().toLowerCase().replace(/\s+v\d+$/,'')
     .replace(/^os openmap local /,'os_').replace(/^os open rivers /,'or_')
@@ -63,7 +64,7 @@ async function findSource(text,update=true){
       problem('No indexed water record, street anchor or building for this ID.');return true;
     }
     const [mx,my,z,kind,label,style,version,assessment]=index[id];
-    const section=brookFor(id),[x,y]=section?.xy||[mx,my];
+    const section=bridgeJoin(id)||brookFor(id),[x,y]=section?.xy||[mx,my];
     revealSourceLayer(kind);
     const tile='b_'+(Math.floor(x/1000)+4)+'_'+(Math.floor(y/1000)+4);
     input.value='';input.setCustomValidity('');input.blur();
@@ -101,6 +102,7 @@ async function findSource(text,update=true){
         $('observed').append(link);
       }
     }
+    joinCard($('observed'),id);
     if(!brookNote($('observed'),id)&&assessment?.length)$('observed').append(bridgeEvidence(assessment,id));
     else if(sharedSpan){
       const note=document.createElement('small');
@@ -323,6 +325,7 @@ function setupSearch(meta,loadLandmarks) {
     $('probe').hidden=false;
   },issue);
   brookLabels($('placesList'));brookLabels($('placeMap'));
+  joinLabels($('placesList'));joinLabels($('placeMap'));
   searchAvon.suggest(input,$('placesList'));
   searchAvon.suggest($('tileID'),$('placeMap'));
   function visit(mark) {
@@ -335,7 +338,7 @@ function setupSearch(meta,loadLandmarks) {
     button.onclick = () => visit(marks.get(button.dataset.spot));
   input.oninput = () => input.setCustomValidity('');
   input.onchange = async () => {
-    if(brookID(input.value)){await findSource(input.value);return}
+    if(brookID(input.value)||joinKey(input.value)){await findSource(input.value);return}
     await expandSearch();
     if(/ · w[0-9]+$/.test(input.value)){await searchAvon.street(input.value);return}
     visit(names.get(normalize(input.value)));
@@ -468,7 +471,7 @@ async function start() {
       else if(!await searchAvon.street(term))$('mapStatus').textContent='No matching tile, place, building or street.';
     }
     $('goTile').onclick=findTile;
-    mapInput.onchange=()=>{if(brookID(mapInput.value)||/ · w[0-9]+$/.test(mapInput.value)||meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
+    mapInput.onchange=()=>{if(brookID(mapInput.value)||joinKey(mapInput.value)||/ · w[0-9]+$/.test(mapInput.value)||meta.landmarks.some(m=>m.name===mapInput.value))findTile()};
     $('whole').onclick = () => {
       setRoute('whole');
       showWhole();

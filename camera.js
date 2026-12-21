@@ -1,3 +1,4 @@
+import {joinCard,syncJoins} from './bridge-water.js?v=avon-banks-v16';
 import {camStatus,railId} from './cam-profiles.js?v=avon-cam-v15';
 import {camTile,camWeight} from './cam-history.js?v=avon-cam-v15';
 import {bankNote} from './tidal-banks.js?v=avon-tides-v03';
@@ -13,7 +14,7 @@ import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-tides-v03';
 import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-cam-v15';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-banks-v16';
 import {verified, loadModule} from './source.js?v=avon-tides-v03';
 import {terrainNotes,showWaterCheck,fragmentNotice,seasonalNotice} from './survey.js?v=avon-tides-v03';
 import {createBlend} from './blend.js?v=avon-estuary21';
@@ -228,7 +229,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-cam-v15',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-banks-v16',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = ({data}) => {
           if(data.atlasNotice)atlasNotice(data.atlasNotice);
@@ -284,7 +285,8 @@ export async function openCity(meta, onView, choose) {
         mesh.visible=$('layers').querySelector('[value="bridge"]').checked&&(!layer||$('layers').querySelector('[value="'+layer+'"]').checked);
       }
     }
-    if(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile'))$('probe').hidden=true;
+    const keep=e?.detail?.bridgeWater&&$('observed').querySelector('[data-bridge-water]');
+    if(!keep&&(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile')))$('probe').hidden=true;
     draw();
   };
   $('closeProbe').onclick=()=>$('probe').hidden=true;
@@ -368,6 +370,8 @@ export async function openCity(meta, onView, choose) {
     }
     const tileID='b_'+(d.e/1000+4)+'_'+(d.n/1000+4);
     const cell=cells.get(tileID),audit=cell?.survey;
+    const waterJoin=matches.find(m=>m.code.startsWith('fit_water_'));
+    if(waterJoin||span)joinCard(targetBox,waterJoin?.code||span);
     const brook=openings[tileID];
     const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
     const onCam=tileID===camTile&&camWeight(x-d.e-500,y-d.n-500)>0;
@@ -473,6 +477,7 @@ export async function openCity(meta, onView, choose) {
       fragmentNotice(block,cell,fragment);
     }
     $('probe').hidden=false;
+    if(waterJoin||span){$('probe').scrollTop=0;draw()}
     if(!$('layers').hidden)$('showLayers').click();
   });
 
@@ -717,6 +722,7 @@ export async function openCity(meta, onView, choose) {
       const railway=loaded.get('land:'+camTile)?.children[0];
       const rail=railway?.material?.userData?.drape;
       camStatus(canvas,rail,nearCamRail(),ready,failed.size);
+      syncJoins(canvas,loaded,ready);
       if(!$('probe').hidden){
         const sample=$('observed').querySelector('[data-cam-east]');
         if(sample){

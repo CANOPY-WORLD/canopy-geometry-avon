@@ -2,6 +2,12 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+### Water beneath bridges on Cam and Wellow Brooks
+
+Open [Sheepwash Bridge](./#source-osm_w101568535) or [Stoneage Lane](./#source-osm_w189103953). Search for **Banks · Mill Road** to reach another example. In the information panel turn off **All bridges** to look beneath the deck. Pale dots distinguish an inferred water outline. Switch off **Inferred banks** for the original outline, then turn both controls back on. They affect the same layers as the main map. Stoneage Lane requires the close view with Brook cutaways enabled.
+
+The [seven joins](sources.html#brook-banks) span 32.82 m along EA open channels. The underlying geometry, watercourse lines, bridge elevations and source IDs are unchanged. The [crossing register](docs/bridge-water.csv) includes the reasons for leaving 29 of the 36 crossings alone. Run `node tools/check-bridge-water.mjs` with the matching atlas to check the outlines and layer conditions.
+
 ### Tidal banks in Bristol
 
 The [southern meander](./#b_-16_5) now follows the OS foreshore and both water marks south of northing 172000. Four small [viewer-side files](docs/tidal-marks.csv) restore 40 fragments across four squares, including a 0.02 m² sliver. The original 21 local overlays and all 241 estuary plans still come from the pinned atlas.

@@ -1,3 +1,4 @@
+import {joinPatches} from './bridge-water.js?v=avon-banks-v16';
 import {bankPatches} from './tidal-banks.js?v=avon-tides-v03';
 // A named child of the landmark's main assembly can follow an existing regional water layer.
 // Both parts use the pinned public assembler. Installation happens only after the whole job succeeds.
@@ -83,6 +84,7 @@ async function run({data:job}) {
         try{fitCamHistory(result,job)}
         catch(err){console.warn('Survey comparison unavailable for '+job.key,err)}
       }
+      result.drape.brookBanks=joinPatches(job,result.drape);
       if(street)seat(street,result,job,api);
       const arrays=[result.drape.z,result.drape.runs,...result.parts.flatMap(part=>Object.values(part).filter(a=>ArrayBuffer.isView(a)))];
       self.postMessage(result,[...new Set(arrays.map(a=>a.buffer))]);
