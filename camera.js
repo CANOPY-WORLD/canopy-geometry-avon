@@ -1,3 +1,4 @@
+import {roadFits,roadFit,roadCard,syncRoads} from './road-fits.js?v=avon-profiles-v17';
 import {joinCard,syncJoins} from './bridge-water.js?v=avon-banks-v16';
 import {camStatus,railId} from './cam-profiles.js?v=avon-cam-v15';
 import {camTile,camWeight} from './cam-history.js?v=avon-cam-v15';
@@ -229,7 +230,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-banks-v16',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-profiles-v17',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = ({data}) => {
           if(data.atlasNotice)atlasNotice(data.atlasNotice);
@@ -285,7 +286,8 @@ export async function openCity(meta, onView, choose) {
         mesh.visible=$('layers').querySelector('[value="bridge"]').checked&&(!layer||$('layers').querySelector('[value="'+layer+'"]').checked);
       }
     }
-    const keep=e?.detail?.bridgeWater&&$('observed').querySelector('[data-bridge-water]');
+    const keep=e?.detail?.bridgeWater&&$('observed').querySelector('[data-bridge-water]')||
+      e?.detail?.showRoadFit&&$('observed').querySelector('[data-road-profile]');
     if(!keep&&(e?.target?.id!=='camView'||!$('observed').querySelector('.camProfile')))$('probe').hidden=true;
     draw();
   };
@@ -372,6 +374,7 @@ export async function openCity(meta, onView, choose) {
     const cell=cells.get(tileID),audit=cell?.survey;
     const waterJoin=matches.find(m=>m.code.startsWith('fit_water_'));
     if(waterJoin||span)joinCard(targetBox,waterJoin?.code||span);
+    if(span)roadCard(targetBox,span,[x,y]);
     const brook=openings[tileID];
     const inspectBrook=d.brook&&brook&&brookSection(brook.axis,x-d.e-500,y-d.n-500);
     const onCam=tileID===camTile&&camWeight(x-d.e-500,y-d.n-500)>0;
@@ -448,7 +451,7 @@ export async function openCity(meta, onView, choose) {
       const link=document.createElement('a');link.href='docs/checks.csv';link.textContent='Download tile checks (CSV)';link.download='avon-terrain-checks.csv';item.append(link);
       targetBox.append(item);
     }
-    if(span){
+    if(span&&!roadFit(span)){
       const note=document.createElement('div');
       note.textContent='Inferred deck · approx. '+deckHeight.toFixed(1)+' m ODN';
       targetBox.append(note);
@@ -562,8 +565,9 @@ export async function openCity(meta, onView, choose) {
       const details=nearby?{...c.street,path:c.details,sha:c.detailsSha,bytes:c.detailsSize}:null;
       const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
       const camYear=c.id===camTile&&spacing===2&&nearCamRail()?Number($('camView').value):0;
-      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':'')+(camYear?'cam'+camYear:''),d,{
-        brook,camYear,
+      const grade=$('roadProfiles').checked?roadFits[c.id]?.id:null;
+      if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':'')+(camYear?'cam'+camYear:'')+(grade?'fitted-road':''),d,{
+        brook,camYear,roadFit:grade,
         surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,banks:c.banks,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
@@ -723,6 +727,7 @@ export async function openCity(meta, onView, choose) {
       const rail=railway?.material?.userData?.drape;
       camStatus(canvas,rail,nearCamRail(),ready,failed.size);
       syncJoins(canvas,loaded,ready);
+      syncRoads(canvas,loaded,ready);
       if(!$('probe').hidden){
         const sample=$('observed').querySelector('[data-cam-east]');
         if(sample){

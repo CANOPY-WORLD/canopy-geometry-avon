@@ -2,6 +2,12 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+### Two road profiles on Cam Brook
+
+Open [Bridge Place Road](./#source-osm_w76504747) or the [road at grid square b_-5_-7](./#source-osm_w40367760). Search for **Road profile · Bridge Place Road**. Switch between **Fitted** and **Original** to compare the modelled road surface at the same point. The two profiles share a switch in Layers. The mapped road plans, ground and water do not change.
+
+These are estimates from LiDAR returns and the displayed terrain. Both need review across their full width. The [profile checks](SOURCES.md#two-fitted-cam-brook-road-profiles) include the complete comparison with both dates. Run `node tools/check-road-fits.mjs` with the matching atlas to check the changed faces.
+
 ### Water beneath bridges on Cam and Wellow Brooks
 
 Open [Sheepwash Bridge](./#source-osm_w101568535) or [Stoneage Lane](./#source-osm_w189103953). Search for **Banks · Mill Road** to reach another example. In the information panel turn off **All bridges** to look beneath the deck. Pale dots distinguish an inferred water outline. Switch off **Inferred banks** for the original outline, then turn both controls back on. They affect the same layers as the main map. Stoneage Lane requires the close view with Brook cutaways enabled.

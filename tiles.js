@@ -1,3 +1,4 @@
+import {fitRoads} from './road-fits.js?v=avon-profiles-v17';
 import {joinPatches} from './bridge-water.js?v=avon-banks-v16';
 import {bankPatches} from './tidal-banks.js?v=avon-tides-v03';
 // A named child of the landmark's main assembly can follow an existing regional water layer.
@@ -83,6 +84,10 @@ async function run({data:job}) {
       if(job.camYear){
         try{fitCamHistory(result,job)}
         catch(err){console.warn('Survey comparison unavailable for '+job.key,err)}
+      }
+      if(job.roadFit){
+        try{fitRoads(result,job)}
+        catch(err){console.warn('Retained original road for '+job.key,err)}
       }
       result.drape.brookBanks=joinPatches(job,result.drape);
       if(street)seat(street,result,job,api);

@@ -20,6 +20,27 @@ The [combined results](docs/brook-totals.csv) show 20 of 77 recent centre compar
 
 The [EA AIMS Channel](https://www.data.gov.uk/dataset/b9d1e95e-0e83-4e30-baf7-1942598f9cea/aims-channel) product description, page 3, identifies the channel service as AfA345, EA dataset 0e7b2e11-2331-4c07-b373-f0f601e15b3b. Contains Environment Agency LiDAR and AIMS information © Environment Agency copyright and/or database right 2020, 2022 and 2026, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS data © Crown copyright and database right 2026. Roads and stream mapping include © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
+### Two fitted Cam Brook road profiles
+
+Two of the five crossings held for a possible deck contact also had local contact between the upper road face and terrain when checked over the complete road. The maxima were 0.113 m at [way 40367760](./#source-osm_w40367760) and 0.043 m at [Bridge Place Road](./#source-osm_w76504747). At the latter the maximum lay outside the candidate bank gap. At E 371080.5 N 159343.5 the first road was at 53.067 m, the drawn ground at 53.180 m and the 2016 and 2019 surface grids at 53.24 and 53.18 m ODN.
+
+The two fits retain the road boundaries, the original illustrative edge depths of 0.034 and 0.14 m respectively and the original terrain. These depths are drawing conventions. Disabling **Fitted road profiles** restores the original triangles. The viewer also retains them if the realm or terrain digest no longer matches. Neither profile adds a water surface. The bank register describes the original crossings.
+
+**Data and fitting.** Use the OpenStreetMap axes and the existing inferred 7 m widths. Divide the mapped road axis into 11 equal intervals at each site. In each interval collect EA P_10631 LiDAR returns within 1.65 m of the axis, using the median class 2 elevation where at least two such returns exist, otherwise the median of last returns. Four consecutive intervals on way 40367760 use the latter. The source flight was on 17 January 2019. Use the original surface estimates at the approaches as weak constraints.
+
+We minimised absolute departures from these return medians, with penalties on changes in grade. The model limits the absolute longitudinal slope to 0.14 and the change between successive slopes to 0.065. These are fitting choices. Way 40367760 uses a single longitudinal curve. Bridge Place Road uses separate centre and edge curves, limits crossfall to 0.035 and penalises movement of either edge. Each mesh retains the original span ends. Split or interpolate the original projection, then insert one row per station. Ground and road triangles are linear. Check their common vertices at all four terrain spacings, including points on the gap boundaries. The fit requires the road surface to sit at least 0.018 m above the drawn terrain, allowing for rounding, and the entire edge depth to clear the candidate gap by 0.0065 m before rounding. The illustrative sides may enter dry banks at the approaches. These constraints cannot establish a physical clearance.
+
+**Comparison.** At each check take the larger absolute difference against EA P_10393 (16 January 2016) and P_10631 (17 January 2019) 1 m surface grids. At road sections, compare with the median grid value inside the central strip. Full-width tests use every cell centre within the original model, including approach ends. Surface rasters can contain vegetation and adjacent structures. Both rasters were excluded from the fitting objective, but model selection used the comparisons. The later flight supplied both terrain and point returns. This is not an independent test.
+
+| Model | Section median before and after | Over 2 m | Full-width median before and after | Over 2 m |
+| --- | --- | ---: | --- | ---: |
+| 40367760 | 0.170 to 0.072 m | 1 / 11 | 1.339 to 1.288 m | 40 / 99 |
+| Bridge Place Road | 0.081 to 0.028 m | 0 / 11 | 0.419 to 0.407 m | 30 / 102 |
+
+The [comparisons](docs/cam-roads.csv) retain the two epochs separately. The same full-width points exceed 2 m in the original and fitted views. At Bridge Place Road 55 full-width positions worsened by more than 0.1 mm and the mean absolute difference increased by 0.0012 m, despite a better median. Both sites remain under review. The readout in the viewer is an interpolated model value, even at a station. Refer to the [bank checks](#joining-mapped-banks-on-cam-and-wellow-brooks) for the water interpretation.
+
+Contains Environment Agency data under OGL v3.0 and © OpenStreetMap contributors under ODbL 1.0.
+
 ### Joining mapped banks on Cam and Wellow Brooks
 
 The [register](docs/bridge-water.csv) covers the same 36 crossing records on Cam, Wellow and Midford Brooks. We intersected the OSM crossing with the EA AIMS open-channel line, including the connecting steps at Camerton. Three positions lie in existing OS water and one has the same polygon on both sides of an indentation. The remaining 32 positions have two distinct OS OpenMap Local river polygons at the ends of the break. Two pairs of bridges share their gaps, leaving 30 distinct pairs.

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./context.css">
 <link rel="stylesheet" href="./cam-profiles.css?v=avon-cam-v15">
 <link rel="stylesheet" href="./design.css">
-<link rel="stylesheet" href="./bridge-water.css?v=avon-banks-v16">
+<link rel="stylesheet" href="./bridge-water.css?v=avon-profiles-v17">
 </head>
 <body id="region">
 <div id="atlasNotice" role="status" aria-live="polite" hidden></div>
@@ -80,6 +80,8 @@
   <label><input type="checkbox" value="culvert" checked> OSM covered reaches</label>
   <label><input type="checkbox" value="gates" checked> Weirs &amp; locks</label>
   <label><input type="checkbox" value="bridge" checked> Bridges &amp; inferred decks</label>
+  <label><input type="checkbox" id="roadProfiles" value="profiles" checked> Fitted road profiles</label>
+  <small>Two <a href="./sources.html#cam-roads" target="_blank" rel="noopener">Cam Brook crossings</a>. Turn off to restore the original road heights.</small>
   <label><input type="checkbox" id="brookLayer" value="cutaways" checked> Brook cutaways</label>
   <small>Five channel cuts and three raised strips on Cam and Wellow Brooks. Turn off for the original view. <a href="./sources.html#brook-openings" target="_blank" rel="noopener">Locations</a></small>
   <div id="camRow" hidden>
@@ -141,5 +143,5 @@
   <div class="mapKey"><span>Avon catchment</span><span>Estuary extension</span><span>Reference only</span><small>1 km squares · British National Grid</small></div>
   <div id="miniInfo"><span id="tileText" aria-live="polite">Loading map…</span><span>1 km / cell</span></div>
 </section>
-<script type="module" src="./map.js?v=avon-banks-v16"></script>
+<script type="module" src="./map.js?v=avon-profiles-v17"></script>
 </body></html>
