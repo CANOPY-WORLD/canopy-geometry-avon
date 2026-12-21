@@ -138,9 +138,9 @@ for(const c of cells.values()){
   counter.waterFragments+=count;maxNodes=Math.max(nodes,maxNodes);
 }
 assert(maxNodes<=50000&&maxRealm<=8*1024*1024);
-assert.deepEqual(counter,{tiles:241,extraOverlays:21,originalJoins:36,internalJoins:435,ea:231679899,welsh:2949935,visual:6370166,gapSquares:17,dryLandStations:200329,paired:191920,aboveTwoMetres:700,waterSamples:109832257,requestedRefinements:294759,waterFragments:7878});
+assert.deepEqual(counter,{tiles:241,extraOverlays:25,originalJoins:36,internalJoins:435,ea:231679899,welsh:2949935,visual:6370166,gapSquares:17,dryLandStations:200329,paired:191920,aboveTwoMetres:700,waterSamples:109832257,requestedRefinements:294759,waterFragments:7918});
 assert.deepEqual(categories,{'no dry station':84,within:154,review:1,limited:1,'no pair':1});
-assert.equal(uniqueWater.size,4968);assert.equal(lines.size,174);assert.equal(reports.size,11);
+assert.equal(uniqueWater.size,4981);assert.equal(lines.size,174);assert.equal(reports.size,11);
 // Compare exported channel tips on both sides of every common edge. OS marks
 // may change identifiers between sheets. Include the type and point at each join.
 const pathsByTile=new Map();

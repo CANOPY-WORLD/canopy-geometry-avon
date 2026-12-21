@@ -1,4 +1,4 @@
-import {verified} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {verified} from './source.js?v=avon-tides-v03';
 // ENU map coordinates in metres. The display scene may rotate north to -Z.
 const palette = ['#d93539','#239963','#2860cc','#e2a039'];
 export function northAngle(right, up) {

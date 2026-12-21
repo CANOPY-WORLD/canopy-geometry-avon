@@ -1,3 +1,5 @@
+import {bankResult,drawBanks} from './tidal-banks.js?v=avon-tides-v03';
+import {intermittent,paintIntermittent} from './intermittent.js?v=avon-tides-v03';
 import {setup,clear,update} from './focus.js?v=avon-estuary21';
 import {approachMasks,cutApproach} from './passages.js?v=avon-midford1';
 // The terrain and mapped water share a single surface. Draw from verified vectors
@@ -131,6 +133,8 @@ function render(canvas,d,window){
         g.moveTo(d.e-1,q-d.e+1);g.lineTo(d.e+1001,q-d.e-1001);
       }
       g.stroke();g.restore();
+    }else if(k==='pond'&&Object.hasOwn(intermittent,key)){
+      paintIntermittent(g,ring);
     }else if(layer==='parcels'){
       g.globalAlpha=.68;g.fill('evenodd');g.globalAlpha=1;
     }else if(layer==='streets'||layer==='paths'||layer==='tracks'){
@@ -176,6 +180,8 @@ function render(canvas,d,window){
     g.globalAlpha=.93;g.fill('evenodd');g.globalAlpha=1;
   }
   for(const entry of other)if(kind(entry[0])!=='wood')drawShape(entry);
+  // Individual survey marks are drawn later, on top of the bank symbols.
+  if(d.banks?.length&&showBanks())drawBanks(g,d.banks);
   // Some water polygons stop on either side of a mapped bridge deck.
   // Paint only the narrow inferred gaps, on the existing height field,
   // with the same layer switches as the neighbouring mapped water.
@@ -291,6 +297,9 @@ function inside(x,y,p){
   }
   return hit;
 }
+function showBanks(){
+  return visible('foreshore')&&document.querySelector('#layers [value="banks"]')?.checked===true;
+}
 export function identify(d,x,y,tolerance,span){
   const matches=new Set();
   for(const [id,a,b] of d.sites)if(visible(kind(id))&&Math.hypot(a-x,b-y)<=tolerance+(['facility','outfall'].includes(kind(id))?5:2.5))matches.add(id);
@@ -303,6 +312,9 @@ export function identify(d,x,y,tolerance,span){
     title:layer==='river'?'Inferred river under the viaduct':layer==='foreshore'?'Inferred intertidal ground':'Inferred tidal water',
     provider:(layer==='river'?'OS and OpenStreetMap · ':'Adjacent OS polygons · ')+refs.join(' · '),style:'Display under the bridge. No depth or stage measured.',code:'fit_crossing'
   }));
+  if(d.banks?.length&&showBanks())for(const p of d.banks){
+    if(inside(x,y,p.ring))inferred.push(bankResult(p));
+  }
   if(visible('motorway'))for(const [code,ring] of d.crossingApproaches||[]){
     if(inside(x,y,ring))inferred.push({title:'Fitted road approach',provider:'OpenStreetMap · '+code,
       style:'Mapped alignment with an inferred taper to the deck.',code:'fit_approach'});

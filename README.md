@@ -2,6 +2,14 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+### Tidal banks in Bristol
+
+The [southern meander](./#b_-16_5) now follows the OS foreshore and both water marks south of northing 172000. Four small [viewer-side files](docs/tidal-marks.csv) restore 40 fragments across four squares, including a 0.02 m² sliver. The original 21 local overlays and all 241 estuary plans still come from the pinned atlas.
+
+Switch on **High & low water marks** to compare the banks under [Clifton Suspension Bridge](./#place-water_clifton_suspension_bridge) and [Avonmouth Bridge](./#b_-25_10). Dotted ground shows the inferred continuation of the foreshore. Turn off **Inferred banks at bridges** to see the source polygons alone. The open channel and the terrain elevations are unchanged. At Clifton, 392 of 1,024 heights differ by more than 2 m between the two surveys. Treat this as an uncertain surface.
+
+See the [geometry and survey checks](sources.html#tidal-banks). Run `node tools/check-tidal.mjs` with the matching data checkout to verify new sources, support files, picking and layer visibility.
+
 ## Matching atlas data
 
 This viewer reads its display tiles from the [Avon catchment geometry atlas](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a) at revision `e51129ece99bc1df49d00e913afe09b1c4a6b19a`. The primary Pages endpoint and the commit-specific backup must pass the same decoded length and SHA-256 checks. The overview, landmarks and lookup indices stay with the viewer. Source credits and limitations appear in [SOURCES.md](SOURCES.md).
@@ -82,7 +90,7 @@ All 125,192,974 land and 2,111,978 inland-water centres have a DTM value. The 6,
 - At the closest view, the median difference from the 234,629,834 available, 2 cm quantised input heights is 0.015 m, the 95th percentile is 0.065 m and the maximum is 0.250 m. These figures assess display precision.
 - [Water checks](docs/estuary-water.csv) cover 109,832,257 distinct source-backed pixel centres across four display resolutions. The worst absolute difference at a centre has a 95th percentile of 0.160 m and a maximum below 0.451 m. The comparison excludes interpolated tidal pixels.
 - Across the 471 shared edges involving the new area, 751 water-line joins share both an ID and a coordinate. A further 33 OS tidal marks match by mark type and coordinate across different IDs. On the 190 km northing one high-water segment follows the edge for 8 cm. Differences in foreshore interval length (220.81 m across two edges) and water extent (0.08 m) match the uncut OS sheets. Drove Rhyne uses a common vertex within 3 cm of its original line. At Olveston Mill Rhine the source line runs to the mapped bank across the tile edge.
-- Together the two regions index 35,690 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
+- Together the two regions index 35,703 water and infrastructure objects, including 1,403 OS network links. The two Defra reporting dates cover the same 38 works positions and 38 discharge points across the combined view. These are dated reporting locations, with no measured emissions or flow.
 
 On [Denny Island](./#place-denny_island), the 25 m check covers just four island points. A [full land comparison](docs/denny.csv) found that the 2005–06 and 2022 ground models differ by over 2 m at 1,650 of 2,128 pixels. The map now uses the 2022 terrain on the island and adjoining shore. The [source notes](SOURCES.md#denny-island) explain the selection. Both the original warning and the 25 m results remain visible.
 
@@ -139,6 +147,14 @@ Select a river, stream or pond in a detailed view. Open **Water pixel** to see t
 - [Ground checks](docs/ground-checks.csv) compare four mesh resolutions at 12,299 field observations in 80 squares. The 211 near-view differences above 2 m all belong to one 2006 survey at [Beachley](./sources.html#beachley). The model keeps the airborne elevations and identifies the conflict.
 
 The [methods and coverage](SOURCES.md#water-locations-on-two-dates) explain what a comparison can establish, how the files are selected, and why point returns are listed separately.
+
+### Reading intermittent water and terrain differences
+
+Short blue dashes mark [57 intermittent water areas](docs/intermittent.csv) in detailed views. The mapped edge stays in place when the symbol changes. Select an area to see the source. A match to an OS outline is an inference. The marks give no date for a flood or dry period. Try [an inferred match near Chippenham](./#source-osm_w1184477842) and open the water layer to inspect its outline. Both the OS ID and its linked OSM ID lead to the mapped area.
+
+In **b_15_8** near Chippenham, for example, the two survey grids agree within 2 m at all 4,785 paired water positions. Compare each with the composite terrain used by the model and 1,432 differ from at least one grid by over 2 m. Select a pond and compare **Water pixel** with **Check the terrain used for this section**. The first compares the two surveys. The second compares the composite with both surveys.
+
+The original 969 sections for review remain. The [composite check](docs/terrain-input.csv) adds 11 sections in eight squares. At 3,005 individual positions the composite differs from both surveys by over 2 m. The inspector flags these positions separately. [Methods, map sources and limits](sources.html#terrain-input). Check the published records offline with `node tools/check-water-inputs.mjs`.
 
 ## Water infrastructure
 

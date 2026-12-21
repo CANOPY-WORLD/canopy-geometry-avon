@@ -1,23 +1,24 @@
+import {bankNote} from './tidal-banks.js?v=avon-tides-v03';
 import {atlasNotice} from './avon-source.js?v=avon-atlas-e51129ece9-v02';
-import {openings,brookNote} from './openings.js?v=avon-lanes2';
+import {openings,brookNote} from './openings.js?v=avon-tides-v03';
 import {section as brookSection} from './brook-cut.js?v=avon-lanes2';
 import {design} from './design.mjs';
-import {mapContext} from './context.mjs?v=avon-atlas-e51129ece9-v02';
+import {mapContext} from './context.mjs?v=avon-tides-v03';
 import {loadCatalogue} from './landmarks.js?v=avon-midford1';
-import {markEvidence} from './proof.js?v=avon-atlas-e51129ece9-v02';
+import {markEvidence} from './proof.js?v=avon-tides-v03';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
-import {inspectHouse} from './buildings.js?v=avon-atlas-e51129ece9-v02';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
+import {inspectHouse} from './buildings.js?v=avon-tides-v03';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-lanes2';
-import {verified, loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
-import {terrainNotes,showWaterCheck,fragmentNotice} from './survey.js?v=avon-surveys1';
+import {drapedMaterial,updateFocus,freeDrape,updateLayers,repaint,datum,identify,spanMesh,pickTerrain} from './drape.js?v=avon-tides-v03';
+import {verified, loadModule} from './source.js?v=avon-tides-v03';
+import {terrainNotes,showWaterCheck,fragmentNotice,seasonalNotice} from './survey.js?v=avon-tides-v03';
 import {createBlend} from './blend.js?v=avon-estuary21';
-import {createSheets} from './sheets.js?v=avon-atlas-e51129ece9-v02';
-import {overview} from './overview.js?v=avon-atlas-e51129ece9-v02';
+import {createSheets} from './sheets.js?v=avon-tides-v03';
+import {overview} from './overview.js?v=avon-tides-v03';
 import {visibleCells} from './viewport.js?v=avon-estuary21';
-import {drawPins} from './overview.js?v=avon-atlas-e51129ece9-v02';
+import {drawPins} from './overview.js?v=avon-tides-v03';
 
 const $ = id => document.getElementById(id);
 const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
@@ -225,7 +226,7 @@ export async function openCity(meta, onView, choose) {
       // Reclaim the module cache as the user travels across the catchment.
       if (!slot.worker || slot.runs >= 48) {
         slot.worker?.terminate();
-        slot.worker = new Worker(new URL('./tiles.js?v=avon-atlas-e51129ece9-v02',import.meta.url),{type:'module'});
+        slot.worker = new Worker(new URL('./tiles.js?v=avon-tides-v03',import.meta.url),{type:'module'});
         slot.runs = 0;
         slot.worker.onmessage = ({data}) => {
           if(data.atlasNotice)atlasNotice(data.atlasNotice);
@@ -457,6 +458,8 @@ export async function openCity(meta, onView, choose) {
       citation.textContent=provider;block.append(citation);targetBox.append(block);
       if(Object.hasOwn(meta.hydro.reported.byOutline,code))renderReport(block,code,meta.hydro.reported);
       pondNotice(block,code,meta.hydro);
+      seasonalNotice(block,code);
+      bankNote(block,code);
       traceNotice(block,code,meta.hydro);
       flowNotice(block,code,meta.hydro);
       fragmentNotice(block,cell,fragment);
@@ -543,7 +546,7 @@ export async function openCity(meta, onView, choose) {
       const brook=spacing===2&&$('brookLayer').checked?openings[c.id]:null;
       if(c.realm)add('land:'+c.id,'land'+spacing+(fineStreet?'street':nearby?'trees':'')+(brook?'brook':''),d,{
         brook,
-        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,
+        surface:true,file:{path:c.realm,bytes:c.realmBytes},sha:c.realmSha,coast:c.coast,banks:c.banks,
         terrain:c.terrain,terrainSha:c.terrainSha,terrainBytes:c.terrainBytes,spacing,fineStreet,details
       });
 

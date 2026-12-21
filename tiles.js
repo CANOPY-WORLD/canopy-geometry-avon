@@ -1,3 +1,4 @@
+import {bankPatches} from './tidal-banks.js?v=avon-tides-v03';
 // A named child of the landmark's main assembly can follow an existing regional water layer.
 // Both parts use the pinned public assembler. Installation happens only after the whole job succeeds.
 export function landmarkSections(build,job,runtime){
@@ -28,12 +29,12 @@ export function landmarkSections(build,job,runtime){
 }
 
 import {seat} from './seating.js?v=avon-estuary21';
-import {district} from './blocks.js?v=avon-atlas-e51129ece9-v02';
-import {buildingJob} from './buildings.js?v=avon-atlas-e51129ece9-v02';
+import {district} from './blocks.js?v=avon-tides-v03';
+import {buildingJob} from './buildings.js?v=avon-tides-v03';
 import {houses} from './houses.js?v=avon-estuary21';
 import {fitBrook} from './brook-cut.js?v=avon-lanes2';
 import {terrainSource} from './terrain.js?v=avon-estuary21';
-import {verified, moduleURL, loadModule} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {verified, moduleURL, loadModule} from './source.js?v=avon-tides-v03';
 
 async function init() {
   const [engine, assembly] = await Promise.all([verified('viewer/engine.js'), verified('assemble.js')]);
@@ -70,6 +71,7 @@ async function run({data:job}) {
         result.drape.shapes.push(...coast.shapes);
         result.drape.paths.push(...coast.paths);
         Object.assign(result.drape.sources,coast.sources);
+        result.drape.banks=bankPatches(job,coast);
       }
       // The source terrain and plan stay intact if the optional patch is unavailable.
       if(job.brook){

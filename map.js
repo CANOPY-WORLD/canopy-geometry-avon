@@ -1,14 +1,16 @@
-import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-lanes2';
+import {mappedWaterID} from './intermittent.js?v=avon-tides-v03';
+import {seasonalNotice} from './survey.js?v=avon-tides-v03';
+import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-tides-v03';
 import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
-import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-atlas-e51129ece9-v02';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-tides-v03';
 let searchAvon;
-import {revealSourceLayer} from './drape.js?v=avon-lanes2';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
+import {revealSourceLayer} from './drape.js?v=avon-tides-v03';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-tides-v03';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {initialRelief,prepare,verified} from './source.js?v=avon-atlas-e51129ece9-v02';
+import {initialRelief,prepare,verified} from './source.js?v=avon-tides-v03';
 import {prepareCatalogue} from './landmarks.js?v=avon-midford1';
-import {openCity} from './camera.js?v=avon-atlas-e51129ece9-v02';
+import {openCity} from './camera.js?v=avon-tides-v03';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();
@@ -37,7 +39,7 @@ async function findSource(text,update=true){
   try {
     if(!catalogue)catalogue=verified(hydroDescriptor,hydroDescriptor.sha).then(JSON.parse);
     const index=await catalogue;
-    const id=[key,'or_'+key,'os_'+key].find(candidate=>Object.hasOwn(index,candidate));
+    const id=[key,'or_'+key,'os_'+key,mappedWaterID(key)].find(candidate=>candidate&&Object.hasOwn(index,candidate));
     if(!id){
       if(await searchAvon.building(key,update))return true;
       if(key.startsWith('osm_w')&&await searchAvon.street(key.slice(4),update,true))return true;
@@ -69,6 +71,7 @@ async function findSource(text,update=true){
     $('probe').scrollTop=0;
     renderReport($('observed'),id,hydroDescriptor.reported);
     pondNotice($('observed'),id,hydroDescriptor);
+    seasonalNotice($('observed'),id);
     traceNotice($('observed'),id,hydroDescriptor);
     flowNotice($('observed'),id,hydroDescriptor);
     if(kind==='bridge' && !assessment?.length && cells.get(tile)?.button.dataset.inside==='false'){
