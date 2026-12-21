@@ -9,8 +9,8 @@ import {openings,brookNote} from './openings.js?v=avon-cam-v15';
 import {section as brookSection} from './brook-cut.js?v=avon-cam-v15';
 import {design} from './design.mjs';
 import {mapContext} from './context.mjs?v=avon-tides-v03';
-import {loadCatalogue} from './landmarks.js?v=avon-cathedral-c1';
-import {markEvidence} from './proof.js?v=avon-cathedral-c1';
+import {loadCatalogue} from './landmarks.js?v=avon-ship-s1';
+import {markEvidence} from './proof.js?v=avon-ship-s1';
 import {passageNote} from './passages.js?v=avon-midford1';
 import {roadContacts} from './approach.js?v=avon-midford1';
 import {inspectHouse} from './buildings.js?v=avon-tides-v03';
@@ -131,6 +131,7 @@ export async function openCity(meta, onView, choose) {
   }
   function sectionShown(part) {
     const visible=$('layers').querySelector('[value="'+part.markLayer+'"]').checked;
+    if(part.section==='Ship2024')return visible&&$('shipApril').checked;
     return visible&&(part.section!=='Saltford2014'||$('saltfordEarlier').checked);
   }
   function install(job, payload) {
@@ -676,6 +677,17 @@ export async function openCity(meta, onView, choose) {
       $('saltfordEarlier').disabled=!waste;
       if(saltford)canvas.dataset.saltford=waste?($('saltfordEarlier').checked?'2014':'terrain'):'off';
       else delete canvas.dataset.saltford;
+      const ship=loaded.get('ss_great_britain');
+      $('shipChoice').style.display=ship?'':'none';
+      $('shipApril').disabled=!$('layers').querySelector('[value="bridge"]').checked;
+      if(ship){
+        const shown=name=>ship.children.some(o=>o.userData.section===name&&o.visible);
+        canvas.dataset.shipPlatform=shown('Ship2024')?'2024':'quay';
+        canvas.dataset.shipWater=shown('GlassSea')?'film':'glass';
+      }else{
+        delete canvas.dataset.shipPlatform;
+        delete canvas.dataset.shipWater;
+      }
       canvas.dataset.fallbacks=[...new Set([...loaded.values()].flatMap(g=>g.children.filter(m=>m.userData.replacement&&m.visible).map(m=>m.userData.replacement)))].sort().join(',');
       canvas.dataset.unsettled=[...wanted.values()].filter(j=>loaded.get(j.key)?.userData.mode!==j.mode&&!failed.has(j.key)).length;
       canvas.dataset.replaced=[...loaded.values()].reduce((count,g)=>count+g.children.filter(o=>o.userData.replacement&&!o.visible&&loaded.has(o.userData.replacement)).length,0);

@@ -122,5 +122,5 @@ for(const row of dates){
 const regional=rows('surfaces');
 assert.equal(regional.length,15);
 assert.equal(regional.filter(x=>x.grid==='within' && x.control_test==='within').length,10);
-assert.equal(regional.reduce((n,x)=>n+Number(x.paired),0),95673);
+assert.equal(regional.reduce((n,x)=>n+Number(x.paired),0),95662);
 console.log({id,paired:grid.n,over:grid.over2,dated:dates.length,rail:light.total,openings:slots.lowerSlots+slots.upperSlots,review:grid.status});

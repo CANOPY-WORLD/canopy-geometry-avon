@@ -148,15 +148,16 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,673 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,662 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), look along College Green for the clock, four-light windows and pierced stone rail. Compare the south transept roof with the taller crossing using **Ground and roof edges**. Nine of 19 paired peak checks still exceed 2 m.
 - At [Bath Abbey](./#place-bath_abbey), look along the two projecting choir aisles from the east. Open the ground and roof checks for the remaining gaps. The extensions cover 13 of 39 missing high cells in the original plan. The number of errors above 2 m fell from 609 to 608 at the original 2,059 locations. Nine of the 25 additional locations exceed 2 m. The full surface and 12 of the 18 height controls still need review.
 - At [Cabot Tower](./#place-cabot_tower), look for the four iron arches above the upper railing. The 3D distance check for the fittings is separate from the two-date surface. All 26 of the 39 cells that exceeded 2 m still require review.
+- At [SS Great Britain](./#place-ss_great_britain), look for the glazed stern and the round skylight ahead of the wheel. Open **Layers** and toggle **Ship platform · April 2024** to compare the high surface beside the ship with the earlier quay. The [four flights](SOURCES.md#ss-great-britain) disagree here. **Rivers, canals & tidal water** controls the thin film on the dry dock.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
-The [six detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
+The [seven detailed landmark edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
 
 ## Inspecting water and ground surveys
 
@@ -268,7 +269,7 @@ Search for each name below. The landmark switch also shows the original building
 | [Wills Memorial Building](./#place-wills_memorial_building) | 4,793 | 0.231 m | 24.56% | 0.448 m |
 | [Cabot Tower](./#place-cabot_tower) | 39 | 4.800 m | 66.67% | 4.313 m |
 | [Bristol Temple Meads](./#place-bristol_temple_meads) | 26,951 | 0.195 m | 9.45% | 0.293 m |
-| [SS Great Britain](./#place-ss_great_britain) | 2,001 | 0.413 m | 19.84% | 0.812 m |
+| [SS Great Britain](./#place-ss_great_britain) | 1,990 | 0.397 m | 18.99% | 0.778 m |
 | [Brunel’s Old Station](./#place-brunels_old_station) | 3,867 | 0.105 m | 12.49% | 0.246 m |
 | [Bristol City Hall](./#place-bristol_city_hall) | 5,096 | 0.160 m | 17.15% | 0.251 m |
 
@@ -433,6 +434,7 @@ node tools/check-saltford.mjs
 node tools/check-abbey.mjs
 node tools/check-cabot.mjs
 node tools/check-cathedral.mjs
+node tools/check-ship.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check

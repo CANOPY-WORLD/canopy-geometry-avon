@@ -141,6 +141,20 @@ export async function markEvidence(mark,hit){
       add(panel,'small','Use Wastewater treatment for basins and tanks. The Landmarks switch also controls the buildings.');
     }
     add(b,'summary',a.title);
+    if(mark.id==='ss_great_britain' && a.datedPlatform){
+      const levels=a.bridgeEvidence.byDate.filter(r=>r.area==='control-04');
+      add(b,'b','Starboard platform · April 2024');
+      add(b,'small','Turn off Ship platform in Layers to see the earlier quay. The water film over the dry dock follows Rivers. Neither setting dates the rest of the ship.');
+      for(const r of levels){
+        add(b,'small',r.date+' · '+r.first+' first returns · median '+fixed(r.p50,3)+' m ODN');
+      }
+      const fit=a.datedPlatform.comparison['2024-04-22'].allOn;
+      add(b,'small','April fit · median difference '+fixed(fit.median,3)+' m. The three earlier flights show a much lower surface. The support frame and extent are inferred.');
+      const q=a.precedingGrid;
+      add(b,'b','Deck and rig');
+      add(b,'small','At the original '+q.before.n.toLocaleString('en-GB')+' positions, the count above 2 m fell from '+q.before.over2+' to '+q.fixed.over2+'. All sections are on and the '+q.lost+' lost positions count as failures. Six of 14 paired peak checks still exceed 2 m. Seven lack paired samples.');
+      add(b,'small','Fitted parts include the sloping port walkway and two transverse yards. The mast tips and funnel cover are estimates. The 2019 flight missed the upper funnel in the comparison area.');
+    }
     if(mark.id==='bristol_cathedral' && a.heightControls){
       const ctrl=a.heightControls.controls.find(q=>q.key==='C08');
       const dated=a.heightControls.surveys.filter(r=>r.key==='C08');
