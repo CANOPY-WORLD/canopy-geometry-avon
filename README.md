@@ -2,6 +2,29 @@
 
 [Open the Avon catchment](https://canopy-world.github.io/canopy-geometry-avon/#whole) · [Expand the map](https://canopy-world.github.io/canopy-geometry-avon/#map) · [Bristol](https://canopy-world.github.io/canopy-geometry-avon/#b_-18_6) · [Bath](https://canopy-world.github.io/canopy-geometry-avon/#b_-1_-2)
 
+## Matching atlas data
+
+This viewer reads its display tiles from the [Avon catchment geometry atlas](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a) at revision `e51129ece99bc1df49d00e913afe09b1c4a6b19a`. The primary Pages endpoint and the commit-specific backup must pass the same decoded length and SHA-256 checks. The overview, landmarks and lookup indices stay with the viewer. Source credits and limitations appear in [SOURCES.md](SOURCES.md).
+
+For local data checks and command-line export, use a separate working copy. Place the twelve data directories from the pinned revision alongside the viewer files. Keep the viewer’s own root files. The following commands prepare a fresh directory from the viewer repository root.
+
+```sh
+mkdir avon-check
+git archive HEAD | tar -x -C avon-check
+git clone --depth 1 --branch v1.0.0 https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas.git avon-check-data
+if test "$(git -C avon-check-data rev-parse HEAD)" = e51129ece99bc1df49d00e913afe09b1c4a6b19a
+then
+  git -C avon-check-data archive HEAD terrain realm atlas buildings details districts building-evidence find context checks aprons coast | tar -x -C avon-check
+  cd avon-check
+fi
+```
+
+### Verifying an atlas release
+
+From the viewer root, run `node tools/check-atlas.mjs /path/to/atlas` against a checkout of the pinned data revision. This recomputes the index, checks the decoded files against the viewer catalogues and verifies the lengths and SHA-256 recorded for the index. The map textures, context index and inactive district modules have hashes in the supplemental index. Other data retain their existing hashes.
+
+For a new release, first update the data and matching catalogues. Run `node tools/check-atlas.mjs --emit /path/to/atlas > ../next-index.json.gz`. The tool prints the decoded size and digest on standard error. Use the new index as `avon-sizes.json.gz`, set its length and digest in `avon-source.js`, pin the atlas commit and check the release again. Both hosts are configured together in that module. Deploy the data before switching the viewer. Retain the previous atlas commit for viewers still using the previous index.
+
 ## Avon catchment · Bristol to Bath and the wider basin
 
 All project cells include terrain. Open a 1 km square to inspect the terrain. Click the ground to see the estimated elevation and the identifiers of mapped features. Expand the terrain check in the popup for comparisons between survey dates, including disagreements and gaps. Turn on **OS flow centrelines** in **Layers** to compare the river network with the water surfaces and covered reaches. Search by name, tile or source ID. Try `Pulteney Weir`, `b_-1_-2` or `w48174917`.
@@ -262,9 +285,9 @@ The [Bristol coverage table](docs/bristol-coverage.csv) counts the part of each 
 
 ### Editable source and packed site
 
-The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/8afd9536e99ab36d9e06c5879b7f891c8640e317/buildings) keeps each uncompressed `scene.js` on an independent branch. The site keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
+The [source commit](https://github.com/SRST-by722/canopy-geometry-avon/tree/8afd9536e99ab36d9e06c5879b7f891c8640e317/buildings) keeps each uncompressed `scene.js` on an independent branch. The atlas keeps `scene.js.gz` and uses the original length and SHA-256 in `buildings.json`. The browser verifies that catalogue through `buildings.js`. The public [London packer](https://github.com/CANOPY-WORLD/canopy-geometry-demo/blob/b0aabd4ae41ad6e38a31070108995a227b3dc651/tools/pack_buildings.py) is adapted to this repository's root layout.
 
-Run the local checks below on a fresh checkout. To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
+Run the local checks below in the [combined check directory](#matching-atlas-data). To compare against the actual source objects, fetch the data branch and run the optional comparison. The final command repacks the local files from the pinned revision. Changing an editable module also requires regenerating its evidence and dependent catalogues.
 
 ```sh
 git fetch https://github.com/SRST-by722/canopy-geometry-avon.git refs/heads/buildings/avon-estuary-01
@@ -335,10 +358,11 @@ We compared each view at all 2,383,000,000 original EA raster centres. The table
 
 ## Local checks
 
-Run these from the repository root with a recent Node.js that supports ES modules. The last command serves the viewer on loopback.
+Run these in the [combined check directory](#matching-atlas-data) with a recent Node.js that supports ES modules. The last command serves the viewer on loopback.
 
 ```sh
 node tools/check.mjs
+node tools/check-atlas.mjs
 node tools/check-terrain.mjs --meshes
 node tools/check-estuary.mjs
 node tools/check-denny.mjs
@@ -387,7 +411,7 @@ Rotate the view to see the projected north arrow. Select **N** to reset. At span
 
 Red indicates an explicit listed grade, green flats, blue offices and amber houses. Listing takes precedence over use. Untagged areas retain their finishes. The overlay uses closed ways and omits relation-only outlines. Differences between survey dates, coordinate transforms and outlines can cause partial colouring. This map cannot establish legal listing status, occupancy or the number of dwellings.
 
-The downloadable [index](context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
+The downloadable [index](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/blob/e51129ece99bc1df49d00e913afe09b1c4a6b19a/context/index.json) lists SHA-256 hashes for uncompressed 2 km pages. Each gzip JSON page holds street anchors (class rank, east, north, name) and building outlines (class index, then alternating east and north offsets in decimetres from the southwest corner). These derived databases are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geofabrik extracts dated 15 December 2026 are listed below.
 
 - [bristol.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/bristol/bristol-261215.osm.pbf) SHA-256 `e8a93970cff5422675d9a6bb5fad1a08b5a3b18600e4ccaa850433f9bd163ce8`
 - [somerset.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/somerset/somerset-261215.osm.pbf) SHA-256 `51aaab9b534d55c7e7f4af55dc6ea904d1f1173a640ae5357783122e0c640b86`

@@ -1,14 +1,14 @@
 import {brookID,brookFor,brookLabels,brookNote} from './openings.js?v=avon-lanes2';
 import {mapDots} from './map-dots.js?v=avon-estuary21';
 let renderDots;
-import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-estuary21';
+import {gazetteer,buildingID,isPassage} from './locate.js?v=avon-atlas-e51129ece9-v02';
 let searchAvon;
 import {revealSourceLayer} from './drape.js?v=avon-lanes2';
-import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-works1';
+import {renderReport,pondNotice,traceNotice,flowNotice} from './report.js?v=avon-atlas-e51129ece9-v02';
 import {bridgeEvidence} from './evidence.js?v=avon-estuary21';
-import {initialRelief,prepare,verified} from './source.js?v=avon-surveys1';
+import {initialRelief,prepare,verified} from './source.js?v=avon-atlas-e51129ece9-v02';
 import {prepareCatalogue} from './landmarks.js?v=avon-midford1';
-import {openCity} from './camera.js?v=avon-lanes2';
+import {openCity} from './camera.js?v=avon-atlas-e51129ece9-v02';
 const $ = id => document.getElementById(id);
 let selectTile;
 const placesByID=new Map();

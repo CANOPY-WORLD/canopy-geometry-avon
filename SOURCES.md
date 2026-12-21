@@ -1,5 +1,7 @@
 # Avon terrain and hydrography
 
+For local exports and checks, [prepare the pinned data directories](README.md#matching-atlas-data) first.
+
 The [terrain catalogue](terrain.json) lists the EA and Welsh Government download URLs, source file names and SHA-256 checksums. The [vector receipts](docs/vector-sources.csv) record the edition fetched from each rolling download address. The same data re-packaged in a ZIP can have a different archive checksum. For the composite, `samplesSha256` covers the 5000 × 5000 decoded one-metre samples ordered north to south, west to east, stored as little-endian signed 16-bit integers in units of 0.02 m with −32768 for missing data.
 
 ## Cam and Wellow road crossings
@@ -274,7 +276,7 @@ OS flow links use the prefix `or_`. OpenMap Local objects use `os_`. Hyphens hav
 
 Additional waterways, mapped water surfaces, covered reaches, treatment works, pumps, weirs, locks and crossings include © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england.html) extracts for Bristol, Dorset, Gloucestershire, Somerset and Wiltshire were obtained on 15 December 2026.
 
-The edited OSM database is provided under ODbL 1.0 in the [realm modules](realm/) and associated network and lookup records. Run `node tools/export-water.mjs --osm` at the repository root to emit newline-delimited JSON in EPSG:27700. Omit the flag for the complete hydrographic layers, or use `--include-woodland` to include woodland too. Each record identifies its provider, layer, object, tile, coordinates and available attributes. Combine fragments by source ID. The prefixes `osm_n`, `osm_w` and `osm_r` identify nodes, ways and relations. Geometry here has been processed for display. Go to OpenStreetMap for the upstream version.
+The edited OSM database is provided under ODbL 1.0 in the [realm modules](https://github.com/CANOPY-WORLD/canopy-geometry-avon-atlas/tree/e51129ece99bc1df49d00e913afe09b1c4a6b19a/realm) and associated network and lookup records. Run `node tools/export-water.mjs --osm` at the repository root to emit newline-delimited JSON in EPSG:27700. Omit the flag for the complete hydrographic layers, or use `--include-woodland` to include woodland too. Each record identifies its provider, layer, object, tile, coordinates and available attributes. Combine fragments by source ID. The prefixes `osm_n`, `osm_w` and `osm_r` identify nodes, ways and relations. Geometry here has been processed for display. Go to OpenStreetMap for the upstream version.
 
 - Overlap with mapped water was removed from supplementary channel data. Selected OSM polygons preserve mapped continuations under bridges. Widths without a source value use a display convention. A dashed purple reach is mapped as covered.
 - At Netham Weir, the inland and tidal OS endpoints have separate node IDs. [Way 1256344484, version 3](https://www.openstreetmap.org/way/1256344484/history/3) supplies a separate inferred connection. Its two endpoints moved 3.030 m and 0.915 m to meet those nodes. The OS links retain their geometry.

@@ -1,4 +1,4 @@
-import {verified} from './source.js?v=avon-reports1';
+import {verified} from './source.js?v=avon-atlas-e51129ece9-v02';
 // These are dated reporting locations. The provider's coordinates stay independent of OSM site outlines.
 function worksLink(panel){
   const link=document.createElement('a');
