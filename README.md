@@ -128,11 +128,11 @@ The [road profile](docs/midford-profile.csv) has observations from both flights 
 
 ## Checking the landmark models
 
-The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,616 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
+The catalogue contains the original 15 places, three Severn crossings, [the Bristol works](#bristol-at-avonmouth) and [Midford Brook Viaduct](#midford-brook-viaduct). The original 15 places cover 95,641 paired metre cells. Twelve meet both height limits over their whole surface. Ten also pass the control tests and the check that includes earlier outlines. Compare the [surface and control table](docs/landmark-surfaces.csv) with the [dated point returns](docs/landmark-returns.csv).
 
 - At [Wills Memorial Building](./#place-wills_memorial_building), follow the stepped roofs from the Great Hall to Queen’s Road. Including 18 missing original positions, 1,195 of 4,811 positions exceed 2 m. This falls just inside the 25% limit.
 - At [Bristol Cathedral](./#place-bristol_cathedral), compare the two pyramidal western roofs with the longer ridge of the crossing. The west rose sits behind the entrance. Nine of 19 paired peak checks still exceed 2 m.
-- At [Bath Abbey](./#place-bath_abbey), look for the recessed end windows, the pierced stonework above the north clock and the small pitched roof beside the south transept. Across the same 2,054 cells as the preceding model, the median error fell from 0.328 m to 0.230 m. The count over 2 m rose from 591 to 606. The Abbey remains under review.
+- At [Bath Abbey](./#place-bath_abbey), look along the two projecting choir aisles from the east. Open the ground and roof checks for the remaining gaps. The extensions cover 13 of 39 missing high cells in the original plan. The number of errors above 2 m fell from 609 to 608 at the original 2,059 locations. Nine of the 25 additional locations exceed 2 m. The full surface and 12 of the 18 height controls still need review.
 - Compare the weir at [Netham](./#place-netham_lock) with the basins at [Saltford](./#place-saltford_works). Both keep local ground detail when the surrounding mesh becomes coarser. All original elevation files are unchanged.
 
 The [five detailed roof edits](docs/landmark-edits.csv) and their [survey comparisons](docs/landmark-dates.csv) use the immediately preceding versions. See the [methods and limitations](SOURCES.md#landmark-rechecks) for how to read the results. The model cannot establish discharges, flow direction under different tide conditions or the present state of a treatment process.
@@ -281,7 +281,7 @@ Choose a location in search or on the expanded map. The **Landmark models & evid
 
 | Location | Paired 1 m samples | Median absolute difference | Above 2 m | Interpretation |
 | --- | ---: | ---: | ---: | --- |
-| [Bath Abbey](./#place-bath_abbey) | 2,059 | 0.234 m | 29.58% | The complete surface and 12 of 18 paired controls need review. |
+| [Bath Abbey](./#place-bath_abbey) | 2,084 | 0.247 m | 29.61% | The complete surface and 12 of 18 paired controls need review. |
 | [Roman Baths and Grand Pump Room](./#place-roman_baths) | 2,598 | 0.537 m | 21.32% | Pool levels and the York Street arch underside are estimates. |
 | [Royal Crescent](./#place-royal_crescent) | 6,326 | 0.449 m | 19.25% | Includes the hotel and No. 1A. Adjacent masonry affects the high returns at No. 1A. |
 | [The Circus](./#place-the_circus) | 6,397 | 0.346 m | 15.40% | Includes the corner houses, entrance crossings and perimeter of the central lawn. |
@@ -409,6 +409,7 @@ node tools/check-urban.mjs
 node tools/check-landmarks.mjs
 node tools/check-station.mjs
 node tools/check-saltford.mjs
+node tools/check-abbey.mjs
 python3 tools/check_buildings.py
 python3 tools/check_port.py
 python3 tools/pack_buildings.py --check

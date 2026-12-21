@@ -263,8 +263,8 @@
         0,
         7.31
       ],
-      "sha": "328d6ba8897f871c6857c1d7ae42b0b7112d46efc3af287737fd065ab523f7d1",
-      "bytes": 2372722,
+      "sha": "2e489324d23a5a639d537eae1fce38191b7e95272656cacd4b0285a32bd75ea0",
+      "bytes": 2753175,
       "hide": [
         {
           "tile": "b_-1_-2",
@@ -290,8 +290,8 @@
       "spans": [],
       "proof": {
         "path": "landmarks/bath_abbey/evidence.json",
-        "bytes": 39542,
-        "sha": "02dc3e3c7f1f1bf70b348fcf253a58e45219440dfcfc859b1bfbaabddc927cda"
+        "bytes": 41721,
+        "sha": "42e73c3967d7f4819b86b313b006b302c1b35678773f9d9d8afa63dae2c0c521"
       },
       "check": {
         "peak": "review",
@@ -303,11 +303,11 @@
         -4911.72407,
         -5252.34595,
         20.411,
-        -4841.61127,
+        -4839.715,
         -5208.35288,
         73.688
       ],
-      "parts": 16456
+      "parts": 18757
     },
     {
       "key": "roman_baths",

@@ -141,6 +141,14 @@ export async function markEvidence(mark,hit){
       add(panel,'small','Use Wastewater treatment for basins and tanks. The Landmarks switch also controls the buildings.');
     }
     add(b,'summary',a.title);
+    if(mark.id==='bath_abbey' && a.eastAisles){
+      const {south,north}=a.eastAisles, p=a.planChange;
+      add(b,'b','East chapels');
+      add(b,'small','The south roof extends '+fixed(south.outward,2)+' m beyond the choir front and the north roof '+fixed(north.outward,2)+' m. The two offsets use sparse 2018–19 parapet returns.');
+      add(b,'small',p.restored+' of '+p.was+' missing high cells in the mapped plan now have cover. '+p.now+' still lack a centre hit. '+p.mixed+' of these intersect the model elsewhere in the cell.');
+      add(b,'b','Eight open pinnacles');
+      add(b,'small','The three families have different ledge heights. The stone ribs, window recesses and doorways are interpretations. A single flight helps locate the tips. The two survey grids still disagree.');
+    }
     add(b,'b','Interior cells');
     add(b,'small',summary(a.comparison.interior.worse));
     add(b,'b','Mixed cells and edges');
