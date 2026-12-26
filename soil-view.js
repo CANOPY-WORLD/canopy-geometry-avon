@@ -5,6 +5,42 @@ const $=id=>document.getElementById(id);
 let active=false,index,opening,cover,original,overlay,three,bbox,refresh,state='off',steps='',
     turn=0,current='',updateFrame=0,requested=[];
 const buffers=new Map(),inFlight=new Map(),images=new Map();
+let pending=null,reusable=null,expiry=0;
+// Decode the existing large overview asynchronously when the browser can do
+// that straight from its own HTTP cache. No fetch from the network is allowed.
+function startBackdrop(){
+  const img=original?.image;
+  if(reusable||overlay||pending||!img?.currentSrc||!globalThis.createImageBitmap)return;
+  let request;
+  try{
+    const url=new URL(img.currentSrc);
+    if(url.origin!==location.origin||!url.pathname.endsWith('/overview.webp')||
+       !['http:','https:'].includes(url.protocol)||navigator.serviceWorker?.controller)return;
+    request=new Request(url,{mode:'same-origin',cache:'only-if-cached'});
+    if(request.cache!=='only-if-cached')return;
+  }catch{return}
+  const job=pending={};
+  job.ready=new Promise(resolve=>{
+    job.finish=()=>{clearTimeout(job.id);job.done=true;resolve()};
+    job.id=setTimeout(job.finish,650);
+  });
+  fetch(request).then(r=>r.ok&&r.url===request.url?r.blob():null)
+    .then(b=>b&&!job.done?createImageBitmap(b):null)
+    .then(b=>{
+      if(!b)return;
+      if(!job.done&&original.image===img&&b.width===img.naturalWidth&&b.height===img.naturalHeight)job.image=b;
+      else b.close();
+    }).then(job.finish,job.finish);
+}
+function stopBackdrop(){
+  if(!pending)return;
+  pending.finish();pending.image?.close();pending=null;
+}
+function forgetPreview(){
+  clearTimeout(expiry);
+  if(reusable)reusable.width=reusable.height=0;
+  reusable=null;
+}
 const make=(host,tag,text,cls)=>{
   const q=document.createElement(tag);
   if(cls)q.className=cls;
@@ -36,11 +72,7 @@ function runs(id,step){
   return readRuns(index,id,step,buffers.get(f));
 }
 // All maps use north at the top. Keep the raster anchored to the same BNG cell at every zoom.
-function bitmap(id,step){
-  const key=id+':'+step;
-  if(images.has(key))return images.get(key);
-  const size=1000/step,el=sheet(size),g=el.getContext('2d');
-  const pixels=g.createImageData(size,size),data=pixels.data;
+function fillSoil(id,step,data){
   let at=0;
   for(const word of runs(id,step)){
     const c=word&127,[r,v,b]=rgb[group(c)],alpha=(((word>>7)&7)*255+2)>>2;
@@ -49,6 +81,13 @@ function bitmap(id,step){
       data[at++]=r;data[at++]=v;data[at++]=b;data[at++]=alpha;
     }
   }
+}
+function bitmap(id,step){
+  const key=id+':'+step;
+  if(images.has(key))return images.get(key);
+  const size=1000/step,el=sheet(size),g=el.getContext('2d');
+  const pixels=g.createImageData(size,size),data=pixels.data;
+  fillSoil(id,step,data);
   g.putImageData(pixels,0,0);
   if(step===50)return el;
   if(images.size>=16){
@@ -63,20 +102,40 @@ function recolour(){
   if(!active||!buffers.has(0)){
     cover.map=original;
     if(overlay){
-      overlay.dispose();overlay.image.width=overlay.image.height=0;overlay=null;
+      // Free the GPU texture immediately. Keep at most one CPU canvas for
+      // eight seconds so that an immediate off/on needs no second decode.
+      forgetPreview();
+      reusable=overlay.image;overlay.dispose();overlay=null;
+      expiry=setTimeout(forgetPreview,8000);
     }
     return;
+  }
+  if(pending&&!pending.done)return;
+  if(!overlay&&reusable){
+    clearTimeout(expiry);overlay=new three.CanvasTexture(reusable);reusable=null;
+    overlay.colorSpace=three.SRGBColorSpace;overlay.anisotropy=4;
   }
   if(!overlay){
     const [west,,east,north]=bbox,size=(east-west)/50,height=(north-bbox[1])/50;
     const mask=sheet(size,height),ctx=mask.getContext('2d');
+    // Decode the regional map once into a single image. Row views reuse a
+    // 20 x 20 tile, keeping the same cell order and alpha as the detail view.
+    const step=50,side=1000/step,stride=side*4;
+    const imageData=ctx.createImageData(size,height);
+    const tile=new Uint8ClampedArray(side*stride);
+    const rows=Array.from({length:side},(_,i)=>tile.subarray(i*stride,(i+1)*stride));
     for(const id of Object.keys(index.tiles)){
-      const [e,n]=origin(id),tile=bitmap(id,50);
-      ctx.drawImage(tile,(e-380000-west)/50,(north-n+170000-1000)/50);
-      tile.width=tile.height=0;
+      const [e,n]=origin(id);
+      const x=(e-380000-west)/step,y=(north-n+170000-1000)/step;
+      fillSoil(id,step,tile);
+      for(let row=0;row<side;row++){
+        imageData.data.set(rows[row],4*((y+row)*size+x));
+      }
     }
+    ctx.putImageData(imageData,0,0);
     const image=sheet(size*2,height*2),p=image.getContext('2d');
-    p.drawImage(original.image,0,0,image.width,image.height);
+    p.drawImage(pending?.image||original.image,0,0,image.width,image.height);
+    stopBackdrop();
     p.imageSmoothingEnabled=false;p.globalAlpha=.78;p.drawImage(mask,0,0,image.width,image.height);
     mask.width=mask.height=0;
     overlay=new three.CanvasTexture(image);
@@ -85,6 +144,7 @@ function recolour(){
   cover.map=overlay;
 }
 export function attachSoil(T,material,extent){
+  stopBackdrop();forgetPreview();
   three=T;cover=material;original=material.map;bbox=extent;
   recolour();
 }
@@ -108,7 +168,13 @@ function announce(next,note){
 }
 function redraw(){
   if(updateFrame)return;
-  updateFrame=requestAnimationFrame(()=>{updateFrame=0;recolour();refresh(false)});
+  const finish=()=>{updateFrame=0;recolour();refresh(false)};
+  // Show the classification on terrain already in view before compositing
+  // the whole-catchment backdrop. Read current state again on the next frame.
+  if(active&&buffers.has(0)&&!overlay&&current.startsWith('district:')){
+    refresh(false);
+    updateFrame=requestAnimationFrame(()=>{updateFrame=requestAnimationFrame(finish)});
+  }else updateFrame=requestAnimationFrame(finish);
 }
 function errorNote(){
   announce('unavailable','Soil data unavailable at this scale. Toggle Soils to retry.');
@@ -124,16 +190,26 @@ async function loadView(regional,ids){
       announce('loading','Loading soil classifications…');
       await block(0);
       if(!active||turn!==revision)return;
-      if(!overlay)redraw();
+      if(!overlay&&!regional){
+        redraw();
+        if(pending&&!pending.done)pending.ready.then(()=>{
+          if(active&&turn===revision&&!overlay)redraw();
+        });
+      }
       await Promise.all(wanted.map(block));
     }
     if(!active||turn!==revision)return;
+    if(pending&&!pending.done){
+      if(!regional)refresh(false);
+      await pending.ready;
+      if(!active||turn!==revision)return;
+    }
     steps=regional?'50':wanted.length>2?'1,10':'10';
     announce('ready',regional?'50 m display · Select a square for details.':'Tap the ground for 1 m grid values.');
     if(change||!overlay||requested.some(x=>!wanted.includes(x)))redraw();
     requested=wanted;
   }catch(error){
-    if(active&&turn===revision){errorNote();redraw()}
+    if(active&&turn===revision){stopBackdrop();errorNote();redraw()}
   }
 }
 export function planSoil(regional,precise){
@@ -158,6 +234,7 @@ export function soilLabel(root,xy){
 function toggle(on){
   if(on===active)return;
   active=on;current='';steps='';turn++;
+  if(on)startBackdrop();else stopBackdrop();
   $('soils').setAttribute('aria-pressed',String(on));
   $('soilLayer').checked=on;
   $('soilKey').hidden=!on;
